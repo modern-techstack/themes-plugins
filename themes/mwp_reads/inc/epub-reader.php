@@ -275,7 +275,7 @@ add_action('rest_api_init', static function (): void {
         'permission_callback' => '__return_true',
         'callback'            => static function (WP_REST_Request $request) {
             $book_id = (int) $request->get_param('id');
-            if ($book_id <= 0 || 'book' !== get_post_type($book_id) || 'publish' !== get_post_status($book_id)) {
+            if ($book_id <= 0 || 'book' !== get_post_type($book_id) || 'publish' !== get_post_status($book_id) || !mwp_reads_is_book_live($book_id)) {
                 return new WP_Error('mwp_reads_book_not_found', 'Book not found.', ['status' => 404]);
             }
 

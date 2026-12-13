@@ -11,13 +11,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MWP_READS_VERSION', '1.0.6');
+define('MWP_READS_VERSION', '1.0.7');
 
 require_once __DIR__ . '/inc/community-reviews.php';
 require_once __DIR__ . '/inc/reading-challenge.php';
 require_once __DIR__ . '/inc/reader-poll.php';
 require_once __DIR__ . '/inc/epub-reader.php';
 require_once __DIR__ . '/inc/book-pwa.php';
+require_once __DIR__ . '/inc/sponsored-banner.php';
 
 /**
  * Resolve a theme asset URL with safe encoding for non-ASCII filenames.
@@ -57,18 +58,21 @@ add_action('wp_enqueue_scripts', static function (): void {
         MWP_READS_VERSION
     );
 
+    $css_path = get_theme_file_path('assets/css/reads.css');
+    $js_path  = get_theme_file_path('assets/js/reads.js');
+
     wp_enqueue_style(
         'mwp-reads-layout',
         get_theme_file_uri('assets/css/reads.css'),
         ['mwp-reads-style'],
-        MWP_READS_VERSION
+        file_exists($css_path) ? (string) filemtime($css_path) : MWP_READS_VERSION
     );
 
     wp_enqueue_script(
         'mwp-reads-app',
         get_theme_file_uri('assets/js/reads.js'),
         [],
-        MWP_READS_VERSION,
+        file_exists($js_path) ? (string) filemtime($js_path) : MWP_READS_VERSION,
         true
     );
 });
@@ -90,6 +94,16 @@ add_filter('posts_orderby', static function (string $orderby, WP_Query $query): 
 }, 10, 2);
 
 /**
+ * Determine whether a book is marked LIVE.
+ */
+function mwp_reads_is_book_live(int $book_id): bool {
+    if ($book_id <= 0) {
+        return false;
+    }
+    return (bool) filter_var(get_post_meta($book_id, '_mwp_book_live', true), FILTER_VALIDATE_BOOLEAN);
+}
+
+/**
  * Query published books from Modern Publishing.
  *
  * @return WP_Post[]
@@ -102,6 +116,13 @@ function mwp_reads_get_books(int $limit = 12): array {
         'orderby'                   => [
             'menu_order' => 'ASC',
             'date'       => 'DESC',
+        ],
+        'meta_query'                => [
+            [
+                'key'     => '_mwp_book_live',
+                'value'   => '1',
+                'compare' => '=',
+            ],
         ],
         'mwp_reads_catalogue_order' => true,
         'no_found_rows'             => true,
@@ -211,7 +232,48 @@ add_shortcode('mwp_reads_user_pill', static function (): string {
 });
 
 /**
- * Left Sidebar: Reading Challenge, Sponsored Banner.
+ * Render the Categories sidebar panel.
+ */
+function mwp_reads_categories_panel_html(): string {
+    global $wpdb;
+
+    $categories = $wpdb->get_results(
+        "SELECT t.term_id, t.name, t.slug, COUNT(DISTINCT p.ID) AS live_count
+         FROM {$wpdb->terms} t
+         INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = t.term_id AND tt.taxonomy = 'category'
+         INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
+         INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id AND p.post_status = 'publish'
+         LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_mwp_book_live'
+         WHERE p.post_type = 'post'
+            OR (p.post_type = 'book' AND pm.meta_value = '1')
+         GROUP BY t.term_id, t.name, t.slug
+         HAVING live_count > 0
+         ORDER BY t.name ASC"
+    );
+
+    if (empty($categories)) {
+        return '';
+    }
+
+    ob_start();
+    ?>
+    <section class="reads-panel" aria-label="Categories">
+      <h2 class="reads-section-title">Categories</h2>
+      <ul class="reads-shelf-list">
+        <?php foreach ($categories as $cat) : ?>
+          <li>
+            <a href="<?php echo esc_url(get_category_link((int) $cat->term_id)); ?>"><?php echo esc_html((string) $cat->name); ?></a>
+            <span class="reads-shelf-count"><?php echo esc_html((string) $cat->live_count); ?></span>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </section>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/**
+ * Left Sidebar: Reading Challenge, Sponsored Banner, Categories.
  */
 add_shortcode('mwp_reads_sidebar_left', static function (): string {
     ob_start();
@@ -220,6 +282,8 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
       <?php // echo mwp_reads_reading_challenge_html(); ?>
 
       <?php echo mwp_reads_sponsored_banner_html([], true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+
+      <?php echo mwp_reads_categories_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
     </aside>
     <?php
@@ -242,6 +306,13 @@ add_shortcode('mwp_reads_feed', static function (): string {
             'menu_order' => 'ASC',
             'date'       => 'DESC',
         ],
+        'meta_query'                => [
+            [
+                'key'     => '_mwp_book_live',
+                'value'   => '1',
+                'compare' => '=',
+            ],
+        ],
         'mwp_reads_catalogue_order' => true,
     ]);
     $books       = $catalogue_query->posts;
@@ -250,8 +321,8 @@ add_shortcode('mwp_reads_feed', static function (): string {
     ob_start();
     ?>
     <div class="reads-col-centre">
-      <section class="reads-panel" aria-label="Catalogue">
-        <h2 class="reads-section-title">Catalogue</h2>
+      <section class="reads-panel" aria-label="Library">
+        <h2 class="reads-section-title">Library</h2>
         <div class="reads-shelf-strip">
           <?php foreach ($books as $book) :
               $cover       = get_the_post_thumbnail_url($book->ID, 'large') ?: mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
@@ -278,7 +349,7 @@ add_shortcode('mwp_reads_feed', static function (): string {
           <?php endforeach; ?>
         </div>
         <?php if ($total_pages > 1) : ?>
-          <nav class="reads-pagination" aria-label="Catalogue pagination">
+          <nav class="reads-pagination" aria-label="Library pagination">
             <?php
             echo paginate_links([
                 'base'      => esc_url_raw(add_query_arg('catalogue_page', '%#%')),
@@ -299,48 +370,6 @@ add_shortcode('mwp_reads_feed', static function (): string {
 });
 
 /**
- * Render the Sponsored Banner card.
- */
-function mwp_reads_sponsored_banner_html(array $atts = [], bool $full_cta = true): string {
-    $banner = shortcode_atts([
-        'badge'    => 'Sponsored',
-        'title'    => 'Modern WordPress',
-        'subtitle' => 'FSE & PHP 8.2+',
-        'copy'     => 'Stop wrestling with legacy page builders. Build fast, accessible block themes with declarative <code>theme.json</code> tokens and PSR-4 plugins.',
-        'cta_text' => 'Meet Modern WordPress',
-        'cta_url'  => 'https://modern-wordpress.pro',
-    ], $atts, 'mwp_reads_sidebar_ads');
-
-    $banner = apply_filters('mwp_reads_sponsored_banner', $banner);
-
-    ob_start();
-    ?>
-    <div class="reads-ad">
-      <?php if (!empty($banner['badge'])) : ?>
-        <div class="reads-ad__tag">
-          <span class="reads-ad__badge"><?php echo esc_html((string) $banner['badge']); ?></span>
-        </div>
-      <?php endif; ?>
-      <div class="reads-ad__hero">
-        <div>
-          <h3 class="reads-ad__title"><?php echo esc_html((string) $banner['title']); ?></h3>
-          <?php if (!empty($banner['subtitle'])) : ?>
-            <p class="reads-ad__subtitle"><?php echo esc_html((string) $banner['subtitle']); ?></p>
-          <?php endif; ?>
-        </div>
-      </div>
-      <?php if (!empty($banner['copy'])) : ?>
-        <p class="reads-ad__copy"><?php echo wp_kses_post((string) $banner['copy']); ?></p>
-      <?php endif; ?>
-      <?php if (!empty($banner['cta_url']) && !empty($banner['cta_text'])) : ?>
-        <a class="reads-ad__cta<?php echo $full_cta ? ' reads-ad__cta--full' : ''; ?>" href="<?php echo esc_url((string) $banner['cta_url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html((string) $banner['cta_text']); ?></a>
-      <?php endif; ?>
-    </div>
-    <?php
-    return (string) ob_get_clean();
-}
-
-/**
  * Right Sidebar.
  */
 add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
@@ -348,6 +377,16 @@ add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
     ?>
     <aside class="reads-col-right" aria-label="Recommendations">
       <?php // echo mwp_reads_reader_poll_html(); ?>
+      <?php
+      echo mwp_reads_sponsored_banner_html([
+          'badge'    => 'Sponsored',
+          'title'    => 'Modern Flash',
+          'subtitle' => 'SVG & GSAP Stage',
+          'copy'     => 'Recreate classic Flash timelines in React, Next.js, and WordPress with vector SVG MovieClips and <code>&lt;flash-player&gt;</code> web components.',
+          'cta_text' => 'Find out more',
+          'cta_url'  => 'https://modern-flash.pro',
+      ], true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      ?>
     </aside>
     <?php
     $html = mwp_reads_clean_html((string) ob_get_clean());
@@ -1453,7 +1492,7 @@ add_shortcode('mwp_reads_footer', static function (): string {
           <h2 class="reads-footer__heading">Modern Publishing</h2>
           <ul class="reads-footer__links">
             <li><a href="/">Home Feed</a></li>
-            <li><a href="/books/">Book Catalogue</a></li>
+            <li><a href="/books/">Book Library</a></li>
             <li><a href="https://modern-publishing.pro/" target="_blank" rel="noopener noreferrer">Modern Publishing Pro</a></li>
           </ul>
         </div>

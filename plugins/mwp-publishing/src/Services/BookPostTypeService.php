@@ -24,6 +24,11 @@ final class BookPostTypeService {
 	public const POST_TYPE = 'book';
 
 	/**
+	 * Post meta key for public visibility toggle.
+	 */
+	public const META_LIVE = '_mwp_book_live';
+
+	/**
 	 * Meta box nonce action.
 	 */
 	private const NONCE_ACTION = 'mwp_publishing_save_book_meta';
@@ -71,6 +76,7 @@ final class BookPostTypeService {
 		\add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta_box' ) );
 		\add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 		\add_action( 'pre_get_posts', array( $this, 'include_books_in_taxonomy_archives' ), 20 );
+		\add_filter( 'posts_where', array( $this, 'filter_non_live_books_and_chapters_where' ), 20, 2 );
 		\add_action( 'template_redirect', array( $this, 'redirect_book_archive_to_home' ) );
 		\add_filter( 'upload_mimes', array( $this, 'allow_epub_upload_mime' ) );
 	}
@@ -130,6 +136,74 @@ final class BookPostTypeService {
 				$query->set( 'post_type', $post_type );
 			}
 		}
+	}
+
+	/**
+	 * Determine whether a book is marked LIVE.
+	 *
+	 * @param int $book_id Book post ID.
+	 * @return bool
+	 */
+	public static function is_book_live( int $book_id ): bool {
+		if ( $book_id <= 0 ) {
+			return false;
+		}
+		return (bool) filter_var( \get_post_meta( $book_id, self::META_LIVE, true ), FILTER_VALIDATE_BOOLEAN );
+	}
+
+	/**
+	 * Hide non-LIVE books and their chapters from all public queries.
+	 *
+	 * @param string $where Existing SQL WHERE clause.
+	 * @param mixed  $query Active WP_Query instance.
+	 * @return string
+	 */
+	public function filter_non_live_books_and_chapters_where( string $where, mixed $query ): string {
+		if ( function_exists( 'is_admin' ) && \is_admin() ) {
+			return $where;
+		}
+		if ( ! is_object( $query ) || ! method_exists( $query, 'get' ) ) {
+			return $where;
+		}
+		if ( method_exists( $query, 'is_preview' ) && $query->is_preview() ) {
+			return $where;
+		}
+		if ( defined( 'REST_REQUEST' ) && REST_REQUEST && \current_user_can( 'edit_posts' ) ) {
+			return $where;
+		}
+
+		$post_type  = $query->get( 'post_type' );
+		$post_types = is_array( $post_type ) ? $post_type : ( '' !== (string) $post_type ? array( (string) $post_type ) : array() );
+		$relevant   = empty( $post_types ) || ! empty( array_intersect( $post_types, array( 'any', self::POST_TYPE, 'chapter' ) ) );
+		if ( ! $relevant ) {
+			return $where;
+		}
+
+		global $wpdb;
+		$live_meta = self::META_LIVE;
+
+		$where .= " AND (
+			{$wpdb->posts}.post_type != 'book'
+			OR EXISTS (
+				SELECT 1 FROM {$wpdb->postmeta} mwp_live_pm
+				WHERE mwp_live_pm.post_id = {$wpdb->posts}.ID
+					AND mwp_live_pm.meta_key = '{$live_meta}'
+					AND mwp_live_pm.meta_value = '1'
+			)
+		) AND (
+			{$wpdb->posts}.post_type != 'chapter'
+			OR EXISTS (
+				SELECT 1 FROM {$wpdb->postmeta} mwp_chap_pm
+				INNER JOIN {$wpdb->postmeta} mwp_parent_live_pm
+					ON mwp_parent_live_pm.post_id = CAST(mwp_chap_pm.meta_value AS UNSIGNED)
+				WHERE mwp_chap_pm.post_id = {$wpdb->posts}.ID
+					AND mwp_chap_pm.meta_key = '_mwp_chapter_book_id'
+					AND mwp_parent_live_pm.meta_key = '{$live_meta}'
+					AND mwp_parent_live_pm.meta_value = '1'
+			)
+		)";
+
+		return $where;
 	}
 
 	/**
@@ -326,6 +400,19 @@ final class BookPostTypeService {
 				'auth_callback'     => static fn(): bool => \current_user_can( 'edit_posts' ),
 			)
 		);
+
+		\register_post_meta(
+			self::POST_TYPE,
+			self::META_LIVE,
+			array(
+				'type'              => 'boolean',
+				'single'            => true,
+				'default'           => false,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'rest_sanitize_boolean',
+				'auth_callback'     => static fn(): bool => \current_user_can( 'edit_posts' ),
+			)
+		);
 	}
 
 	/**
@@ -416,9 +503,19 @@ final class BookPostTypeService {
 		$repo_url           = (string) \get_post_meta( $post->ID, '_mwp_book_repo', true );
 		$icon_url           = (string) \get_post_meta( $post->ID, '_mwp_book_icon', true );
 		$zero_code_blocks   = (bool) \get_post_meta( $post->ID, '_mwp_book_zero_code_blocks', true );
+		$is_live            = self::is_book_live( $post->ID );
 		?>
 		<table class="form-table" role="presentation">
 			<tbody>
+				<tr>
+					<th scope="row"><?php \esc_html_e( 'LIVE', 'mwp-publishing' ); ?></th>
+					<td>
+						<label for="mwp_book_live">
+							<input type="checkbox" id="mwp_book_live" name="mwp_book_live" value="1" <?php \checked( $is_live ); ?> />
+							<?php \esc_html_e( 'Visible on the public site (library, chapters, categories, authors, and tags)', 'mwp-publishing' ); ?>
+						</label>
+					</td>
+				</tr>
 				<tr>
 					<th scope="row"><label for="mwp_book_subtitle"><?php \esc_html_e( 'Subtitle', 'mwp-publishing' ); ?></label></th>
 					<td><input type="text" id="mwp_book_subtitle" name="mwp_book_subtitle" value="<?php echo \esc_attr( $subtitle ); ?>" class="large-text" /></td>
@@ -604,5 +701,7 @@ final class BookPostTypeService {
 		} else {
 			\delete_post_meta( $post_id, '_mwp_book_zero_code_blocks' );
 		}
+
+		\update_post_meta( $post_id, self::META_LIVE, isset( $_POST['mwp_book_live'] ) ? '1' : '0' );
 	}
 }

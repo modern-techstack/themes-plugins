@@ -242,7 +242,7 @@ final class SettingsController {
 					<span class="mwp-version-chip">v<?php echo \esc_html( Plugin::VERSION ); ?></span>
 				</div>
 				<p class="description">
-					<?php \esc_html_e( 'Manage the Book post type, catalogue metadata, and home page book cards.', 'mwp-publishing' ); ?>
+					<?php \esc_html_e( 'Manage the Book post type, library metadata, and home page book cards.', 'mwp-publishing' ); ?>
 				</p>
 			</div>
 
@@ -261,7 +261,7 @@ final class SettingsController {
 
 				<div class="mwp-col-secondary">
 					<div class="mwp-card">
-						<h2 style="margin-top: 0;"><?php \esc_html_e( 'Book Catalogue Telemetry', 'mwp-publishing' ); ?></h2>
+						<h2 style="margin-top: 0;"><?php \esc_html_e( 'Book Library Telemetry', 'mwp-publishing' ); ?></h2>
 						<p>
 							<strong><?php \esc_html_e( 'Published & Draft Books:', 'mwp-publishing' ); ?></strong>
 							<?php echo \esc_html( (string) count( $books ) ); ?>

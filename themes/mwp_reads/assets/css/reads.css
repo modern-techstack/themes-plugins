@@ -150,10 +150,10 @@
   object-fit: cover;
 }
 
-/* Three-Column Community Grid */
+/* Two-Column Homepage Grid (Left Sidebar + Library) */
 .reads-grid {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 300px;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 1.5rem;
   max-width: 1200px;
   margin: 1.5rem auto;
@@ -482,7 +482,7 @@ article.reads-panel .reads-chapter-crumb {
 .reads-pagination {
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid #EAE6DC;
+  border-top: 1px solid #D8D5CC;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -498,21 +498,36 @@ article.reads-panel .reads-chapter-crumb {
   min-width: 2rem;
   padding: 0.35rem 0.65rem;
   border-radius: 4px;
-  border: 1px solid #D6D0C4;
+  border: 1px solid #3858E9;
   background-color: #FFFFFF;
-  color: #382110;
+  color: #3858E9;
   text-decoration: none;
   font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.reads-pagination .page-numbers:hover {
-  background-color: #F4F1EA;
+.reads-pagination .page-numbers:hover,
+.reads-pagination .page-numbers:focus-visible {
+  background-color: #EEF2FD;
+  border-color: #213FD4;
+  color: #213FD4;
+}
+
+.reads-pagination .page-numbers:focus-visible {
+  outline: 2px solid #3858E9;
+  outline-offset: 2px;
 }
 
 .reads-pagination .page-numbers.current {
-  background-color: #382110;
-  border-color: #382110;
+  background-color: #3858E9;
+  border-color: #3858E9;
   color: #FFFFFF;
+}
+
+.reads-pagination .page-numbers.dots {
+  border-color: transparent;
+  background-color: transparent;
+  color: #59524C;
 }
 
 .reads-shelf-item {
@@ -999,17 +1014,17 @@ article.reads-panel .reads-chapter-crumb {
   border-radius: 4px;
   text-decoration: none;
   cursor: pointer;
-  background-color: #3858E9;
-  color: #FFFFFF;
+  background-color: transparent;
+  color: #3858E9;
   border: 1.5px solid #3858E9;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .reads-ad__cta:hover,
 .reads-ad__cta:focus-visible {
-  background-color: #213FD4;
+  background-color: #EEF2FD;
   border-color: #213FD4;
-  color: #FFFFFF;
+  color: #213FD4;
   text-decoration: none;
 }
 

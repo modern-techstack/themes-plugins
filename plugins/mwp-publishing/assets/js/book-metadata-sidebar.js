@@ -62,6 +62,18 @@
 				title: __( 'Book Metadata', 'mwp-publishing' ),
 				className: 'mwp-book-metadata-panel',
 			},
+			el( ToggleControl, {
+				label: __( 'LIVE', 'mwp-publishing' ),
+				help: __(
+					'Visible on the public site (library, chapters, categories, authors, and tags).',
+					'mwp-publishing'
+				),
+				checked: Boolean( meta._mwp_book_live ),
+				onChange: function ( val ) {
+					updateMeta( '_mwp_book_live', Boolean( val ) );
+				},
+				__nextHasNoMarginBottom: true,
+			} ),
 			el( TextControl, {
 				label: __( 'Subtitle', 'mwp-publishing' ),
 				value: meta._mwp_book_subtitle || '',

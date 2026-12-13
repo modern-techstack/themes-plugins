@@ -373,6 +373,12 @@ final class BookBlockService {
 	 * @return string
 	 */
 	private function render_book_cards_query( array $extra_args = array() ): string {
+		$live_clause = array(
+			'key'     => BookPostTypeService::META_LIVE,
+			'value'   => '1',
+			'compare' => '=',
+		);
+
 		$query_args = array_merge(
 			array(
 				'post_type'      => BookPostTypeService::POST_TYPE,
@@ -383,6 +389,10 @@ final class BookBlockService {
 			),
 			$extra_args
 		);
+
+		$existing_meta_query         = isset( $query_args['meta_query'] ) && is_array( $query_args['meta_query'] ) ? $query_args['meta_query'] : array();
+		$existing_meta_query[]       = $live_clause;
+		$query_args['meta_query']    = $existing_meta_query;
 
 		$books = \get_posts( $query_args );
 

@@ -1,6 +1,6 @@
 {
   "name": "modern-wordpress/mwp-pwa",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Progressive Web App engine delivering automated Web App Manifest generation, Service Worker offline caching, and mobile application experiences.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",

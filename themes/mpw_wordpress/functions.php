@@ -644,11 +644,41 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
         ? (string) get_permalink($lighthouse_page->ID)
         : home_url('/lighthouse-report/');
 
+    $site_host       = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
+    $is_local        = in_array($site_host, ['localhost', '127.0.0.1'], true);
+    $ecosystem_links = [
+        [
+            'label' => __('Modern Techstack', 'mpw_wordpress'),
+            'url'   => $is_local ? 'http://localhost:3840/' : 'https://modern-techstack.pro/',
+        ],
+        [
+            'label' => __('Modern Publishing', 'mpw_wordpress'),
+            'url'   => $is_local ? 'http://localhost:8083/' : 'https://modern-publishing.pro/',
+        ],
+        [
+            'label' => __('Modern Flash', 'mpw_wordpress'),
+            'url'   => $is_local ? 'http://localhost:3830/' : 'https://modern-flash.pro/',
+        ],
+    ];
+
     ob_start();
     ?>
     <footer class="mpw-site-footer" role="contentinfo">
         <div class="mpw-container">
             <div class="mpw-footer-grid">
+                <div>
+                    <h2 class="mpw-footer-heading"><?php esc_html_e('Ecosystem', 'mpw_wordpress'); ?></h2>
+                    <ul class="mpw-footer-links">
+                        <?php foreach ($ecosystem_links as $item) : ?>
+                            <li>
+                                <a href="<?php echo esc_url($item['url']); ?>">
+                                    <?php echo esc_html($item['label']); ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+
                 <div>
                     <h2 class="mpw-footer-heading"><?php esc_html_e('Categories', 'mpw_wordpress'); ?></h2>
                     <ul class="mpw-footer-links">
@@ -682,15 +712,6 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
                         <li><a href="<?php echo esc_url($lighthouse_url); ?>"><?php esc_html_e('Lighthouse Report', 'mpw_wordpress'); ?></a></li>
                         <li><a href="<?php echo esc_url(home_url('/wp-json/wp/v2/posts')); ?>"><?php esc_html_e('REST API Feed', 'mpw_wordpress'); ?></a></li>
                         <li><a href="<?php echo esc_url(home_url('/llms.txt')); ?>"><?php esc_html_e('LLMs', 'mpw_wordpress'); ?></a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h2 class="mpw-footer-heading"><?php esc_html_e('Ecosystem', 'mpw_wordpress'); ?></h2>
-                    <ul class="mpw-footer-links">
-                        <li><a href="https://modern-techstack.pro/"><?php esc_html_e('Modern Techstack', 'mpw_wordpress'); ?></a></li>
-                        <li><a href="https://modern-publishing.pro/"><?php esc_html_e('Modern Publishing', 'mpw_wordpress'); ?></a></li>
-                        <li><a href="https://modern-flash.pro/"><?php esc_html_e('Modern Flash', 'mpw_wordpress'); ?></a></li>
                     </ul>
                 </div>
             </div>

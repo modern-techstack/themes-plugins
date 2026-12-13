@@ -74,18 +74,37 @@ add_action('wp_enqueue_scripts', static function (): void {
 });
 
 /**
+ * Order catalogue book queries by positive menu_order first, then newest date.
+ *
+ * Books with an explicit positive Order (`menu_order > 0`, e.g. 10, 20, 30)
+ * appear first in ascending order, followed by unordered books (`menu_order = 0`)
+ * sorted newest-first.
+ */
+add_filter('posts_orderby', static function (string $orderby, WP_Query $query): string {
+    if (!$query->get('mwp_reads_catalogue_order')) {
+        return $orderby;
+    }
+
+    global $wpdb;
+    return "CASE WHEN {$wpdb->posts}.menu_order > 0 THEN 0 ELSE 1 END ASC, {$wpdb->posts}.menu_order ASC, {$wpdb->posts}.post_date DESC";
+}, 10, 2);
+
+/**
  * Query published books from Modern Publishing.
  *
  * @return WP_Post[]
  */
 function mwp_reads_get_books(int $limit = 12): array {
     $query = new WP_Query([
-        'post_type'      => 'book',
-        'post_status'    => 'publish',
-        'posts_per_page' => $limit,
-        'orderby'        => 'date',
-        'order'          => 'DESC',
-        'no_found_rows'  => true,
+        'post_type'                 => 'book',
+        'post_status'               => 'publish',
+        'posts_per_page'            => $limit,
+        'orderby'                   => [
+            'menu_order' => 'ASC',
+            'date'       => 'DESC',
+        ],
+        'mwp_reads_catalogue_order' => true,
+        'no_found_rows'             => true,
     ]);
 
     return $query->posts;
@@ -192,56 +211,20 @@ add_shortcode('mwp_reads_user_pill', static function (): string {
 });
 
 /**
- * Left Sidebar: Reading Challenge, Currently Reading, Bookshelves, Author Spotlight.
+ * Left Sidebar: Reading Challenge, Sponsored Banner.
  */
 add_shortcode('mwp_reads_sidebar_left', static function (): string {
-    $all_books     = mwp_reads_get_books(200);
-    $author_counts = [];
-    foreach ($all_books as $book) {
-        $name = trim((string) get_post_meta($book->ID, '_mwp_book_author', true)) ?: 'Modern Publishing';
-        $slug = sanitize_title($name) ?: 'modern-publishing';
-        if (!isset($author_counts[$slug])) {
-            $author_counts[$slug] = [
-                'name'  => $name,
-                'slug'  => $slug,
-                'count' => 0,
-            ];
-        }
-        $author_counts[$slug]['count']++;
-    }
-    uasort($author_counts, static function (array $a, array $b): int {
-        if ($a['count'] !== $b['count']) {
-            return $b['count'] <=> $a['count'];
-        }
-        return strcasecmp($a['name'], $b['name']);
-    });
-    $default_avatar = mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
-
     ob_start();
     ?>
     <aside class="reads-col-left" aria-label="Reading progress and bookshelves">
-      <section class="reads-panel">
-        <h2 class="reads-section-title">Authors (<?php echo count($author_counts); ?>)</h2>
-        <?php foreach ($author_counts as $item) :
-            $avatar = mwp_reads_author_avatar($item['slug']);
-            ?>
-          <div class="reads-author-row" style="align-items:center;">
-            <img class="reads-author-row__avatar" src="<?php echo esc_url($avatar); ?>" alt="<?php echo esc_attr($item['name'] . ' avatar'); ?>" loading="lazy" />
-            <div style="min-width:0;flex:1;">
-              <p class="reads-author-row__name" style="margin:0;"><a href="<?php echo esc_url(mwp_reads_author_url($item['name'])); ?>"><?php echo esc_html($item['name']); ?></a></p>
-            </div>
-            <span class="reads-shelf-count"><?php echo esc_html((string) $item['count']); ?></span>
-          </div>
-        <?php endforeach; ?>
-      </section>
-
       <?php // echo mwp_reads_reading_challenge_html(); ?>
 
       <?php echo mwp_reads_sponsored_banner_html([], true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
     </aside>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -251,12 +234,15 @@ add_shortcode('mwp_reads_feed', static function (): string {
     $per_page     = 20;
     $current_page = isset($_GET['catalogue_page']) ? max(1, absint(wp_unslash($_GET['catalogue_page']))) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $catalogue_query = new WP_Query([
-        'post_type'      => 'book',
-        'post_status'    => 'publish',
-        'posts_per_page' => $per_page,
-        'paged'          => $current_page,
-        'orderby'        => 'date',
-        'order'          => 'DESC',
+        'post_type'                 => 'book',
+        'post_status'               => 'publish',
+        'posts_per_page'            => $per_page,
+        'paged'                     => $current_page,
+        'orderby'                   => [
+            'menu_order' => 'ASC',
+            'date'       => 'DESC',
+        ],
+        'mwp_reads_catalogue_order' => true,
     ]);
     $books       = $catalogue_query->posts;
     $total_pages = max(1, (int) $catalogue_query->max_num_pages);
@@ -308,7 +294,8 @@ add_shortcode('mwp_reads_feed', static function (): string {
       </section>
     </div>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -354,41 +341,17 @@ function mwp_reads_sponsored_banner_html(array $atts = [], bool $full_cta = true
 }
 
 /**
- * Right Sidebar: Top 3 Reads.
+ * Right Sidebar.
  */
 add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
-    $show_top_reads = !is_singular(['book', 'chapter']);
-    $books          = $show_top_reads ? mwp_reads_get_books(5) : [];
-
     ob_start();
     ?>
     <aside class="reads-col-right" aria-label="Recommendations">
-
-      <?php if ($show_top_reads && !empty($books)) : ?>
-        <section class="reads-panel">
-          <h2 class="reads-section-title">Top 3 reads</h2>
-          <?php foreach (array_slice($books, 0, 3) as $book) :
-              $cover  = get_the_post_thumbnail_url($book->ID, 'medium') ?: mwp_reads_asset_url('images/older_wei-zang.jpg');
-              $author = (string) get_post_meta($book->ID, '_mwp_book_author', true) ?: 'Modern Publishing';
-              ?>
-            <div class="reads-mini-book">
-              <a href="<?php echo esc_url(get_permalink($book->ID)); ?>">
-                <img class="reads-mini-book__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($book->post_title . ' cover'); ?>" loading="lazy" />
-              </a>
-              <div>
-                <a class="reads-mini-book__title" href="<?php echo esc_url(get_permalink($book->ID)); ?>"><?php echo esc_html($book->post_title); ?></a>
-                <p class="reads-mini-book__author"><a href="<?php echo esc_url(mwp_reads_author_url($author)); ?>"><?php echo esc_html($author); ?></a></p>
-                <?php echo mwp_reads_stars_html(5); ?>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </section>
-      <?php endif; ?>
-
       <?php // echo mwp_reads_reader_poll_html(); ?>
     </aside>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -508,7 +471,8 @@ add_shortcode('mwp_reads_chapter_book_header', static function (): string {
       </a>
     </div>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -603,12 +567,23 @@ function mwp_reads_download_buttons_html(int $book_id): string
         '<line x1="12" y1="15" x2="12" y2="3"></line>' .
         '</svg>';
 
+    $title    = trim((string) get_the_title($book_id));
+    $safe_name = $title !== '' ? $title : 'book';
+
     $items = '';
     if ($epub_url !== '') {
-        $items .= sprintf('<a class="reads-download-menu__item" role="menuitem" href="%s" download>EPUB</a>', esc_url($epub_url));
+        $items .= sprintf(
+            '<a class="reads-download-menu__item" role="menuitem" href="%s" download="%s">EPUB</a>',
+            esc_url($epub_url),
+            esc_attr($safe_name . '.epub')
+        );
     }
     if ($pdf_url !== '') {
-        $items .= sprintf('<a class="reads-download-menu__item" role="menuitem" href="%s" download>PDF</a>', esc_url($pdf_url));
+        $items .= sprintf(
+            '<a class="reads-download-menu__item" role="menuitem" href="%s" download="%s">PDF</a>',
+            esc_url($pdf_url),
+            esc_attr($safe_name . '.pdf')
+        );
     }
 
     return sprintf(
@@ -707,7 +682,8 @@ add_shortcode('mwp_reads_chapter_actions', static function (): string {
       <?php echo $repo_html; ?>
     </div>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -800,7 +776,8 @@ add_shortcode('mwp_reads_chapter_nav', static function (): string {
       </ol>
     </nav>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -824,7 +801,8 @@ add_shortcode('mwp_reads_book_actions', static function (): string {
       <?php echo $repo_html; ?>
     </div>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -880,7 +858,8 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
 
     <?php // echo mwp_reads_community_reviews_html(); ?>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -1137,7 +1116,8 @@ add_shortcode('mwp_reads_share_bar', static function (): string {
       </span>
     </nav>
     <?php
-    return mwp_reads_clean_html((string) ob_get_clean());
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
 });
 
 /**
@@ -1438,3 +1418,67 @@ add_filter('the_content', static function (string $content): string {
     $excerpt = mwp_reads_truncate_html_words($content, 280);
     return '<div class="reads-paywall-excerpt">' . $excerpt . '</div>' . mwp_reads_paywall_cta_html($book_id);
 }, 20);
+
+add_shortcode('mwp_reads_footer', static function (): string {
+    $site_host       = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
+    $is_local        = in_array($site_host, ['localhost', '127.0.0.1'], true);
+    $ecosystem_links = [
+        [
+            'label' => 'Modern WordPress',
+            'url'   => $is_local ? 'http://localhost:8080/' : 'https://modern-wordpress.pro/',
+        ],
+        [
+            'label' => 'Modern Flash',
+            'url'   => $is_local ? 'http://localhost:3830/' : 'https://modern-flash.pro/',
+        ],
+        [
+            'label' => 'Modern Techstack',
+            'url'   => $is_local ? 'http://localhost:3840/' : 'https://modern-techstack.pro/',
+        ],
+    ];
+
+    ob_start();
+    ?>
+    <footer class="reads-footer" role="contentinfo">
+      <div class="reads-footer__inner">
+        <div>
+          <h2 class="reads-footer__heading">Ecosystem</h2>
+          <ul class="reads-footer__links">
+            <?php foreach ($ecosystem_links as $item) : ?>
+              <li><a href="<?php echo esc_url($item['url']); ?>"><?php echo esc_html($item['label']); ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+        <div>
+          <h2 class="reads-footer__heading">Modern Publishing</h2>
+          <ul class="reads-footer__links">
+            <li><a href="/">Home Feed</a></li>
+            <li><a href="/books/">Book Catalogue</a></li>
+            <li><a href="https://modern-publishing.pro/" target="_blank" rel="noopener noreferrer">Modern Publishing Pro</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="reads-footer__heading">Modern WordPress</h2>
+          <ul class="reads-footer__links">
+            <li><a href="https://modern-wordpress.pro/" target="_blank" rel="noopener noreferrer">Modern WordPress</a></li>
+            <li><a href="/books/modern-wordpress/">Modern WordPress Book</a></li>
+            <li><a href="/books/antigravity/">Google Antigravity Book</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="reads-footer__heading">Community</h2>
+          <ul class="reads-footer__links">
+            <li><a href="/#community-updates">Reader Discussions</a></li>
+            <li><a href="/#community-updates">2026 Reading Challenge</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="reads-footer__legal">
+        <span>&copy; 2026 Modern Publishing · Reads Theme</span>
+        <span>Built for WCAG 2.2 AA &amp; Full Site Editing</span>
+      </div>
+    </footer>
+    <?php
+    $html = mwp_reads_clean_html((string) ob_get_clean());
+    return (string) preg_replace('/>\s+</u', '><', $html);
+});

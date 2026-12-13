@@ -233,9 +233,14 @@ final class SyncCommand {
 				}
 			}
 
-			$interior_pdfs = glob( $book_dir . '/published/pdfs/*Paperback Interior.pdf' );
-			if ( is_array( $interior_pdfs ) && ! empty( $interior_pdfs[0] ) && file_exists( $interior_pdfs[0] ) ) {
-				self::attach_interior_pdf( $post_id, $slug, $title, $interior_pdfs[0] );
+			$download_pdf = $book_dir . '/' . $title . '.pdf';
+			if ( file_exists( $download_pdf ) ) {
+				self::attach_interior_pdf( $post_id, $slug, $title, $download_pdf );
+			} else {
+				$interior_pdfs = glob( $book_dir . '/published/pdfs/*Paperback Interior.pdf' );
+				if ( is_array( $interior_pdfs ) && ! empty( $interior_pdfs[0] ) && file_exists( $interior_pdfs[0] ) ) {
+					self::attach_interior_pdf( $post_id, $slug, $title, $interior_pdfs[0] );
+				}
 			}
 
 			$epubs = glob( $book_dir . '/published/epubs/*.epub' );

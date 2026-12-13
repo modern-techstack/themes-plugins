@@ -176,7 +176,7 @@ final class BookPostTypeService {
 				'has_archive'        => true,
 				'hierarchical'       => false,
 				'menu_position'      => null,
-				'supports'           => array( 'title', 'editor', 'excerpt', 'thumbnail', 'custom-fields' ),
+				'supports'           => array( 'title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'page-attributes' ),
 				'taxonomies'         => array( 'category', 'post_tag' ),
 			)
 		);

@@ -79,6 +79,106 @@ final class BookPostTypeService {
 		\add_filter( 'posts_where', array( $this, 'filter_non_live_books_and_chapters_where' ), 20, 2 );
 		\add_action( 'template_redirect', array( $this, 'redirect_book_archive_to_home' ) );
 		\add_filter( 'upload_mimes', array( $this, 'allow_epub_upload_mime' ) );
+		\add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'add_admin_columns' ) );
+		\add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'render_admin_column' ), 10, 2 );
+		\add_action( 'admin_head-edit.php', array( $this, 'render_admin_column_styles' ) );
+	}
+
+	/**
+	 * Insert Cover and Live columns into the Books list table.
+	 *
+	 * @param array<string, string> $columns Existing list table columns.
+	 * @return array<string, string>
+	 */
+	public function add_admin_columns( array $columns ): array {
+		$updated = array();
+		foreach ( $columns as $key => $label ) {
+			if ( 'title' === $key ) {
+				$updated['mwp_book_cover'] = \__( 'Cover', 'mwp-publishing' );
+			}
+			$updated[ $key ] = $label;
+			if ( 'title' === $key ) {
+				$updated['mwp_book_live'] = \__( 'Live', 'mwp-publishing' );
+			}
+		}
+		if ( ! isset( $updated['mwp_book_cover'] ) ) {
+			$updated['mwp_book_cover'] = \__( 'Cover', 'mwp-publishing' );
+		}
+		if ( ! isset( $updated['mwp_book_live'] ) ) {
+			$updated['mwp_book_live'] = \__( 'Live', 'mwp-publishing' );
+		}
+		return $updated;
+	}
+
+	/**
+	 * Render custom column cells in the Books list table.
+	 *
+	 * @param string $column  Column identifier.
+	 * @param int    $post_id Book post ID.
+	 * @return void
+	 */
+	public function render_admin_column( string $column, int $post_id ): void {
+		if ( 'mwp_book_live' === $column ) {
+			$is_live = self::is_book_live( $post_id );
+			printf(
+				'<span class="mwp-book-live-badge %s">%s</span>',
+				$is_live ? 'is-live' : 'is-off',
+				\esc_html( $is_live ? \__( 'True', 'mwp-publishing' ) : \__( 'False', 'mwp-publishing' ) )
+			);
+			return;
+		}
+
+		if ( 'mwp_book_cover' !== $column ) {
+			return;
+		}
+
+		if ( ! \has_post_thumbnail( $post_id ) ) {
+			echo '<span class="mwp-book-cover-empty" aria-hidden="true">&mdash;</span>';
+			return;
+		}
+
+		$thumbnail = \get_the_post_thumbnail(
+			$post_id,
+			'medium',
+			array(
+				'class'   => 'mwp-book-cover-thumb',
+				'loading' => 'lazy',
+			)
+		);
+
+		$edit_link = \get_edit_post_link( $post_id );
+		if ( is_string( $edit_link ) && '' !== $edit_link ) {
+			printf(
+				'<a href="%s" aria-label="%s">%s</a>',
+				\esc_url( $edit_link ),
+				\esc_attr( \get_the_title( $post_id ) ),
+				\wp_kses_post( $thumbnail )
+			);
+			return;
+		}
+
+		echo \wp_kses_post( $thumbnail );
+	}
+
+	/**
+	 * Output compact column width, thumbnail, and live badge styles on the Books list screen.
+	 *
+	 * @return void
+	 */
+	public function render_admin_column_styles(): void {
+		$screen = function_exists( 'get_current_screen' ) ? \get_current_screen() : null;
+		if ( ! $screen instanceof \WP_Screen || self::POST_TYPE !== $screen->post_type ) {
+			return;
+		}
+		echo '<style>
+			.wp-list-table .column-mwp_book_cover { width: 64px; text-align: center; }
+			.wp-list-table .mwp-book-cover-thumb { width: 48px; height: auto; max-height: 72px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); vertical-align: middle; }
+			.wp-list-table .mwp-book-cover-empty { color: #8c8f94; }
+			.wp-list-table .column-mwp_book_live { width: 72px; }
+			.wp-list-table .mwp-book-live-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.4; }
+			.wp-list-table .mwp-book-live-badge.is-live { background: #edfaef; color: #007017; border: 1px solid #b8e6bf; }
+			.wp-list-table .mwp-book-live-badge.is-off { background: #f6f7f7; color: #646970; border: 1px solid #dcdcde; }
+		</style>';
 	}
 
 	/**

@@ -214,8 +214,8 @@ add_filter('mwp_pwa_manifest_data', static function (array $data, ?WP_REST_Reque
         'scope'            => $book_path,
         'display'          => 'standalone',
         'orientation'      => 'portrait-primary',
-        'background_color' => '#3858E9',
-        'theme_color'      => '#3858E9',
+        'background_color' => '#000000',
+        'theme_color'      => '#000000',
         'icons'            => [
             [
                 'src'     => mwp_reads_get_book_icon_url($book_id, 192),
@@ -253,7 +253,8 @@ add_filter('mwp_pwa_head_app_name', static function (string $app_name): string {
 });
 
 add_filter('mwp_pwa_head_theme_color', static function (string $color): string {
-    return mwp_reads_get_current_book_id() > 0 ? '#3858E9' : $color;
+    unset($color);
+    return '#000000';
 });
 
 /**

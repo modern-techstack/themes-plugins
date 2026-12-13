@@ -101,8 +101,6 @@
     var screen = dialog.querySelector('.reads-kindle-frame__screen');
     var leftRail = dialog.querySelector('.reads-kindle-frame__side--left');
     var rightRail = dialog.querySelector('.reads-kindle-frame__side--right');
-    var homeBtn = dialog.querySelector('.reads-kindle-frame__home-btn');
-    var resetBtn = dialog.querySelector('[data-kindle-reset]');
     var closeBtn = dialog.querySelector('[data-kindle-close]');
     var prevBtn = dialog.querySelector('[data-kindle-prev]');
     var nextBtn = dialog.querySelector('[data-kindle-next]');
@@ -219,13 +217,14 @@
     }
 
     function saveProgress() {
-      if (!storageKey || showingToc || showingCover || !sections.length) {
+      if (!storageKey || showingToc || !sections.length) {
         return;
       }
       try {
         window.localStorage.setItem(storageKey, JSON.stringify({
           sectionIndex: sectionIndex,
           pageIndex: pageIndex,
+          showingCover: Boolean(showingCover),
           updatedAt: Date.now()
         }));
       } catch (_e) {}
@@ -238,9 +237,6 @@
     }
 
     function updateFooter() {
-      if (homeBtn) {
-        homeBtn.setAttribute('aria-pressed', showingToc ? 'true' : 'false');
-      }
       if (tocToolBtn) {
         tocToolBtn.setAttribute('aria-pressed', showingToc ? 'true' : 'false');
       }
@@ -310,6 +306,9 @@
       }
       showingToc = false;
       showingCover = false;
+      if (screen) {
+        screen.classList.remove('is-cover');
+      }
       sectionIndex = Math.max(0, Math.min(index, sections.length - 1));
       pageIndex = 0;
       track.innerHTML = sections[sectionIndex].html || '';
@@ -333,6 +332,9 @@
       }
       showingToc = false;
       showingCover = true;
+      if (screen) {
+        screen.classList.add('is-cover');
+      }
       pageIndex = 0;
       var bookTitle = dialog.getAttribute('aria-label') || 'Book cover';
       track.innerHTML = '<div class="reads-kindle-cover-view"><img class="reads-kindle-cover-img" src="' + escapeHtmlStr(coverUrl) + '" alt="' + escapeHtmlStr(bookTitle) + '" /></div>';
@@ -350,6 +352,9 @@
       }
       showingToc = true;
       showingCover = false;
+      if (screen) {
+        screen.classList.remove('is-cover');
+      }
       pageIndex = 0;
 
       var html = '<div class="reads-kindle-toc-tabs">' +
@@ -375,6 +380,7 @@
         }
       } else {
         html += '<ol class="reads-kindle-toc">';
+        html += '<li><button type="button" class="reads-kindle-toc__item" data-toc-cover>Cover</button></li>';
         for (var i = 0; i < sections.length; i += 1) {
           var title = sections[i].title || ('Section ' + (i + 1));
           var activeClass = i === sectionIndex ? ' is-active' : '';
@@ -474,7 +480,10 @@
             return;
           }
           var saved = loadProgress();
-          if (saved && saved.sectionIndex >= 0 && saved.sectionIndex < sections.length) {
+          if (saved && saved.showingCover && coverUrl) {
+            sectionIndex = (saved.sectionIndex >= 0 && saved.sectionIndex < sections.length) ? saved.sectionIndex : 0;
+            renderCover();
+          } else if (saved && saved.sectionIndex >= 0 && saved.sectionIndex < sections.length) {
             renderSection(saved.sectionIndex, false, saved.pageIndex);
           } else {
             sectionIndex = resolveInitialSection();
@@ -716,10 +725,20 @@
     });
 
     if (leftRail) {
-      leftRail.addEventListener('click', prevPage);
+      leftRail.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('button')) {
+          return;
+        }
+        prevPage();
+      });
     }
     if (rightRail) {
-      rightRail.addEventListener('click', nextPage);
+      rightRail.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('button')) {
+          return;
+        }
+        nextPage();
+      });
     }
     if (screen) {
       var touchStartX = 0;
@@ -828,30 +847,6 @@
     if (closeBtn) {
       closeBtn.addEventListener('click', closeDialog);
     }
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        try {
-          if (storageKey) {
-            window.localStorage.removeItem(storageKey);
-          }
-          if (chapterKey) {
-            window.localStorage.removeItem(chapterKey);
-          }
-        } catch (_e) {}
-        loaded = false;
-        loading = false;
-        sections = [];
-        sectionIndex = 0;
-        pageIndex = 0;
-        showingToc = false;
-        showingCover = false;
-        if (track) {
-          track.style.transform = '';
-          track.innerHTML = '<p class="reads-kindle-status">Emulating Android Fire OS</p>';
-        }
-        closeDialog();
-      });
-    }
     if (tocToolBtn) {
       tocToolBtn.addEventListener('click', function () {
         if (!sections.length) return;
@@ -910,7 +905,25 @@
         prefs[key] = btn.getAttribute('data-pref-val');
         saveJsonStorage(prefsKey, prefs);
         applyReaderPrefs(true);
+        if (key === 'theme' || key === 'font') {
+          closePanels();
+        }
       });
+    });
+
+    dialog.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target) return;
+      if (settingsPanel && !settingsPanel.hidden) {
+        if (!settingsPanel.contains(target) && (!settingsToggleBtn || !settingsToggleBtn.contains(target))) {
+          closePanels();
+        }
+      }
+      if (searchPanel && !searchPanel.hidden) {
+        if (!searchPanel.contains(target) && (!searchToggleBtn || !searchToggleBtn.contains(target))) {
+          closePanels();
+        }
+      }
     });
     var fontDecBtn = dialog.querySelector('[data-kindle-font-dec]');
     var fontIncBtn = dialog.querySelector('[data-kindle-font-inc]');
@@ -929,19 +942,6 @@
       });
     }
 
-    if (homeBtn) {
-      homeBtn.addEventListener('click', function () {
-        if (!sections.length) {
-          return;
-        }
-        closePanels();
-        if (showingToc) {
-          renderSection(sectionIndex, false);
-        } else {
-          renderToc('toc');
-        }
-      });
-    }
     if (track) {
       track.addEventListener('click', function (e) {
         var tabBtn = e.target && e.target.closest ? e.target.closest('[data-toc-tab]') : null;
@@ -965,6 +965,11 @@
             saveJsonStorage(bookmarksKey, bookmarks);
             renderToc('bookmarks');
           }
+          return;
+        }
+        var tocCoverBtn = e.target && e.target.closest ? e.target.closest('[data-toc-cover]') : null;
+        if (tocCoverBtn) {
+          renderCover();
           return;
         }
         var tocBtn = e.target && e.target.closest ? e.target.closest('[data-toc-index]') : null;
@@ -1011,6 +1016,23 @@
     openBtns.forEach(function (btn) {
       btn.addEventListener('click', openDialog);
     });
+
+    var coverTriggers = document.querySelectorAll('.reads-chapter-cover');
+    if (openBtns.length && coverTriggers.length) {
+      coverTriggers.forEach(function (coverEl) {
+        coverEl.classList.add('is-clickable');
+        coverEl.setAttribute('role', 'button');
+        coverEl.setAttribute('tabindex', '0');
+        coverEl.setAttribute('aria-label', 'Open reader');
+        coverEl.addEventListener('click', openDialog);
+        coverEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDialog();
+          }
+        });
+      });
+    }
 
     if (shouldAutoOpenBookMode()) {
       openDialog();

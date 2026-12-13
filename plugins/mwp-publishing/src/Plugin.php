@@ -67,6 +67,8 @@ final class Plugin {
 		\add_filter( 'render_block_core/site-logo', array( $this, 'filter_site_logo_block' ), 15, 2 );
 		\add_filter( 'mwp_pwa_manifest_icons', array( $this, 'filter_pwa_manifest_icons' ), 15, 2 );
 		\add_filter( 'mwp_pwa_apple_touch_icon', array( $this, 'filter_pwa_apple_touch_icon' ), 15, 2 );
+		\add_filter( 'mwp_pwa_manifest_data', array( $this, 'filter_pwa_manifest_data' ), 5 );
+		\add_filter( 'mwp_pwa_head_theme_color', array( $this, 'filter_pwa_head_theme_color' ), 15 );
 		\add_action( 'wp_head', array( $this, 'render_standalone_og_meta' ), 5 );
 
 		if ( function_exists( 'is_admin' ) && \is_admin() ) {
@@ -228,6 +230,29 @@ final class Plugin {
 	public function filter_pwa_apple_touch_icon( string $apple_icon, string $site_slug = '' ): string {
 		unset( $apple_icon, $site_slug );
 		return $this->get_asset_url( 'icons/apple-touch-icon.png' );
+	}
+
+	/**
+	 * Enforce black background and theme colours on the Modern Publishing PWA manifest.
+	 *
+	 * @param array<string, mixed> $data Existing manifest payload.
+	 * @return array<string, mixed>
+	 */
+	public function filter_pwa_manifest_data( array $data ): array {
+		$data['background_color'] = '#000000';
+		$data['theme_color']      = '#000000';
+		return $data;
+	}
+
+	/**
+	 * Enforce black theme-color meta tag across Modern Publishing.
+	 *
+	 * @param string $color Existing theme-color value.
+	 * @return string
+	 */
+	public function filter_pwa_head_theme_color( string $color ): string {
+		unset( $color );
+		return '#000000';
 	}
 
 	/**

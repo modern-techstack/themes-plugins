@@ -924,14 +924,6 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
         return '';
     }
 
-    $icon_url = trim((string) get_post_meta($book_id, '_mwp_book_icon', true));
-    if ('' === $icon_url) {
-        $icon_id = (int) get_post_meta($book_id, '_mwp_book_icon_id', true);
-        if ($icon_id > 0) {
-            $icon_url = (string) wp_get_attachment_image_url($icon_id, 'full');
-        }
-    }
-
     $epub_id   = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);
     $epub_url  = $epub_id > 0 ? (string) wp_get_attachment_url($epub_id) : '';
     $cover_url = (string) get_the_post_thumbnail_url($book_id, 'full');
@@ -940,16 +932,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
     static $rendered = false;
     if (!$rendered) {
         $rendered = true;
-        add_action('wp_footer', static function () use ($book_id, $book_title, $icon_url, $rest_url, $epub_url, $cover_url, $chapter_title): void {
-            $home_inner = '' !== $icon_url
-                ? sprintf('<img class="reads-kindle-frame__home-avatar" src="%s" alt="" aria-hidden="true" />', esc_url($icon_url))
-                : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"></path></svg>';
-
-            $home_btn = sprintf(
-                '<button type="button" class="reads-kindle-frame__home-btn" aria-label="Home" title="Home">%s</button>',
-                $home_inner
-            );
-
+        add_action('wp_footer', static function () use ($book_id, $book_title, $rest_url, $epub_url, $cover_url, $chapter_title): void {
             $prev_btn = '<button type="button" class="reads-kindle-frame__nav-btn" data-kindle-prev aria-label="Previous page" title="Previous page">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
                 . '<polyline points="15 18 9 12 15 6"></polyline>'
@@ -962,17 +945,8 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '</svg>'
                 . '</button>';
 
-            $controls_html = '<div class="reads-kindle-frame__controls">' . $prev_btn . $home_btn . $next_btn . '</div>';
-
-            $home_link = '<button type="button" class="reads-kindle-frame__footer-btn reads-kindle-frame__footer-btn--left" data-kindle-reset aria-label="Reset" title="Reset">'
-                . '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                . '<polyline points="23 4 23 10 17 10"></polyline>'
-                . '<path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>'
-                . '</svg>'
-                . '</button>';
-
-            $close_btn = '<button type="button" class="reads-kindle-frame__footer-btn reads-kindle-frame__close-btn" data-kindle-close aria-label="Close" title="Close">'
-                . '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            $close_btn = '<button type="button" class="reads-kindle-frame__tool-btn reads-kindle-frame__close-btn" data-kindle-close aria-label="Close" title="Close">'
+                . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
                 . '<line x1="18" y1="6" x2="6" y2="18"></line>'
                 . '<line x1="6" y1="6" x2="18" y2="18"></line>'
                 . '</svg>'
@@ -982,11 +956,12 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 ? sprintf(' data-chapter-title="%s"', esc_attr($chapter_title))
                 : '';
 
-            $header_html = '<div class="reads-kindle-frame__meta">'
+            $meta_html = '<div class="reads-kindle-frame__meta">'
                 . '<span class="reads-kindle-frame__chapter" data-kindle-chapter>' . esc_html($book_title) . '</span>'
                 . '<span class="reads-kindle-frame__progress" data-kindle-progress></span>'
-                . '</div>'
-                . '<div class="reads-kindle-frame__actions">'
+                . '</div>';
+
+            $header_html = '<div class="reads-kindle-frame__actions">'
                 . '<button type="button" class="reads-kindle-frame__tool-btn" data-kindle-toc aria-label="Table of contents" title="Contents (T)">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
                 . '</button>'
@@ -997,6 +972,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>'
                 . '</button>'
                 . '<button type="button" class="reads-kindle-frame__tool-btn reads-kindle-frame__tool-btn--aa" data-kindle-settings-toggle aria-label="Display settings" aria-expanded="false" title="Display settings (A)">Aa</button>'
+                . $close_btn
                 . '</div>';
 
             $panels_html = '<div class="reads-kindle-progress-bar" aria-hidden="true"><div class="reads-kindle-progress-bar__fill" data-kindle-progress-fill></div></div>'
@@ -1041,18 +1017,14 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '<div class="reads-kindle-frame">'
                 . '<header class="reads-kindle-frame__header">%s</header>'
                 . '<div class="reads-kindle-frame__body">'
-                . '<div class="reads-kindle-frame__side reads-kindle-frame__side--left" aria-hidden="true"></div>'
+                . '<div class="reads-kindle-frame__side reads-kindle-frame__side--left">%s</div>'
                 . '<div class="reads-kindle-frame__screen">'
                 . '%s'
                 . '<div class="reads-kindle-page-clip"><div class="reads-kindle-page-track"><p class="reads-kindle-status">Emulating Android Fire OS</p></div></div>'
                 . '</div>'
-                . '<div class="reads-kindle-frame__side reads-kindle-frame__side--right" aria-hidden="true"></div>'
+                . '<div class="reads-kindle-frame__side reads-kindle-frame__side--right">%s</div>'
                 . '</div>'
-                . '<footer class="reads-kindle-frame__footer">'
-                . '<div class="reads-kindle-frame__footer-left">%s</div>'
-                . '<div class="reads-kindle-frame__footer-middle">%s</div>'
-                . '<div class="reads-kindle-frame__footer-right">%s</div>'
-                . '</footer>'
+                . '<footer class="reads-kindle-frame__footer">%s</footer>'
                 . '</div>'
                 . '</dialog>' . "\n",
                 esc_attr($book_title),
@@ -1062,10 +1034,10 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 $chapter_attr,
                 $cover_attr,
                 $header_html,
+                $prev_btn,
                 $panels_html,
-                $home_link,
-                $controls_html,
-                $close_btn
+                $next_btn,
+                $meta_html
             );
         });
     }

@@ -38,6 +38,7 @@
 			ogImage: '',
 			pdfUrl: trigger.getAttribute('data-pdf-url') || '',
 			epubUrl: trigger.getAttribute('data-epub-url') || '',
+			shareUrl: trigger.getAttribute('data-share-url') || '',
 		};
 
 		const raw = trigger.getAttribute('data-book-meta');
@@ -128,136 +129,6 @@
 		return figure;
 	}
 
-	function createSendRow(meta) {
-		const section = document.createElement('section');
-		section.className = 'mwp-reader-send-row';
-		section.setAttribute('aria-label', 'Send book by email');
-
-		const form = document.createElement('form');
-		form.className = 'mwp-reader-send-form';
-		form.noValidate = true;
-
-		const inputRow = document.createElement('div');
-		inputRow.className = 'mwp-reader-send-input-row';
-
-		const emailInput = document.createElement('input');
-		emailInput.type = 'email';
-		emailInput.name = 'email';
-		emailInput.required = true;
-		emailInput.autocomplete = 'email';
-		emailInput.placeholder = 'Recipient email address';
-		emailInput.className = 'mwp-reader-send-input';
-		emailInput.setAttribute('aria-label', 'Recipient email address');
-
-		const submitBtn = document.createElement('button');
-		submitBtn.type = 'submit';
-		submitBtn.className = 'mwp-reader-send-submit';
-		submitBtn.innerHTML =
-			'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-			'<line x1="22" y1="2" x2="11" y2="13"></line>' +
-			'<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>' +
-			'</svg>' +
-			'<span>Send</span>';
-
-		inputRow.appendChild(emailInput);
-		inputRow.appendChild(submitBtn);
-		form.appendChild(inputRow);
-
-		let attachInput = null;
-		const hasPdf = (meta.pdfSize || 0) > 0 || Boolean(meta.pdfSizeLabel);
-		if (hasPdf) {
-			const attachRow = document.createElement('div');
-			attachRow.className = 'mwp-reader-send-attach-row' + (meta.pdfTooLarge ? ' is-too-large' : '');
-
-			const label = document.createElement('label');
-			label.className = 'mwp-reader-send-checkbox-label';
-
-			attachInput = document.createElement('input');
-			attachInput.type = 'checkbox';
-			attachInput.name = 'attach_pdf';
-			attachInput.value = '1';
-			attachInput.className = 'mwp-reader-send-checkbox';
-			if (meta.pdfTooLarge) {
-				attachInput.disabled = true;
-			}
-
-			const fileLabel = meta.pdfFilename || 'PDF';
-			const text = document.createElement('span');
-			text.textContent = meta.pdfTooLarge
-				? `${fileLabel} is too large to attach (${meta.pdfSizeLabel} — link included instead)`
-				: `Attach ${fileLabel} (${meta.pdfSizeLabel})`;
-
-			label.appendChild(attachInput);
-			label.appendChild(text);
-			attachRow.appendChild(label);
-			form.appendChild(attachRow);
-		}
-
-		const statusEl = document.createElement('div');
-		statusEl.className = 'mwp-reader-send-status';
-		statusEl.setAttribute('role', 'status');
-		statusEl.setAttribute('aria-live', 'polite');
-		form.appendChild(statusEl);
-
-		form.addEventListener('submit', async (e) => {
-			e.preventDefault();
-			const email = emailInput.value.trim();
-			if (!email || !emailInput.checkValidity()) {
-				statusEl.textContent = 'Please enter a valid email address.';
-				statusEl.className = 'mwp-reader-send-status is-error';
-				emailInput.focus();
-				return;
-			}
-
-			const shareConfig = window.mwpShareConfig || {};
-			const endpoint = shareConfig.sendEndpoint || '/wp-json/mwp-share/v1/send';
-			const headers = { 'Content-Type': 'application/json' };
-			if (shareConfig.nonce) {
-				headers['X-WP-Nonce'] = shareConfig.nonce;
-			}
-
-			submitBtn.disabled = true;
-			const submitLabel = submitBtn.querySelector('span');
-			if (submitLabel) submitLabel.textContent = 'Sending…';
-			statusEl.textContent = '';
-			statusEl.className = 'mwp-reader-send-status';
-
-			try {
-				const response = await fetch(endpoint, {
-					method: 'POST',
-					headers,
-					body: JSON.stringify({
-						email,
-						book_id: meta.id || 0,
-						url: meta.permalink || window.location.href,
-						title: meta.title || document.title,
-						attach_pdf: Boolean(attachInput && !attachInput.disabled && attachInput.checked),
-					}),
-				});
-				const data = await response.json().catch(() => ({}));
-				if (!response.ok || !data.success) {
-					statusEl.textContent = (data && data.message) || 'Unable to send email. Please try again.';
-					statusEl.className = 'mwp-reader-send-status is-error';
-					return;
-				}
-				statusEl.textContent = data.message || 'Sent!';
-				statusEl.className = 'mwp-reader-send-status is-success';
-				emailInput.value = '';
-				if (attachInput) attachInput.checked = false;
-			} catch {
-				statusEl.textContent = 'Network error while sending email.';
-				statusEl.className = 'mwp-reader-send-status is-error';
-			} finally {
-				submitBtn.disabled = false;
-				const submitLabel = submitBtn.querySelector('span');
-				if (submitLabel) submitLabel.textContent = 'Send';
-			}
-		});
-
-		section.appendChild(form);
-		return section;
-	}
-
 	function renderMetadataPlaceholder(meta) {
 		const restoreCloseFocus = document.activeElement === closeBtn;
 		if (activeSharePanel && window.MwpReaderShare && typeof window.MwpReaderShare.unmount === 'function') {
@@ -307,8 +178,6 @@
 		top.appendChild(closeBtn);
 		card.appendChild(top);
 
-		card.appendChild(createSendRow(meta));
-
 		const visuals = document.createElement('div');
 		visuals.className = 'mwp-reader-card-visuals';
 		visuals.appendChild(createTwitterCard(meta));
@@ -321,7 +190,7 @@
 		if (window.MwpReaderShare && typeof window.MwpReaderShare.mount === 'function') {
 			activeSharePanel = sharePanel;
 			window.MwpReaderShare.mount(sharePanel, {
-				url: meta.permalink || window.location.href,
+				url: meta.shareUrl || meta.permalink || window.location.href,
 				title: meta.title || document.title || 'Book',
 				description: meta.description || meta.subtitle || '',
 			});

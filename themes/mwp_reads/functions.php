@@ -232,13 +232,22 @@ add_shortcode('mwp_reads_user_pill', static function (): string {
 });
 
 /**
- * Render the Categories sidebar panel.
+ * Recursively render a nested category list for the sidebar.
+ *
+ * @param array<int, array<int, object>> $by_parent Categories grouped by parent term ID.
+ * @param int                            $parent_id Current parent term ID.
+ * @param string                         $ul_class  CSS class for the list element.
  */
-function mwp_reads_categories_panel_html(): string {
+/**
+ * Fetch categories that contain at least one live book or published post.
+ *
+ * @return array<int, object>
+ */
+function mwp_reads_get_live_categories(): array {
     global $wpdb;
 
     $categories = $wpdb->get_results(
-        "SELECT t.term_id, t.name, t.slug, COUNT(DISTINCT p.ID) AS live_count
+        "SELECT t.term_id, t.name, t.slug, tt.parent, COUNT(DISTINCT p.ID) AS live_count
          FROM {$wpdb->terms} t
          INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = t.term_id AND tt.taxonomy = 'category'
          INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
@@ -246,27 +255,70 @@ function mwp_reads_categories_panel_html(): string {
          LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_mwp_book_live'
          WHERE p.post_type = 'post'
             OR (p.post_type = 'book' AND pm.meta_value = '1')
-         GROUP BY t.term_id, t.name, t.slug
+         GROUP BY t.term_id, t.name, t.slug, tt.parent
          HAVING live_count > 0
          ORDER BY t.name ASC"
     );
 
+    return is_array($categories) ? $categories : [];
+}
+
+function mwp_reads_render_category_tree(array $by_parent, int $parent_id = 0, string $ul_class = 'reads-shelf-list reads-shelf-list--nested', string $active_slug = ''): void {
+    if (empty($by_parent[$parent_id])) {
+        return;
+    }
+    ?>
+    <ul class="<?php echo esc_attr($ul_class); ?>">
+      <?php foreach ($by_parent[$parent_id] as $cat) : ?>
+        <?php
+        $term_id   = (int) $cat->term_id;
+        $cat_slug  = (string) $cat->slug;
+        $is_active = '' !== $active_slug && $active_slug === $cat_slug;
+        $cat_url   = home_url('/?category=' . rawurlencode($cat_slug));
+        ?>
+        <li>
+          <div class="reads-shelf-row">
+            <a href="<?php echo esc_url($cat_url); ?>"<?php echo $is_active ? ' class="is-active" aria-current="true"' : ''; ?>><?php echo esc_html((string) $cat->name); ?></a>
+            <span class="reads-shelf-count"><?php echo esc_html((string) $cat->live_count); ?></span>
+          </div>
+          <?php mwp_reads_render_category_tree($by_parent, $term_id, 'reads-shelf-sublist', $active_slug); ?>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+    <?php
+}
+
+/**
+ * Render the Categories sidebar panel.
+ */
+function mwp_reads_categories_panel_html(): string {
+    $categories = mwp_reads_get_live_categories();
+
     if (empty($categories)) {
         return '';
+    }
+
+    $active_slug = isset($_GET['category']) ? sanitize_title(wp_unslash($_GET['category'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+    $present_ids = [];
+    foreach ($categories as $cat) {
+        $present_ids[(int) $cat->term_id] = true;
+    }
+
+    $by_parent = [];
+    foreach ($categories as $cat) {
+        $parent_id = (int) $cat->parent;
+        if ($parent_id > 0 && !isset($present_ids[$parent_id])) {
+            $parent_id = 0;
+        }
+        $by_parent[$parent_id][] = $cat;
     }
 
     ob_start();
     ?>
     <section class="reads-panel" aria-label="Categories">
       <h2 class="reads-section-title">Categories</h2>
-      <ul class="reads-shelf-list">
-        <?php foreach ($categories as $cat) : ?>
-          <li>
-            <a href="<?php echo esc_url(get_category_link((int) $cat->term_id)); ?>"><?php echo esc_html((string) $cat->name); ?></a>
-            <span class="reads-shelf-count"><?php echo esc_html((string) $cat->live_count); ?></span>
-          </li>
-        <?php endforeach; ?>
-      </ul>
+      <?php mwp_reads_render_category_tree($by_parent, 0, 'reads-shelf-list reads-shelf-list--nested', $active_slug); ?>
     </section>
     <?php
     return (string) ob_get_clean();
@@ -297,7 +349,10 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
 add_shortcode('mwp_reads_feed', static function (): string {
     $per_page     = 20;
     $current_page = isset($_GET['catalogue_page']) ? max(1, absint(wp_unslash($_GET['catalogue_page']))) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    $catalogue_query = new WP_Query([
+    $selected_cat = isset($_GET['category']) ? sanitize_title(wp_unslash($_GET['category'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    $categories   = mwp_reads_get_live_categories();
+
+    $query_args = [
         'post_type'                 => 'book',
         'post_status'               => 'publish',
         'posts_per_page'            => $per_page,
@@ -314,15 +369,39 @@ add_shortcode('mwp_reads_feed', static function (): string {
             ],
         ],
         'mwp_reads_catalogue_order' => true,
-    ]);
-    $books       = $catalogue_query->posts;
-    $total_pages = max(1, (int) $catalogue_query->max_num_pages);
+    ];
+    if ('' !== $selected_cat) {
+        $query_args['category_name'] = $selected_cat;
+    }
+
+    $catalogue_query = new WP_Query($query_args);
+    $books           = $catalogue_query->posts;
+    $total_pages     = max(1, (int) $catalogue_query->max_num_pages);
 
     ob_start();
     ?>
     <div class="reads-col-centre">
       <section class="reads-panel" aria-label="Library">
-        <h2 class="reads-section-title">Library</h2>
+        <div class="reads-panel-header">
+          <h2 class="reads-section-title">Library</h2>
+          <?php if (!empty($categories)) : ?>
+            <form class="reads-library-filter" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+              <label class="screen-reader-text" for="reads-library-category">Filter library by category</label>
+              <select id="reads-library-category" name="category" class="reads-library-select" onchange="if(this.value){this.form.submit();}else{window.location.href=this.form.action;}">
+                <option value="">All Categories</option>
+                <?php foreach ($categories as $cat) : ?>
+                  <option value="<?php echo esc_attr((string) $cat->slug); ?>" <?php selected($selected_cat, (string) $cat->slug); ?>>
+                    <?php echo esc_html((string) $cat->name . ' (' . (int) $cat->live_count . ')'); ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
+              <noscript><button type="submit" class="reads-btn">Filter</button></noscript>
+            </form>
+          <?php endif; ?>
+        </div>
+        <?php if (empty($books)) : ?>
+          <p style="margin:0;color:#59524C;">No books found in this category.</p>
+        <?php else : ?>
         <div class="reads-shelf-strip">
           <?php foreach ($books as $book) :
               $cover       = get_the_post_thumbnail_url($book->ID, 'large') ?: mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
@@ -348,6 +427,7 @@ add_shortcode('mwp_reads_feed', static function (): string {
             </article>
           <?php endforeach; ?>
         </div>
+        <?php endif; ?>
         <?php if ($total_pages > 1) : ?>
           <nav class="reads-pagination" aria-label="Library pagination">
             <?php
@@ -961,6 +1041,22 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '<span class="reads-kindle-frame__progress" data-kindle-progress></span>'
                 . '</div>';
 
+            $reader_share_url = add_query_arg('book_mode', '1', (string) get_permalink($book_id));
+            $share_btn        = sprintf(
+                '<button type="button" class="reads-kindle-frame__tool-btn mwp-book-reader-trigger" %1$s data-share-url="%2$s" aria-haspopup="dialog" aria-controls="mwp-reader-dialog" aria-label="%3$s" title="%3$s">'
+                . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                . '<circle cx="18" cy="5" r="3"></circle>'
+                . '<circle cx="6" cy="12" r="3"></circle>'
+                . '<circle cx="18" cy="19" r="3"></circle>'
+                . '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>'
+                . '<line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>'
+                . '</svg>'
+                . '</button>',
+                mwp_reads_book_reader_attrs_html($book_id),
+                esc_url($reader_share_url),
+                esc_attr(sprintf('Share: %s', $book_title))
+            );
+
             $header_html = '<div class="reads-kindle-frame__actions">'
                 . '<button type="button" class="reads-kindle-frame__tool-btn" data-kindle-toc aria-label="Table of contents" title="Contents (T)">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
@@ -972,6 +1068,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>'
                 . '</button>'
                 . '<button type="button" class="reads-kindle-frame__tool-btn reads-kindle-frame__tool-btn--aa" data-kindle-settings-toggle aria-label="Display settings" aria-expanded="false" title="Display settings (A)">Aa</button>'
+                . $share_btn
                 . $close_btn
                 . '</div>';
 
@@ -1095,6 +1192,14 @@ add_shortcode('mwp_reads_share_icon_btn', static function (): string {
 /**
  * Social Share Bar for Pages & Posts styled for the Reads Theme.
  */
+add_filter('mwp_share_should_auto_inject', static function (bool $allow): bool {
+    return $allow && !is_page(['government-standard', 'readers']);
+});
+
+add_filter('mwp_display_featured_images', static function (bool $display): bool {
+    return $display && !is_page(['government-standard', 'readers']);
+});
+
 add_shortcode('mwp_reads_share_bar', static function (): string {
     $url         = is_singular() ? (string) get_permalink() : home_url('/');
     $title       = is_singular() ? (string) get_the_title() : (string) get_bloginfo('name');
@@ -1149,7 +1254,22 @@ function mwp_reads_author_url(string $author): string
  */
 function mwp_reads_author_avatar(string $slug): string
 {
-    $slug = sanitize_title($slug);
+    $slug   = sanitize_title($slug);
+    $synced = get_option('mwp_publishing_authors', []);
+    if (is_array($synced) && isset($synced[$slug]) && is_array($synced[$slug])) {
+        $avatar_id = (int) ($synced[$slug]['avatar_id'] ?? 0);
+        if ($avatar_id > 0) {
+            $url = wp_get_attachment_image_url($avatar_id, 'medium');
+            if (is_string($url) && '' !== $url) {
+                return add_query_arg('v', (string) $avatar_id, $url);
+            }
+        }
+        $avatar_url = (string) ($synced[$slug]['avatar_url'] ?? '');
+        if ('' !== $avatar_url) {
+            return $avatar_url;
+        }
+    }
+
     $known = [
         'chris-dorward' => mwp_reads_asset_url('images/sixsixone.jpeg'),
         'grace-liang'   => mwp_reads_asset_url('images/grace_liang_author.jpg'),
@@ -1174,7 +1294,10 @@ function mwp_reads_author_avatar(string $slug): string
  */
 function mwp_reads_author_profile(string $slug): array
 {
-    $slug = sanitize_title($slug);
+    $slug   = sanitize_title($slug);
+    $synced = get_option('mwp_publishing_authors', []);
+    $entry  = (is_array($synced) && isset($synced[$slug]) && is_array($synced[$slug])) ? $synced[$slug] : [];
+
     $known = [
         'chris-dorward' => [
             'name'   => 'Chris Dorward',
@@ -1192,7 +1315,7 @@ function mwp_reads_author_profile(string $slug): array
 
     $all_books = mwp_reads_get_books(100);
     $matched   = [];
-    $resolved  = $known[$slug]['name'] ?? '';
+    $resolved  = (string) ($entry['name'] ?? $known[$slug]['name'] ?? '');
 
     foreach ($all_books as $book) {
         $book_author = (string) get_post_meta($book->ID, '_mwp_book_author', true) ?: 'Modern Publishing';
@@ -1204,25 +1327,82 @@ function mwp_reads_author_profile(string $slug): array
         }
     }
 
+    $bio = trim((string) ($entry['bio'] ?? ''));
+    if ('' === $bio) {
+        $bio = $known[$slug]['bio'] ?? 'Author at Modern Publishing.';
+    }
+
     return [
         'slug'   => $slug,
         'name'   => '' !== $resolved ? $resolved : ucwords(str_replace('-', ' ', $slug)),
-        'bio'    => $known[$slug]['bio'] ?? 'Author at Modern Publishing.',
+        'bio'    => $bio,
         'avatar' => mwp_reads_author_avatar($slug),
         'books'  => $matched,
     ];
 }
 
+/**
+ * Return all authors (from published books and synced author profiles), sorted by name.
+ *
+ * @return array<int, array{slug: string, name: string, bio: string, avatar: string, books: WP_Post[]}>
+ */
+function mwp_reads_all_authors(): array
+{
+    $slugs     = [];
+    $all_books = mwp_reads_get_books(100);
+    foreach ($all_books as $book) {
+        $book_author = (string) get_post_meta($book->ID, '_mwp_book_author', true) ?: 'Modern Publishing';
+        $slug        = sanitize_title($book_author);
+        if ('' !== $slug) {
+            $slugs[$slug] = true;
+        }
+    }
+
+    $synced = get_option('mwp_publishing_authors', []);
+    if (is_array($synced)) {
+        foreach (array_keys($synced) as $raw_slug) {
+            $slug = sanitize_title((string) $raw_slug);
+            if ('' !== $slug) {
+                $slugs[$slug] = true;
+            }
+        }
+    }
+
+    $authors = [];
+    foreach (array_keys($slugs) as $slug) {
+        $authors[] = mwp_reads_author_profile($slug);
+    }
+
+    usort($authors, static function (array $a, array $b): int {
+        return strcasecmp($a['name'], $b['name']);
+    });
+
+    return $authors;
+}
+
 add_action('init', static function (): void {
+    add_rewrite_rule('^authors/?$', 'index.php?mwp_authors_index=1', 'top');
     add_rewrite_rule('^authors/([^/]+)/?$', 'index.php?mwp_author_slug=$matches[1]', 'top');
 });
 
 add_filter('query_vars', static function (array $vars): array {
+    $vars[] = 'mwp_authors_index';
     $vars[] = 'mwp_author_slug';
     return $vars;
 });
 
+add_filter('get_the_archive_title_prefix', static function (string $prefix): string {
+    if (is_category()) {
+        return '';
+    }
+    return $prefix;
+});
+
 add_filter('document_title_parts', static function (array $parts): array {
+    if ('1' === (string) get_query_var('mwp_authors_index')) {
+        $parts['title'] = 'Authors';
+        return $parts;
+    }
     $author_slug = (string) get_query_var('mwp_author_slug');
     if ('' !== $author_slug) {
         $profile        = mwp_reads_author_profile($author_slug);
@@ -1232,6 +1412,12 @@ add_filter('document_title_parts', static function (array $parts): array {
 });
 
 add_filter('template_include', static function (string $template): string {
+    if ('1' === (string) get_query_var('mwp_authors_index')) {
+        $custom = get_theme_file_path('templates/authors-index.php');
+        if (file_exists($custom)) {
+            return $custom;
+        }
+    }
     $author_slug = (string) get_query_var('mwp_author_slug');
     if ('' !== $author_slug) {
         $custom = get_theme_file_path('templates/author-profile.php');
@@ -1448,6 +1634,28 @@ add_shortcode('mwp_reads_footer', static function (): string {
         ],
     ];
 
+    $non_fiction_books = get_posts([
+        'post_type'           => 'book',
+        'post_status'         => 'publish',
+        'category_name'       => 'non-fiction',
+        'posts_per_page'      => 3,
+        'orderby'             => 'date',
+        'order'               => 'DESC',
+        'no_found_rows'       => true,
+        'ignore_sticky_posts' => true,
+    ]);
+
+    $fiction_books = get_posts([
+        'post_type'           => 'book',
+        'post_status'         => 'publish',
+        'category_name'       => 'fiction',
+        'posts_per_page'      => 3,
+        'orderby'             => 'date',
+        'order'               => 'DESC',
+        'no_found_rows'       => true,
+        'ignore_sticky_posts' => true,
+    ]);
+
     ob_start();
     ?>
     <footer class="reads-footer" role="contentinfo">
@@ -1461,32 +1669,41 @@ add_shortcode('mwp_reads_footer', static function (): string {
           </ul>
         </div>
         <div>
-          <h2 class="reads-footer__heading">Modern Publishing</h2>
+          <h2 class="reads-footer__heading">Non Fiction</h2>
           <ul class="reads-footer__links">
-            <li><a href="/">Home Feed</a></li>
-            <li><a href="/books/">Book Library</a></li>
-            <li><a href="https://modern-publishing.pro/" target="_blank" rel="noopener noreferrer">Modern Publishing Pro</a></li>
+            <?php foreach ($non_fiction_books as $nf_book) : ?>
+              <li><a href="<?php echo esc_url(get_permalink($nf_book->ID)); ?>"><?php echo esc_html(get_the_title($nf_book->ID)); ?></a></li>
+            <?php endforeach; ?>
           </ul>
         </div>
         <div>
-          <h2 class="reads-footer__heading">Modern WordPress</h2>
+          <h2 class="reads-footer__heading">Fiction</h2>
           <ul class="reads-footer__links">
-            <li><a href="https://modern-wordpress.pro/" target="_blank" rel="noopener noreferrer">Modern WordPress</a></li>
-            <li><a href="/books/modern-wordpress/">Modern WordPress Book</a></li>
-            <li><a href="/books/antigravity/">Google Antigravity Book</a></li>
+            <?php foreach ($fiction_books as $f_book) : ?>
+              <li><a href="<?php echo esc_url(get_permalink($f_book->ID)); ?>"><?php echo esc_html(get_the_title($f_book->ID)); ?></a></li>
+            <?php endforeach; ?>
           </ul>
         </div>
         <div>
           <h2 class="reads-footer__heading">Community</h2>
           <ul class="reads-footer__links">
-            <li><a href="/#community-updates">Reader Discussions</a></li>
-            <li><a href="/#community-updates">2026 Reading Challenge</a></li>
+            <li><a href="/authors/">Authors</a></li>
+            <li><a href="/readers/">Readers</a></li>
           </ul>
         </div>
       </div>
       <div class="reads-footer__legal">
-        <span>&copy; 2026 Modern Publishing · Reads Theme</span>
-        <span>Built for WCAG 2.2 AA &amp; Full Site Editing</span>
+        <a class="reads-footer__brand" href="<?php echo esc_url(home_url('/')); ?>">
+          <svg width="30" height="26" viewBox="20 24 60 52" fill="none" aria-hidden="true" focusable="false" style="display:block;flex-shrink:0;">
+            <g transform="translate(23.3334, 28.6668)" fill="currentColor">
+              <path d="M0,0 L14.66685,0 C20.53359,0 25.33365,4.80006 25.33365,10.6668 L25.33365,42.6672 C22.40028,41.06718 18.6669,40.0005 14.66685,40.0005 L0,40.0005 L0,0 Z"/>
+              <path d="M53.334,0 L38.66715,0 C32.80041,0 28.00035,4.80006 28.00035,10.6668 L28.00035,42.6672 C30.93372,41.06718 34.6671,40.0005 38.66715,40.0005 L53.334,40.0005 L53.334,0 Z"/>
+            </g>
+          </svg>
+          <span><?php echo esc_html(get_bloginfo('name') ?: 'Modern Publishing'); ?></span>
+        </a>
+        <span class="reads-footer__tagline">Code is Free.</span>
+        <a href="/government-standard/" aria-label="Government Standard: Compliant" style="display:inline-flex;align-items:center;"><img src="<?php echo esc_url(mwp_reads_asset_url('images/government-standard-badge.svg')); ?>" width="215" height="20" alt="government standard: compliant" decoding="async" style="display:block;height:20px;width:auto;" /></a>
       </div>
     </footer>
     <?php

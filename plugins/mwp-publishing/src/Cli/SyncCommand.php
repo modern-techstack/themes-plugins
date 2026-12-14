@@ -44,6 +44,9 @@ final class SyncCommand {
 	 * [--chapters]
 	 * : Also sync individual `chapter` posts for each synced book.
 	 *
+	 * [--authors-dir=<path>]
+	 * : Path to the authors directory containing authors.json.
+	 *
 	 * @param array<int, string>    $args       Positional arguments.
 	 * @param array<string, string> $assoc_args Associative arguments.
 	 * @return void
@@ -73,6 +76,8 @@ final class SyncCommand {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 			require_once ABSPATH . 'wp-admin/includes/media.php';
 		}
+
+		self::sync_authors( $books_root, $assoc_args );
 
 		foreach ( $library['books'] as $entry ) {
 			if ( ! is_array( $entry ) || empty( $entry['slug'] ) ) {
@@ -476,7 +481,7 @@ final class SyncCommand {
 				? trim( (string) $item_meta['subheader'] )
 				: self::extract_chapter_subheader( $raw_markdown );
 
-			$blocks_content = self::markdown_to_gutenberg_blocks( $raw_markdown );
+			$blocks_content = self::markdown_to_gutenberg_blocks( $raw_markdown, $book_dir, $book_id );
 			$chapter_slug   = \sanitize_title( $book_slug . '-' . pathinfo( $chapter_file, PATHINFO_FILENAME ) );
 			$existing       = self::find_existing_chapter( $book_id, $chapter_file, $chapter_slug );
 
@@ -606,9 +611,11 @@ final class SyncCommand {
 	 * and metadata HTML comments.
 	 *
 	 * @param string $markdown Raw chapter markdown.
+	 * @param string $book_dir Optional book directory for resolving relative images.
+	 * @param int    $book_id  Optional parent book post ID for image attachments.
 	 * @return string
 	 */
-	private static function markdown_to_gutenberg_blocks( string $markdown ): string {
+	private static function markdown_to_gutenberg_blocks( string $markdown, string $book_dir = '', int $book_id = 0 ): string {
 		$lines        = preg_split( '/\r\n|\r|\n/', $markdown ) ?: array();
 		$blocks       = array();
 		$para_lines   = array();
@@ -666,6 +673,19 @@ final class SyncCommand {
 
 			if ( ! $skipped_h1 && preg_match( '/^#\s+(.+)$/', $trimmed ) ) {
 				$skipped_h1 = true;
+				continue;
+			}
+
+			if ( preg_match( '/^!\[(.*?)\]\((.+?)\)$/', $trimmed, $m ) ) {
+				$flush_paragraph();
+				$flush_quote();
+				$flush_list();
+				$alt       = trim( $m[1] );
+				$img_rel   = trim( $m[2] );
+				$img_block = self::render_chapter_image_block( $img_rel, $alt, $book_dir, $book_id );
+				if ( '' !== $img_block ) {
+					$blocks[] = $img_block;
+				}
 				continue;
 			}
 
@@ -727,6 +747,84 @@ final class SyncCommand {
 	}
 
 	/**
+	 * Upload or reuse a chapter illustration and return a Gutenberg `wp:image` block.
+	 *
+	 * @param string $img_rel  Relative image path from markdown.
+	 * @param string $alt      Image alt text.
+	 * @param string $book_dir Book directory on disk.
+	 * @param int    $book_id  Parent book post ID.
+	 * @return string Gutenberg image block or empty string if missing.
+	 */
+	private static function render_chapter_image_block( string $img_rel, string $alt, string $book_dir, int $book_id ): string {
+		if ( '' === $book_dir || $book_id <= 0 ) {
+			return '';
+		}
+
+		$full_path = rtrim( $book_dir, '/' ) . '/' . ltrim( $img_rel, '/' );
+		if ( ! file_exists( $full_path ) || ! is_file( $full_path ) ) {
+			return '';
+		}
+
+		$hash     = (string) sha1_file( $full_path );
+		$existing = \get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'post_parent'    => $book_id,
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_mwp_chapter_image_hash',
+				'meta_value'     => $hash,
+			)
+		);
+
+		$attach_id = ! empty( $existing ) ? (int) $existing[0] : 0;
+		if ( $attach_id <= 0 ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local CLI file read.
+			$bits = file_get_contents( $full_path );
+			if ( false === $bits ) {
+				return '';
+			}
+			$filename = basename( $full_path );
+			$upload   = \wp_upload_bits( $filename, null, $bits );
+			if ( ! empty( $upload['error'] ) || empty( $upload['file'] ) ) {
+				return '';
+			}
+			$filetype = \wp_check_filetype( $upload['file'], null );
+			$attach   = array(
+				'post_mime_type' => $filetype['type'] ?? 'image/jpeg',
+				'post_title'     => '' !== $alt ? $alt : pathinfo( $filename, PATHINFO_FILENAME ),
+				'post_content'   => '',
+				'post_status'    => 'inherit',
+				'post_parent'    => $book_id,
+			);
+			$new_id   = \wp_insert_attachment( $attach, $upload['file'], $book_id );
+			if ( \is_wp_error( $new_id ) || $new_id <= 0 ) {
+				return '';
+			}
+			$attach_meta = \wp_generate_attachment_metadata( $new_id, $upload['file'] );
+			if ( is_array( $attach_meta ) ) {
+				\wp_update_attachment_metadata( $new_id, $attach_meta );
+			}
+			\update_post_meta( $new_id, '_mwp_chapter_image_hash', $hash );
+			$attach_id = (int) $new_id;
+		}
+
+		$url = (string) \wp_get_attachment_url( $attach_id );
+		if ( '' === $url ) {
+			return '';
+		}
+
+		return sprintf(
+			"<!-- wp:image {\"id\":%d,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"%s\" alt=\"%s\" class=\"wp-image-%d\"/></figure>\n<!-- /wp:image -->",
+			$attach_id,
+			\esc_url( $url ),
+			\esc_attr( $alt ),
+			$attach_id
+		);
+	}
+
+	/**
 	 * Format inline markdown (bold, italic, inline code, links) as safe HTML.
 	 *
 	 * @param string $text Raw inline markdown text.
@@ -743,5 +841,124 @@ final class SyncCommand {
 			$escaped
 		);
 		return $escaped;
+	}
+
+	/**
+	 * Sync author profiles (name, bio, avatar) from authors/authors.json into WordPress.
+	 *
+	 * @param string                $books_root Resolved books directory.
+	 * @param array<string, string> $assoc_args CLI associative arguments.
+	 * @return void
+	 */
+	private static function sync_authors( string $books_root, array $assoc_args ): void {
+		$authors_dir = '';
+		if ( ! empty( $assoc_args['authors-dir'] ) ) {
+			$authors_dir = rtrim( (string) $assoc_args['authors-dir'], '/' );
+		} elseif ( is_dir( dirname( $books_root ) . '/authors' ) ) {
+			$authors_dir = dirname( $books_root ) . '/authors';
+		} elseif ( is_dir( '/authors' ) ) {
+			$authors_dir = '/authors';
+		}
+
+		if ( '' === $authors_dir || ! is_dir( $authors_dir ) ) {
+			return;
+		}
+
+		$authors_file = $authors_dir . '/authors.json';
+		if ( ! file_exists( $authors_file ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local CLI file read.
+		$authors = json_decode( (string) file_get_contents( $authors_file ), true );
+		if ( ! is_array( $authors ) ) {
+			\WP_CLI::warning( sprintf( 'Invalid authors.json at %s', $authors_file ) );
+			return;
+		}
+
+		$existing = \get_option( 'mwp_publishing_authors', array() );
+		if ( ! is_array( $existing ) ) {
+			$existing = array();
+		}
+
+		$synced = array();
+		foreach ( $authors as $raw_slug => $entry ) {
+			if ( ! is_array( $entry ) ) {
+				continue;
+			}
+			$slug = \sanitize_title( (string) $raw_slug );
+			if ( '' === $slug ) {
+				continue;
+			}
+
+			$name = trim( (string) ( $entry['name'] ?? '' ) );
+			$bio  = trim( (string) ( $entry['bio'] ?? '' ) );
+			if ( '' === $bio && ! empty( $entry['bioFile'] ) ) {
+				$bio_path = $authors_dir . '/' . ltrim( (string) $entry['bioFile'], '/' );
+				if ( file_exists( $bio_path ) ) {
+					// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local CLI file read.
+					$raw_md = (string) file_get_contents( $bio_path );
+					$raw_md = (string) preg_replace( '/\*\*(.+?)\*\*/', '$1', $raw_md );
+					$raw_md = (string) preg_replace( '/__(.+?)__/', '$1', $raw_md );
+					$raw_md = (string) preg_replace( '/\[([^\]]+)\]\([^)]+\)/', '$1', $raw_md );
+					$bio    = trim( (string) preg_replace( '/\R{2,}/', "\n\n", $raw_md ) );
+				}
+			}
+
+			$prev_entry = isset( $existing[ $slug ] ) && is_array( $existing[ $slug ] ) ? $existing[ $slug ] : array();
+			$avatar_id  = (int) ( $prev_entry['avatar_id'] ?? 0 );
+			$avatar_url = (string) ( $prev_entry['avatar_url'] ?? '' );
+
+			if ( ! empty( $entry['avatar'] ) ) {
+				$avatar_path = $authors_dir . '/' . ltrim( (string) $entry['avatar'], '/' );
+				if ( file_exists( $avatar_path ) ) {
+					$hash          = (string) sha1_file( $avatar_path );
+					$attached_file = $avatar_id > 0 ? (string) \get_attached_file( $avatar_id ) : '';
+					$prev_hash     = $avatar_id > 0 ? (string) \get_post_meta( $avatar_id, '_mwp_author_avatar_hash', true ) : '';
+
+					if ( '' === $attached_file || ! file_exists( $attached_file ) || $prev_hash !== $hash ) {
+						// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local CLI file read.
+						$bits = file_get_contents( $avatar_path );
+						if ( false !== $bits ) {
+							$ext         = strtolower( pathinfo( $avatar_path, PATHINFO_EXTENSION ) );
+							$target_name = sprintf( 'author-avatar-%s.%s', $slug, '' !== $ext ? $ext : 'jpg' );
+							$upload      = \wp_upload_bits( $target_name, null, $bits );
+							if ( empty( $upload['error'] ) && ! empty( $upload['file'] ) ) {
+								if ( $avatar_id > 0 ) {
+									\wp_delete_attachment( $avatar_id, true );
+								}
+								$filetype  = \wp_check_filetype( $upload['file'], null );
+								$attach    = array(
+									'post_mime_type' => $filetype['type'] ?? 'image/jpeg',
+									'post_title'     => ( '' !== $name ? $name : $slug ) . ' Avatar',
+									'post_content'   => '',
+									'post_status'    => 'inherit',
+								);
+								$new_id    = \wp_insert_attachment( $attach, $upload['file'] );
+								if ( ! \is_wp_error( $new_id ) && $new_id > 0 ) {
+									$attach_meta = \wp_generate_attachment_metadata( $new_id, $upload['file'] );
+									if ( is_array( $attach_meta ) ) {
+										\wp_update_attachment_metadata( $new_id, $attach_meta );
+									}
+									\update_post_meta( $new_id, '_mwp_author_avatar_hash', $hash );
+									$avatar_id  = $new_id;
+									$avatar_url = (string) \wp_get_attachment_url( $new_id );
+								}
+							}
+						}
+					}
+				}
+			}
+
+			$synced[ $slug ] = array(
+				'name'       => $name,
+				'bio'        => $bio,
+				'avatar_id'  => $avatar_id,
+				'avatar_url' => $avatar_url,
+			);
+		}
+
+		\update_option( 'mwp_publishing_authors', $synced, false );
+		\WP_CLI::log( sprintf( 'Synced %d author profile(s).', count( $synced ) ) );
 	}
 }

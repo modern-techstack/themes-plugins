@@ -244,7 +244,7 @@
         bookmarkBtn.setAttribute('aria-pressed', (!showingToc && !showingCover && isCurrentPageBookmarked()) ? 'true' : 'false');
       }
       if (prevBtn) {
-        prevBtn.disabled = !sections.length || showingCover || (showingToc ? pageIndex <= 0 : (sectionIndex <= 0 && pageIndex <= 0));
+        prevBtn.disabled = !sections.length || showingCover || (showingToc ? pageIndex <= 0 : (sectionIndex <= 0 && pageIndex <= 0 && !coverUrl));
       }
       if (nextBtn) {
         nextBtn.disabled = !sections.length || (!showingCover && (showingToc ? pageIndex >= pageCount - 1 : (sectionIndex >= sections.length - 1 && pageIndex >= pageCount - 1)));
@@ -335,6 +335,7 @@
       if (screen) {
         screen.classList.add('is-cover');
       }
+      sectionIndex = 0;
       pageIndex = 0;
       var bookTitle = dialog.getAttribute('aria-label') || 'Book cover';
       track.innerHTML = '<div class="reads-kindle-cover-view"><img class="reads-kindle-cover-img" src="' + escapeHtmlStr(coverUrl) + '" alt="' + escapeHtmlStr(bookTitle) + '" /></div>';
@@ -400,7 +401,7 @@
         return;
       }
       if (showingCover) {
-        renderSection(sectionIndex, false);
+        renderSection(0, false);
         return;
       }
       if (pageIndex < pageCount - 1) {
@@ -429,6 +430,8 @@
         saveProgress();
       } else if (!showingToc && sectionIndex > 0) {
         renderSection(sectionIndex - 1, true);
+      } else if (!showingToc && !showingCover && sectionIndex === 0 && coverUrl) {
+        renderCover();
       } else if (track) {
         track.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
         track.style.transform = 'translateX(-' + (pageIndex * stride) + 'px)';
@@ -448,6 +451,12 @@
       for (var i = 0; i < sections.length; i += 1) {
         if ((sections[i].title || '').trim().toLowerCase() === targetTitle) {
           return i;
+        }
+      }
+      for (var j = 0; j < sections.length; j += 1) {
+        var secTitle = (sections[j].title || '').trim().toLowerCase();
+        if (secTitle && (secTitle.indexOf(targetTitle) !== -1 || targetTitle.indexOf(secTitle) !== -1)) {
+          return j;
         }
       }
       return 0;
@@ -477,6 +486,11 @@
             if (track) {
               track.innerHTML = '<p class="reads-kindle-status">No readable content available.</p>';
             }
+            return;
+          }
+          var activeChapterTitle = (dialog.getAttribute('data-chapter-title') || '').trim();
+          if (activeChapterTitle) {
+            renderSection(resolveInitialSection(), false);
             return;
           }
           var saved = loadProgress();
@@ -661,6 +675,10 @@
       if (!dialog.open) {
         return;
       }
+      var shareDialog = document.getElementById('mwp-reader-dialog');
+      if (shareDialog && shareDialog.open) {
+        return;
+      }
       var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea') {
         if (e.key === 'Escape') {
@@ -778,7 +796,7 @@
         }
         touchMoved = true;
         lastTouchDx = dx;
-        var atStart = pageIndex <= 0 && (showingToc || sectionIndex <= 0);
+        var atStart = showingCover || (pageIndex <= 0 && (showingToc || (sectionIndex <= 0 && !coverUrl)));
         var atEnd = pageIndex >= pageCount - 1 && (showingToc || sectionIndex >= sections.length - 1);
         var offset = dx;
         if ((atStart && dx > 0) || (atEnd && dx < 0)) {

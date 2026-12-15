@@ -279,6 +279,10 @@ add_action('rest_api_init', static function (): void {
                 return new WP_Error('mwp_reads_book_not_found', 'Book not found.', ['status' => 404]);
             }
 
+            if (function_exists('mwp_reads_can_open_reader') && !mwp_reads_can_open_reader($book_id)) {
+                return new WP_Error('mwp_reads_reader_unavailable', 'Reader is not available for this book.', ['status' => 403]);
+            }
+
             $epub_id   = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);
             $epub_path = $epub_id > 0 ? (string) get_attached_file($epub_id) : '';
             $mtime     = ('' !== $epub_path && file_exists($epub_path)) ? (int) filemtime($epub_path) : 0;

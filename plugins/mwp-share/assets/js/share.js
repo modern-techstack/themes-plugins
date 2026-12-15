@@ -29,7 +29,6 @@
         const image = (container ? container.getAttribute('data-image') : btn.getAttribute('data-image')) || '';
 
         openDialog(btn, url, title, description, image);
-        });
       });
     });
 

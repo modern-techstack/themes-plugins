@@ -65,24 +65,26 @@ final class Plugin
                 $version
             );
 
-            wp_enqueue_script('modern-flash-runtime');
+            if (apply_filters('mwp_flash_should_enqueue', true)) {
+                wp_enqueue_script('modern-flash-runtime');
 
-            // Base stage container styling
-            $stylePath = MODERN_FLASH_DIR . 'dist/style.css';
-            if (file_exists($stylePath)) {
-                wp_enqueue_style(
-                    'modern-flash-styles',
-                    MODERN_FLASH_URL . 'dist/style.css',
-                    [],
-                    (string) filemtime($stylePath)
-                );
-            } else {
-                wp_register_style('modern-flash-fallback', false);
-                wp_enqueue_style('modern-flash-fallback');
-                wp_add_inline_style(
-                    'modern-flash-fallback',
-                    '.mwp-flash-stage { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }'
-                );
+                // Base stage container styling
+                $stylePath = MODERN_FLASH_DIR . 'dist/style.css';
+                if (file_exists($stylePath)) {
+                    wp_enqueue_style(
+                        'modern-flash-styles',
+                        MODERN_FLASH_URL . 'dist/style.css',
+                        [],
+                        (string) filemtime($stylePath)
+                    );
+                } else {
+                    wp_register_style('modern-flash-fallback', false);
+                    wp_enqueue_style('modern-flash-fallback');
+                    wp_add_inline_style(
+                        'modern-flash-fallback',
+                        '.mwp-flash-stage { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }'
+                    );
+                }
             }
         }
     }

@@ -741,7 +741,11 @@ function mwp_reads_book_action_row_html(int $book_id): string {
       <?php endif; ?>
       <?php echo $download_html; ?>
       <?php if ($is_preorder) : ?>
-        <span class="reads-btn reads-btn--secondary reads-btn--disabled" aria-disabled="true">Pre-Order Coming Soon</span>
+        <?php
+        $book_slug    = (string) get_post_field('post_name', $book_id);
+        $product_slug = '' !== $book_slug ? 'book-' . $book_slug : 'pro';
+        ?>
+        <button type="button" class="reads-btn reads-btn--secondary" data-mts-buy="<?php echo esc_attr($product_slug); ?>" data-mts-owned-label="Pre-Ordered">Pre Order</button>
       <?php endif; ?>
       <?php if (!$is_preorder && '' !== $amazon) : ?>
         <a class="reads-btn reads-btn--secondary" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Buy</a>
@@ -1523,7 +1527,7 @@ function mwp_reads_book_badges_html(int $book_id): string {
 
     $badges = [];
     if ($is_preorder) {
-        $badges[] = '<span class="reads-badge reads-badge--preorder">Pre-Order Only · Preview Available</span>';
+        $badges[] = '<span class="reads-badge reads-badge--preorder">Pre-Order</span>';
     } else {
         if ($price > 0) {
             $badges[] = sprintf(

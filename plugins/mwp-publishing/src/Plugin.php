@@ -12,6 +12,7 @@ namespace ModernWordPress\Publishing;
 use ModernWordPress\Publishing\Admin\SettingsController;
 use ModernWordPress\Publishing\Cli\SyncCommand;
 use ModernWordPress\Publishing\Services\BookBlockService;
+use ModernWordPress\Publishing\Services\BookPaywallService;
 use ModernWordPress\Publishing\Services\BookPostTypeService;
 use ModernWordPress\Publishing\Services\ChapterPostTypeService;
 
@@ -59,6 +60,7 @@ final class Plugin {
 		BookPostTypeService::get_instance()->register();
 		ChapterPostTypeService::get_instance()->register();
 		BookBlockService::get_instance()->register();
+		BookPaywallService::get_instance()->register();
 
 		\add_filter( 'mwp_featured_image_fallback_url', array( $this, 'filter_featured_image_fallback_url' ), 20, 2 );
 		\add_filter( 'render_block_core/template-part', array( $this, 'filter_footer_categories_heading' ), 10, 2 );

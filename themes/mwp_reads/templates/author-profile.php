@@ -25,7 +25,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
     <div class="reads-single-wrap">
       <div>
         <section class="reads-panel" aria-label="Author profile">
-          <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;flex-wrap:wrap;">
             <img
               src="<?php echo esc_url($profile['avatar']); ?>"
               alt="<?php echo esc_attr($profile['name'] . ' avatar'); ?>"

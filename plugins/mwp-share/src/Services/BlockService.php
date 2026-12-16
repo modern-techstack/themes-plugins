@@ -196,6 +196,10 @@ final class BlockService {
 			}
 		}
 
+		if ( function_exists( 'apply_filters' ) && ! \apply_filters( 'mwp_share_should_auto_inject', true ) ) {
+			return false;
+		}
+
 		return true;
 	}
 }

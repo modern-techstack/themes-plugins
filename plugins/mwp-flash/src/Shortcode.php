@@ -22,6 +22,17 @@ final class Shortcode
      */
     public static function render(array|string $atts = []): string
     {
+        if (function_exists('wp_script_is') && wp_script_is('modern-flash-runtime', 'registered')) {
+            wp_enqueue_script('modern-flash-runtime');
+        }
+        if (function_exists('wp_style_is')) {
+            if (wp_style_is('modern-flash-styles', 'registered')) {
+                wp_enqueue_style('modern-flash-styles');
+            } elseif (wp_style_is('modern-flash-fallback', 'registered')) {
+                wp_enqueue_style('modern-flash-fallback');
+            }
+        }
+
         $attributes = shortcode_atts(
             [
                 'prompt'   => '',

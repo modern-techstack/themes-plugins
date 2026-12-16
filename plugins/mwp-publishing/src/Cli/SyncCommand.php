@@ -428,6 +428,7 @@ final class SyncCommand {
 
 		$attach_id = \wp_insert_attachment( $attach, $upload['file'], $post_id );
 		if ( ! \is_wp_error( $attach_id ) && $attach_id > 0 ) {
+			\update_post_meta( $attach_id, '_mwp_source_sha1', sha1( $bits ) );
 			$attach_data = \wp_generate_attachment_metadata( $attach_id, $upload['file'] );
 			\wp_update_attachment_metadata( $attach_id, $attach_data );
 			if ( '_thumbnail_id' === $meta_key ) {
@@ -436,6 +437,29 @@ final class SyncCommand {
 				\update_post_meta( $post_id, $meta_key, $attach_id );
 			}
 		}
+	}
+
+	/**
+	 * Find an existing attachment ID matching a source file SHA-1 hash.
+	 *
+	 * @param string $sha1 Source file SHA-1 hash.
+	 * @return int Attachment ID, or 0 if none found.
+	 */
+	private static function find_attachment_by_sha1( string $sha1 ): int {
+		if ( '' === $sha1 ) {
+			return 0;
+		}
+		$matches = \get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_mwp_source_sha1',
+				'meta_value'     => $sha1,
+			)
+		);
+		return ! empty( $matches ) ? (int) $matches[0] : 0;
 	}
 
 	/**
@@ -458,7 +482,20 @@ final class SyncCommand {
 		$chapters_list = isset( $meta['chapters'] ) && is_array( $meta['chapters'] ) ? $meta['chapters'] : array();
 		$chapters_meta = isset( $meta['chaptersMeta'] ) && is_array( $meta['chaptersMeta'] ) ? $meta['chaptersMeta'] : array();
 		$book_thumb_id = (int) \get_post_thumbnail_id( $book_id );
-		$synced        = 0;
+		$book_og_id    = (int) \get_post_meta( $book_id, '_mwp_og_image_id', true );
+		$image_cache   = array();
+		foreach ( array( $book_thumb_id, $book_og_id ) as $seed_id ) {
+			if ( $seed_id > 0 ) {
+				$seed_file = (string) \get_attached_file( $seed_id );
+				if ( '' !== $seed_file && file_exists( $seed_file ) ) {
+					$seed_hash = sha1_file( $seed_file );
+					if ( false !== $seed_hash ) {
+						$image_cache[ $seed_hash ] = $seed_id;
+					}
+				}
+			}
+		}
+		$synced = 0;
 
 		foreach ( $chapters_list as $index => $chapter_file ) {
 			$chapter_file = (string) $chapter_file;
@@ -520,13 +557,30 @@ final class SyncCommand {
 			}
 
 			$chapter_image_rel = isset( $item_meta['featuredImage'] ) ? trim( (string) $item_meta['featuredImage'] ) : '';
-			if ( '' !== $chapter_image_rel && file_exists( $book_dir . '/' . ltrim( $chapter_image_rel, '/' ) ) ) {
-				self::attach_cover_image(
-					$chapter_id,
-					$chapter_slug,
-					$title,
-					$book_dir . '/' . ltrim( $chapter_image_rel, '/' )
-				);
+			$chapter_img_path  = '' !== $chapter_image_rel ? $book_dir . '/' . ltrim( $chapter_image_rel, '/' ) : '';
+			if ( '' !== $chapter_img_path && file_exists( $chapter_img_path ) ) {
+				$img_hash  = sha1_file( $chapter_img_path );
+				$reused_id = false !== $img_hash && isset( $image_cache[ $img_hash ] )
+					? $image_cache[ $img_hash ]
+					: ( false !== $img_hash ? self::find_attachment_by_sha1( $img_hash ) : 0 );
+
+				if ( $reused_id > 0 ) {
+					\set_post_thumbnail( $chapter_id, $reused_id );
+					if ( false !== $img_hash ) {
+						$image_cache[ $img_hash ] = $reused_id;
+					}
+				} else {
+					self::attach_cover_image(
+						$chapter_id,
+						$chapter_slug,
+						$title,
+						$chapter_img_path
+					);
+					$new_thumb_id = (int) \get_post_thumbnail_id( $chapter_id );
+					if ( $new_thumb_id > 0 && false !== $img_hash ) {
+						$image_cache[ $img_hash ] = $new_thumb_id;
+					}
+				}
 			} elseif ( $book_thumb_id > 0 && ! \has_post_thumbnail( $chapter_id ) ) {
 				\set_post_thumbnail( $chapter_id, $book_thumb_id );
 			}

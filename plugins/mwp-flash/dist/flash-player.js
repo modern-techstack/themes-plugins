@@ -1,7 +1,7 @@
 var m = Object.defineProperty;
-var w = (a, n, t) => n in a ? m(a, n, { enumerable: !0, configurable: !0, writable: !0, value: t }) : a[n] = t;
-var l = (a, n, t) => w(a, typeof n != "symbol" ? n + "" : n, t);
-const c = /* @__PURE__ */ new Map(), p = {
+var w = (a, c, t) => c in a ? m(a, c, { enumerable: !0, configurable: !0, writable: !0, value: t }) : a[c] = t;
+var h = (a, c, t) => w(a, typeof c != "symbol" ? c + "" : c, t);
+const f = /* @__PURE__ */ new Map(), p = {
   /**
    * Register a compiled movie definition into the global runtime.
    */
@@ -10,33 +10,33 @@ const c = /* @__PURE__ */ new Map(), p = {
       console.warn("[FlashPlayer] Attempted to register invalid movie definition:", a);
       return;
     }
-    c.set(a.manifest.id, a);
+    f.set(a.manifest.id, a);
   },
   /**
    * Retrieve a movie definition by identifier.
    */
   get(a) {
-    return c.get(a);
+    return f.get(a);
   },
   /**
    * Check whether a movie identifier is registered.
    */
   has(a) {
-    return c.has(a);
+    return f.has(a);
   },
   /**
    * List all registered movie identifiers.
    */
   list() {
-    return Array.from(c.keys());
+    return Array.from(f.keys());
   },
   /**
    * Clear all registered movies (used in test harnesses).
    */
   clear() {
-    c.clear();
+    f.clear();
   }
-}, y = {
+}, E = {
   version: "0.7.0",
   registry: p,
   registerMovie(a) {
@@ -48,7 +48,7 @@ const c = /* @__PURE__ */ new Map(), p = {
 };
 if (typeof window < "u") {
   const a = window;
-  a.FlashPlayer = y;
+  a.FlashPlayer = E;
 }
 const b = `
 :host {
@@ -194,15 +194,15 @@ const b = `
 class g extends HTMLElement {
   constructor() {
     super();
-    l(this, "shadow");
-    l(this, "viewportEl");
-    l(this, "canvasEl");
-    l(this, "overlayEl");
-    l(this, "preloaderFillEl");
-    l(this, "preloaderStatusEl");
-    l(this, "activeInstance", null);
-    l(this, "activeDefinition", null);
-    l(this, "audioCtx", null);
+    h(this, "shadow");
+    h(this, "viewportEl");
+    h(this, "canvasEl");
+    h(this, "overlayEl");
+    h(this, "preloaderFillEl");
+    h(this, "preloaderStatusEl");
+    h(this, "activeInstance", null);
+    h(this, "activeDefinition", null);
+    h(this, "audioCtx", null);
     this.shadow = this.attachShadow({ mode: "open" });
   }
   static get observedAttributes() {
@@ -235,15 +235,15 @@ class g extends HTMLElement {
   disconnectedCallback() {
     this.destroyActiveMovie();
   }
-  attributeChangedCallback(t, s, e) {
-    s !== e && (t === "src" || t === "movie" ? this.isConnected && this.resolveAndMountMovie() : t === "width" || t === "height" || t === "aspect-ratio" || t === "background" || t === "color" ? this.applyHostStyles() : this.activeInstance && this.activeInstance.setProps(this.collectProps()));
+  attributeChangedCallback(t, s, i) {
+    s !== i && (t === "src" || t === "movie" ? this.isConnected && this.resolveAndMountMovie() : t === "width" || t === "height" || t === "aspect-ratio" || t === "background" || t === "color" ? this.applyHostStyles() : this.activeInstance && this.activeInstance.setProps(this.collectProps()));
   }
   /**
    * Programmatic API: Load a movie by URL or registered ID.
    */
   async load(t, s) {
-    t.includes("/") || t.endsWith(".js") ? this.setAttribute("src", t) : this.setAttribute("movie", t), s && Object.entries(s).forEach(([e, i]) => {
-      (typeof i == "string" || typeof i == "number" || typeof i == "boolean") && this.setAttribute(`data-${e}`, String(i));
+    t.includes("/") || t.endsWith(".js") ? this.setAttribute("src", t) : this.setAttribute("movie", t), s && Object.entries(s).forEach(([i, e]) => {
+      (typeof e == "string" || typeof e == "number" || typeof e == "boolean") && this.setAttribute(`data-${i}`, String(e));
     }), await this.resolveAndMountMovie();
   }
   /**
@@ -302,8 +302,8 @@ class g extends HTMLElement {
     `, this.preloaderFillEl = this.overlayEl.querySelector(".flash-preloader-fill"), this.preloaderStatusEl = this.overlayEl.querySelector(".flash-preloader-status"), this.viewportEl.appendChild(this.canvasEl), this.viewportEl.appendChild(this.overlayEl), this.shadow.appendChild(t), this.shadow.appendChild(this.viewportEl);
   }
   applyHostStyles() {
-    const t = this.getAttribute("width"), s = this.getAttribute("height"), e = this.getAttribute("aspect-ratio"), i = this.getAttribute("background") || this.getAttribute("color"), o = this.getAttribute("scale-mode") || "showAll";
-    t && (this.style.width = t), s && (this.style.height = s), e && (this.style.aspectRatio = e), i && (this.style.backgroundColor = i), this.setAttribute("scale-mode", o);
+    const t = this.getAttribute("width"), s = this.getAttribute("height"), i = this.getAttribute("aspect-ratio"), e = this.getAttribute("background") || this.getAttribute("color"), o = this.getAttribute("scale-mode") || "showAll";
+    t && (this.style.width = t), s && (this.style.height = s), i && (this.style.aspectRatio = i), e && (this.style.backgroundColor = e), this.setAttribute("scale-mode", o);
   }
   collectProps() {
     const t = {};
@@ -318,33 +318,39 @@ class g extends HTMLElement {
       loop: "loop",
       "sound-enabled": "soundEnabled",
       "show-domain-badge": "showDomainBadge"
-    }).forEach(([e, i]) => {
-      if (this.hasAttribute(e)) {
-        const o = this.getAttribute(e);
-        o === "" || o === "true" ? t[i] = !0 : o === "false" ? t[i] = !1 : i === "speed" && o !== null ? t[i] = parseFloat(o) || 1 : t[i] = o;
+    }).forEach(([i, e]) => {
+      if (this.hasAttribute(i)) {
+        const o = this.getAttribute(i);
+        o === "" || o === "true" ? t[e] = !0 : o === "false" ? t[e] = !1 : e === "speed" && o !== null ? t[e] = parseFloat(o) || 1 : t[e] = o;
       }
-    }), Array.from(this.attributes).forEach((e) => {
-      if (e.name.startsWith("data-")) {
-        const i = e.name.slice(5).replace(/-([a-z])/g, (o, r) => r.toUpperCase());
-        t[i] = e.value;
+    }), Array.from(this.attributes).forEach((i) => {
+      if (i.name.startsWith("data-")) {
+        const e = i.name.slice(5).replace(/-([a-z])/g, (o, r) => r.toUpperCase());
+        t[e] = i.value;
       }
     }), t;
   }
   async resolveAndMountMovie() {
+    var o, r, d, n;
     const t = this.getAttribute("src"), s = this.getAttribute("movie");
-    if (!(!t && !s)) {
-      this.destroyActiveMovie(), this.showLoading(!0), this.dispatchCustomEvent("flash:loading", { src: t, movieId: s });
-      try {
-        let e;
-        if (s && p.has(s) ? e = p.get(s) : t && (e = await this.loadMovieAsset(t)), !e)
-          throw new Error(`Flash Movie could not be resolved from src="${t}" or movie="${s}".`);
-        this.activeDefinition = e, this.preloaderFillEl && (this.preloaderFillEl.classList.remove("indeterminate"), this.preloaderFillEl.style.width = "100%"), this.preloaderStatusEl && (this.preloaderStatusEl.textContent = "Loading complete"), await new Promise((i) => setTimeout(i, 250)), this.mountMovie(e), this.showLoading(!1), this.dispatchCustomEvent("flash:loaded", {
-          manifest: e.manifest,
-          scaleMode: this.getAttribute("scale-mode") || "showAll"
-        });
-      } catch (e) {
-        this.showLoading(!1), this.renderError(e.message), this.dispatchCustomEvent("flash:error", { error: e });
-      }
+    if (!t && !s) return;
+    this.destroyActiveMovie(), this.showLoading(!0), this.dispatchCustomEvent("flash:loading", { src: t, movieId: s });
+    const i = performance.now(), e = window.__MTS_TELEMETRY_CLIENT__;
+    try {
+      let l;
+      if (s && p.has(s) ? l = p.get(s) : t && (l = await this.loadMovieAsset(t)), !l)
+        throw new Error(`Flash Movie could not be resolved from src="${t}" or movie="${s}".`);
+      this.activeDefinition = l, this.preloaderFillEl && (this.preloaderFillEl.classList.remove("indeterminate"), this.preloaderFillEl.style.width = "100%"), this.preloaderStatusEl && (this.preloaderStatusEl.textContent = "Loading complete"), await new Promise((v) => setTimeout(v, 250)), this.mountMovie(l), this.showLoading(!1), this.dispatchCustomEvent("flash:loaded", {
+        manifest: l.manifest,
+        scaleMode: this.getAttribute("scale-mode") || "showAll"
+      });
+      const u = Math.round(performance.now() - i);
+      (r = e == null ? void 0 : e.track) == null || r.call(e, "swf_load", {
+        movieId: ((o = l.manifest) == null ? void 0 : o.id) ?? s ?? "unknown",
+        loadMs: u
+      }), (d = e == null ? void 0 : e.trackVital) == null || d.call(e, "SWF_LOAD_MS", u);
+    } catch (l) {
+      this.showLoading(!1), this.renderError(l.message), this.dispatchCustomEvent("flash:error", { error: l }), (n = e == null ? void 0 : e.trackError) == null || n.call(e, l, "flash");
     }
   }
   extractFilename(t) {
@@ -357,70 +363,70 @@ class g extends HTMLElement {
   formatBytes(t) {
     return !Number.isFinite(t) || t <= 0 ? "0B" : t < 1024 ? `${t}B` : t < 1024 * 1024 ? `${parseFloat((t / 1024).toFixed(1))}KB` : `${parseFloat((t / (1024 * 1024)).toFixed(2))}MB`;
   }
-  updatePreloader(t, s, e) {
+  updatePreloader(t, s, i) {
     if (this.overlayEl)
-      if (e > 0) {
-        const i = Math.min(100, Math.round(s / e * 100));
-        this.preloaderFillEl.classList.remove("indeterminate"), this.preloaderFillEl.style.width = `${i}%`, this.preloaderStatusEl.textContent = `Loading ${t} (${this.formatBytes(s)} of ${this.formatBytes(e)})`;
+      if (i > 0) {
+        const e = Math.min(100, Math.round(s / i * 100));
+        this.preloaderFillEl.classList.remove("indeterminate"), this.preloaderFillEl.style.width = `${e}%`, this.preloaderStatusEl.textContent = `Loading ${t} (${this.formatBytes(s)} of ${this.formatBytes(i)})`;
       } else
         this.preloaderFillEl.classList.add("indeterminate"), this.preloaderFillEl.style.width = "", this.preloaderStatusEl.textContent = s > 0 ? `Loading ${t} (${this.formatBytes(s)})` : t ? `Loading ${t}…` : "Loading…";
   }
   async loadMovieAsset(t) {
-    const s = new URL(t, document.baseURI).href, e = this.extractFilename(t);
-    this.updatePreloader(e, 0, 0);
+    const s = new URL(t, document.baseURI).href, i = this.extractFilename(t);
+    this.updatePreloader(i, 0, 0);
     try {
       const r = await fetch(s);
       if (!r.ok)
         throw new Error(`Failed to fetch "${t}" (HTTP ${r.status}).`);
       const d = Number(r.headers.get("content-length")) || 0;
-      let h = 0;
-      if (this.updatePreloader(e, 0, d), r.body) {
-        const f = r.body.getReader();
+      let n = 0;
+      if (this.updatePreloader(i, 0, d), r.body) {
+        const l = r.body.getReader();
         for (; ; ) {
-          const { done: v, value: u } = await f.read();
-          if (v) break;
-          u && (h += u.byteLength, this.updatePreloader(e, h, d), this.dispatchCustomEvent("flash:progress", {
-            filename: e,
-            loadedBytes: h,
+          const { done: u, value: v } = await l.read();
+          if (u) break;
+          v && (n += v.byteLength, this.updatePreloader(i, n, d), this.dispatchCustomEvent("flash:progress", {
+            filename: i,
+            loadedBytes: n,
             totalBytes: d
           }));
         }
       } else
-        h = (await r.arrayBuffer()).byteLength, this.updatePreloader(e, h, d || h);
+        n = (await r.arrayBuffer()).byteLength, this.updatePreloader(i, n, d || n);
     } catch (r) {
       if (r instanceof Error && r.message.startsWith('Failed to fetch "'))
         throw r;
     }
-    const i = await import(
+    const e = await import(
       /* @vite-ignore */
       s
-    ), o = i.default || i.FlashMovie || i.definition;
+    ), o = e.default || e.FlashMovie || e.definition;
     if (!o || typeof o.mount != "function")
       throw new Error(`Movie module at "${t}" does not export a valid FlashMovieDefinition.`);
     return o;
   }
   mountMovie(t) {
     var o, r;
-    const s = this.getAttribute("scale-mode") || "showAll", e = {
+    const s = this.getAttribute("scale-mode") || "showAll", i = {
       ...t.manifest.defaultProps,
       ...this.collectProps()
     };
     !this.getAttribute("background") && !this.getAttribute("color") && (o = t.manifest.stage) != null && o.backgroundColor && (this.style.backgroundColor = t.manifest.stage.backgroundColor), !this.getAttribute("aspect-ratio") && ((r = t.manifest.stage) != null && r.aspectRatio) && (this.style.aspectRatio = t.manifest.stage.aspectRatio);
-    const i = {
+    const e = {
       container: this.canvasEl,
       shadowRoot: this.shadow,
       manifest: t.manifest,
-      props: e,
+      props: i,
       audioContext: this.getAudioContext(),
       scaleMode: s,
       onComplete: () => {
         this.dispatchCustomEvent("flash:complete", { id: t.manifest.id });
       },
-      dispatchEvent: (d, h) => {
-        this.dispatchCustomEvent(d, h);
+      dispatchEvent: (d, n) => {
+        this.dispatchCustomEvent(d, n);
       }
     };
-    this.activeInstance = t.mount(i);
+    this.activeInstance = t.mount(e);
   }
   destroyActiveMovie() {
     if (this.activeInstance) {
@@ -465,8 +471,8 @@ class g extends HTMLElement {
 typeof window < "u" && !customElements.get("flash-player") && customElements.define("flash-player", g);
 typeof window < "u" && !customElements.get("flash-player") && customElements.define("flash-player", g);
 export {
-  y as FlashPlayerAPI,
+  E as FlashPlayerAPI,
   g as FlashPlayerElement,
   p as FlashRegistry,
-  y as default
+  E as default
 };

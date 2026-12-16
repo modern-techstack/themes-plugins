@@ -273,15 +273,15 @@ add_action('wp_footer', static function (): void {
     }
 
     printf(
-        '<aside id="reads-pwa-banner" class="reads-pwa-banner" data-book-id="%d" aria-label="Save book as app" hidden>'
+        '<aside id="reads-pwa-banner" class="reads-pwa-banner" data-book-id="%d" aria-label="Install book as app" hidden>'
         . '<img class="reads-pwa-banner__icon" src="%s" alt="" width="44" height="44" />'
         . '<div class="reads-pwa-banner__body">'
-        . '<p class="reads-pwa-banner__title">Save %s</p>'
-        . '<p class="reads-pwa-banner__subtitle" data-pwa-subtitle>Install this book.</p>'
+        . '<p class="reads-pwa-banner__title">Install %s</p>'
+        . '<p class="reads-pwa-banner__subtitle" data-pwa-subtitle>Save this book to your device</p>'
         . '</div>'
         . '<div class="reads-pwa-banner__actions">'
-        . '<button type="button" class="reads-btn reads-btn--primary reads-pwa-banner__install" data-pwa-install>Save App</button>'
-        . '<button type="button" class="reads-pwa-banner__dismiss" data-pwa-dismiss aria-label="Dismiss save app banner">&times;</button>'
+        . '<button type="button" class="reads-btn reads-btn--primary reads-pwa-banner__install" data-pwa-install>Install App</button>'
+        . '<button type="button" class="reads-pwa-banner__dismiss" data-pwa-dismiss aria-label="Dismiss install app banner">&times;</button>'
         . '</div>'
         . '</aside>' . "\n",
         $book_id,

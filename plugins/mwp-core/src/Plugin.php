@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace ModernWordPress\Core;
 
 use ModernWordPress\Core\Admin\SettingsController;
+use ModernWordPress\Core\Services\AccountService;
 use ModernWordPress\Core\Services\AdminBarService;
 use ModernWordPress\Core\Services\ApiKeyService;
 use ModernWordPress\Core\Services\ClassicEditorService;
@@ -21,6 +22,7 @@ use ModernWordPress\Core\Services\PageTaxonomyService;
 use ModernWordPress\Core\Services\PingService;
 use ModernWordPress\Core\Services\SettingsService;
 use ModernWordPress\Core\Services\SvgService;
+use ModernWordPress\Core\Services\TelemetryService;
 
 /**
  * Class Plugin
@@ -102,6 +104,8 @@ final class Plugin {
 		PageTaxonomyService::get_instance()->register();
 		AdminBarService::get_instance()->register();
 		PingService::get_instance()->register();
+		TelemetryService::get_instance()->register();
+		AccountService::get_instance()->register();
 
 		if ( function_exists( 'is_admin' ) && \is_admin() ) {
 			SettingsController::get_instance()->register();

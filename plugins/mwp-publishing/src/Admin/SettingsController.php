@@ -285,7 +285,7 @@ final class SettingsController {
 							<?php
 							\settings_fields( self::SETTINGS_GROUP );
 							\do_settings_sections( self::PAGE_SLUG );
-							\submit_button( \__( 'Save Publishing Settings', 'mwp-publishing' ), 'primary mwp-btn-primary' );
+							\submit_button( \__( 'Save Publishing Settings', 'mwp-publishing' ), 'primary' );
 							?>
 						</form>
 					</div>

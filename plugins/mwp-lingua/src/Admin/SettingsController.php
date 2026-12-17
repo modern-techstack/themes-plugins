@@ -532,7 +532,7 @@ final class SettingsController {
 
 							<!-- Section 4: Form Actions with Canonical Primary Button -->
 							<div class="mwp-form-actions">
-								<button type="submit" name="submit" id="mwp-submit-btn-lingua" class="mwp-btn-primary">
+								<button type="submit" name="submit" id="mwp-submit-btn-lingua" class="button button-primary">
 									<?php \esc_html_e( 'Save Lingua Settings', 'mwp-lingua' ); ?>
 								</button>
 							</div>

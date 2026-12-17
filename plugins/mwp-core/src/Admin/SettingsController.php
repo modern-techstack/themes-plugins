@@ -1727,7 +1727,7 @@ final class SettingsController {
 								<?php
 								\submit_button(
 									\__( 'Save API Key', 'mwp-core' ),
-									'primary mwp-submit-button',
+									'primary',
 									'submit',
 									false,
 									array(
@@ -2510,165 +2510,6 @@ final class SettingsController {
 				height: 20px;
 			}
 
-			/* ==========================================================================
-			   Subtle Modern Looking Glass UI Buttons
-			   Break brutalist linkages: Translucent frosted glass, subtle luminous borders,
-			   diffused ambient refraction, and fluid micro-kinetics.
-			   ========================================================================== */
-
-			/* Glass Primary Pill Button */
-			.mwp-settings-wrap input[type="submit"],
-			.mwp-settings-wrap .button-primary,
-			.mwp-settings-wrap .mwp-submit-button,
-			.mwp-settings-wrap .mwp-btn-primary,
-			.mwp-settings-wrap button.button-primary {
-				display: inline-flex !important;
-				align-items: center !important;
-				justify-content: center !important;
-				gap: 8px !important;
-				min-height: 44px !important;
-				padding: 10px 24px !important;
-				font-family: inherit !important;
-				font-size: 14px !important;
-				font-weight: 600 !important;
-				line-height: 1.2 !important;
-				text-decoration: none !important;
-				border-radius: 9999px !important;
-				backdrop-filter: blur(16px) saturate(180%) !important;
-				-webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-				cursor: pointer !important;
-				user-select: none !important;
-				transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-				background: linear-gradient(135deg, #15868F 0%, #11727a 100%) !important;
-				color: #FFFFFF !important;
-				border: 1px solid rgba(255, 255, 255, 0.32) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 4px 16px -2px rgba(21, 134, 143, 0.4), 0 0 12px 0 rgba(21, 134, 143, 0.2) !important;
-			}
-
-			.mwp-settings-wrap input[type="submit"]:hover,
-			.mwp-settings-wrap .button-primary:hover,
-			.mwp-settings-wrap .mwp-submit-button:hover,
-			.mwp-settings-wrap .mwp-btn-primary:hover,
-			.mwp-settings-wrap button.button-primary:hover {
-				background: linear-gradient(135deg, #17949e 0%, #136E75 100%) !important;
-				color: #FFFFFF !important;
-				border-color: rgba(255, 255, 255, 0.55);
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65), 0 8px 24px -2px rgba(21, 134, 143, 0.5), 0 0 20px 0 rgba(21, 134, 143, 0.3) !important;
-				transform: translateY(-1.5px) !important;
-			}
-
-			.mwp-settings-wrap input[type="submit"]:active,
-			.mwp-settings-wrap .button-primary:active,
-			.mwp-settings-wrap .mwp-submit-button:active,
-			.mwp-settings-wrap .mwp-btn-primary:active,
-			.mwp-settings-wrap button.button-primary:active {
-				transform: translateY(0) scale(0.98) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 2px 8px -1px rgba(21, 134, 143, 0.4) !important;
-			}
-
-			/* Glass Secondary / Action Button */
-			.mwp-settings-wrap .button-secondary,
-			.mwp-settings-wrap .mwp-action-btn,
-			.mwp-settings-wrap button.button-secondary {
-				display: inline-flex !important;
-				align-items: center !important;
-				justify-content: center !important;
-				gap: 8px !important;
-				min-height: 44px !important;
-				padding: 10px 20px !important;
-				font-family: inherit !important;
-				font-size: 13px !important;
-				font-weight: 500 !important;
-				line-height: 1.2 !important;
-				text-decoration: none !important;
-				border-radius: 9999px !important;
-				backdrop-filter: blur(12px) !important;
-				-webkit-backdrop-filter: blur(12px) !important;
-				cursor: pointer !important;
-				user-select: none !important;
-				transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-				border: 1px solid rgba(0, 0, 0, 0.12) !important;
-				color: #171717 !important;
-				background: rgba(0, 0, 0, 0.02) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.8) !important;
-			}
-
-			.mwp-settings-wrap .button-secondary:hover,
-			.mwp-settings-wrap .mwp-action-btn:hover,
-			.mwp-settings-wrap button.button-secondary:hover {
-				border-color: rgba(0, 0, 0, 0.22) !important;
-				color: #000000 !important;
-				background: rgba(0, 0, 0, 0.06) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 1), 0 4px 16px rgba(0, 0, 0, 0.06) !important;
-				transform: translateY(-1.5px) !important;
-			}
-
-			.mwp-settings-wrap .button-secondary:active,
-			.mwp-settings-wrap .mwp-action-btn:active,
-			.mwp-settings-wrap button.button-secondary:active {
-				transform: translateY(0) scale(0.98) !important;
-				box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.06) !important;
-			}
-
-			/* Dark mode glass support */
-			:root[data-theme="dark"] .mwp-settings-wrap input[type="submit"],
-			:root[data-theme="dark"] .mwp-settings-wrap .button-primary,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-submit-button,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-btn-primary,
-			:root[data-theme="dark"] .mwp-settings-wrap button.button-primary {
-				background: linear-gradient(135deg, #15868F 0%, #0e5b61 100%) !important;
-				color: #ffffff !important;
-				border: 1px solid rgba(255, 255, 255, 0.35) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 16px 0 rgba(21, 134, 143, 0.3) !important;
-			}
-
-			:root[data-theme="dark"] .mwp-settings-wrap input[type="submit"]:hover,
-			:root[data-theme="dark"] .mwp-settings-wrap .button-primary:hover,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-submit-button:hover,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-btn-primary:hover,
-			:root[data-theme="dark"] .mwp-settings-wrap button.button-primary:hover {
-				background: linear-gradient(135deg, #1898a2 0%, #15868F 100%) !important;
-				color: #ffffff !important;
-				border-color: rgba(255, 255, 255, 0.6);
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7), 0 8px 28px -2px rgba(0, 0, 0, 0.45), 0 0 24px 0 rgba(21, 134, 143, 0.45);
-				transform: translateY(-1.5px) !important;
-			}
-
-			:root[data-theme="dark"] .mwp-settings-wrap input[type="submit"]:active,
-			:root[data-theme="dark"] .mwp-settings-wrap .button-primary:active,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-submit-button:active,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-btn-primary:active,
-			:root[data-theme="dark"] .mwp-settings-wrap button.button-primary:active {
-				transform: translateY(0) scale(0.98) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 2px 8px -1px rgba(0, 0, 0, 0.4);
-			}
-
-			:root[data-theme="dark"] .mwp-settings-wrap .button-secondary,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-action-btn,
-			:root[data-theme="dark"] .mwp-settings-wrap button.button-secondary {
-				border: 1px solid rgba(255, 255, 255, 0.16) !important;
-				color: rgba(255, 255, 255, 0.92) !important;
-				background: rgba(255, 255, 255, 0.03) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12) !important;
-			}
-
-			:root[data-theme="dark"] .mwp-settings-wrap .button-secondary:hover,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-action-btn:hover,
-			:root[data-theme="dark"] .mwp-settings-wrap button.button-secondary:hover {
-				border-color: rgba(255, 255, 255, 0.35) !important;
-				color: #ffffff !important;
-				background: rgba(255, 255, 255, 0.09) !important;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
-				transform: translateY(-1.5px) !important;
-			}
-
-			:root[data-theme="dark"] .mwp-settings-wrap .button-secondary:active,
-			:root[data-theme="dark"] .mwp-settings-wrap .mwp-action-btn:active,
-			:root[data-theme="dark"] .mwp-settings-wrap button.button-secondary:active {
-				transform: translateY(0) scale(0.98) !important;
-				box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.06) !important;
-			}
-
 			/* High-Assurance Accessibility Focus Rings */
 			.mwp-settings-wrap input[type="text"]:focus-visible,
 			.mwp-settings-wrap input[type="password"]:focus-visible,
@@ -2830,7 +2671,7 @@ final class SettingsController {
 										/>
 									</div>
 
-									<button type="submit" form="mwp-test-mail-form" class="button button-secondary mwp-action-btn" style="min-height: 44px; padding: 0 20px; font-weight: 600;">
+									<button type="submit" form="mwp-test-mail-form" class="button button-secondary">
 										<span class="dashicons dashicons-arrow-right-alt" aria-hidden="true"></span>
 										<?php \esc_html_e( 'Dispatch Test Email', 'mwp-core' ); ?>
 									</button>
@@ -2861,7 +2702,7 @@ final class SettingsController {
 								<?php
 								\submit_button(
 									\__( 'Save Experimental Settings', 'mwp-core' ),
-									'primary mwp-submit-button',
+									'primary',
 									'submit',
 									false,
 									array(

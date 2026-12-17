@@ -552,7 +552,7 @@ final class SettingsController {
 							}
 							?>
 							<div class="mwp-form-actions">
-								<button type="submit" class="mwp-btn-primary">
+								<button type="submit" class="button button-primary">
 									<?php \esc_html_e( 'Save Agentic Settings', 'mwp-agentic-browsing' ); ?>
 								</button>
 							</div>

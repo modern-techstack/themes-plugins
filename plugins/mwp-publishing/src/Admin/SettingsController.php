@@ -13,6 +13,7 @@ namespace ModernWordPress\Publishing\Admin;
 
 use ModernWordPress\Publishing\Plugin;
 use ModernWordPress\Publishing\Services\BookPostTypeService;
+use ModernWordPress\Publishing\Services\ChapterPostTypeService;
 
 /**
  * Class SettingsController
@@ -173,9 +174,40 @@ final class SettingsController {
 	public function register_admin_menu(): void {
 		global $submenu;
 
-		$has_parent = isset( $submenu[ self::PARENT_PAGE_SLUG ] );
+		\remove_menu_page( 'edit.php' );
+		\remove_menu_page( 'edit.php?post_type=page' );
+		\remove_menu_page( 'edit-comments.php' );
+		\remove_submenu_page(
+			'edit.php?post_type=' . BookPostTypeService::POST_TYPE,
+			'post-new.php?post_type=' . BookPostTypeService::POST_TYPE
+		);
 
-		if ( $has_parent ) {
+		$books_parent = 'edit.php?post_type=' . BookPostTypeService::POST_TYPE;
+		$has_books    = \post_type_exists( BookPostTypeService::POST_TYPE );
+		$has_parent   = isset( $submenu[ self::PARENT_PAGE_SLUG ] );
+
+		if ( $has_books ) {
+			if ( isset( $submenu[ $books_parent ] ) && is_array( $submenu[ $books_parent ] ) ) {
+				foreach ( $submenu[ $books_parent ] as $key => $item ) {
+					if ( isset( $item[2] ) && 'edit.php?post_type=' . ChapterPostTypeService::POST_TYPE === $item[2] ) {
+						unset( $submenu[ $books_parent ][ $key ] );
+						$submenu[ $books_parent ][6] = $item;
+						\ksort( $submenu[ $books_parent ] );
+						break;
+					}
+				}
+			}
+
+			\add_submenu_page(
+				$books_parent,
+				\__( 'Publishing Settings', 'mwp-publishing' ),
+				\__( 'Settings', 'mwp-publishing' ),
+				'manage_options',
+				self::PAGE_SLUG,
+				array( $this, 'render_page' ),
+				99
+			);
+		} elseif ( $has_parent ) {
 			\add_submenu_page(
 				self::PARENT_PAGE_SLUG,
 				\__( 'Publishing Settings', 'mwp-publishing' ),

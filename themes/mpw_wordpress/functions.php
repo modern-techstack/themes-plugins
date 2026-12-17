@@ -1910,7 +1910,8 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
             <div class="mpw-contact-field mpw-contact-field--email">
                 <label for="<?php echo esc_attr($uid . '-email'); ?>" class="mpw-contact-label">
                     <?php esc_html_e('Email', 'mpw_wordpress'); ?>
-                    <span class="mpw-contact-required"><?php esc_html_e('(required)', 'mpw_wordpress'); ?></span>
+                    <span class="mpw-contact-required" aria-hidden="true">*</span>
+                    <span class="mpw-contact-required-text"><?php esc_html_e('(required)', 'mpw_wordpress'); ?></span>
                 </label>
                 <input
                     type="email"

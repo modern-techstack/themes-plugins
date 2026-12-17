@@ -2135,9 +2135,15 @@ body a.mpw-filter-pill--active,
 }
 
 .mpw-contact-required {
+  font-weight: 700;
+  color: #b32d2e;
+  margin-left: 0.15rem;
+}
+
+.mpw-contact-required-text {
   font-weight: 400;
   font-size: 0.875rem;
-  color: var(--wp--preset--color--charcoal-4, #656a71);
+  color: #b32d2e;
 }
 
 .mpw-contact-input {

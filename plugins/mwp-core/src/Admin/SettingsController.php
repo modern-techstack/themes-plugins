@@ -306,8 +306,8 @@ final class SettingsController {
 	 */
 	public function register_admin_menu(): void {
 		\add_menu_page(
-			\__( 'Modern', 'mwp-core' ),
-			\__( 'Modern', 'mwp-core' ),
+			\__( 'Modern Tech', 'mwp-core' ),
+			\__( 'Modern Tech', 'mwp-core' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_settings_page' ),
@@ -897,7 +897,7 @@ final class SettingsController {
 			<p>
 				<strong><?php \esc_html_e( 'Modern WordPress Core is Inactive:', 'mwp-core' ); ?></strong>
 				<?php \esc_html_e( 'An API Key is required for the plugin to be fully active. Customers do not have to pay for an account (no credit card required).', 'mwp-core' ); ?>
-				<a href="https://modern-wordpress.pro/account/" target="_blank" rel="noopener noreferrer"><strong><?php \esc_html_e( 'Sign up at modern-wordpress.pro', 'mwp-core' ); ?></strong></a>
+				<a href="https://modern-techstack.pro/account/" target="_blank" rel="noopener noreferrer"><strong><?php \esc_html_e( 'Sign up at modern-techstack.pro', 'mwp-core' ); ?></strong></a>
 				<?php \esc_html_e( 'to receive your free API key, then', 'mwp-core' ); ?>
 				<a href="<?php echo \esc_url( $settings_url ); ?>"><strong><?php \esc_html_e( 'enter it in settings', 'mwp-core' ); ?></strong></a>.
 			</p>
@@ -931,13 +931,13 @@ final class SettingsController {
 							</p>
 							<div style="margin-top: 10px;">
 								<a
-									href="https://modern-wordpress.pro/account/"
+									href="https://modern-techstack.pro/account/"
 									target="_blank"
 									rel="noopener noreferrer"
 									class="button button-secondary"
 									style="font-weight: 600; min-height: 36px; display: inline-flex; align-items: center; gap: 6px;"
 								>
-									<span><?php \esc_html_e( 'Get Your Free API Key at modern-wordpress.pro', 'mwp-core' ); ?></span>
+									<span><?php \esc_html_e( 'Get Your Free API Key at modern-techstack.pro', 'mwp-core' ); ?></span>
 									<span class="dashicons dashicons-external" aria-hidden="true" style="font-size: 14px; width: 14px; height: 14px; line-height: 14px;"></span>
 								</a>
 							</div>
@@ -959,7 +959,7 @@ final class SettingsController {
 								&ndash; <?php echo \esc_html( $validation['tier_label'] ); ?>
 							</span>
 							<a
-								href="https://modern-wordpress.pro/account/"
+								href="https://modern-techstack.pro/account/"
 								target="_blank"
 								rel="noopener noreferrer"
 								style="margin-left: 10px; font-size: 12px; color: #047857; text-decoration: underline;"
@@ -1018,8 +1018,8 @@ final class SettingsController {
 			<p id="mwp_api_key_desc" class="description mwp-field-help">
 				<?php \esc_html_e( 'Enter your Modern WordPress API Key to activate plugin services and taxonomies. Free accounts with zero credit card required.', 'mwp-core' ); ?>
 				<br />
-				<a href="https://modern-wordpress.pro/account/" target="_blank" rel="noopener noreferrer">
-					<strong><?php \esc_html_e( 'Sign up or retrieve your key at modern-wordpress.pro/account', 'mwp-core' ); ?> &rarr;</strong>
+				<a href="https://modern-techstack.pro/account/" target="_blank" rel="noopener noreferrer">
+					<strong><?php \esc_html_e( 'Sign up or retrieve your key at modern-techstack.pro/account', 'mwp-core' ); ?> &rarr;</strong>
 				</a>
 			</p>
 			<p class="description mwp-field-help" style="font-size: 12px; color: #64748b; margin-top: 4px;">

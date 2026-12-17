@@ -119,7 +119,7 @@ final class SettingsController {
 				<strong><?php \esc_html_e( 'Modern WordPress PWA is Inactive:', 'mwp-pwa' ); ?></strong>
 				<?php \esc_html_e( 'MWP PWA requires an active API key validated through MWP Core to operate; if the core plugin lacks a valid key, PWA features and all sibling suite plugins remain completely inactive.', 'mwp-pwa' ); ?>
 				<a href="<?php echo \esc_url( $core_url ); ?>"><strong><?php \esc_html_e( 'Configure API key in Core settings', 'mwp-pwa' ); ?></strong></a> |
-				<a href="https://modern-wordpress.pro/account/" target="_blank" rel="noopener noreferrer"><strong><?php \esc_html_e( 'Get free API key', 'mwp-pwa' ); ?></strong></a>.
+				<a href="https://modern-techstack.pro/account/" target="_blank" rel="noopener noreferrer"><strong><?php \esc_html_e( 'Get free API key', 'mwp-pwa' ); ?></strong></a>.
 			</p>
 		</div>
 		<?php

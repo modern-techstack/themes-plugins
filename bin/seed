@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+cd "${ROOT_DIR}"
+
+if [ -f .env ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
+WP_PORT="${WP_PORT:-8080}"
+WP_SITE_URL="${WP_SITE_URL:-http://localhost:${WP_PORT}}"
+WP_ADMIN_USER="${WP_ADMIN_USER:-admin}"
+WP_ADMIN_PASSWORD="${WP_ADMIN_PASSWORD:-admin}"
+
+wp_cli() {
+  docker compose run --rm --no-deps wp-cli wp "$@"
+}
+
+if ! wp_cli core is-installed >/dev/null 2>&1; then
+  echo "Error: WordPress is not installed yet. Run ./bin/up first." >&2
+  exit 1
+fi
+
+wp_cli option update blogdescription "Modern WordPress Starter Stack" >/dev/null
+
+# 1. Seed Welcome / Start Here front page (idempotent)
+WELCOME_ID=$(wp_cli post list --post_type=page --name=start-here --field=ID 2>/dev/null || true)
+if [ -z "${WELCOME_ID}" ]; then
+  WELCOME_CONTENT=$(cat <<EOF
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Welcome to Modern WordPress</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Your local Docker environment is running with the <strong>Baseline</strong> block theme (<code>mwp_baseline</code>) and the Modern WordPress plugin suite.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|30","right":"var:preset|spacing|30"}},"border":{"width":"1px","radius":"8px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-border-color" style="border-width:1px;border-radius:8px;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)">
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">1. Log in to WP-Admin</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open <strong><a href="${WP_SITE_URL}/wp-admin">${WP_SITE_URL}/wp-admin</a></strong> and sign in with your local development credentials:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list">
+<li><strong>Username:</strong> <code>${WP_ADMIN_USER}</code></li>
+<li><strong>Password:</strong> <code>${WP_ADMIN_PASSWORD}</code></li>
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">2. Connect Your Modern Techstack API Key</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Create a free account at <a href="https://modern-techstack.pro/account" target="_blank" rel="noopener noreferrer">modern-techstack.pro/account</a>, copy your <code>mwp_live_...</code> key, and paste it into <strong>WP-Admin &rarr; Modern Tech &rarr; API Key</strong> (or set <code>MWP_API_KEY</code> in your <code>.env</code> file).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">3. Build with Your AI Agent</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This repository ships with an <code>AGENTS.md</code> control surface at the project root. Point Claude Code, Antigravity, Cursor, or Codex at it to edit templates in <code>themes/mwp_baseline/</code>, build plugins in <code>plugins/</code>, or run WP-CLI commands inside Docker.</p>
+<!-- /wp:paragraph -->
+EOF
+)
+
+  WELCOME_ID=$(wp_cli post create \
+    --post_type=page \
+    --post_status=publish \
+    --post_name=start-here \
+    --post_title="Start Here: Modern WordPress" \
+    --post_content="${WELCOME_CONTENT}" \
+    --porcelain)
+
+  wp_cli option update show_on_front page >/dev/null
+  wp_cli option update page_on_front "${WELCOME_ID}" >/dev/null
+  echo "Created Start Here front page (ID ${WELCOME_ID})."
+fi
+
+# 2. Seed a couple of starter guide posts (idempotent)
+GUIDE_1_ID=$(wp_cli post list --post_type=post --name=how-baseline-theme-works --field=ID 2>/dev/null || true)
+if [ -z "${GUIDE_1_ID}" ]; then
+  GUIDE_1_CONTENT=$(cat <<'EOF'
+<!-- wp:paragraph -->
+<p><strong>Baseline</strong> (<code>themes/mwp_baseline</code>) is a Full Site Editing (FSE) block theme. Templates live in <code>templates/</code>, reusable parts in <code>parts/</code>, and design tokens in <code>theme.json</code>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Because <code>./themes</code> is bind-mounted into the WordPress container, any edits you or your AI agent make to <code>themes/mwp_baseline/</code> appear immediately on reload.</p>
+<!-- /wp:paragraph -->
+EOF
+)
+  wp_cli post create \
+    --post_type=post \
+    --post_status=publish \
+    --post_name=how-baseline-theme-works \
+    --post_title="How the Baseline Theme Works" \
+    --post_content="${GUIDE_1_CONTENT}" >/dev/null
+  echo "Created starter post: How the Baseline Theme Works."
+fi
+
+GUIDE_2_ID=$(wp_cli post list --post_type=post --name=agentic-control-surface --field=ID 2>/dev/null || true)
+if [ -z "${GUIDE_2_ID}" ]; then
+  GUIDE_2_CONTENT=$(cat <<'EOF'
+<!-- wp:paragraph -->
+<p>The repository root includes <code>AGENTS.md</code>, giving your AI coding tool the exact commands for Docker, WP-CLI, PHPUnit, PHPCS, and PHPStan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Machine discovery endpoints from <code>mwp-agentic-browsing</code> are also active at <code>/llms.txt</code>.</p>
+<!-- /wp:paragraph -->
+EOF
+)
+  wp_cli post create \
+    --post_type=post \
+    --post_status=publish \
+    --post_name=agentic-control-surface \
+    --post_title="Using the Agentic Control Surface" \
+    --post_content="${GUIDE_2_CONTENT}" >/dev/null
+  echo "Created starter post: Using the Agentic Control Surface."
+fi

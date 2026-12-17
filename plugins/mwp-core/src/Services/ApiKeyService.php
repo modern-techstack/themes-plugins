@@ -20,7 +20,7 @@ final class ApiKeyService {
 	/**
 	 * Remote validation endpoint URL.
 	 */
-	public const VALIDATION_ENDPOINT = 'https://modern-wordpress.pro/wp-json/mwp/v1/validate-key';
+	public const VALIDATION_ENDPOINT = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/validateApiKey';
 
 	/**
 	 * Transient cache key for remote validation response.
@@ -28,9 +28,19 @@ final class ApiKeyService {
 	public const TRANSIENT_KEY = 'mwp_licence_status';
 
 	/**
+	 * Transient cache key for last-known-good offline grace period.
+	 */
+	public const GRACE_TRANSIENT_KEY = 'mwp_licence_grace';
+
+	/**
 	 * Transient cache expiration duration in seconds (24 hours).
 	 */
 	public const TRANSIENT_TTL = 86400;
+
+	/**
+	 * Grace period expiration duration in seconds (72 hours).
+	 */
+	public const GRACE_TTL = 259200;
 
 	/**
 	 * Singleton instance holder.
@@ -101,7 +111,9 @@ final class ApiKeyService {
 	public function clear_cache( ?string $key = null ): void {
 		$api_key = null !== $key ? trim( $key ) : $this->get_api_key();
 		if ( ! empty( $api_key ) && function_exists( 'delete_transient' ) ) {
-			\delete_transient( self::TRANSIENT_KEY . '_' . md5( $api_key ) );
+			$hash = md5( $api_key );
+			\delete_transient( self::TRANSIENT_KEY . '_' . $hash );
+			\delete_transient( self::GRACE_TRANSIENT_KEY . '_' . $hash );
 		}
 	}
 
@@ -132,14 +144,9 @@ final class ApiKeyService {
 	/**
 	 * Determine whether the plugin has a valid, active API key.
 	 *
-	 * Note: Gate requirement is temporarily disabled to allow all suite plugins
-	 * to operate with or without an active API key until hardened.
-	 *
-	 * @return bool True if licensed and active, or if temporary bypass is active.
+	 * @return bool True if licensed and active, or if explicitly bypassed via filter.
 	 */
 	public function is_active(): bool {
-		// Temporary gate bypass: allow all plugins to operate with or without API key.
-		// TODO: Harden API key activation requirement properly.
 		if ( $this->is_gate_bypassed() ) {
 			return true;
 		}
@@ -159,14 +166,14 @@ final class ApiKeyService {
 	 * @return bool True if gate is bypassed.
 	 */
 	public function is_gate_bypassed(): bool {
-		$bypass = true;
+		$bypass = false;
 		if ( function_exists( 'apply_filters' ) ) {
 			/**
 			 * Filter whether the API key activation gate is bypassed.
 			 *
-			 * @param bool $bypass Gate bypass state (defaults to true while requirement is disabled).
+			 * @param bool $bypass Gate bypass state (defaults to false).
 			 */
-			$bypass = (bool) \apply_filters( 'mwp_bypass_api_key_gate', true );
+			$bypass = (bool) \apply_filters( 'mwp_bypass_api_key_gate', false );
 		}
 		return $bypass;
 	}
@@ -229,7 +236,9 @@ final class ApiKeyService {
 			);
 		}
 
-		$cache_key = self::TRANSIENT_KEY . '_' . md5( $api_key );
+		$key_hash  = md5( $api_key );
+		$cache_key = self::TRANSIENT_KEY . '_' . $key_hash;
+		$grace_key = self::GRACE_TRANSIENT_KEY . '_' . $key_hash;
 
 		if ( ! $force_refresh && function_exists( 'get_transient' ) ) {
 			$cached = \get_transient( $cache_key );
@@ -238,45 +247,24 @@ final class ApiKeyService {
 			}
 		}
 
-		// In-process verification if mwp-customers is active on this WordPress instance.
-		if ( class_exists( '\ModernWordPress\Customers\Services\ApiKeyService' ) && class_exists( '\ModernWordPress\Customers\Roles\CustomerRoleManager' ) ) {
-			$customer_api = \ModernWordPress\Customers\Services\ApiKeyService::get_instance();
-			$user_id      = $customer_api->find_user_by_key( $api_key );
-
-			if ( null !== $user_id ) {
-				$roles_mgr  = \ModernWordPress\Customers\Roles\CustomerRoleManager::get_instance();
-				$is_paying  = $roles_mgr->is_paying_customer( $user_id );
-				$tier_label = $roles_mgr->get_tier_label( $user_id );
-
-				$result = array(
-					'valid'      => true,
-					'status'     => 'active',
-					'tier'       => $is_paying ? 'paying_customer' : 'customer',
-					'tier_label' => $tier_label,
-					'message'    => $can_translate ? \__( 'Key is valid and active under Modern WordPress API fair usage terms.', 'mwp-core' ) : 'Key is valid and active under Modern WordPress API fair usage terms.',
-				);
-
-				if ( function_exists( 'set_transient' ) ) {
-					\set_transient( $cache_key, $result, self::TRANSIENT_TTL );
-				}
-
-				return $result;
-			}
-		}
-
-		// Remote verification ping to modern-wordpress.pro.
+		// Remote verification ping to the Modern Techstack licensing authority.
 		$result = $this->perform_remote_check( $api_key );
 
 		$ttl = ! empty( $result['valid'] ) ? self::TRANSIENT_TTL : 60;
 		if ( function_exists( 'set_transient' ) ) {
 			\set_transient( $cache_key, $result, $ttl );
+			if ( ! empty( $result['valid'] ) && 'active' === ( $result['status'] ?? '' ) ) {
+				\set_transient( $grace_key, $result, self::GRACE_TTL );
+			} elseif ( empty( $result['valid'] ) && 'unreachable' !== ( $result['status'] ?? '' ) && function_exists( 'delete_transient' ) ) {
+				\delete_transient( $grace_key );
+			}
 		}
 
 		return $result;
 	}
 
 	/**
-	 * Dispatch remote HTTP verification request to modern-wordpress.pro.
+	 * Dispatch remote HTTP verification request to the Modern Techstack licensing authority.
 	 *
 	 * @param string $api_key API key to verify.
 	 * @return array{valid: bool, status: string, tier: string, tier_label: string, message: string}
@@ -285,13 +273,12 @@ final class ApiKeyService {
 		$can_translate = $this->can_translate();
 
 		if ( ! function_exists( 'wp_remote_post' ) ) {
-			// In isolated test runner or without WP HTTP API, accept valid format.
 			return array(
-				'valid'      => true,
-				'status'     => 'active',
-				'tier'       => 'customer',
-				'tier_label' => $can_translate ? \__( 'FREE (Local Fallback)', 'mwp-core' ) : 'FREE (Local Fallback)',
-				'message'    => $can_translate ? \__( 'Offline validation succeeded.', 'mwp-core' ) : 'Offline validation succeeded.',
+				'valid'      => false,
+				'status'     => 'unreachable',
+				'tier'       => 'none',
+				'tier_label' => $can_translate ? \__( 'Unlicensed', 'mwp-core' ) : 'Unlicensed',
+				'message'    => $can_translate ? \__( 'HTTP client unavailable; API key cannot be verified.', 'mwp-core' ) : 'HTTP client unavailable; API key cannot be verified.',
 			);
 		}
 
@@ -315,18 +302,15 @@ final class ApiKeyService {
 			)
 		);
 
-		if ( function_exists( 'is_wp_error' ) && \is_wp_error( $response ) ) {
-			// If remote host is temporarily unreachable, fallback to format validity to prevent site lockup.
-			return array(
-				'valid'      => true,
-				'status'     => 'unreachable_fallback',
-				'tier'       => 'customer',
-				'tier_label' => $can_translate ? \__( 'FREE (Cached Fallback)', 'mwp-core' ) : 'FREE (Cached Fallback)',
-				'message'    => $can_translate ? \__( 'Licence verification server unreachable; operating in offline fallback.', 'mwp-core' ) : 'Licence verification server unreachable; operating in offline fallback.',
-			);
+		$is_transport_error = function_exists( 'is_wp_error' ) && \is_wp_error( $response );
+		$code               = $is_transport_error
+			? 0
+			: ( function_exists( 'wp_remote_retrieve_response_code' ) ? (int) \wp_remote_retrieve_response_code( $response ) : 200 );
+
+		if ( $is_transport_error || $code >= 500 ) {
+			return $this->resolve_unreachable_fallback( $api_key, $can_translate );
 		}
 
-		$code = function_exists( 'wp_remote_retrieve_response_code' ) ? (int) \wp_remote_retrieve_response_code( $response ) : 200;
 		$body = function_exists( 'wp_remote_retrieve_body' ) ? (string) \wp_remote_retrieve_body( $response ) : '';
 		$data = json_decode( $body, true );
 
@@ -346,6 +330,40 @@ final class ApiKeyService {
 			'tier'       => 'none',
 			'tier_label' => $can_translate ? \__( 'Unlicensed', 'mwp-core' ) : 'Unlicensed',
 			'message'    => is_array( $data ) && isset( $data['message'] ) ? (string) $data['message'] : ( $can_translate ? \__( 'API key verification failed.', 'mwp-core' ) : 'API key verification failed.' ),
+		);
+	}
+
+	/**
+	 * Allow a bounded offline grace period only for keys that were previously verified.
+	 *
+	 * @param string $api_key       API key being verified.
+	 * @param bool   $can_translate Whether translation functions can safely be called.
+	 * @return array{valid: bool, status: string, tier: string, tier_label: string, message: string}
+	 */
+	private function resolve_unreachable_fallback( string $api_key, bool $can_translate ): array {
+		if ( function_exists( 'get_transient' ) ) {
+			$grace = \get_transient( self::GRACE_TRANSIENT_KEY . '_' . md5( $api_key ) );
+			if ( is_array( $grace ) && ! empty( $grace['valid'] ) ) {
+				return array(
+					'valid'      => true,
+					'status'     => 'grace_fallback',
+					'tier'       => (string) ( $grace['tier'] ?? 'customer' ),
+					'tier_label' => (string) ( $grace['tier_label'] ?? ( $can_translate ? \__( 'FREE (Grace)', 'mwp-core' ) : 'FREE (Grace)' ) ),
+					'message'    => $can_translate
+						? \__( 'Licence verification server unreachable; operating within offline grace period.', 'mwp-core' )
+						: 'Licence verification server unreachable; operating within offline grace period.',
+				);
+			}
+		}
+
+		return array(
+			'valid'      => false,
+			'status'     => 'unreachable',
+			'tier'       => 'none',
+			'tier_label' => $can_translate ? \__( 'Unlicensed', 'mwp-core' ) : 'Unlicensed',
+			'message'    => $can_translate
+				? \__( 'Licence verification server unreachable and no prior verified session exists.', 'mwp-core' )
+				: 'Licence verification server unreachable and no prior verified session exists.',
 		);
 	}
 }

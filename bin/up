@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+cd "${ROOT_DIR}"
+
+if [ ! -f .env ] && [ -f .env.example ]; then
+  cp .env.example .env
+  echo "Created .env from .env.example"
+fi
+
+if [ -f .env ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
+WP_PORT="${WP_PORT:-8080}"
+WP_SITE_URL="${WP_SITE_URL:-http://localhost:${WP_PORT}}"
+WP_SITE_TITLE="${WP_SITE_TITLE:-Modern WordPress}"
+WP_ADMIN_USER="${WP_ADMIN_USER:-admin}"
+WP_ADMIN_PASSWORD="${WP_ADMIN_PASSWORD:-admin}"
+WP_ADMIN_EMAIL="${WP_ADMIN_EMAIL:-admin@modern-wordpress.local}"
+DB_ROOT_PASSWORD="${DB_ROOT_PASSWORD:-root_secret}"
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "Error: Docker is required. Install Docker Desktop or Docker Engine and try again." >&2
+  exit 1
+fi
+
+echo "Starting Modern WordPress containers..."
+docker compose up -d
+
+echo "Waiting for MariaDB..."
+MAX_ATTEMPTS=40
+ATTEMPT=0
+until docker compose exec -T db mariadb-admin ping -h localhost -u root -p"${DB_ROOT_PASSWORD}" --silent >/dev/null 2>&1; do
+  ATTEMPT=$((ATTEMPT + 1))
+  if [ "$ATTEMPT" -ge "$MAX_ATTEMPTS" ]; then
+    echo "Error: Timed out waiting for MariaDB." >&2
+    exit 1
+  fi
+  sleep 1
+done
+
+wp_cli() {
+  docker compose run --rm --no-deps wp-cli wp "$@"
+}
+
+echo "Waiting for WordPress files..."
+ATTEMPT=0
+until wp_cli core version >/dev/null 2>&1; do
+  ATTEMPT=$((ATTEMPT + 1))
+  if [ "$ATTEMPT" -ge "$MAX_ATTEMPTS" ]; then
+    echo "Error: Timed out waiting for WordPress core files." >&2
+    exit 1
+  fi
+  sleep 1
+done
+
+if ! wp_cli core is-installed >/dev/null 2>&1; then
+  echo "Installing WordPress..."
+  wp_cli core install \
+    --url="${WP_SITE_URL}" \
+    --title="${WP_SITE_TITLE}" \
+    --admin_user="${WP_ADMIN_USER}" \
+    --admin_password="${WP_ADMIN_PASSWORD}" \
+    --admin_email="${WP_ADMIN_EMAIL}" \
+    --skip-email
+else
+  echo "WordPress is already installed."
+fi
+
+echo "Configuring theme, plugins, and permalinks..."
+wp_cli rewrite structure '/%postname%/' --hard >/dev/null
+wp_cli theme activate mwp_baseline >/dev/null
+wp_cli plugin activate mwp-core mwp-agentic-browsing mp-svg-sanitiser mwp-pwa mwp-share >/dev/null 2>&1 || true
+
+"${SCRIPT_DIR}/seed"
+
+echo ""
+echo "=================================================================="
+echo "  Modern WordPress is running"
+echo "=================================================================="
+echo "  Site URL:      ${WP_SITE_URL}"
+echo "  WP-Admin:      ${WP_SITE_URL}/wp-admin"
+echo "  Username:      ${WP_ADMIN_USER}"
+echo "  Password:      ${WP_ADMIN_PASSWORD}"
+echo "  Mailpit UI:    http://localhost:${MAILPIT_PORT:-8025}"
+echo ""
+echo "  Next step — Activate your API key:"
+echo "  1. Create a free account at https://modern-techstack.pro/account"
+echo "  2. Copy your mwp_live_... API key"
+echo "  3. Log into ${WP_SITE_URL}/wp-admin -> Modern Tech -> API Key"
+echo "=================================================================="

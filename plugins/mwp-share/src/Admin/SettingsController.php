@@ -204,7 +204,7 @@ final class SettingsController {
 				<strong><?php \esc_html_e( 'Modern WordPress Share is Inactive:', 'mwp-share' ); ?></strong>
 				<?php \esc_html_e( 'MWP Share requires an active API key validated through MWP Core to operate; if the core plugin lacks a valid key, Share features and all sibling suite plugins remain completely inactive.', 'mwp-share' ); ?>
 				<a href="<?php echo \esc_url( $core_url ); ?>"><strong><?php \esc_html_e( 'Configure API key in Core settings', 'mwp-share' ); ?></strong></a> |
-				<a href="https://modern-wordpress.pro/account/" target="_blank" rel="noopener noreferrer"><strong><?php \esc_html_e( 'Get free API key', 'mwp-share' ); ?></strong></a>.
+				<a href="https://modern-techstack.pro/account/" target="_blank" rel="noopener noreferrer"><strong><?php \esc_html_e( 'Get free API key', 'mwp-share' ); ?></strong></a>.
 			</p>
 		</div>
 		<?php

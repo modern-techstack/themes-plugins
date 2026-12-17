@@ -107,9 +107,37 @@ final class Plugin {
 		TelemetryService::get_instance()->register();
 		AccountService::get_instance()->register();
 
+		if ( function_exists( 'add_filter' ) ) {
+			\add_filter( 'login_message', array( $this, 'render_local_login_notice' ) );
+		}
+
 		if ( function_exists( 'is_admin' ) && \is_admin() ) {
 			SettingsController::get_instance()->register();
 		}
+	}
+
+	/**
+	 * Display local development credentials on wp-login.php when running locally.
+	 *
+	 * @param string $message Existing login message HTML.
+	 * @return string
+	 */
+	public function render_local_login_notice( string $message ): string {
+		$is_local = function_exists( 'wp_get_environment_type' )
+			? 'local' === \wp_get_environment_type()
+			: ( defined( 'WP_ENVIRONMENT_TYPE' ) && 'local' === constant( 'WP_ENVIRONMENT_TYPE' ) );
+
+		if ( ! $is_local ) {
+			return $message;
+		}
+
+		$notice = '<div class="message" style="border-left-color:#2271b1;margin-bottom:16px;">'
+			. '<strong>Local Development</strong><br />'
+			. 'Default login (unless changed in <code>.env</code>):<br />'
+			. 'Username: <code>admin</code> &middot; Password: <code>admin</code>'
+			. '</div>';
+
+		return $notice . $message;
 	}
 
 	/**

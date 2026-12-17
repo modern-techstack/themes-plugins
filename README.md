@@ -1,43 +1,82 @@
-# MWP: Shared Modern WordPress Plugins & Themes
+# Modern WordPress (`themes-plugins`)
 
-Shared PSR-4 WordPress plugins and Full Site Editing (FSE) block themes consumed across `modern-wordpress` and `modern-publishing`.
+Starter repository for building a **Modern WordPress** site from scratch with Docker, Full Site Editing (`mwp_baseline`), PSR-4 plugins, and an AI-ready agentic control surface (`AGENTS.md`).
+
+## Requirements
+
+- [Docker](https://docs.docker.com/get-docker/) (Docker Desktop or Docker Engine with `docker compose`)
+- [Git](https://git-scm.com/)
+- A free account at [modern-techstack.pro](https://modern-techstack.pro/account) for your API key
+
+## Quick Start
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/modern-techstack/themes-plugins.git
+cd themes-plugins
+```
+
+### 2. Connect your AI tool to the Agentic Control Surface
+
+Open this folder in your coding tool so it reads [`AGENTS.md`](AGENTS.md):
+
+- **Google Antigravity**: Open the `themes-plugins` folder; `AGENTS.md` is loaded automatically.
+- **Claude Code**: Run `claude` inside `themes-plugins/` (or point it at `AGENTS.md`).
+- **Codex CLI**: Run `codex` inside `themes-plugins/`; `AGENTS.md` is loaded automatically.
+- **Cursor / Windsurf**: Open `themes-plugins/` and reference `@AGENTS.md` in your prompt.
+
+### 3. Boot WordPress
+
+Run the bootstrap script (or ask your AI agent to run it):
+
+```bash
+./bin/up
+```
+
+Docker will start WordPress (`6.7`, PHP `8.2`), MariaDB (`10.11`), and Mailpit, install WordPress, activate `mwp_baseline` and the core plugins, and seed starter content explaining how to use the site.
+
+### 4. Log in and add your API key
+
+- **Site**: `http://localhost:8080`
+- **WP-Admin**: `http://localhost:8080/wp-admin`
+- **Username**: `admin`
+- **Password**: `admin` (configurable in `.env`)
+
+To activate the Modern WordPress plugin suite:
+
+1. Create a free account at [modern-techstack.pro/account](https://modern-techstack.pro/account).
+2. Copy your `mwp_live_...` API key.
+3. Paste it into **WP-Admin -> Modern Tech -> API Key** (or set `MWP_API_KEY=` in `.env`).
+
+---
 
 ## Contents
 
-### Plugins (`plugins/`)
-- `mwp-core`: Core architecture, settings, admin bar, mail, and SVG helpers.
-- `mwp-agentic-browsing`: Machine discovery endpoints (`/llms.txt`, markdown feeds).
-- `mwp-customers`: Customer directory and API key management.
-- `mwp-lingua`: Multilingual content and translation support.
-- `mwp-pwa`: Progressive Web App manifest and service worker support.
-- `mwp-share`: Social and direct sharing controls.
-- `mp-svg-sanitiser`: Strict XML/DOM allowlist sanitiser for Media Library SVG uploads.
-
 ### Themes (`themes/`)
-- `mwp_baseline`: Primary FSE block theme for Modern WordPress and Modern Publishing.
+- `mwp_baseline`: Primary Full Site Editing (FSE) block theme.
 - `mwp_brutalist`: High-contrast brutalist FSE block theme.
 - `mwp_govmint`: GOV.UK Design System FSE block theme.
+- `mwp_reads`: Reading-focused FSE block theme.
+- `mpw_wordpress`: Classic/hybrid reference theme.
 
-## Installation
+### Plugins (`plugins/`)
+- `mwp-core`: Core settings, `modern-techstack.pro` API key validation, mail, and SVG helpers.
+- `mwp-agentic-browsing`: Machine discovery endpoints (`/llms.txt`, markdown feeds) and WebMCP tools.
+- `mp-svg-sanitiser`: Strict XML/DOM allowlist sanitiser for Media Library SVG uploads.
+- `mwp-pwa`: Progressive Web App manifest and service worker support.
+- `mwp-share`: Social and direct sharing controls.
+- `mwp-lingua`: Multilingual content and translation support.
+- `mwp-flash`: Flash stage and MovieClip integration.
+- `mwp-multiplayer`: Multiplayer presence and collaboration features.
+- `mwp-publishing`: Book and editorial publishing support.
+- `mwp-reader`: Reader view and formatting support.
 
-### 1. GitHub Releases (ZIP Archives)
-Every tagged release (`v*.*.*`) publishes individual `.zip` files for each plugin and theme on the Releases page. Upload them via **WordPress Admin > Plugins / Appearance** or install with WP-CLI:
+---
 
-```bash
-wp plugin install https://github.com/modern-techstack/mwp/releases/latest/download/mwp-core.zip --activate
-wp theme install https://github.com/modern-techstack/mwp/releases/latest/download/mwp_baseline.zip --activate
-```
+## Local Verification (Optional)
 
-### 2. GitHub Packages (OCI Bundle via GHCR)
-Consume the full bundle in a multi-stage `Dockerfile`:
-
-```dockerfile
-FROM wordpress:6.7-php8.2-apache
-COPY --from=ghcr.io/modern-techstack/mwp:latest /plugins /var/www/html/wp-content/plugins
-COPY --from=ghcr.io/modern-techstack/mwp:latest /themes /var/www/html/wp-content/themes
-```
-
-### 3. Local Development & Verification
+If you have PHP 8.2+ and Composer installed locally:
 
 ```bash
 composer install

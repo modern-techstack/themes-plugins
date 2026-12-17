@@ -315,7 +315,7 @@ final class BookPostTypeService {
 		$labels = array(
 			'name'                  => \__( 'Books', 'mwp-publishing' ),
 			'singular_name'         => \__( 'Book', 'mwp-publishing' ),
-			'menu_name'             => \__( 'Books', 'mwp-publishing' ),
+			'menu_name'             => \__( 'Publishing', 'mwp-publishing' ),
 			'name_admin_bar'        => \__( 'Book', 'mwp-publishing' ),
 			'add_new'               => \__( 'Add New', 'mwp-publishing' ),
 			'add_new_item'          => \__( 'Add New Book', 'mwp-publishing' ),
@@ -339,7 +339,7 @@ final class BookPostTypeService {
 				'public'             => true,
 				'publicly_queryable' => true,
 				'show_ui'            => true,
-				'show_in_menu'       => 'modern-wordpress-settings',
+				'show_in_menu'       => true,
 				'show_in_rest'       => true,
 				'query_var'          => true,
 				'rewrite'            => array(
@@ -349,7 +349,8 @@ final class BookPostTypeService {
 				'capability_type'    => 'post',
 				'has_archive'        => true,
 				'hierarchical'       => false,
-				'menu_position'      => null,
+				'menu_position'      => 4,
+				'menu_icon'          => 'dashicons-book-alt',
 				'supports'           => array( 'title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'page-attributes' ),
 				'taxonomies'         => array( 'category', 'post_tag' ),
 			)

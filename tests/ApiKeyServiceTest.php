@@ -77,11 +77,20 @@ final class ApiKeyServiceTest extends TestCase
         $this->assertFalse($service->is_valid_format('mwp_other_' . str_repeat('a', 32)));
     }
 
-    public function test_is_active_returns_true_by_default_due_to_temporary_gate_bypass(): void
+    public function test_is_active_returns_false_by_default_when_gate_is_enforced(): void
     {
+        $service = ApiKeyService::get_instance();
+        $this->assertFalse($service->is_gate_bypassed());
+        $this->assertFalse($service->is_active());
+    }
+
+    public function test_is_active_returns_true_when_gate_is_explicitly_bypassed(): void
+    {
+        add_filter('mwp_bypass_api_key_gate', static fn(): bool => true);
         $service = ApiKeyService::get_instance();
         $this->assertTrue($service->is_gate_bypassed());
         $this->assertTrue($service->is_active());
+        unset($GLOBALS['wp_filters']['mwp_bypass_api_key_gate']);
     }
 
     public function test_is_active_returns_false_when_key_is_empty_and_gate_enforced(): void
@@ -175,20 +184,48 @@ final class ApiKeyServiceTest extends TestCase
         unset($GLOBALS['wp_filters']['mwp_licence_validation_endpoint']);
     }
 
-    public function test_in_process_verification_succeeds_when_customers_plugin_matches_user(): void
+    public function test_validate_key_fails_closed_when_remote_unreachable_without_prior_verification(): void
     {
         $valid_key = 'mwp_live_' . str_repeat('8', 32);
-        $GLOBALS['wp_users'][10] = (object) [
-            'ID'    => 10,
-            'roles' => ['mwp_customer'],
-        ];
-        $GLOBALS['wp_user_meta'][10]['mwp_api_key'] = $valid_key;
+        $GLOBALS['wp_remote_post_handler'] = function () {
+            return new \WP_Error('http_request_failed', 'Connection timed out');
+        };
 
         $service = ApiKeyService::get_instance();
         $result  = $service->validate_key($valid_key, true);
 
-        $this->assertTrue($result['valid']);
-        $this->assertSame('active', $result['status']);
-        $this->assertSame('customer', $result['tier']);
+        $this->assertFalse($result['valid']);
+        $this->assertSame('unreachable', $result['status']);
+    }
+
+    public function test_validate_key_uses_grace_period_when_remote_unreachable_after_prior_verification(): void
+    {
+        $valid_key = 'mwp_live_' . str_repeat('9', 32);
+        $service   = ApiKeyService::get_instance();
+
+        // First: authoritative remote approval populates the grace cache.
+        $GLOBALS['wp_remote_post_handler'] = function () {
+            return [
+                'response' => ['code' => 200],
+                'body'     => json_encode([
+                    'valid'      => true,
+                    'status'     => 'active',
+                    'tier'       => 'paying_customer',
+                    'tier_label' => 'PRO',
+                    'message'    => 'Active',
+                ]),
+            ];
+        };
+        $initial = $service->validate_key($valid_key, true);
+        $this->assertTrue($initial['valid']);
+
+        // Second: remote server becomes unreachable; force refresh falls back to bounded grace period.
+        $GLOBALS['wp_remote_post_handler'] = function () {
+            return new \WP_Error('http_request_failed', 'Connection timed out');
+        };
+        $grace = $service->validate_key($valid_key, true);
+        $this->assertTrue($grace['valid']);
+        $this->assertSame('grace_fallback', $grace['status']);
+        $this->assertSame('paying_customer', $grace['tier']);
     }
 }

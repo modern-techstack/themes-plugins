@@ -66,8 +66,8 @@ final class SettingsControllerTest extends TestCase {
 		$this->assertArrayHasKey( SettingsController::PAGE_SLUG, $GLOBALS['wp_menu_pages'] );
 		$page = $GLOBALS['wp_menu_pages'][ SettingsController::PAGE_SLUG ];
 		$this->assertSame( 'manage_options', $page['capability'] );
-		$this->assertSame( 'Modern', $page['menu_title'] );
-		$this->assertSame( 'Modern', $page['page_title'] );
+		$this->assertSame( 'Modern Tech', $page['menu_title'] );
+		$this->assertSame( 'Modern Tech', $page['page_title'] );
 		$this->assertStringStartsWith( 'data:image/svg+xml;base64,', $page['icon_url'] );
 		$this->assertSame( 3, $page['position'] );
 
@@ -79,6 +79,7 @@ final class SettingsControllerTest extends TestCase {
 	}
 
 	public function test_register_admin_menu_without_api_key_registers_categories_when_gate_bypassed(): void {
+		\add_filter( 'mwp_bypass_api_key_gate', static fn(): bool => true );
 		$controller = SettingsController::get_instance();
 		$controller->register_admin_menu();
 
@@ -87,6 +88,7 @@ final class SettingsControllerTest extends TestCase {
 		$this->assertArrayHasKey( SettingsController::CATEGORY_WORDPRESS_SLUG, $submenus );
 		$this->assertArrayHasKey( SettingsController::CATEGORY_FLASH_SLUG, $submenus );
 		$this->assertArrayHasKey( SettingsController::CATEGORY_PUBLISHING_SLUG, $submenus );
+		unset( $GLOBALS['wp_filters']['mwp_bypass_api_key_gate'] );
 	}
 
 	public function test_register_admin_menu_with_valid_api_key_registers_categories(): void {
@@ -437,7 +439,7 @@ final class SettingsControllerTest extends TestCase {
 		$this->assertStringContainsString( 'id="mwp_copy_api_key_text"', $api_key_output );
 		$this->assertStringContainsString( 'API Key Required', $api_key_output );
 		$this->assertStringContainsString( 'target="_blank"', $api_key_output );
-		$this->assertStringContainsString( 'https://modern-wordpress.pro/account/', $api_key_output );
+		$this->assertStringContainsString( 'https://modern-techstack.pro/account/', $api_key_output );
 
 		ob_start();
 		$controller->render_page_taxonomies_field();

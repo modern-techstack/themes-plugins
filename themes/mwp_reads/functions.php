@@ -19,6 +19,7 @@ require_once __DIR__ . '/inc/reader-poll.php';
 require_once __DIR__ . '/inc/epub-reader.php';
 require_once __DIR__ . '/inc/book-pwa.php';
 require_once __DIR__ . '/inc/sponsored-banner.php';
+require_once __DIR__ . '/inc/reader-pulse.php';
 
 /**
  * Resolve a theme asset URL with safe encoding for non-ASCII filenames.
@@ -318,7 +319,7 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
     <aside class="reads-col-left" aria-label="Reading progress and bookshelves">
       <?php // echo mwp_reads_reading_challenge_html(); ?>
 
-      <?php echo mwp_reads_sponsored_banner_html([], true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+      <?php // echo mwp_reads_reader_pulse_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
       <?php echo mwp_reads_categories_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 

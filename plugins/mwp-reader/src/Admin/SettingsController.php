@@ -272,9 +272,21 @@ final class SettingsController {
 	public function register_admin_menu(): void {
 		global $submenu;
 
-		$has_parent = isset( $submenu[ self::PARENT_PAGE_SLUG ] );
+		$books_parent = 'edit.php?post_type=book';
+		$has_books    = \post_type_exists( 'book' );
+		$has_parent   = isset( $submenu[ self::PARENT_PAGE_SLUG ] );
 
-		if ( $has_parent ) {
+		if ( $has_books ) {
+			\add_submenu_page(
+				$books_parent,
+				\__( 'Reader', 'mwp-reader' ),
+				\__( 'Reader', 'mwp-reader' ),
+				'manage_options',
+				self::PAGE_SLUG,
+				array( $this, 'render_page' ),
+				40
+			);
+		} elseif ( $has_parent ) {
 			\add_submenu_page(
 				self::PARENT_PAGE_SLUG,
 				\__( 'Reader', 'mwp-reader' ),

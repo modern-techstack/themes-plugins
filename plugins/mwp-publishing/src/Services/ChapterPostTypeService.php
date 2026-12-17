@@ -71,6 +71,100 @@ final class ChapterPostTypeService {
 		\add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta_box' ) );
 		\add_action( 'save_post_' . self::POST_TYPE, array( $this, 'sync_excerpt_and_order' ), 20 );
 		\add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
+		\add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'add_admin_columns' ) );
+		\add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'render_admin_column' ), 10, 2 );
+		\add_filter( 'manage_edit-' . self::POST_TYPE . '_sortable_columns', array( $this, 'add_sortable_columns' ) );
+		\add_action( 'pre_get_posts', array( $this, 'handle_book_column_sort' ) );
+	}
+
+	/**
+	 * Insert Book column into the Chapters list table.
+	 *
+	 * @param array<string, string> $columns Existing list table columns.
+	 * @return array<string, string>
+	 */
+	public function add_admin_columns( array $columns ): array {
+		$updated = array();
+		foreach ( $columns as $key => $label ) {
+			$updated[ $key ] = $label;
+			if ( 'title' === $key ) {
+				$updated['mwp_chapter_book'] = \__( 'Book', 'mwp-publishing' );
+			}
+		}
+		if ( ! isset( $updated['mwp_chapter_book'] ) ) {
+			$updated['mwp_chapter_book'] = \__( 'Book', 'mwp-publishing' );
+		}
+		return $updated;
+	}
+
+	/**
+	 * Render custom column cells in the Chapters list table.
+	 *
+	 * @param string $column  Column identifier.
+	 * @param int    $post_id Chapter post ID.
+	 * @return void
+	 */
+	public function render_admin_column( string $column, int $post_id ): void {
+		if ( 'mwp_chapter_book' !== $column ) {
+			return;
+		}
+
+		$book_id = (int) \get_post_meta( $post_id, '_mwp_chapter_book_id', true );
+		if ( $book_id <= 0 ) {
+			echo '<span aria-hidden="true">&mdash;</span>';
+			return;
+		}
+
+		$book_title = \get_the_title( $book_id );
+		if ( '' === $book_title ) {
+			$book_title = sprintf( '#%d', $book_id );
+		}
+
+		$edit_link = \get_edit_post_link( $book_id );
+		if ( is_string( $edit_link ) && '' !== $edit_link ) {
+			printf(
+				'<a href="%s">%s</a>',
+				\esc_url( $edit_link ),
+				\esc_html( $book_title )
+			);
+			return;
+		}
+
+		echo \esc_html( $book_title );
+	}
+
+	/**
+	 * Register sortable columns for the Chapters list table.
+	 *
+	 * @param array<string, string> $columns Existing sortable columns.
+	 * @return array<string, string>
+	 */
+	public function add_sortable_columns( array $columns ): array {
+		$columns['mwp_chapter_book'] = 'mwp_chapter_book';
+		return $columns;
+	}
+
+	/**
+	 * Sort Chapters list table by parent book ID when requested.
+	 *
+	 * @param \WP_Query $query Current query instance.
+	 * @return void
+	 */
+	public function handle_book_column_sort( \WP_Query $query ): void {
+		if ( ! function_exists( 'is_admin' ) || ! \is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+
+		if ( self::POST_TYPE !== $query->get( 'post_type' ) ) {
+			return;
+		}
+
+		if ( 'mwp_chapter_book' !== $query->get( 'orderby' ) ) {
+			return;
+		}
+
+		$query->set( 'meta_key', '_mwp_chapter_book_id' );
+		$query->set( 'orderby', 'meta_value_num' );
 	}
 
 	/**
@@ -106,7 +200,7 @@ final class ChapterPostTypeService {
 				'public'             => true,
 				'publicly_queryable' => true,
 				'show_ui'            => true,
-				'show_in_menu'       => 'modern-wordpress-settings',
+				'show_in_menu'       => 'edit.php?post_type=' . BookPostTypeService::POST_TYPE,
 				'show_in_rest'       => true,
 				'query_var'          => true,
 				'rewrite'            => array(

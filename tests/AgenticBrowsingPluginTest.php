@@ -396,6 +396,6 @@ final class AgenticBrowsingPluginTest extends TestCase
         $this->assertStringContainsString(SettingsController::SETTINGS_GROUP, $html);
         $this->assertStringContainsString('WebMCP Protocol', $html);
         $this->assertStringContainsString('/llms.txt', $html);
-        $this->assertStringContainsString('Curated Markdown Knowledge Base', $html);
+        $this->assertStringNotContainsString('Curated Markdown Knowledge Base', $html);
     }
 }

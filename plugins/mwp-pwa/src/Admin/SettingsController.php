@@ -163,7 +163,7 @@ final class SettingsController {
 		if ( $has_parent ) {
 			\add_submenu_page(
 				self::PARENT_PAGE_SLUG,
-				\__( 'PWA Settings', 'mwp-pwa' ),
+				\__( 'PWA', 'mwp-pwa' ),
 				\__( 'PWA', 'mwp-pwa' ),
 				'manage_options',
 				self::PAGE_SLUG,
@@ -172,7 +172,7 @@ final class SettingsController {
 			);
 		} else {
 			\add_menu_page(
-				\__( 'PWA Settings', 'mwp-pwa' ),
+				\__( 'PWA', 'mwp-pwa' ),
 				\__( 'PWA', 'mwp-pwa' ),
 				'manage_options',
 				self::PAGE_SLUG,
@@ -555,7 +555,7 @@ final class SettingsController {
 							<?php $this->render_brand_icon(); ?>
 						</div>
 						<div class="mwp-masthead-title-block">
-							<h1 class="mwp-masthead-title"><?php \esc_html_e( 'PWA Settings', 'mwp-pwa' ); ?></h1>
+							<h1 class="mwp-masthead-title"><?php \esc_html_e( 'PWA', 'mwp-pwa' ); ?></h1>
 						</div>
 					</div>
 					<div class="mwp-masthead-actions">
@@ -594,7 +594,7 @@ final class SettingsController {
 							\do_settings_sections( self::PAGE_SLUG );
 							?>
 							<div class="mwp-form-actions">
-								<button type="submit" class="mwp-btn-primary">
+								<button type="submit" class="button button-primary">
 									<?php \esc_html_e( 'Save PWA Settings', 'mwp-pwa' ); ?>
 								</button>
 							</div>
@@ -911,75 +911,6 @@ final class SettingsController {
 				margin-top: 28px;
 				padding-top: 20px;
 				border-top: 1px solid #E2E8F0;
-			}
-			/* Subtle Modern Looking Glass UI Buttons - Baseline Theme Contract */
-			.mwp-btn-primary,
-			.mwp-pwa-wrap input[type="submit"],
-			.mwp-pwa-wrap .button-primary {
-				background: linear-gradient(135deg, #15868F 0%, #11727a 100%);
-				color: #FFFFFF;
-				font-weight: 600;
-				font-size: 14px;
-				line-height: 1.2;
-				border: 1px solid rgba(255, 255, 255, 0.32);
-				border-radius: 9999px;
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 4px 16px -2px rgba(21, 134, 143, 0.4), 0 0 12px 0 rgba(21, 134, 143, 0.2);
-				padding: 10px 24px;
-				cursor: pointer;
-				min-height: 44px;
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				gap: 8px;
-				text-decoration: none;
-				user-select: none;
-				backdrop-filter: blur(16px) saturate(180%);
-				-webkit-backdrop-filter: blur(16px) saturate(180%);
-				transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-			}
-			.mwp-btn-primary:hover,
-			.mwp-pwa-wrap input[type="submit"]:hover,
-			.mwp-pwa-wrap .button-primary:hover {
-				background: linear-gradient(135deg, #17949e 0%, #136E75 100%);
-				color: #FFFFFF;
-				border-color: rgba(255, 255, 255, 0.55);
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65), 0 8px 24px -2px rgba(21, 134, 143, 0.5), 0 0 20px 0 rgba(21, 134, 143, 0.3);
-				transform: translateY(-1.5px);
-			}
-			.mwp-btn-primary:active,
-			.mwp-pwa-wrap input[type="submit"]:active,
-			.mwp-pwa-wrap .button-primary:active {
-				transform: translateY(0) scale(0.98);
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 2px 8px -1px rgba(21, 134, 143, 0.4);
-			}
-			.mwp-btn-primary:focus-visible,
-			.mwp-pwa-wrap input[type="submit"]:focus-visible,
-			.mwp-pwa-wrap .button-primary:focus-visible {
-				outline: 2px solid #15868F;
-				outline-offset: 2px;
-			}
-			:root[data-theme="dark"] .mwp-btn-primary,
-			:root[data-theme="dark"] .mwp-pwa-wrap input[type="submit"],
-			:root[data-theme="dark"] .mwp-pwa-wrap .button-primary {
-				background: linear-gradient(135deg, #15868F 0%, #0e5b61 100%);
-				color: #ffffff;
-				border: 1px solid rgba(255, 255, 255, 0.35);
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 16px 0 rgba(21, 134, 143, 0.3);
-			}
-			:root[data-theme="dark"] .mwp-btn-primary:hover,
-			:root[data-theme="dark"] .mwp-pwa-wrap input[type="submit"]:hover,
-			:root[data-theme="dark"] .mwp-pwa-wrap .button-primary:hover {
-				background: linear-gradient(135deg, #1898a2 0%, #15868F 100%);
-				color: #ffffff;
-				border-color: rgba(255, 255, 255, 0.6);
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7), 0 8px 28px -2px rgba(0, 0, 0, 0.45), 0 0 24px 0 rgba(21, 134, 143, 0.45);
-				transform: translateY(-1.5px);
-			}
-			:root[data-theme="dark"] .mwp-btn-primary:active,
-			:root[data-theme="dark"] .mwp-pwa-wrap input[type="submit"]:active,
-			:root[data-theme="dark"] .mwp-pwa-wrap .button-primary:active {
-				transform: translateY(0) scale(0.98);
-				box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 2px 8px -1px rgba(0, 0, 0, 0.4);
 			}
 			.mwp-endpoint-item {
 				margin-bottom: 16px;

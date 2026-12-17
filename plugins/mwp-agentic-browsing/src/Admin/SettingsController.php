@@ -474,7 +474,6 @@ final class SettingsController {
 
 		$options       = WebMcpService::get_instance()->get_options();
 		$registered    = ToolRegistryService::get_instance()->get_registered_tools();
-		$docs          = $this->get_curated_documents();
 		$version       = Plugin::get_version();
 		$llms_txt_url  = function_exists( 'home_url' ) ? \home_url( '/llms.txt' ) : '/llms.txt';
 		$llms_full_url = function_exists( 'home_url' ) ? \home_url( '/llms-full.txt' ) : '/llms-full.txt';
@@ -552,7 +551,7 @@ final class SettingsController {
 							}
 							?>
 							<div class="mwp-form-actions">
-								<button type="submit" class="mwp-btn-primary">
+								<button type="submit" class="button button-primary">
 									<?php \esc_html_e( 'Save Agentic Settings', 'mwp-agentic-browsing' ); ?>
 								</button>
 							</div>
@@ -597,33 +596,6 @@ final class SettingsController {
 							</div>
 							<code class="mwp-code-snippet"><?php echo \esc_html( $tools_api_url ); ?></code>
 						</div>
-					</div>
-
-					<!-- Curated Markdown Knowledge Base Card -->
-					<div class="mwp-card mwp-card-docs">
-						<h2 class="mwp-card-title"><?php \esc_html_e( 'Curated Markdown Knowledge Base', 'mwp-agentic-browsing' ); ?></h2>
-						<p class="mwp-card-desc"><?php \esc_html_e( 'Structured engineering documents auto-discovered from assets/md/.', 'mwp-agentic-browsing' ); ?></p>
-
-						<?php if ( empty( $docs ) ) : ?>
-							<p class="description"><?php \esc_html_e( 'No markdown documents found in assets/md/.', 'mwp-agentic-browsing' ); ?></p>
-						<?php else : ?>
-							<ul class="mwp-docs-list">
-								<?php foreach ( $docs as $doc ) : ?>
-									<li class="mwp-doc-item">
-										<div class="mwp-doc-meta">
-											<strong><?php echo \esc_html( $doc['title'] ); ?></strong>
-											<span class="mwp-doc-size"><?php echo \esc_html( (string) round( $doc['size'] / 1024, 1 ) . ' KB' ); ?></span>
-										</div>
-										<div class="mwp-doc-links">
-											<code><?php echo \esc_html( $doc['slug'] . '.md' ); ?></code>
-											<a href="<?php echo \esc_url( $doc['url'] ); ?>" target="_blank" rel="noopener noreferrer" class="mwp-link-inspect">
-												<?php \esc_html_e( 'REST Endpoint', 'mwp-agentic-browsing' ); ?> &rarr;
-											</a>
-										</div>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
 					</div>
 
 					<!-- Registered WebMCP Tools Card -->

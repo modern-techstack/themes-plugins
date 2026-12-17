@@ -163,7 +163,7 @@ final class SettingsController {
 		if ( $has_parent ) {
 			\add_submenu_page(
 				self::PARENT_PAGE_SLUG,
-				\__( 'PWA Settings', 'mwp-pwa' ),
+				\__( 'PWA', 'mwp-pwa' ),
 				\__( 'PWA', 'mwp-pwa' ),
 				'manage_options',
 				self::PAGE_SLUG,
@@ -172,7 +172,7 @@ final class SettingsController {
 			);
 		} else {
 			\add_menu_page(
-				\__( 'PWA Settings', 'mwp-pwa' ),
+				\__( 'PWA', 'mwp-pwa' ),
 				\__( 'PWA', 'mwp-pwa' ),
 				'manage_options',
 				self::PAGE_SLUG,
@@ -555,7 +555,7 @@ final class SettingsController {
 							<?php $this->render_brand_icon(); ?>
 						</div>
 						<div class="mwp-masthead-title-block">
-							<h1 class="mwp-masthead-title"><?php \esc_html_e( 'PWA Settings', 'mwp-pwa' ); ?></h1>
+							<h1 class="mwp-masthead-title"><?php \esc_html_e( 'PWA', 'mwp-pwa' ); ?></h1>
 						</div>
 					</div>
 					<div class="mwp-masthead-actions">

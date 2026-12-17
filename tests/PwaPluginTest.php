@@ -279,7 +279,7 @@ final class PwaPluginTest extends TestCase
         $this->assertArrayHasKey(SettingsController::PAGE_SLUG, $GLOBALS['wp_submenu_pages'][SettingsController::PARENT_PAGE_SLUG]);
 
         $entry = $GLOBALS['wp_submenu_pages'][SettingsController::PARENT_PAGE_SLUG][SettingsController::PAGE_SLUG];
-        $this->assertSame('PWA Settings', $entry['page_title']);
+        $this->assertSame('PWA', $entry['page_title']);
         $this->assertSame('PWA', $entry['menu_title']);
         $this->assertSame('manage_options', $entry['capability']);
     }
@@ -309,7 +309,7 @@ final class PwaPluginTest extends TestCase
         $this->assertStringContainsString('mwp-brand-badge', $html);
         $this->assertStringContainsString('mwp-masthead-icon', $html);
         $this->assertStringContainsString('id="Shape"', $html);
-        $this->assertStringContainsString('PWA Settings', $html);
+        $this->assertStringContainsString('PWA', $html);
         $this->assertStringContainsString('Web App Manifest', $html);
         $this->assertStringContainsString('Save PWA Settings', $html);
         $this->assertStringContainsString('Runtime Telemetry', $html);

@@ -320,7 +320,7 @@ final class SettingsController {
 		?>
 		<div class="wrap mwp-share-wrap" id="main-content" role="main">
 			<!-- Hero Header Banner -->
-			<?php $this->render_masthead( \__( 'Share', 'mwp-share' ), '', \__( 'Configure high-assurance, privacy-respecting content sharing, Web Share API triggers, and Action Dialog popups across your publication.', 'mwp-share' ) ); ?>
+			<?php $this->render_masthead( \__( 'Share', 'mwp-share' ), '', '' ); ?>
 
 			<!-- Action Feedback & Notices -->
 			<?php

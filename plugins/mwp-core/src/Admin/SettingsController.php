@@ -358,26 +358,6 @@ final class SettingsController {
 			array( $this, 'render_experimental_page' ),
 			9999
 		);
-
-		\add_submenu_page(
-			self::PAGE_SLUG,
-			\__( 'Flash', 'mwp-core' ),
-			\__( 'Flash', 'mwp-core' ),
-			'manage_options',
-			self::CATEGORY_FLASH_SLUG,
-			array( $this, 'render_flash_category_page' ),
-			500
-		);
-
-		\add_submenu_page(
-			self::PAGE_SLUG,
-			\__( 'Publishing', 'mwp-core' ),
-			\__( 'Publishing', 'mwp-core' ),
-			'manage_options',
-			self::CATEGORY_PUBLISHING_SLUG,
-			array( $this, 'render_publishing_category_page' ),
-			600
-		);
 	}
 
 	/**

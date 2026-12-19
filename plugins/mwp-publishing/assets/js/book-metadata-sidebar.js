@@ -15,11 +15,12 @@
 	}
 
 	function BookMetadataPanel() {
-		const { postType, meta } = useSelect( function ( select ) {
+		const { postType, meta, menuOrder } = useSelect( function ( select ) {
 			const editor = select( 'core/editor' );
 			return {
 				postType: editor.getCurrentPostType(),
 				meta: editor.getEditedPostAttribute( 'meta' ) || {},
+				menuOrder: editor.getEditedPostAttribute( 'menu_order' ),
 			};
 		}, [] );
 
@@ -71,6 +72,22 @@
 				checked: Boolean( meta._mwp_book_live ),
 				onChange: function ( val ) {
 					updateMeta( '_mwp_book_live', Boolean( val ) );
+				},
+				__nextHasNoMarginBottom: true,
+			} ),
+			el( TextControl, {
+				label: __( 'Order', 'mwp-publishing' ),
+				help: __(
+					'Library sort order (0 = default newest-first; higher numbers push the book toward the end).',
+					'mwp-publishing'
+				),
+				type: 'number',
+				min: 0,
+				value: menuOrder !== undefined && menuOrder !== null ? String( menuOrder ) : '0',
+				onChange: function ( val ) {
+					const parsed = parseInt( val, 10 );
+					const order = Number.isNaN( parsed ) ? 0 : Math.max( 0, parsed );
+					editPost( { menu_order: order } );
 				},
 				__nextHasNoMarginBottom: true,
 			} ),

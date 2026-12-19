@@ -35,7 +35,7 @@ final class MultiplayerPluginTest extends TestCase {
 		$instance1 = Plugin::get_instance();
 		$instance2 = Plugin::get_instance();
 		$this->assertSame( $instance1, $instance2 );
-		$this->assertSame( '2.1.0', Plugin::VERSION );
+		$this->assertSame( '2.1.1', Plugin::VERSION );
 	}
 
 	public function test_service_defaults_and_sanitization(): void {

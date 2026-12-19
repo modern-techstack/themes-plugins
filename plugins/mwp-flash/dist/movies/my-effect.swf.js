@@ -33,7 +33,7 @@ t.useLayoutEffect;
 t.useMemo;
 t.useOptimistic;
 t.useReducer;
-const R = t.useRef, i = t.useState;
+const R = t.useRef, s = t.useState;
 t.useSyncExternalStore;
 t.useTransition;
 t.version;
@@ -41,14 +41,14 @@ const C = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!C)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
 var z;
-const L = ((z = C.ReactDOMClient) == null ? void 0 : z.default) ?? C.ReactDOMClient, oe = L.createRoot;
+const L = ((z = C.ReactDOMClient) == null ? void 0 : z.default) ?? C.ReactDOMClient, ae = L.createRoot;
 L.hydrateRoot;
 const G = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!G)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
 const T = G.ReactJSXRuntime;
 T.Fragment;
-const l = T.jsx, a = T.jsxs, U = globalThis.__MODERN_FLASH_RUNTIME__;
+const l = T.jsx, o = T.jsxs, U = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!U)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
 const W = U.gsap, A = [
@@ -57,7 +57,7 @@ const W = U.gsap, A = [
   { label: "Serif", value: "Georgia, 'Times New Roman', serif" },
   { label: "Monospace", value: "'SF Mono', 'Fira Code', 'Courier New', monospace" },
   { label: "Display", value: "Impact, 'Arial Black', sans-serif" }
-], ae = [
+], oe = [
   { label: "Light (300)", value: 300 },
   { label: "Regular (400)", value: 400 },
   { label: "Medium (500)", value: 500 },
@@ -73,13 +73,13 @@ const W = U.gsap, A = [
 ], ne = ({
   loop: r = !0,
   autoPlay: g = !0,
-  speed: u = 1,
-  mode: o = "light",
-  headline: s = "MyEffect",
-  effect: n = "pulse",
+  speed: d = 1,
+  mode: a = "light",
+  headline: c = "MyEffect",
+  effect: n = "pop",
   onComplete: y
 }) => {
-  const M = R(null), k = R(null), v = R(null), [b, V] = i(s), [N, J] = i(A[0].value), [S, q] = i(44), [I, X] = i(800), [_, K] = i(-0.02), [j, Q] = i("#3858e9"), [d, Y] = i(n), [Z, ee] = i(0), p = o === "dark";
+  const M = R(null), k = R(null), v = R(null), [b, V] = s(c), [N, J] = s(A[0].value), [S, q] = s(44), [I, X] = s(800), [_, K] = s(-0.02), [j, Q] = s("#3858e9"), [p, Y] = s(n), [Z, ee] = s(0), i = a === "dark";
   O(() => {
     const e = k.current;
     if (!e) return;
@@ -91,15 +91,15 @@ const W = U.gsap, A = [
           r || y == null || y();
         }
       });
-      d === "pulse" ? h.fromTo(
+      p === "pulse" ? h.fromTo(
         e,
         { scale: 0.96, opacity: 0.85 },
         { scale: 1.05, opacity: 1, duration: 1.1, ease: "sine.inOut", yoyo: !0, repeat: 1 }
-      ) : d === "float" ? h.fromTo(
+      ) : p === "float" ? h.fromTo(
         e,
         { y: 6, rotation: -0.8 },
         { y: -6, rotation: 0.8, duration: 1.4, ease: "sine.inOut", yoyo: !0, repeat: 1 }
-      ) : d === "pop" ? h.fromTo(
+      ) : p === "pop" ? h.fromTo(
         x.length ? x : e,
         { scale: 0.65, opacity: 0, y: 12 },
         {
@@ -110,7 +110,7 @@ const W = U.gsap, A = [
           stagger: 0.04,
           ease: "back.out(1.8)"
         }
-      ).to({}, { duration: 0.9 }) : d === "wave" && h.fromTo(
+      ).to({}, { duration: 0.9 }) : p === "wave" && h.fromTo(
         x.length ? x : e,
         { y: 0 },
         {
@@ -119,16 +119,16 @@ const W = U.gsap, A = [
           stagger: { each: 0.06, yoyo: !0, repeat: 1 },
           ease: "sine.inOut"
         }
-      ), h.timeScale(u), v.current = h;
+      ), h.timeScale(d), v.current = h;
     }, M);
     return () => {
       w.revert(), v.current = null;
     };
-  }, [r, d, b, Z, y]), O(() => {
+  }, [r, p, b, Z, y]), O(() => {
     const e = v.current;
-    e && (e.timeScale(u), g ? e.play() : e.pause());
-  }, [g, u]);
-  const f = p ? "rgba(148, 163, 184, 0.28)" : "rgba(15, 23, 42, 0.16)", D = p ? "rgba(15, 23, 42, 0.72)" : "rgba(248, 250, 252, 0.92)", P = p ? "#1e293b" : "#ffffff", $ = p ? "#f8fafc" : "#0f172a", te = p ? "#94a3b8" : "#475569", m = {
+    e && (e.timeScale(d), g ? e.play() : e.pause());
+  }, [g, d]);
+  const f = i ? "rgba(148, 163, 184, 0.28)" : "rgba(15, 23, 42, 0.16)", D = i ? "rgba(15, 23, 42, 0.72)" : "rgba(248, 250, 252, 0.92)", P = i ? "#1e293b" : "#ffffff", $ = i ? "#f8fafc" : "#0f172a", te = i ? "#94a3b8" : "#475569", m = {
     height: 30,
     padding: "0 8px",
     borderRadius: 6,
@@ -139,7 +139,7 @@ const W = U.gsap, A = [
     fontWeight: 500,
     outline: "none",
     fontFamily: "inherit"
-  }, c = {
+  }, u = {
     display: "flex",
     flexDirection: "column",
     gap: 3,
@@ -165,7 +165,7 @@ const W = U.gsap, A = [
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
         userSelect: "none"
       },
-      children: /* @__PURE__ */ a(
+      children: /* @__PURE__ */ o(
         "div",
         {
           style: {
@@ -175,12 +175,12 @@ const W = U.gsap, A = [
             flexDirection: "column",
             borderRadius: 12,
             border: `1.5px solid ${f}`,
-            boxShadow: p ? "0 10px 30px rgba(0, 0, 0, 0.35)" : "0 10px 28px rgba(15, 23, 42, 0.08)",
+            boxShadow: i ? "0 10px 30px rgba(0, 0, 0, 0.35)" : "0 10px 28px rgba(15, 23, 42, 0.08)",
             overflow: "hidden",
             background: "transparent"
           },
           children: [
-            /* @__PURE__ */ a(
+            /* @__PURE__ */ o(
               "div",
               {
                 style: {
@@ -264,7 +264,7 @@ const W = U.gsap, A = [
                 )
               }
             ),
-            /* @__PURE__ */ a(
+            /* @__PURE__ */ o(
               "div",
               {
                 style: {
@@ -278,7 +278,7 @@ const W = U.gsap, A = [
                   gap: 10
                 },
                 children: [
-                  /* @__PURE__ */ a("label", { style: { ...c, flex: "1 1 150px", minWidth: 130 }, children: [
+                  /* @__PURE__ */ o("label", { style: { ...u, flex: "1 1 150px", minWidth: 130 }, children: [
                     /* @__PURE__ */ l("span", { children: "Text" }),
                     /* @__PURE__ */ l(
                       "input",
@@ -291,7 +291,7 @@ const W = U.gsap, A = [
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ a("label", { style: { ...c, flex: "0 1 130px" }, children: [
+                  /* @__PURE__ */ o("label", { style: { ...u, flex: "0 1 130px" }, children: [
                     /* @__PURE__ */ l("span", { children: "Font" }),
                     /* @__PURE__ */ l(
                       "select",
@@ -303,7 +303,7 @@ const W = U.gsap, A = [
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ a("label", { style: { ...c, flex: "0 1 120px" }, children: [
+                  /* @__PURE__ */ o("label", { style: { ...u, flex: "0 1 120px" }, children: [
                     /* @__PURE__ */ l("span", { children: "Weight" }),
                     /* @__PURE__ */ l(
                       "select",
@@ -311,12 +311,12 @@ const W = U.gsap, A = [
                         value: I,
                         onChange: (e) => X(Number(e.target.value)),
                         style: m,
-                        children: ae.map((e) => /* @__PURE__ */ l("option", { value: e.value, children: e.label }, e.value))
+                        children: oe.map((e) => /* @__PURE__ */ l("option", { value: e.value, children: e.label }, e.value))
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ a("label", { style: { ...c, flex: "0 1 110px" }, children: [
-                    /* @__PURE__ */ a("span", { children: [
+                  /* @__PURE__ */ o("label", { style: { ...u, flex: "0 1 110px" }, children: [
+                    /* @__PURE__ */ o("span", { children: [
                       "Size (",
                       S,
                       "px)"
@@ -330,12 +330,12 @@ const W = U.gsap, A = [
                         step: 1,
                         value: S,
                         onChange: (e) => q(Number(e.target.value)),
-                        style: { height: 30, accentColor: "#38bdf8", cursor: "pointer" }
+                        style: { height: 30, accentColor: i ? "#a3a3a3" : "#737373", opacity: 0.8, cursor: "pointer" }
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ a("label", { style: { ...c, flex: "0 1 110px" }, children: [
-                    /* @__PURE__ */ a("span", { children: [
+                  /* @__PURE__ */ o("label", { style: { ...u, flex: "0 1 110px" }, children: [
+                    /* @__PURE__ */ o("span", { children: [
                       "Spacing (",
                       _.toFixed(2),
                       "em)"
@@ -349,23 +349,23 @@ const W = U.gsap, A = [
                         step: 0.01,
                         value: _,
                         onChange: (e) => K(Number(e.target.value)),
-                        style: { height: 30, accentColor: "#38bdf8", cursor: "pointer" }
+                        style: { height: 30, accentColor: i ? "#a3a3a3" : "#737373", opacity: 0.8, cursor: "pointer" }
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ a("label", { style: { ...c, flex: "0 1 95px" }, children: [
+                  /* @__PURE__ */ o("label", { style: { ...u, flex: "0 1 95px" }, children: [
                     /* @__PURE__ */ l("span", { children: "Effect" }),
                     /* @__PURE__ */ l(
                       "select",
                       {
-                        value: d,
+                        value: p,
                         onChange: (e) => Y(e.target.value),
                         style: m,
                         children: re.map((e) => /* @__PURE__ */ l("option", { value: e.value, children: e.label }, e.value))
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ a("label", { style: { ...c, flex: "0 0 auto" }, children: [
+                  /* @__PURE__ */ o("label", { style: { ...u, flex: "0 0 auto" }, children: [
                     /* @__PURE__ */ l("span", { children: "Colour" }),
                     /* @__PURE__ */ l(
                       "input",
@@ -433,8 +433,8 @@ const W = U.gsap, A = [
   }
 };
 function ie(r) {
-  const g = r.container, u = oe(g);
-  let o = {
+  const g = r.container, d = ae(g);
+  let a = {
     ...F.defaultProps,
     ...r.props,
     onComplete: () => {
@@ -442,31 +442,31 @@ function ie(r) {
       (n = r.onComplete) == null || n.call(r), r.dispatchEvent("flash:complete", { id: F.id });
     }
   };
-  const s = (n) => {
-    u.render(t.createElement(ne, n));
+  const c = (n) => {
+    d.render(t.createElement(ne, n));
   };
-  return s(o), {
+  return c(a), {
     play() {
-      o = { ...o, autoPlay: !0 }, s(o);
+      a = { ...a, autoPlay: !0 }, c(a);
     },
     pause() {
-      o = { ...o, autoPlay: !1 }, s(o);
+      a = { ...a, autoPlay: !1 }, c(a);
     },
     stop() {
-      o = { ...o, autoPlay: !1 }, s(o);
+      a = { ...a, autoPlay: !1 }, c(a);
     },
     destroy() {
       try {
-        u.unmount();
+        d.unmount();
       } catch (n) {
         console.warn("[MyEffectMovie] Error during root unmount:", n);
       }
     },
     setProps(n) {
-      o = {
-        ...o,
+      a = {
+        ...a,
         ...n
-      }, s(o);
+      }, c(a);
     }
   };
 }

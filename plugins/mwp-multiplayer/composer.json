@@ -1,6 +1,6 @@
 {
   "name": "modern-techstack/mwp-multiplayer",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Real-time multiplayer synchronization and presence engine for Modern Flash vector stages and ActionScript MovieClips.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",

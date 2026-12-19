@@ -1,6 +1,6 @@
 {
   "name": "modern-wordpress/mwp-publishing",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Book post type, metadata management, home content cards, and library sync for Modern Publishing.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",

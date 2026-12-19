@@ -1,6 +1,6 @@
 {
   "name": "modern-wordpress/mwp-core",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Architectural platform foundation delivering centralised runtime settings, transactional email delivery, SVG vector governance, and Open Graph media services.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",

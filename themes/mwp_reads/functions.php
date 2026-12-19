@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MWP_READS_VERSION', '1.0.7');
+define('MWP_READS_VERSION', '2.1.1');
 
 require_once __DIR__ . '/inc/community-reviews.php';
 require_once __DIR__ . '/inc/reading-challenge.php';
@@ -101,8 +101,9 @@ function mwp_reads_get_books(int $limit = 12): array {
         'post_status'               => 'publish',
         'posts_per_page' => $limit,
         'orderby'        => [
-            'modified' => 'DESC',
-            'date'     => 'DESC',
+            'menu_order' => 'ASC',
+            'modified'   => 'DESC',
+            'date'       => 'DESC',
         ],
         'meta_query'     => [
             [
@@ -344,8 +345,9 @@ add_shortcode('mwp_reads_feed', static function (): string {
         'posts_per_page'            => $per_page,
         'paged'          => $current_page,
         'orderby'        => [
-            'modified' => 'DESC',
-            'date'     => 'DESC',
+            'menu_order' => 'ASC',
+            'modified'   => 'DESC',
+            'date'       => 'DESC',
         ],
         'meta_query'     => [
             [

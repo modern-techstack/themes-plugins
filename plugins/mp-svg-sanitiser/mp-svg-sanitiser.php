@@ -3,7 +3,7 @@
  * Plugin Name: Modern Publishing SVG Sanitiser
  * Plugin URI:  https://modern-publishing.pro
  * Description: Enables SVG uploads in the WordPress Media Library with strict XML/DOM allowlist sanitisation against XSS and XXE.
- * Version:     2.1.0
+ * Version:     2.1.1
  * Author:      Modern Publishing
  * Requires PHP: 8.2
  * License:     GPL-2.0-or-later

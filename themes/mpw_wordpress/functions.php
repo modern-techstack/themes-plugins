@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MPW_WORDPRESS_VERSION', '1.1.16');
+define('MPW_WORDPRESS_VERSION', '2.1.1');
 
 /**
  * Register core theme supports.
@@ -97,27 +97,39 @@ add_action('wp_body_open', static function (): void {
 });
 
 /**
+ * Use the theme's default Open Graph image when MWP Core has no featured image.
+ */
+add_filter('mwp_featured_image_fallback_url', static fn (): string => get_theme_file_uri('assets/og-default.png'));
+
+/**
  * Emit baseline Open Graph metadata.
  */
 add_action('wp_head', static function (): void {
+    $url = is_singular() ? (string) get_permalink() : home_url('/');
+
+    echo "<meta name=\"color-scheme\" content=\"light only\" />\n";
+    printf("<meta property=\"og:url\" content=\"%s\" />\n", esc_url($url));
+
+    if (class_exists('\ModernWordPress\Core\Services\FeaturedImageService')) {
+        return;
+    }
+
     $title = wp_get_document_title();
     $desc  = get_bloginfo('description');
-    $url   = is_singular() ? (string) get_permalink() : home_url('/');
-    $img   = get_theme_file_uri('assets/modern-wordpress.svg');
+    $img   = get_theme_file_uri('assets/og-default.png');
 
     if (is_singular() && has_post_thumbnail()) {
-        $thumb = get_the_post_thumbnail_url(get_queried_object_id(), 'large');
+        $thumb = get_the_post_thumbnail_url(get_queried_object_id(), 'full');
         if (is_string($thumb) && $thumb !== '') {
             $img = $thumb;
         }
     }
 
     printf(
-        "<meta name=\"color-scheme\" content=\"light only\" />\n<meta property=\"og:type\" content=\"%s\" />\n<meta property=\"og:title\" content=\"%s\" />\n<meta property=\"og:description\" content=\"%s\" />\n<meta property=\"og:url\" content=\"%s\" />\n<meta property=\"og:image\" content=\"%s\" />\n",
+        "<meta property=\"og:type\" content=\"%s\" />\n<meta property=\"og:title\" content=\"%s\" />\n<meta property=\"og:description\" content=\"%s\" />\n<meta property=\"og:image\" content=\"%s\" />\n",
         esc_attr(is_singular() ? 'article' : 'website'),
         esc_attr($title),
         esc_attr($desc !== '' ? $desc : 'Modern WordPress: engineering-first WordPress architecture and guides.'),
-        esc_url($url),
         esc_url($img)
     );
 });
@@ -441,7 +453,7 @@ add_shortcode('mpw_wordpress_header', static function (): string {
     }
     if ($pathway instanceof \WP_Post) {
         $nav_items[] = [
-            'label'   => $pathway->post_title,
+            'label'   => __('Modernise Now', 'mpw_wordpress'),
             'url'     => (string) get_permalink($pathway->ID),
             'current' => is_page($pathway->ID),
         ];
@@ -979,7 +991,6 @@ add_shortcode('mpw_wordpress_post_header', static function (): string {
         <div class="<?php echo esc_attr($container_class); ?>">
             <div class="mpw-article-header-top">
                 <?php echo mpw_wordpress_breadcrumbs_html($crumbs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                <?php echo mpw_wordpress_share_icon_btn_html('mpw-article-share'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             </div>
 
             <?php if (!empty($cats) && $cats[0] instanceof \WP_Term) : ?>
@@ -2152,3 +2163,254 @@ add_filter('mwp_agentic_browsing_llms_content', static function (string $markdow
 
     return rtrim($markdown) . "\n" . implode("\n", $lines) . "\n";
 });
+
+/**
+ * Fallback share dialog and trigger controller when MWP Share plugin is inactive.
+ */
+add_action('wp_footer', static function (): void {
+    if (class_exists('\ModernWordPress\Share\Plugin') && \ModernWordPress\Share\Plugin::is_active()) {
+        return;
+    }
+
+    $url   = is_singular() ? (string) get_permalink() : home_url('/');
+    $title = is_singular() ? (string) get_the_title() : (string) get_bloginfo('name');
+    $host  = (string) wp_parse_url($url, PHP_URL_HOST);
+    ?>
+    <style id="mpw-share-fallback-style">
+    .mwp-action-dialog-overlay { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; }
+    .mwp-action-dialog-backdrop { position: absolute; inset: 0; background-color: rgba(15, 23, 42, 0.45); }
+    .mwp-action-dialog-frame { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+    .mwp-action-dialog-header { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .mwp-action-dialog-badge { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mwp-action-dialog-close-btn { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; min-width: 44px; min-height: 44px; padding: 0; background: transparent; border: 1px solid transparent; cursor: pointer; }
+    .mwp-action-dialog-body { padding: 1rem 1.25rem 2rem; }
+    .mwp-share-preview-card { display: flex; flex-direction: column; margin: 0 0 1rem; overflow: hidden; }
+    .mwp-share-preview-media { width: 100%; aspect-ratio: 1200 / 630; max-height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #ffffff; border-bottom: 1px solid var(--wp--preset--color--light-grey-1, #d9d9d9); }
+    .mwp-share-preview-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .mwp-share-preview-meta { padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .mwp-share-preview-domain { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--wp--preset--color--charcoal-4, #656a71); }
+    .mwp-share-preview-title { margin: 0; }
+    .mwp-share-preview-description { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--wp--preset--color--charcoal-4, #656a71); }
+    .mwp-share-copy-row { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .mwp-share-copy-input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
+    .mwp-share-copy-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 84px; padding: 0.5rem 1rem; border: none; font-size: 0.875rem; cursor: pointer; }
+    .mwp-share-copy-btn.copied { background-color: #16a34a !important; }
+    .mwp-share-channels-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+    .mwp-share-channel-item { display: flex; }
+    .mwp-share-channel-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; width: 100%; min-height: 62px; padding: 0.5rem 0.375rem; background: transparent; border: 1px solid var(--wp--preset--color--light-grey-1, #d9d9d9); text-decoration: none; font-size: 0.75rem; font-weight: 500; text-align: center; cursor: pointer; }
+    .mwp-share-channel-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    @media (max-width: 520px) { .mwp-share-channels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+    <div id="mwp-share-modal-root" class="mwp-action-dialog-overlay" aria-hidden="true" style="display:none;">
+        <div class="mwp-action-dialog-backdrop" tabindex="-1"></div>
+        <div class="mwp-action-dialog-frame" role="dialog" aria-modal="true" aria-labelledby="mwp-share-dialog-title" id="mwp-share-dialog">
+            <div class="mwp-action-dialog-header">
+                <div class="mwp-action-dialog-badge mwp-share-dialog-badge">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </div>
+                <h2 id="mwp-share-dialog-title" class="mwp-action-dialog-title screen-reader-text"><?php esc_html_e('Share', 'mpw_wordpress'); ?></h2>
+                <button type="button" class="mwp-action-dialog-close-btn" aria-label="<?php esc_attr_e('Close share dialog', 'mpw_wordpress'); ?>">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="mwp-action-dialog-body">
+                <figure class="mwp-share-preview-card" id="mwp-share-preview-card">
+                    <div class="mwp-share-preview-media" id="mwp-share-preview-media" style="display:none;">
+                        <img class="mwp-share-preview-image" id="mwp-share-preview-image" src="" alt="" loading="lazy" />
+                    </div>
+                    <figcaption class="mwp-share-preview-meta">
+                        <span class="mwp-share-preview-domain" id="mwp-share-preview-domain"><?php echo esc_html($host); ?></span>
+                        <p class="mwp-share-preview-title" id="mwp-share-preview-title"><?php echo esc_html($title); ?></p>
+                        <p class="mwp-share-preview-description" id="mwp-share-preview-description" style="display:none;"></p>
+                    </figcaption>
+                </figure>
+                <div class="mwp-share-copy-row">
+                    <label for="mwp-share-copy-input" class="screen-reader-text"><?php esc_html_e('Article link', 'mpw_wordpress'); ?></label>
+                    <input type="text" id="mwp-share-copy-input" class="mwp-share-copy-input" readonly value="<?php echo esc_url($url); ?>" />
+                    <button type="button" class="mwp-share-copy-btn" id="mwp-share-copy-btn" aria-label="<?php esc_attr_e('Copy link', 'mpw_wordpress'); ?>">
+                        <span class="mwp-share-copy-btn-text"><?php esc_html_e('Copy', 'mpw_wordpress'); ?></span>
+                    </button>
+                </div>
+                <div id="mwp-share-copy-announcement" class="screen-reader-text" aria-live="polite"></div>
+                <div class="mwp-share-channels-grid" role="list">
+                    <div class="mwp-share-channel-item" role="listitem">
+                        <button type="button" class="mwp-share-channel-btn mwp-share-action-native" data-action="native" aria-label="<?php esc_attr_e('Device share: Open system share sheet', 'mpw_wordpress'); ?>">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                            <span class="mwp-share-channel-label"><?php esc_html_e('Device share', 'mpw_wordpress'); ?></span>
+                        </button>
+                    </div>
+                    <div class="mwp-share-channel-item" role="listitem">
+                        <a href="https://twitter.com/intent/tweet?url=<?php echo rawurlencode($url); ?>&amp;text=<?php echo rawurlencode($title); ?>" class="mwp-share-channel-btn mwp-share-link-x" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e('Share on X (Twitter)', 'mpw_wordpress'); ?>">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            <span class="mwp-share-channel-label"><?php esc_html_e('X (Twitter)', 'mpw_wordpress'); ?></span>
+                        </a>
+                    </div>
+                    <div class="mwp-share-channel-item" role="listitem">
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo rawurlencode($url); ?>" class="mwp-share-channel-btn mwp-share-link-linkedin" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e('Share on LinkedIn', 'mpw_wordpress'); ?>">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            <span class="mwp-share-channel-label"><?php esc_html_e('LinkedIn', 'mpw_wordpress'); ?></span>
+                        </a>
+                    </div>
+                    <div class="mwp-share-channel-item" role="listitem">
+                        <a href="https://api.whatsapp.com/send?text=<?php echo rawurlencode($title . ' ' . $url); ?>" class="mwp-share-channel-btn mwp-share-link-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e('Share on WhatsApp', 'mpw_wordpress'); ?>">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                            <span class="mwp-share-channel-label"><?php esc_html_e('WhatsApp', 'mpw_wordpress'); ?></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="mpw-share-fallback-script">
+    (function () {
+        var modalRoot = document.getElementById('mwp-share-modal-root');
+        var dialog = document.getElementById('mwp-share-dialog');
+        if (!modalRoot || !dialog) return;
+
+        var copyInput = document.getElementById('mwp-share-copy-input');
+        var copyBtn = document.getElementById('mwp-share-copy-btn');
+        var copyAnnouncement = document.getElementById('mwp-share-copy-announcement');
+        var lastTrigger = null;
+
+        function getMeta(selectors) {
+            for (var i = 0; i < selectors.length; i++) {
+                var el = document.querySelector(selectors[i]);
+                if (el) {
+                    var val = (el.getAttribute('content') || '').trim();
+                    if (val) return val;
+                }
+            }
+            return '';
+        }
+
+        function openShareModal(trigger) {
+            lastTrigger = trigger;
+            var url = trigger.getAttribute('data-url') || window.location.href;
+            var title = trigger.getAttribute('data-title') || document.title;
+            var desc = trigger.getAttribute('data-description') || getMeta(['meta[property="og:description"]', 'meta[name="description"]']);
+            var img = trigger.getAttribute('data-image') || getMeta(['meta[property="og:image"]', 'meta[name="twitter:image"]']);
+
+            if (copyInput) copyInput.value = url;
+
+            var domainEl = document.getElementById('mwp-share-preview-domain');
+            var titleEl = document.getElementById('mwp-share-preview-title');
+            var descEl = document.getElementById('mwp-share-preview-description');
+            var mediaEl = document.getElementById('mwp-share-preview-media');
+            var imgEl = document.getElementById('mwp-share-preview-image');
+
+            if (domainEl) {
+                try {
+                    domainEl.textContent = new URL(url, window.location.origin).hostname.replace(/^www\./i, '');
+                } catch (e) {
+                    domainEl.textContent = window.location.hostname.replace(/^www\./i, '');
+                }
+            }
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) {
+                descEl.textContent = desc;
+                descEl.style.display = desc ? '' : 'none';
+            }
+            if (mediaEl && imgEl) {
+                if (img) {
+                    imgEl.src = img;
+                    imgEl.alt = title;
+                    mediaEl.style.display = '';
+                } else {
+                    mediaEl.style.display = 'none';
+                }
+            }
+
+            var xLink = modalRoot.querySelector('.mwp-share-link-x');
+            var liLink = modalRoot.querySelector('.mwp-share-link-linkedin');
+            var waLink = modalRoot.querySelector('.mwp-share-link-whatsapp');
+            if (xLink) xLink.href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title);
+            if (liLink) liLink.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
+            if (waLink) waLink.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(title + ' ' + url);
+
+            modalRoot.style.display = 'flex';
+            modalRoot.setAttribute('aria-hidden', 'false');
+            trigger.setAttribute('aria-expanded', 'true');
+            var closeBtn = modalRoot.querySelector('.mwp-action-dialog-close-btn');
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeShareModal() {
+            modalRoot.style.display = 'none';
+            modalRoot.setAttribute('aria-hidden', 'true');
+            if (lastTrigger) {
+                lastTrigger.setAttribute('aria-expanded', 'false');
+                lastTrigger.focus();
+                lastTrigger = null;
+            }
+        }
+
+        function copyLink(text) {
+            var onCopied = function () {
+                if (copyBtn) {
+                    copyBtn.classList.add('copied');
+                    var span = copyBtn.querySelector('.mwp-share-copy-btn-text');
+                    if (span) span.textContent = 'Copied';
+                    setTimeout(function () {
+                        copyBtn.classList.remove('copied');
+                        if (span) span.textContent = 'Copy';
+                    }, 2000);
+                }
+                if (copyAnnouncement) {
+                    copyAnnouncement.textContent = 'Link copied to clipboard.';
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onCopied).catch(function () {});
+            } else if (copyInput) {
+                copyInput.select();
+                try {
+                    document.execCommand('copy');
+                    onCopied();
+                } catch (e) {}
+            }
+        }
+
+        document.querySelectorAll('.mwp-share-trigger-btn, [data-mwp-share-trigger]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                openShareModal(btn);
+            });
+        });
+
+        var closeBtn = modalRoot.querySelector('.mwp-action-dialog-close-btn');
+        var backdrop = modalRoot.querySelector('.mwp-action-dialog-backdrop');
+        if (closeBtn) closeBtn.addEventListener('click', closeShareModal);
+        if (backdrop) backdrop.addEventListener('click', closeShareModal);
+
+        document.addEventListener('keydown', function (e) {
+            if (modalRoot.style.display !== 'none' && (e.key === 'Escape' || e.key === 'Esc')) {
+                e.preventDefault();
+                closeShareModal();
+            }
+        });
+
+        if (copyBtn && copyInput) {
+            copyBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                copyLink(copyInput.value);
+            });
+        }
+
+        var nativeBtn = modalRoot.querySelector('.mwp-share-action-native');
+        if (nativeBtn) {
+            nativeBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                var url = copyInput ? copyInput.value : window.location.href;
+                var titleEl = document.getElementById('mwp-share-preview-title');
+                var title = titleEl ? titleEl.textContent : document.title;
+                if (navigator.share) {
+                    navigator.share({ title: title, url: url }).catch(function () {});
+                } else {
+                    copyLink(url);
+                }
+            });
+        }
+    })();
+    </script>
+    <?php
+}, 20);

@@ -86,8 +86,8 @@ final class SettingsControllerTest extends TestCase {
 		$submenus = $GLOBALS['wp_submenu_pages'][ SettingsController::PAGE_SLUG ];
 		$this->assertArrayHasKey( SettingsController::PAGE_SLUG, $submenus );
 		$this->assertArrayHasKey( SettingsController::CATEGORY_WORDPRESS_SLUG, $submenus );
-		$this->assertArrayHasKey( SettingsController::CATEGORY_FLASH_SLUG, $submenus );
-		$this->assertArrayHasKey( SettingsController::CATEGORY_PUBLISHING_SLUG, $submenus );
+		$this->assertArrayNotHasKey( SettingsController::CATEGORY_FLASH_SLUG, $submenus );
+		$this->assertArrayNotHasKey( SettingsController::CATEGORY_PUBLISHING_SLUG, $submenus );
 		unset( $GLOBALS['wp_filters']['mwp_bypass_api_key_gate'] );
 	}
 
@@ -104,11 +104,8 @@ final class SettingsControllerTest extends TestCase {
 		$this->assertArrayHasKey( SettingsController::CATEGORY_WORDPRESS_SLUG, $submenus );
 		$this->assertSame( 'WordPress', $submenus[ SettingsController::CATEGORY_WORDPRESS_SLUG ]['menu_title'] );
 
-		$this->assertArrayHasKey( SettingsController::CATEGORY_FLASH_SLUG, $submenus );
-		$this->assertSame( 'Flash', $submenus[ SettingsController::CATEGORY_FLASH_SLUG ]['menu_title'] );
-
-		$this->assertArrayHasKey( SettingsController::CATEGORY_PUBLISHING_SLUG, $submenus );
-		$this->assertSame( 'Publishing', $submenus[ SettingsController::CATEGORY_PUBLISHING_SLUG ]['menu_title'] );
+		$this->assertArrayNotHasKey( SettingsController::CATEGORY_FLASH_SLUG, $submenus );
+		$this->assertArrayNotHasKey( SettingsController::CATEGORY_PUBLISHING_SLUG, $submenus );
 
 		$this->assertArrayHasKey( SettingsController::EXPERIMENTAL_PAGE_SLUG, $submenus );
 		$this->assertSame( 'Experimental', $submenus[ SettingsController::EXPERIMENTAL_PAGE_SLUG ]['menu_title'] );

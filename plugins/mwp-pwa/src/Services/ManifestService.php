@@ -488,7 +488,7 @@ final class ManifestService {
 		echo '<meta name="theme-color" content="' . \esc_attr( $theme_color ) . "\">\n";
 		echo "<meta name=\"mobile-web-app-capable\" content=\"yes\">\n";
 		echo "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n";
-		echo "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n";
+		echo "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\">\n";
 		echo '<meta name="apple-mobile-web-app-title" content="' . \esc_attr( $site_name ) . "\">\n";
 		echo '<link rel="apple-touch-icon" href="' . \esc_url( $resolved_icons['apple_touch_icon'] ) . "\">\n";
 		echo "<!-- /Modern WordPress PWA -->\n";

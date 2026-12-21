@@ -202,19 +202,19 @@ final class Plugin {
 
 		return array(
 			array(
-				'src'     => $this->get_asset_url( 'icons/favicon-192.png' ),
+				'src'     => $this->get_asset_url( 'pwa/favicon-192.png' ),
 				'sizes'   => '192x192',
 				'type'    => 'image/png',
 				'purpose' => 'any',
 			),
 			array(
-				'src'     => $this->get_asset_url( 'icons/favicon-512.png' ),
+				'src'     => $this->get_asset_url( 'pwa/favicon-512.png' ),
 				'sizes'   => '512x512',
 				'type'    => 'image/png',
 				'purpose' => 'any',
 			),
 			array(
-				'src'     => $this->get_asset_url( 'favicon.svg' ),
+				'src'     => $this->get_asset_url( 'pwa/favicon.svg' ),
 				'sizes'   => 'any',
 				'type'    => 'image/svg+xml',
 				'purpose' => 'maskable',
@@ -231,7 +231,7 @@ final class Plugin {
 	 */
 	public function filter_pwa_apple_touch_icon( string $apple_icon, string $site_slug = '' ): string {
 		unset( $apple_icon, $site_slug );
-		return $this->get_asset_url( 'icons/apple-touch-icon.png' );
+		return $this->get_asset_url( 'pwa/apple-touch-icon.png' );
 	}
 
 	/**

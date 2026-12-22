@@ -439,7 +439,7 @@ final class SettingsController {
 	 * Field: Theme Colour.
 	 */
 	public function render_theme_color_field(): void {
-		$val = $this->settings->get_string( 'theme_color', '#0B0F19' );
+		$val = $this->settings->get_string( 'theme_color', '#000000' );
 		echo '<div class="mwp-color-row">';
 		echo '<input type="color" value="' . \esc_attr( $val ) . '" oninput="document.getElementById(\'mwp_pwa_theme_color_text\').value = this.value;" class="mwp-color-picker">';
 		echo '<input type="text" id="mwp_pwa_theme_color_text" name="' . \esc_attr( SettingsService::OPTION_NAME ) . '[theme_color]" value="' . \esc_attr( $val ) . '" class="small-text mwp-input" style="width: 100px; text-transform: uppercase;">';
@@ -451,7 +451,7 @@ final class SettingsController {
 	 * Field: Background Colour.
 	 */
 	public function render_background_color_field(): void {
-		$val = $this->settings->get_string( 'background_color', '#0B0F19' );
+		$val = $this->settings->get_string( 'background_color', '#000000' );
 		echo '<div class="mwp-color-row">';
 		echo '<input type="color" value="' . \esc_attr( $val ) . '" oninput="document.getElementById(\'mwp_pwa_bg_color_text\').value = this.value;" class="mwp-color-picker">';
 		echo '<input type="text" id="mwp_pwa_bg_color_text" name="' . \esc_attr( SettingsService::OPTION_NAME ) . '[background_color]" value="' . \esc_attr( $val ) . '" class="small-text mwp-input" style="width: 100px; text-transform: uppercase;">';

@@ -130,15 +130,7 @@ function mwp_reads_get_og_image(): string {
         }
     }
 
-    $books = mwp_reads_get_books(5);
-    foreach ($books as $book) {
-        $thumb = get_the_post_thumbnail_url($book->ID, 'full');
-        if ($thumb) {
-            return $thumb;
-        }
-    }
-
-    return mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
+    return mwp_reads_asset_url('images/default-og.png');
 }
 
 /**
@@ -334,7 +326,11 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
  * Centre Column: Catalogue Grid with Pagination.
  */
 add_shortcode('mwp_reads_feed', static function (): string {
-    $per_page     = 20;
+    $allowed_per_page = [12, 24, 48, 96];
+    $per_page         = isset($_GET['per_page']) ? absint(wp_unslash($_GET['per_page'])) : 12; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if (!in_array($per_page, $allowed_per_page, true)) {
+        $per_page = 12;
+    }
     $current_page = isset($_GET['catalogue_page']) ? max(1, absint(wp_unslash($_GET['catalogue_page']))) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $selected_cat = isset($_GET['category']) ? sanitize_title(wp_unslash($_GET['category'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $categories   = mwp_reads_get_live_categories();
@@ -373,6 +369,9 @@ add_shortcode('mwp_reads_feed', static function (): string {
           <h2 class="reads-section-title">Library</h2>
           <?php if (!empty($categories)) : ?>
             <form class="reads-library-filter" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+              <?php if (12 !== $per_page) : ?>
+                <input type="hidden" name="per_page" value="<?php echo esc_attr((string) $per_page); ?>" />
+              <?php endif; ?>
               <label class="screen-reader-text" for="reads-library-category">Filter library by category</label>
               <select id="reads-library-category" name="category" class="reads-library-select" onchange="if(this.value){this.form.submit();}else{window.location.href=this.form.action;}">
                 <option value="">All Categories</option>
@@ -415,18 +414,36 @@ add_shortcode('mwp_reads_feed', static function (): string {
           <?php endforeach; ?>
         </div>
         <?php endif; ?>
-        <?php if ($total_pages > 1) : ?>
+        <?php if (!empty($books)) : ?>
           <nav class="reads-pagination" aria-label="Library pagination">
-            <?php
-            echo paginate_links([
-                'base'      => esc_url_raw(add_query_arg('catalogue_page', '%#%')),
-                'format'    => '',
-                'current'   => $current_page,
-                'total'     => $total_pages,
-                'prev_text' => '&larr; Previous',
-                'next_text' => 'Next &rarr;',
-            ]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            ?>
+            <?php if ($total_pages > 1) : ?>
+              <div class="reads-pagination__pages">
+                <?php
+                echo paginate_links([
+                    'base'      => esc_url_raw(add_query_arg('catalogue_page', '%#%')),
+                    'format'    => '',
+                    'current'   => $current_page,
+                    'total'     => $total_pages,
+                    'prev_text' => '&larr; Previous',
+                    'next_text' => 'Next &rarr;',
+                ]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
+              </div>
+            <?php endif; ?>
+            <form class="reads-pagination__size" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+              <?php if ('' !== $selected_cat) : ?>
+                <input type="hidden" name="category" value="<?php echo esc_attr($selected_cat); ?>" />
+              <?php endif; ?>
+              <label class="reads-pagination__size-label" for="reads-library-per-page">Per page</label>
+              <select id="reads-library-per-page" name="per_page" class="reads-library-select" onchange="this.form.submit();">
+                <?php foreach ($allowed_per_page as $size_option) : ?>
+                  <option value="<?php echo esc_attr((string) $size_option); ?>" <?php selected($per_page, $size_option); ?>>
+                    <?php echo esc_html((string) $size_option); ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
+              <noscript><button type="submit" class="reads-btn">Apply</button></noscript>
+            </form>
           </nav>
         <?php endif; ?>
       </section>
@@ -753,7 +770,6 @@ function mwp_reads_book_action_row_html(int $book_id): string {
       <?php if (!$is_preorder && '' !== $amazon) : ?>
         <a class="reads-btn reads-btn--secondary" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Buy</a>
       <?php endif; ?>
-      <?php echo mwp_reads_share_icon_btn_html(); ?>
     </div>
     <?php
     return mwp_reads_clean_html((string) ob_get_clean());
@@ -946,9 +962,15 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
       <div style="margin-bottom:<?php echo '' !== $actions_html ? '0.75rem' : '1rem'; ?>;"><?php echo mwp_reads_stars_html(5); ?></div>
       <?php echo $actions_html; ?>
 
-      <div class="reads-book-content">
-        <?php echo apply_filters('the_content', get_post_field('post_content', $post_id)); ?>
-      </div>
+      <?php
+      $raw_book_content   = (string) get_post_field('post_content', $post_id);
+      $plain_book_content = trim(wp_strip_all_tags($raw_book_content));
+      if ('' !== $plain_book_content && 0 !== strcasecmp($plain_book_content, trim($title))) :
+      ?>
+        <div class="reads-book-content">
+          <?php echo apply_filters('the_content', $raw_book_content); ?>
+        </div>
+      <?php endif; ?>
 
       <?php if (!empty($toc_chapters)) : ?>
         <section class="reads-panel reads-panel--cream" style="margin-top:1.25rem;">
@@ -1103,14 +1125,19 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 : '';
 
             printf(
-                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-epub-url="%s"%s%s>'
+                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-rest-nonce="%s" data-epub-url="%s"%s%s>'
                 . '<div class="reads-kindle-frame">'
                 . '<header class="reads-kindle-frame__header">%s</header>'
                 . '<div class="reads-kindle-frame__body">'
                 . '<div class="reads-kindle-frame__side reads-kindle-frame__side--left">%s</div>'
                 . '<div class="reads-kindle-frame__screen">'
                 . '%s'
-                . '<div class="reads-kindle-page-clip"><div class="reads-kindle-page-track"><p class="reads-kindle-status">Emulating Android Fire OS</p></div></div>'
+                . '<div class="reads-kindle-page-clip"><div class="reads-kindle-page-track"><p class="reads-kindle-status" role="status" aria-label="Loading book">'
+                . '<svg class="reads-kindle-preloader__icon" width="48" height="40" viewBox="0 0 54 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+                . '<path d="M0 0H14.667C20.534 0 25.334 4.8 25.334 10.667V42.667C22.4 41.067 18.667 40 14.667 40H0V0Z" fill="currentColor"/>'
+                . '<path d="M53.334 0H38.667C32.8 0 28 4.8 28 10.667V42.667C30.934 41.067 34.667 40 38.667 40H53.334V0Z" fill="currentColor"/>'
+                . '</svg>'
+                . '</p></div></div>'
                 . '</div>'
                 . '<div class="reads-kindle-frame__side reads-kindle-frame__side--right">%s</div>'
                 . '</div>'
@@ -1120,6 +1147,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 esc_attr($book_title),
                 $book_id,
                 esc_url($rest_url),
+                esc_attr(wp_create_nonce('wp_rest')),
                 esc_url($epub_url),
                 $chapter_attr,
                 $cover_attr,
@@ -1166,8 +1194,9 @@ function mwp_reads_share_icon_btn_html(): string
         );
     }
 
-    $url   = is_singular() ? (string) get_permalink() : home_url('/');
-    $title = is_singular() ? (string) get_the_title() : (string) get_bloginfo('name');
+    $current_path = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '/';
+    $url          = is_singular() ? (string) get_permalink() : home_url($current_path);
+    $title        = is_singular() ? (string) get_the_title() : wp_get_document_title();
 
     return sprintf(
         '<button type="button" class="reads-panel-share-btn mwp-share-trigger-btn" data-url="%1$s" data-title="%2$s" aria-haspopup="dialog" aria-expanded="false" aria-controls="mwp-share-dialog" aria-label="%3$s" title="%3$s">%4$s</button>',
@@ -1376,11 +1405,18 @@ function mwp_reads_all_authors(): array
 add_action('init', static function (): void {
     add_rewrite_rule('^authors/?$', 'index.php?mwp_authors_index=1', 'top');
     add_rewrite_rule('^authors/([^/]+)/?$', 'index.php?mwp_author_slug=$matches[1]', 'top');
+    add_rewrite_rule('^search/?$', 'index.php?mwp_live_search=1', 'top');
+
+    if ('1.1' !== get_option('mwp_reads_rewrite_version')) {
+        flush_rewrite_rules(false);
+        update_option('mwp_reads_rewrite_version', '1.1', true);
+    }
 });
 
 add_filter('query_vars', static function (array $vars): array {
     $vars[] = 'mwp_authors_index';
     $vars[] = 'mwp_author_slug';
+    $vars[] = 'mwp_live_search';
     return $vars;
 });
 
@@ -1392,6 +1428,10 @@ add_filter('get_the_archive_title_prefix', static function (string $prefix): str
 });
 
 add_filter('document_title_parts', static function (array $parts): array {
+    if ('1' === (string) get_query_var('mwp_live_search')) {
+        $parts['title'] = 'Search';
+        return $parts;
+    }
     if ('1' === (string) get_query_var('mwp_authors_index')) {
         $parts['title'] = 'Authors';
         return $parts;
@@ -1405,6 +1445,12 @@ add_filter('document_title_parts', static function (array $parts): array {
 });
 
 add_filter('template_include', static function (string $template): string {
+    if ('1' === (string) get_query_var('mwp_live_search')) {
+        $custom = get_theme_file_path('templates/live-search.php');
+        if (file_exists($custom)) {
+            return $custom;
+        }
+    }
     if ('1' === (string) get_query_var('mwp_authors_index')) {
         $custom = get_theme_file_path('templates/authors-index.php');
         if (file_exists($custom)) {
@@ -1498,8 +1544,7 @@ function mwp_reads_user_has_book_access(int $book_id): bool {
         return true;
     }
 
-    // Local/admin preview toggle: append ?mwp_preview_unlock=1 while logged in as admin.
-    if (current_user_can('manage_options') && isset($_GET['mwp_preview_unlock']) && '1' === $_GET['mwp_preview_unlock']) {
+    if (is_user_logged_in()) {
         return true;
     }
 
@@ -1507,7 +1552,15 @@ function mwp_reads_user_has_book_access(int $book_id): bool {
 }
 
 function mwp_reads_can_open_reader(int $book_id): bool {
-    if ($book_id <= 0 || mwp_reads_is_book_preorder($book_id)) {
+    if ($book_id <= 0) {
+        return false;
+    }
+
+    if (is_user_logged_in()) {
+        return true;
+    }
+
+    if (mwp_reads_is_book_preorder($book_id)) {
         return false;
     }
 

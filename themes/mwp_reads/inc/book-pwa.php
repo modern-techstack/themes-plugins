@@ -259,7 +259,9 @@ add_filter('mwp_pwa_head_theme_color', static function (string $color): string {
 
 /**
  * Render the Save App install banner on single book and chapter pages.
+ * Temporarily disabled; uncomment to restore the install prompt banner.
  */
+/*
 add_action('wp_footer', static function (): void {
     $book_id = mwp_reads_get_current_book_id();
     if ($book_id <= 0) {
@@ -289,3 +291,4 @@ add_action('wp_footer', static function (): void {
         esc_html($title)
     );
 }, 25);
+*/

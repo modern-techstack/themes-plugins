@@ -40,7 +40,7 @@ final class BookPaywallService {
 	 * @return string
 	 */
 	public function filter_book_or_chapter_content( string $content ): string {
-		if ( \is_admin() || ! \in_the_loop() || ! \is_main_query() ) {
+		if ( \is_admin() || \is_user_logged_in() || ! \in_the_loop() || ! \is_main_query() ) {
 			return $content;
 		}
 
@@ -155,9 +155,9 @@ final class BookPaywallService {
 
 	private function truncate_preview_html( string $content ): string {
 		if ( preg_match_all( '/<p\b[^>]*>.*?<\/p>/is', $content, $matches ) && ! empty( $matches[0] ) ) {
-			$preview = implode( "\n", array_slice( $matches[0], 0, 2 ) );
+			$preview = implode( "\n", array_slice( $matches[0], 0, 8 ) );
 		} else {
-			$preview = '<p>' . \esc_html( \wp_trim_words( \wp_strip_all_tags( $content ), 80 ) ) . '</p>';
+			$preview = '<p>' . \esc_html( \wp_trim_words( \wp_strip_all_tags( $content ), 320 ) ) . '</p>';
 		}
 
 		return '<div class="mwp-chapter-preview" style="mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);">' . $preview . '</div>';

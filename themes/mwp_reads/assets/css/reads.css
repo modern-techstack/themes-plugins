@@ -133,6 +133,139 @@
   background-color: #213FD4;
 }
 
+.reads-header__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.reads-header__actions p {
+  margin: 0;
+  display: inline-flex;
+}
+
+.reads-search-icon-btn,
+.reads-header__actions .reads-panel-share-btn.mwp-share-trigger-btn,
+.reads-header__actions .reads-panel-share-btn.mwp-book-reader-trigger {
+  position: static;
+  top: auto;
+  right: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #0F172A;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.reads-search-icon-btn:hover,
+.reads-header__actions .reads-panel-share-btn.mwp-share-trigger-btn:hover,
+.reads-header__actions .reads-panel-share-btn.mwp-book-reader-trigger:hover {
+  background-color: #EBE7DC;
+  color: #0F172A;
+}
+
+.reads-search-icon-btn:focus-visible,
+.reads-header__actions .reads-panel-share-btn.mwp-share-trigger-btn:focus-visible,
+.reads-header__actions .reads-panel-share-btn.mwp-book-reader-trigger:focus-visible {
+  outline: 2px solid #3858E9;
+  outline-offset: 2px;
+}
+
+/* Live Search (/search) */
+.reads-live-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.reads-live-search__icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #59524C;
+  pointer-events: none;
+}
+
+.reads-live-search__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 2.75rem 0.6rem 2.6rem;
+  border: 1px solid #C8C3B8;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.reads-live-search__input:focus {
+  outline: 2px solid #3858E9;
+  outline-offset: 1px;
+  border-color: #3858E9;
+}
+
+.reads-live-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.reads-live-search__clear {
+  position: absolute;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #59524C;
+  cursor: pointer;
+}
+
+.reads-live-search__clear:hover {
+  background-color: #EBE7DC;
+  color: #0F172A;
+}
+
+.reads-live-search__status {
+  margin: 0.65rem 0 0;
+  font-size: 0.8125rem;
+  color: #59524C;
+}
+
+.reads-search-badge {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background-color: #F2EFE9;
+  color: #59524C;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.reads-search-highlight {
+  background-color: rgba(56, 88, 233, 0.12);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 0.12em;
+  font-weight: 600;
+}
+
 .reads-user-pill {
   display: inline-flex;
   align-items: center;
@@ -518,10 +651,30 @@ article.reads-panel .reads-chapter-crumb {
   border-top: 1px solid #D8D5CC;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: center;
+  gap: 0.75rem;
+  justify-content: space-between;
   align-items: center;
   font-size: 0.875rem;
+}
+
+.reads-pagination__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.reads-pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+}
+
+.reads-pagination__size-label {
+  color: #59524C;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .reads-pagination .page-numbers {
@@ -2074,6 +2227,32 @@ article.reads-panel .reads-chapter-crumb {
 .reads-kindle-status {
   color: #59524C;
   font-style: italic;
+}
+
+.reads-cover-dialog[data-reader-theme="sepia"] .reads-kindle-status {
+  color: #6B5842;
+}
+
+.reads-cover-dialog[data-reader-theme="night"] .reads-kindle-status {
+  color: #94A3B8;
+}
+
+.reads-kindle-preloader__icon {
+  display: block;
+  flex: 0 0 auto;
+  opacity: 0.45;
+}
+
+.reads-kindle-page-track > .reads-kindle-status {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
 }
 
 .reads-kindle-cover-view {

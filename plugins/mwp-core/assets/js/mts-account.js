@@ -264,6 +264,10 @@
     var checkoutBase = cfg.checkoutPageUrl || 'https://modern-techstack.pro/checkout';
     var params = new URLSearchParams();
     params.set('product', productSlug);
+    var bookSlug = opts.book || (productSlug && productSlug.indexOf('book-') === 0 ? productSlug : '');
+    if (bookSlug) {
+      params.set('book', bookSlug);
+    }
     params.set('property', cfg.property || 'modern-publishing');
     var visitorId = getVisitorId();
     if (visitorId) {
@@ -309,10 +313,11 @@
     e.preventDefault();
     var slug = target.getAttribute('data-mts-buy');
     if (!slug) return;
+    var bookAttr = target.getAttribute('data-mts-book') || '';
     var originalText = target.textContent;
     target.disabled = true;
     target.textContent = 'Redirecting...';
-    buyProduct(slug).catch(function (err) {
+    buyProduct(slug, bookAttr ? { book: bookAttr } : {}).catch(function (err) {
       target.disabled = false;
       target.textContent = originalText;
       // eslint-disable-next-line no-alert

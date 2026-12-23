@@ -279,11 +279,11 @@ add_action('rest_api_init', static function (): void {
                 return new WP_Error('mwp_reads_book_not_found', 'Book not found.', ['status' => 404]);
             }
 
-            if (function_exists('mwp_reads_can_open_reader') && !mwp_reads_can_open_reader($book_id)) {
+            $book_price = (float) get_post_meta($book_id, '_mwp_book_price', true);
+            if ($book_price <= 0.0 && function_exists('mwp_reads_can_open_reader') && !mwp_reads_can_open_reader($book_id)) {
                 return new WP_Error('mwp_reads_reader_unavailable', 'Reader is not available for this book.', ['status' => 403]);
             }
 
-            $book_price = (float) get_post_meta($book_id, '_mwp_book_price', true);
             if ($book_price > 0.0 && !current_user_can('edit_post', $book_id)) {
                 $auth_header = (string) $request->get_header('authorization');
                 $token       = (0 === strpos($auth_header, 'Bearer ')) ? trim(substr($auth_header, 7)) : '';

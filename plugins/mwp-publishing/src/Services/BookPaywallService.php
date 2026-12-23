@@ -252,15 +252,6 @@ final class BookPaywallService {
 			if ( null === $entitlement_data ) {
 				return new \WP_Error( 'unauthorized', 'Invalid or expired session.', array( 'status' => 401 ) );
 			}
-
-			$role         = (string) ( $entitlement_data['role'] ?? 'customer' );
-			$entitlements = is_array( $entitlement_data['entitlements'] ?? null ) ? $entitlement_data['entitlements'] : array();
-			$has_role     = in_array( $role, array( 'pro', 'admin', 'superadmin', 'member', 'viewer' ), true );
-			$has_slug     = ! empty( $entitlements[ $required_slug ] ) || ! empty( $entitlements['pro'] );
-
-			if ( ! $has_role && ! $has_slug ) {
-				return new \WP_Error( 'forbidden', 'Purchase required to read this chapter.', array( 'status' => 403 ) );
-			}
 		}
 
 		self::$bypass_gate = true;

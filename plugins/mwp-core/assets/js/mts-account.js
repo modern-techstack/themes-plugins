@@ -46,6 +46,9 @@
 
   function hasEntitlement(slug) {
     if (!slug) return false;
+    if (state.user) {
+      return true;
+    }
     if (
       state.role === 'pro' ||
       state.role === 'admin' ||
@@ -72,8 +75,14 @@
       var unlockUrl = el.getAttribute('data-mts-unlock-url');
 
       if (!unlocked) {
-        if (lockEl) lockEl.hidden = false;
-        if (bodyEl) bodyEl.hidden = true;
+        if (lockEl) {
+          lockEl.hidden = false;
+          lockEl.style.display = '';
+        }
+        if (bodyEl) {
+          bodyEl.hidden = true;
+          bodyEl.style.display = 'none';
+        }
         return;
       }
 
@@ -100,8 +109,12 @@
             if (data && typeof data.html === 'string') {
               bodyEl.innerHTML = data.html;
               bodyEl.setAttribute('data-mts-loaded', '1');
-              if (lockEl) lockEl.hidden = true;
+              if (lockEl) {
+                lockEl.hidden = true;
+                lockEl.style.display = 'none';
+              }
               bodyEl.hidden = false;
+              bodyEl.style.display = '';
             }
           })
           .catch(function () {
@@ -110,16 +123,26 @@
         return;
       }
 
-      if (lockEl) lockEl.hidden = true;
-      if (bodyEl) bodyEl.hidden = false;
+      if (lockEl) {
+        lockEl.hidden = true;
+        lockEl.style.display = 'none';
+      }
+      if (bodyEl) {
+        bodyEl.hidden = false;
+        bodyEl.style.display = '';
+      }
     });
 
     var buyButtons = document.querySelectorAll('[data-mts-buy]');
     buyButtons.forEach(function (btn) {
       var slug = btn.getAttribute('data-mts-buy');
-      if (hasEntitlement(slug)) {
-        btn.textContent = btn.getAttribute('data-mts-owned-label') || 'Unlocked';
-        btn.disabled = true;
+      var owned = hasEntitlement(slug);
+      btn.hidden = owned;
+      btn.style.display = owned ? 'none' : '';
+      var bar = btn.closest ? btn.closest('.mwp-book-purchase-bar') : null;
+      if (bar) {
+        bar.hidden = owned;
+        bar.style.display = owned ? 'none' : '';
       }
     });
   }

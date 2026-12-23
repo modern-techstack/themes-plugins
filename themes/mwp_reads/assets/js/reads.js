@@ -472,9 +472,22 @@
       }
       var restNonce = dialog.getAttribute('data-rest-nonce') || '';
       loading = true;
-      fetch(restUrl, {
-        credentials: 'same-origin',
-        headers: restNonce ? { 'X-WP-Nonce': restNonce } : {}
+      var tokenPromise = (window.mtsAccount && typeof window.mtsAccount.getIdToken === 'function')
+        ? window.mtsAccount.getIdToken().catch(function () { return null; })
+        : Promise.resolve(null);
+
+      tokenPromise.then(function (token) {
+        var headers = {};
+        if (restNonce) {
+          headers['X-WP-Nonce'] = restNonce;
+        }
+        if (token) {
+          headers.Authorization = 'Bearer ' + token;
+        }
+        return fetch(restUrl, {
+          credentials: 'same-origin',
+          headers: headers
+        });
       })
         .then(function (res) {
           if (!res.ok) {
@@ -1034,10 +1047,14 @@
       return false;
     }
 
-    var openBtns = document.querySelectorAll('[data-reads-open-reader]');
-    openBtns.forEach(function (btn) {
-      btn.addEventListener('click', openDialog);
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-reads-open-reader]') : null;
+      if (trigger) {
+        openDialog();
+      }
     });
+
+    var openBtns = document.querySelectorAll('[data-reads-open-reader]');
 
     var coverTriggers = document.querySelectorAll('.reads-chapter-cover');
     if (openBtns.length && coverTriggers.length) {
@@ -1144,13 +1161,8 @@
   }
 
   function initDownloadMenu() {
-    var dropdowns = document.querySelectorAll('[data-reads-download]');
-    if (!dropdowns.length) {
-      return;
-    }
-
     function closeAll() {
-      dropdowns.forEach(function (dd) {
+      document.querySelectorAll('[data-reads-download]').forEach(function (dd) {
         var btn = dd.querySelector('[data-reads-download-toggle]');
         var menu = dd.querySelector('.reads-download-menu');
         if (btn) {
@@ -1162,29 +1174,27 @@
       });
     }
 
-    dropdowns.forEach(function (dd) {
-      var btn = dd.querySelector('[data-reads-download-toggle]');
-      var menu = dd.querySelector('.reads-download-menu');
-      if (!btn || !menu) {
-        return;
-      }
-
-      btn.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {
+      var toggleBtn = e.target && e.target.closest ? e.target.closest('[data-reads-download-toggle]') : null;
+      if (toggleBtn) {
         e.stopPropagation();
+        var dd = toggleBtn.closest('[data-reads-download]');
+        var menu = dd ? dd.querySelector('.reads-download-menu') : null;
+        if (!menu) return;
         var isOpen = !menu.hidden;
         closeAll();
         if (!isOpen) {
           menu.hidden = false;
-          btn.setAttribute('aria-expanded', 'true');
+          toggleBtn.setAttribute('aria-expanded', 'true');
         }
-      });
+        return;
+      }
 
-      menu.addEventListener('click', function () {
+      if (e.target && e.target.closest && e.target.closest('.reads-download-menu')) {
         closeAll();
-      });
-    });
+        return;
+      }
 
-    document.addEventListener('click', function (e) {
       var inside = e.target && e.target.closest ? e.target.closest('[data-reads-download]') : null;
       if (!inside) {
         closeAll();

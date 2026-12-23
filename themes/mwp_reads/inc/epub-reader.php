@@ -301,14 +301,6 @@ add_action('rest_api_init', static function (): void {
                 if (!is_array($ent_data) || empty($ent_data['uid'])) {
                     return new WP_Error('mwp_reads_unauthorized', 'Invalid or expired session.', ['status' => 401]);
                 }
-                $role         = (string) ($ent_data['role'] ?? 'customer');
-                $entitlements = is_array($ent_data['entitlements'] ?? null) ? $ent_data['entitlements'] : [];
-                $book_slug    = 'book-' . (string) get_post_field('post_name', $book_id);
-                $has_role     = in_array($role, ['pro', 'admin', 'superadmin', 'member', 'viewer'], true);
-                $has_slug     = !empty($entitlements[$book_slug]) || !empty($entitlements['pro']);
-                if (!$has_role && !$has_slug) {
-                    return new WP_Error('mwp_reads_forbidden', 'Purchase required to read this book.', ['status' => 403]);
-                }
             }
 
             $epub_id   = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);

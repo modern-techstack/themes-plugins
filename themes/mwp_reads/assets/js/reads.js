@@ -470,8 +470,25 @@
       if (!restUrl) {
         return;
       }
+      var restNonce = dialog.getAttribute('data-rest-nonce') || '';
       loading = true;
-      fetch(restUrl)
+      var tokenPromise = (window.mtsAccount && typeof window.mtsAccount.getIdToken === 'function')
+        ? window.mtsAccount.getIdToken().catch(function () { return null; })
+        : Promise.resolve(null);
+
+      tokenPromise.then(function (token) {
+        var headers = {};
+        if (restNonce) {
+          headers['X-WP-Nonce'] = restNonce;
+        }
+        if (token) {
+          headers.Authorization = 'Bearer ' + token;
+        }
+        return fetch(restUrl, {
+          credentials: 'same-origin',
+          headers: headers
+        });
+      })
         .then(function (res) {
           if (!res.ok) {
             throw new Error('HTTP ' + res.status);
@@ -1030,10 +1047,14 @@
       return false;
     }
 
-    var openBtns = document.querySelectorAll('[data-reads-open-reader]');
-    openBtns.forEach(function (btn) {
-      btn.addEventListener('click', openDialog);
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-reads-open-reader]') : null;
+      if (trigger) {
+        openDialog();
+      }
     });
+
+    var openBtns = document.querySelectorAll('[data-reads-open-reader]');
 
     var coverTriggers = document.querySelectorAll('.reads-chapter-cover');
     if (openBtns.length && coverTriggers.length) {
@@ -1140,13 +1161,8 @@
   }
 
   function initDownloadMenu() {
-    var dropdowns = document.querySelectorAll('[data-reads-download]');
-    if (!dropdowns.length) {
-      return;
-    }
-
     function closeAll() {
-      dropdowns.forEach(function (dd) {
+      document.querySelectorAll('[data-reads-download]').forEach(function (dd) {
         var btn = dd.querySelector('[data-reads-download-toggle]');
         var menu = dd.querySelector('.reads-download-menu');
         if (btn) {
@@ -1158,29 +1174,27 @@
       });
     }
 
-    dropdowns.forEach(function (dd) {
-      var btn = dd.querySelector('[data-reads-download-toggle]');
-      var menu = dd.querySelector('.reads-download-menu');
-      if (!btn || !menu) {
-        return;
-      }
-
-      btn.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {
+      var toggleBtn = e.target && e.target.closest ? e.target.closest('[data-reads-download-toggle]') : null;
+      if (toggleBtn) {
         e.stopPropagation();
+        var dd = toggleBtn.closest('[data-reads-download]');
+        var menu = dd ? dd.querySelector('.reads-download-menu') : null;
+        if (!menu) return;
         var isOpen = !menu.hidden;
         closeAll();
         if (!isOpen) {
           menu.hidden = false;
-          btn.setAttribute('aria-expanded', 'true');
+          toggleBtn.setAttribute('aria-expanded', 'true');
         }
-      });
+        return;
+      }
 
-      menu.addEventListener('click', function () {
+      if (e.target && e.target.closest && e.target.closest('.reads-download-menu')) {
         closeAll();
-      });
-    });
+        return;
+      }
 
-    document.addEventListener('click', function (e) {
       var inside = e.target && e.target.closest ? e.target.closest('[data-reads-download]') : null;
       if (!inside) {
         closeAll();
@@ -1192,6 +1206,424 @@
         closeAll();
       }
     });
+  }
+
+  function initLiveSearch() {
+    var root = document.querySelector('[data-reads-live-search]');
+    if (!root) {
+      return;
+    }
+
+    var restUrl = root.getAttribute('data-rest-url') || '/wp-json/wp/v2/search';
+    var form = root.querySelector('[data-reads-live-search-form]');
+    var input = root.querySelector('[data-reads-live-search-input]');
+    var clearBtn = root.querySelector('[data-reads-live-search-clear]');
+    var statusEl = root.querySelector('[data-reads-live-search-status]');
+    var resultsPanel = root.querySelector('[data-reads-live-search-results-panel]');
+    var headingEl = root.querySelector('[data-reads-live-search-heading]');
+    var resultsEl = root.querySelector('[data-reads-live-search-results]');
+
+    if (!input || !statusEl || !resultsPanel || !resultsEl) {
+      return;
+    }
+
+    var debounceTimer = null;
+    var activeController = null;
+    var decoderEl = document.createElement('div');
+
+    function decodeHtmlText(html) {
+      if (!html) {
+        return '';
+      }
+      decoderEl.innerHTML = String(html);
+      var text = decoderEl.textContent || decoderEl.innerText || '';
+      decoderEl.textContent = '';
+      return text.replace(/\s+/g, ' ').trim();
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function appendHighlightedText(parent, text, query) {
+      if (!text) {
+        return;
+      }
+      var terms = query
+        .trim()
+        .split(/\s+/)
+        .filter(function (t) {
+          return t.length > 0;
+        })
+        .map(escapeRegExp);
+
+      if (!terms.length) {
+        parent.appendChild(document.createTextNode(text));
+        return;
+      }
+
+      var regex = new RegExp('(' + terms.join('|') + ')', 'gi');
+      var parts = text.split(regex);
+      parts.forEach(function (part, idx) {
+        if (!part) {
+          return;
+        }
+        if (idx % 2 === 1) {
+          var mark = document.createElement('mark');
+          mark.className = 'reads-search-highlight';
+          mark.textContent = part;
+          parent.appendChild(mark);
+        } else {
+          parent.appendChild(document.createTextNode(part));
+        }
+      });
+    }
+
+    function formatSubtype(subtype) {
+      if (subtype === 'book') {
+        return 'Book';
+      }
+      if (subtype === 'chapter') {
+        return 'Chapter';
+      }
+      if (subtype === 'post') {
+        return 'Article';
+      }
+      if (subtype === 'page') {
+        return 'Page';
+      }
+      return subtype ? subtype.charAt(0).toUpperCase() + subtype.slice(1) : 'Result';
+    }
+
+    function updateUrlQuery(query) {
+      if (!window.history || !window.history.replaceState) {
+        return;
+      }
+      var url = new URL(window.location.href);
+      if (query) {
+        url.searchParams.set('q', query);
+      } else {
+        url.searchParams.delete('q');
+      }
+      window.history.replaceState({}, '', url.pathname + url.search);
+    }
+
+    function renderResults(items, query, totalCount) {
+      resultsEl.innerHTML = '';
+
+      if (headingEl) {
+        headingEl.textContent = 'Results for \u201c' + query + '\u201d';
+      }
+
+      var count = typeof totalCount === 'number' ? totalCount : items.length;
+      statusEl.textContent = count + (count === 1 ? ' result' : ' results') + ' found';
+      statusEl.hidden = false;
+      resultsPanel.hidden = false;
+
+      if (!items.length) {
+        var empty = document.createElement('p');
+        empty.style.margin = '0';
+        empty.style.color = '#59524C';
+        empty.textContent = 'No books, chapters, or articles matched your search. Try another keyword.';
+        resultsEl.appendChild(empty);
+        return;
+      }
+
+      items.forEach(function (item) {
+        var embedded = item._embedded && item._embedded.self && item._embedded.self[0] ? item._embedded.self[0] : null;
+        var rawTitle = embedded && embedded.title && embedded.title.rendered ? embedded.title.rendered : item.title;
+        var rawExcerpt = embedded && embedded.excerpt && embedded.excerpt.rendered ? embedded.excerpt.rendered : '';
+
+        var titleText = decodeHtmlText(rawTitle) || 'Untitled';
+        var excerptText = decodeHtmlText(rawExcerpt);
+
+        var card = document.createElement('a');
+        card.className = 'reads-book-card';
+        card.href = item.url || '#';
+
+        var body = document.createElement('div');
+        body.className = 'reads-update__body reads-book-card__body';
+
+        var content = document.createElement('div');
+        content.style.flex = '1';
+        content.style.minWidth = '0';
+
+        var badge = document.createElement('span');
+        badge.className = 'reads-search-badge';
+        badge.textContent = formatSubtype(item.subtype || item.type);
+        content.appendChild(badge);
+
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'reads-update__book-title reads-book-card__title';
+        titleSpan.style.display = 'block';
+        appendHighlightedText(titleSpan, titleText, query);
+        content.appendChild(titleSpan);
+
+        if (excerptText) {
+          var excerptP = document.createElement('p');
+          excerptP.style.margin = '0.25rem 0 0';
+          excerptP.style.color = '#59524C';
+          excerptP.style.fontSize = '0.875rem';
+          appendHighlightedText(excerptP, excerptText, query);
+          content.appendChild(excerptP);
+        }
+
+        body.appendChild(content);
+        card.appendChild(body);
+        resultsEl.appendChild(card);
+      });
+    }
+
+    function runSearch(rawQuery) {
+      var query = rawQuery.trim();
+      updateUrlQuery(query);
+
+      if (clearBtn) {
+        clearBtn.hidden = query.length === 0;
+      }
+
+      if (activeController) {
+        activeController.abort();
+        activeController = null;
+      }
+
+      if (!query) {
+        resultsEl.innerHTML = '';
+        resultsPanel.hidden = true;
+        statusEl.textContent = '';
+        statusEl.hidden = true;
+        return;
+      }
+
+      statusEl.textContent = 'Searching\u2026';
+      statusEl.hidden = false;
+
+      var url = new URL(restUrl, window.location.origin);
+      url.searchParams.set('search', query);
+      url.searchParams.set('per_page', '20');
+      url.searchParams.set('_embed', '1');
+
+      activeController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var fetchOptions = activeController ? { signal: activeController.signal } : {};
+
+      fetch(url.toString(), fetchOptions)
+        .then(function (res) {
+          if (!res.ok) {
+            throw new Error('Search request failed (' + res.status + ')');
+          }
+          var totalHeader = res.headers.get('X-WP-Total');
+          var totalCount = totalHeader !== null ? parseInt(totalHeader, 10) : null;
+          return res.json().then(function (data) {
+            return { items: Array.isArray(data) ? data : [], totalCount: Number.isNaN(totalCount) ? null : totalCount };
+          });
+        })
+        .then(function (payload) {
+          activeController = null;
+          renderResults(payload.items, query, payload.totalCount);
+        })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') {
+            return;
+          }
+          activeController = null;
+          statusEl.textContent = 'Could not complete search right now. Please try again.';
+          statusEl.hidden = false;
+        });
+    }
+
+    input.addEventListener('input', function () {
+      var value = input.value;
+      if (clearBtn) {
+        clearBtn.hidden = value.trim().length === 0;
+      }
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function () {
+        runSearch(value);
+      }, 220);
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearTimeout(debounceTimer);
+        runSearch(input.value);
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        clearTimeout(debounceTimer);
+        input.value = '';
+        runSearch('');
+        input.focus();
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var urlQuery = params.get('q');
+    if (urlQuery && !input.value) {
+      input.value = urlQuery;
+    }
+    if (input.value.trim()) {
+      runSearch(input.value);
+    }
+  }
+
+  function initAccountModal() {
+    var dialog = document.querySelector('[data-mts-signin-dialog]');
+    var accountBtn = document.querySelector('[data-mts-account-btn]');
+    if (!dialog) {
+      return;
+    }
+
+    var accountLabel = accountBtn ? accountBtn.querySelector('[data-mts-account-label]') : null;
+    var titleEl = dialog.querySelector('[data-mts-dialog-title]');
+    var closeBtn = dialog.querySelector('[data-mts-signin-close]');
+    var signedOutView = dialog.querySelector('[data-mts-signed-out-view]');
+    var signedInView = dialog.querySelector('[data-mts-signed-in-view]');
+    var userEmailEl = dialog.querySelector('[data-mts-user-email]');
+    var emailForm = dialog.querySelector('[data-mts-email-form]');
+    var emailSubmit = dialog.querySelector('[data-mts-email-submit]');
+    var errorEl = dialog.querySelector('[data-mts-signin-error]');
+    var googleBtn = dialog.querySelector('[data-mts-google-btn]');
+    var signupLink = dialog.querySelector('[data-mts-signup-link]');
+    var portalBtn = dialog.querySelector('[data-mts-portal-btn]');
+    var signoutBtn = dialog.querySelector('[data-mts-signout-btn]');
+
+    function openDialog() {
+      if (signupLink) {
+        var base = signupLink.getAttribute('href').split('?')[0];
+        signupLink.setAttribute('href', base + '?redirect=' + encodeURIComponent(window.location.href));
+      }
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', 'open');
+      }
+    }
+
+    function closeDialog() {
+      if (typeof dialog.close === 'function') {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+
+    if (accountBtn) {
+      accountBtn.addEventListener('click', openDialog);
+    }
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-mts-signin-open]') : null;
+      if (trigger) {
+        e.preventDefault();
+        openDialog();
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeDialog);
+    }
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) {
+        closeDialog();
+      }
+    });
+
+    if (emailForm) {
+      emailForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!window.mtsAccount || !window.mtsAccount.signInWithEmail) {
+          return;
+        }
+        var emailVal = emailForm.email ? emailForm.email.value.trim() : '';
+        var passVal = emailForm.password ? emailForm.password.value : '';
+        if (errorEl) {
+          errorEl.hidden = true;
+          errorEl.textContent = '';
+        }
+        if (emailSubmit) {
+          emailSubmit.disabled = true;
+          emailSubmit.textContent = 'Signing in\u2026';
+        }
+        window.mtsAccount
+          .signInWithEmail(emailVal, passVal)
+          .then(function () {
+            closeDialog();
+          })
+          .catch(function (err) {
+            if (errorEl) {
+              errorEl.textContent = err && err.message ? err.message : 'Unable to sign in.';
+              errorEl.hidden = false;
+            }
+          })
+          .finally(function () {
+            if (emailSubmit) {
+              emailSubmit.disabled = false;
+              emailSubmit.textContent = 'Sign in with email';
+            }
+          });
+      });
+    }
+
+    if (googleBtn) {
+      googleBtn.addEventListener('click', function () {
+        if (!window.mtsAccount) return;
+        window.mtsAccount
+          .signIn()
+          .then(function () {
+            closeDialog();
+          })
+          .catch(function (err) {
+            if (errorEl) {
+              errorEl.textContent = err && err.message ? err.message : 'Google sign-in failed.';
+              errorEl.hidden = false;
+            }
+          });
+      });
+    }
+
+    if (portalBtn) {
+      portalBtn.addEventListener('click', function () {
+        if (window.mtsAccount && window.mtsAccount.openBillingPortal) {
+          window.mtsAccount.openBillingPortal(window.location.href);
+        }
+      });
+    }
+
+    if (signoutBtn) {
+      signoutBtn.addEventListener('click', function () {
+        if (window.mtsAccount && window.mtsAccount.signOut) {
+          window.mtsAccount.signOut().then(closeDialog);
+        }
+      });
+    }
+
+    function syncAccountUi(state) {
+      var user = state && state.user ? state.user : null;
+      if (accountLabel) {
+        accountLabel.textContent = user ? (user.email || 'Account') : 'Sign in';
+      }
+      if (accountBtn) {
+        accountBtn.setAttribute('aria-label', user ? 'Account: ' + (user.email || '') : 'Sign in');
+      }
+      if (titleEl) {
+        titleEl.textContent = user ? 'Account' : 'Sign in';
+      }
+      if (signedOutView) signedOutView.hidden = Boolean(user);
+      if (signedInView) signedInView.hidden = !user;
+      if (userEmailEl) userEmailEl.textContent = user && user.email ? user.email : '';
+    }
+
+    if (window.mtsAccount && window.mtsAccount.onChange) {
+      window.mtsAccount.onChange(syncAccountUi);
+    }
   }
 
   var initialized = false;
@@ -1207,6 +1639,8 @@
     initCoverDialog();
     initDownloadMenu();
     initPwaInstallBanner();
+    initLiveSearch();
+    initAccountModal();
   }
 
   if (document.readyState !== 'loading' || document.getElementById('reads-cover-dialog')) {

@@ -19,6 +19,8 @@ final class BookPaywallService {
 
 	private static ?self $instance = null;
 
+	private static bool $bypass_gate = false;
+
 	private function __construct() {
 	}
 
@@ -31,6 +33,25 @@ final class BookPaywallService {
 
 	public function register(): void {
 		\add_filter( 'the_content', array( $this, 'filter_book_or_chapter_content' ), 25 );
+		\add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
+		\add_filter( 'rest_prepare_' . ChapterPostTypeService::POST_TYPE, array( $this, 'redact_rest_chapter_content' ), 10, 2 );
+	}
+
+	public function register_rest_routes(): void {
+		\register_rest_route(
+			'mwp-publishing/v1',
+			'/chapter/(?P<id>\d+)/content',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'rest_get_chapter_content' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'id' => array(
+						'validate_callback' => static fn( $param ): bool => is_numeric( $param ) && (int) $param > 0,
+					),
+				),
+			)
+		);
 	}
 
 	/**
@@ -40,7 +61,7 @@ final class BookPaywallService {
 	 * @return string
 	 */
 	public function filter_book_or_chapter_content( string $content ): string {
-		if ( \is_admin() || ! \in_the_loop() || ! \is_main_query() ) {
+		if ( self::$bypass_gate || \is_admin() || \is_user_logged_in() || ! \in_the_loop() || ! \is_main_query() ) {
 			return $content;
 		}
 
@@ -73,40 +94,21 @@ final class BookPaywallService {
 				return $content;
 			}
 
-			$book_status = (string) \get_post_meta( $book->ID, '_mwp_book_status', true );
-			if ( 'pre-order' === $book_status ) {
-				// Keep front matter (menu_order 0) open; truncate all chapter pages with the Pro gate.
-				if ( (int) $chapter->menu_order <= 0 ) {
-					return $content;
-				}
-				$preview_html = $this->truncate_preview_html( $content );
-				$lock_html    = $preview_html . $this->render_preorder_chapter_gate( $book->post_title );
-
-				return sprintf(
-					'<div class="mwp-paywall-gate" data-mts-gate="pro"><div data-mts-lock>%s</div><div data-mts-unlocked hidden>%s</div></div>',
-					$lock_html,
-					$content
-				);
-			}
-
-			// Keep Chapter 1 (or menu_order <= 1) open as a free sample on published books.
-			if ( (int) $chapter->menu_order <= 1 ) {
-				return $content;
-			}
-
 			$price = (float) \get_post_meta( $book->ID, '_mwp_book_price', true );
 			if ( $price <= 0.0 ) {
 				return $content;
 			}
 
 			$product_slug = 'book-' . $book->post_name;
-			$lock_html    = $this->render_chapter_gate( $book->post_title, $product_slug, $price );
+			$preview_html = $this->truncate_preview_html( $content );
+			$lock_html    = $preview_html . $this->render_chapter_gate( $book->post_title, $product_slug, $price );
+			$unlock_url   = \rest_url( 'mwp-publishing/v1/chapter/' . $chapter->ID . '/content' );
 
 			return sprintf(
-				'<div class="mwp-paywall-gate" data-mts-gate="%s"><div data-mts-lock>%s</div><div data-mts-unlocked hidden>%s</div></div>',
+				'<div class="mwp-paywall-gate" data-mts-gate="%s" data-mts-unlock-url="%s"><div data-mts-lock>%s</div><div data-mts-unlocked hidden></div></div>',
 				\esc_attr( $product_slug ),
-				$lock_html,
-				$content
+				\esc_url( $unlock_url ),
+				$lock_html
 			);
 		}
 
@@ -125,14 +127,17 @@ final class BookPaywallService {
 		return sprintf(
 			'<div class="mwp-book-purchase-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;margin:0 0 1.5rem;border:1px solid #d4d4d8;border-radius:8px;background:#fafafa;">' .
 			'<div><strong>%s</strong> <span style="opacity:0.75;">&middot; &pound;%s</span></div>' .
-			'<div style="display:flex;gap:0.75rem;align-items:center;">' .
-			'<button type="button" data-mts-buy="%s" data-mts-owned-label="Unlocked in Library" style="padding:0.6rem 1.1rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
+			'<div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">' .
+			'<button type="button" data-mts-buy="%s" data-mts-book="%s" data-mts-owned-label="Unlocked in Library" style="padding:0.6rem 1.1rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
+			'<button type="button" data-mts-buy="pro" data-mts-book="%s" data-mts-owned-label="Membership Active" style="padding:0.6rem 1.1rem;border:1px solid #d4d4d8;border-radius:6px;background:#fff;color:#111827;font-weight:600;cursor:pointer;">Membership (All Books)</button>' .
 			'<a href="%s" style="font-size:0.875rem;color:inherit;">Account</a>' .
 			'</div></div>',
 			\esc_html( $title ),
 			\esc_html( $formatted_price ),
 			\esc_attr( $product_slug ),
+			\esc_attr( $product_slug ),
 			\esc_html( $formatted_price ),
+			\esc_attr( $product_slug ),
 			\esc_url( $account_url )
 		);
 	}
@@ -142,37 +147,157 @@ final class BookPaywallService {
 		return sprintf(
 			'<div class="mwp-chapter-lock" style="padding:2rem;border:1px solid #d4d4d8;border-radius:8px;background:#fafafa;text-align:center;margin:1.5rem 0;">' .
 			'<h3 style="margin-top:0;">Continue reading %s</h3>' .
-			'<p style="opacity:0.8;">Unlock full access to every chapter of this book with a one-off purchase.</p>' .
+			'<p style="opacity:0.8;">Buy this single book for &pound;%s, or get a Membership to unlock every book.</p>' .
 			'<div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">' .
-			'<button type="button" data-mts-buy="%s" data-mts-owned-label="Unlocked" style="padding:0.7rem 1.25rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
-			'<button type="button" onclick="window.mtsAccount && window.mtsAccount.signIn()" style="padding:0.7rem 1.1rem;border:1px solid #d4d4d8;border-radius:6px;background:#fff;color:#111827;cursor:pointer;">Already purchased? Sign in</button>' .
+			'<button type="button" data-mts-buy="%s" data-mts-book="%s" data-mts-owned-label="Unlocked" style="padding:0.7rem 1.25rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
+			'<button type="button" data-mts-buy="pro" data-mts-book="%s" data-mts-owned-label="Membership Active" style="padding:0.7rem 1.15rem;border:1px solid #111827;border-radius:6px;background:#fff;color:#111827;font-weight:600;cursor:pointer;">Membership (All Books)</button>' .
+			'<button type="button" data-mts-signin-open onclick="if(!document.querySelector(\'[data-mts-signin-dialog]\')&&window.mtsAccount){window.mtsAccount.signIn();}" style="padding:0.7rem 1.1rem;border:1px solid #d4d4d8;border-radius:6px;background:#fff;color:#111827;cursor:pointer;">Already purchased? Sign in</button>' .
 			'</div></div>',
 			\esc_html( $book_title ),
+			\esc_html( $formatted_price ),
 			\esc_attr( $product_slug ),
-			\esc_html( $formatted_price )
+			\esc_attr( $product_slug ),
+			\esc_html( $formatted_price ),
+			\esc_attr( $product_slug )
 		);
 	}
 
 	private function truncate_preview_html( string $content ): string {
 		if ( preg_match_all( '/<p\b[^>]*>.*?<\/p>/is', $content, $matches ) && ! empty( $matches[0] ) ) {
-			$preview = implode( "\n", array_slice( $matches[0], 0, 2 ) );
+			$preview = implode( "\n", array_slice( $matches[0], 0, 8 ) );
 		} else {
-			$preview = '<p>' . \esc_html( \wp_trim_words( \wp_strip_all_tags( $content ), 80 ) ) . '</p>';
+			$preview = '<p>' . \esc_html( \wp_trim_words( \wp_strip_all_tags( $content ), 320 ) ) . '</p>';
 		}
 
 		return '<div class="mwp-chapter-preview" style="mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);">' . $preview . '</div>';
 	}
 
-	private function render_preorder_chapter_gate( string $book_title ): string {
-		return sprintf(
-			'<div class="mwp-chapter-lock mwp-preorder-lock" style="padding:2rem;border:1px solid #d4d4d8;border-radius:8px;background:#fafafa;text-align:center;margin:1.5rem 0;">' .
-			'<h3 style="margin-top:0;">Early access to %s</h3>' .
-			'<p style="opacity:0.8;">This title is currently in pre-order. Upgrade to a <strong>Pro</strong> membership to read unpublished chapters before general release.</p>' .
-			'<div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">' .
-			'<button type="button" data-mts-buy="pro" data-mts-owned-label="Pro Unlocked" style="padding:0.7rem 1.25rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Upgrade to Pro</button>' .
-			'<button type="button" onclick="window.mtsAccount && window.mtsAccount.signIn()" style="padding:0.7rem 1.1rem;border:1px solid #d4d4d8;border-radius:6px;background:#fff;color:#111827;cursor:pointer;">Already a Pro member? Sign in</button>' .
-			'</div></div>',
-			\esc_html( $book_title )
+	/**
+	 * Determine the required entitlement slug for a chapter, or null if free.
+	 */
+	private function get_required_slug_for_chapter( \WP_Post $chapter ): ?string {
+		$book_id = (int) \get_post_meta( $chapter->ID, '_mwp_chapter_book_id', true );
+		if ( $book_id <= 0 ) {
+			return null;
+		}
+		$book = \get_post( $book_id );
+		if ( ! $book instanceof \WP_Post ) {
+			return null;
+		}
+
+		$price = (float) \get_post_meta( $book->ID, '_mwp_book_price', true );
+		if ( $price <= 0.0 ) {
+			return null;
+		}
+
+		return 'book-' . $book->post_name;
+	}
+
+	/**
+	 * Redact gated chapter content from public /wp/v2/chapter REST responses.
+	 *
+	 * @param \WP_REST_Response $response REST response.
+	 * @param \WP_Post          $post     Chapter post object.
+	 */
+	public function redact_rest_chapter_content( \WP_REST_Response $response, \WP_Post $post ): \WP_REST_Response {
+		if ( \current_user_can( 'edit_post', $post->ID ) ) {
+			return $response;
+		}
+		$required_slug = $this->get_required_slug_for_chapter( $post );
+		if ( null === $required_slug ) {
+			return $response;
+		}
+
+		$data = $response->get_data();
+		if ( is_array( $data ) && isset( $data['content'] ) && is_array( $data['content'] ) ) {
+			$data['content']['rendered'] = '';
+			$response->set_data( $data );
+		}
+		return $response;
+	}
+
+	/**
+	 * Return full chapter HTML after verifying Firebase entitlement server-side.
+	 *
+	 * @param \WP_REST_Request $request REST request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function rest_get_chapter_content( \WP_REST_Request $request ) {
+		$chapter_id = (int) $request->get_param( 'id' );
+		$chapter    = \get_post( $chapter_id );
+		if ( ! $chapter instanceof \WP_Post || ChapterPostTypeService::POST_TYPE !== $chapter->post_type || 'publish' !== $chapter->post_status ) {
+			return new \WP_Error( 'not_found', 'Chapter not found.', array( 'status' => 404 ) );
+		}
+
+		$book_id = (int) \get_post_meta( $chapter->ID, '_mwp_chapter_book_id', true );
+		if ( $book_id > 0 && ! \current_user_can( 'edit_post', $chapter->ID ) ) {
+			$is_live = (bool) filter_var( \get_post_meta( $book_id, '_mwp_book_live', true ), FILTER_VALIDATE_BOOLEAN );
+			if ( ! $is_live ) {
+				return new \WP_Error( 'not_found', 'Chapter not found.', array( 'status' => 404 ) );
+			}
+		}
+
+		$required_slug = $this->get_required_slug_for_chapter( $chapter );
+		if ( null !== $required_slug && ! \current_user_can( 'edit_post', $chapter->ID ) ) {
+			$auth_header = (string) $request->get_header( 'authorization' );
+			if ( 0 !== strpos( $auth_header, 'Bearer ' ) ) {
+				return new \WP_Error( 'unauthorized', 'Sign in required.', array( 'status' => 401 ) );
+			}
+			$token = trim( substr( $auth_header, 7 ) );
+			if ( '' === $token ) {
+				return new \WP_Error( 'unauthorized', 'Sign in required.', array( 'status' => 401 ) );
+			}
+
+			$entitlement_data = $this->verify_entitlements_with_token( $token );
+			if ( null === $entitlement_data ) {
+				return new \WP_Error( 'unauthorized', 'Invalid or expired session.', array( 'status' => 401 ) );
+			}
+		}
+
+		self::$bypass_gate = true;
+		$html              = (string) \apply_filters( 'the_content', $chapter->post_content );
+		self::$bypass_gate = false;
+
+		return new \WP_REST_Response( array( 'html' => $html ), 200 );
+	}
+
+	/**
+	 * Verify Firebase ID token and fetch entitlements from Modern Techstack.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private function verify_entitlements_with_token( string $token ): ?array {
+		$cache_key = 'mwp_ent_' . md5( $token );
+		$cached    = \get_transient( $cache_key );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+
+		$entitlements_url = (string) \apply_filters(
+			'mwp_entitlements_url',
+			'https://us-central1-goldlabel-pr0.cloudfunctions.net/getEntitlements'
 		);
+
+		$response = \wp_remote_get(
+			$entitlements_url,
+			array(
+				'timeout' => 8,
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $token,
+				),
+			)
+		);
+
+		if ( \is_wp_error( $response ) || 200 !== (int) \wp_remote_retrieve_response_code( $response ) ) {
+			return null;
+		}
+
+		$data = json_decode( (string) \wp_remote_retrieve_body( $response ), true );
+		if ( ! is_array( $data ) || empty( $data['uid'] ) ) {
+			return null;
+		}
+
+		\set_transient( $cache_key, $data, 60 );
+		return $data;
 	}
 }

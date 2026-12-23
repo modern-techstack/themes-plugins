@@ -411,7 +411,6 @@ final class BookBlockService {
 					$subtitle   = (string) \get_post_meta( $book->ID, '_mwp_book_subtitle', true );
 					$author     = (string) \get_post_meta( $book->ID, '_mwp_book_author', true );
 					$year       = (string) \get_post_meta( $book->ID, '_mwp_book_year', true );
-					$version    = (string) \get_post_meta( $book->ID, '_mwp_book_version', true );
 					$amazon_url = trim( (string) \get_post_meta( $book->ID, '_mwp_book_amazon_url', true ) );
 					$thumb_html = \has_post_thumbnail( $book->ID )
 						? \get_the_post_thumbnail( $book->ID, 'medium_large', array( 'alt' => $title ) )
@@ -421,7 +420,6 @@ final class BookBlockService {
 						array(
 							$author,
 							'' !== $year ? $year : '',
-							'' !== $version ? 'v' . $version : '',
 						)
 					);
 					?>
@@ -509,7 +507,6 @@ final class BookBlockService {
 			'Author'    => (string) \get_post_meta( $post_id, '_mwp_book_author', true ),
 			'Publisher' => (string) \get_post_meta( $post_id, '_mwp_book_publisher', true ),
 			'Year'      => (string) \get_post_meta( $post_id, '_mwp_book_year', true ),
-			'Version'   => (string) \get_post_meta( $post_id, '_mwp_book_version', true ),
 			'Language'  => (string) \get_post_meta( $post_id, '_mwp_book_language', true ),
 			'Status'    => (string) \get_post_meta( $post_id, '_mwp_book_status', true ),
 		);

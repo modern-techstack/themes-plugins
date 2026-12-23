@@ -5,6 +5,25 @@
   var listeners = [];
   var firebaseAuth = null;
   var initPromise = null;
+  var pendingCustomToken = null;
+
+  function consumeUrlHandoffToken() {
+    if (!window.location || !window.location.hash) return null;
+    var hash = window.location.hash.replace(/^#/, '');
+    if (!hash) return null;
+    var params = new URLSearchParams(hash);
+    var token = params.get('mts_token');
+    if (!token) return null;
+    params.delete('mts_token');
+    var remaining = params.toString();
+    if (window.history && window.history.replaceState) {
+      var cleanUrl = window.location.pathname + window.location.search + (remaining ? '#' + remaining : '');
+      window.history.replaceState({}, '', cleanUrl);
+    }
+    return token;
+  }
+
+  pendingCustomToken = consumeUrlHandoffToken();
 
   var state = {
     loading: true,
@@ -27,6 +46,9 @@
 
   function hasEntitlement(slug) {
     if (!slug) return false;
+    if (state.user) {
+      return true;
+    }
     if (
       state.role === 'pro' ||
       state.role === 'admin' ||
@@ -50,16 +72,77 @@
       var unlocked = hasEntitlement(slug);
       var lockEl = el.querySelector('[data-mts-lock]');
       var bodyEl = el.querySelector('[data-mts-unlocked]');
-      if (lockEl) lockEl.hidden = unlocked;
-      if (bodyEl) bodyEl.hidden = !unlocked;
+      var unlockUrl = el.getAttribute('data-mts-unlock-url');
+
+      if (!unlocked) {
+        if (lockEl) {
+          lockEl.hidden = false;
+          lockEl.style.display = '';
+        }
+        if (bodyEl) {
+          bodyEl.hidden = true;
+          bodyEl.style.display = 'none';
+        }
+        return;
+      }
+
+      if (bodyEl && unlockUrl && !bodyEl.getAttribute('data-mts-loaded')) {
+        if (bodyEl.getAttribute('data-mts-loading') === '1') {
+          return;
+        }
+        bodyEl.setAttribute('data-mts-loading', '1');
+        getIdToken()
+          .then(function (token) {
+            if (!token) {
+              throw new Error('Missing auth token');
+            }
+            return fetch(unlockUrl, {
+              method: 'GET',
+              headers: { Authorization: 'Bearer ' + token },
+            });
+          })
+          .then(function (res) {
+            return res.ok ? res.json() : null;
+          })
+          .then(function (data) {
+            bodyEl.removeAttribute('data-mts-loading');
+            if (data && typeof data.html === 'string') {
+              bodyEl.innerHTML = data.html;
+              bodyEl.setAttribute('data-mts-loaded', '1');
+              if (lockEl) {
+                lockEl.hidden = true;
+                lockEl.style.display = 'none';
+              }
+              bodyEl.hidden = false;
+              bodyEl.style.display = '';
+            }
+          })
+          .catch(function () {
+            bodyEl.removeAttribute('data-mts-loading');
+          });
+        return;
+      }
+
+      if (lockEl) {
+        lockEl.hidden = true;
+        lockEl.style.display = 'none';
+      }
+      if (bodyEl) {
+        bodyEl.hidden = false;
+        bodyEl.style.display = '';
+      }
     });
 
     var buyButtons = document.querySelectorAll('[data-mts-buy]');
     buyButtons.forEach(function (btn) {
       var slug = btn.getAttribute('data-mts-buy');
-      if (hasEntitlement(slug)) {
-        btn.textContent = btn.getAttribute('data-mts-owned-label') || 'Unlocked';
-        btn.disabled = true;
+      var owned = hasEntitlement(slug);
+      btn.hidden = owned;
+      btn.style.display = owned ? 'none' : '';
+      var bar = btn.closest ? btn.closest('.mwp-book-purchase-bar') : null;
+      if (bar) {
+        bar.hidden = owned;
+        bar.style.display = owned ? 'none' : '';
       }
     });
   }
@@ -106,22 +189,31 @@
           });
         }
         firebaseAuth = window.firebase.auth();
-        firebaseAuth.onAuthStateChanged(function (user) {
-          state.user = user;
-          if (!user) {
-            state.role = 'customer';
-            state.entitlements = {};
-            state.hasBillingProfile = false;
-            state.loading = false;
-            notify();
-            return;
-          }
-          refreshEntitlements().finally(function () {
-            state.loading = false;
-            notify();
+        var tokenHandoff = pendingCustomToken
+          ? firebaseAuth.signInWithCustomToken(pendingCustomToken).catch(function () {
+              return null;
+            })
+          : Promise.resolve(null);
+        pendingCustomToken = null;
+
+        return tokenHandoff.then(function () {
+          firebaseAuth.onAuthStateChanged(function (user) {
+            state.user = user;
+            if (!user) {
+              state.role = 'customer';
+              state.entitlements = {};
+              state.hasBillingProfile = false;
+              state.loading = false;
+              notify();
+              return;
+            }
+            refreshEntitlements().finally(function () {
+              state.loading = false;
+              notify();
+            });
           });
+          return firebaseAuth;
         });
-        return firebaseAuth;
       })
       .catch(function () {
         state.loading = false;
@@ -175,6 +267,15 @@
     });
   }
 
+  function signInWithEmail(email, password) {
+    return ensureAuth().then(function (auth) {
+      if (!auth) {
+        return Promise.reject(new Error('Firebase Auth is not configured.'));
+      }
+      return auth.signInWithEmailAndPassword(email, password);
+    });
+  }
+
   function signOut() {
     if (!firebaseAuth) return Promise.resolve();
     return firebaseAuth.signOut();
@@ -186,6 +287,10 @@
     var checkoutBase = cfg.checkoutPageUrl || 'https://modern-techstack.pro/checkout';
     var params = new URLSearchParams();
     params.set('product', productSlug);
+    var bookSlug = opts.book || (productSlug && productSlug.indexOf('book-') === 0 ? productSlug : '');
+    if (bookSlug) {
+      params.set('book', bookSlug);
+    }
     params.set('property', cfg.property || 'modern-publishing');
     var visitorId = getVisitorId();
     if (visitorId) {
@@ -231,10 +336,11 @@
     e.preventDefault();
     var slug = target.getAttribute('data-mts-buy');
     if (!slug) return;
+    var bookAttr = target.getAttribute('data-mts-book') || '';
     var originalText = target.textContent;
     target.disabled = true;
     target.textContent = 'Redirecting...';
-    buyProduct(slug).catch(function (err) {
+    buyProduct(slug, bookAttr ? { book: bookAttr } : {}).catch(function (err) {
       target.disabled = false;
       target.textContent = originalText;
       // eslint-disable-next-line no-alert
@@ -251,7 +357,9 @@
       cb(state);
     },
     hasEntitlement: hasEntitlement,
+    getIdToken: getIdToken,
     signIn: signIn,
+    signInWithEmail: signInWithEmail,
     signOut: signOut,
     buyProduct: buyProduct,
     openBillingPortal: openBillingPortal,

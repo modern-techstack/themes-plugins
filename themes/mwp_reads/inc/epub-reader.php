@@ -279,8 +279,28 @@ add_action('rest_api_init', static function (): void {
                 return new WP_Error('mwp_reads_book_not_found', 'Book not found.', ['status' => 404]);
             }
 
-            if (function_exists('mwp_reads_can_open_reader') && !mwp_reads_can_open_reader($book_id)) {
+            $book_price = (float) get_post_meta($book_id, '_mwp_book_price', true);
+            if ($book_price <= 0.0 && function_exists('mwp_reads_can_open_reader') && !mwp_reads_can_open_reader($book_id)) {
                 return new WP_Error('mwp_reads_reader_unavailable', 'Reader is not available for this book.', ['status' => 403]);
+            }
+
+            if ($book_price > 0.0 && !current_user_can('edit_post', $book_id)) {
+                $auth_header = (string) $request->get_header('authorization');
+                $token       = (0 === strpos($auth_header, 'Bearer ')) ? trim(substr($auth_header, 7)) : '';
+                if ('' === $token) {
+                    return new WP_Error('mwp_reads_unauthorized', 'Sign in required to read this book.', ['status' => 401]);
+                }
+                $ent_url  = (string) apply_filters('mwp_entitlements_url', 'https://us-central1-goldlabel-pr0.cloudfunctions.net/getEntitlements');
+                $ent_resp = wp_remote_get($ent_url, [
+                    'timeout' => 8,
+                    'headers' => ['Authorization' => 'Bearer ' . $token],
+                ]);
+                $ent_data = (!is_wp_error($ent_resp) && 200 === (int) wp_remote_retrieve_response_code($ent_resp))
+                    ? json_decode((string) wp_remote_retrieve_body($ent_resp), true)
+                    : null;
+                if (!is_array($ent_data) || empty($ent_data['uid'])) {
+                    return new WP_Error('mwp_reads_unauthorized', 'Invalid or expired session.', ['status' => 401]);
+                }
             }
 
             $epub_id   = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);

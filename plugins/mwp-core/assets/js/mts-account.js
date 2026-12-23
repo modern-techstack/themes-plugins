@@ -5,6 +5,25 @@
   var listeners = [];
   var firebaseAuth = null;
   var initPromise = null;
+  var pendingCustomToken = null;
+
+  function consumeUrlHandoffToken() {
+    if (!window.location || !window.location.hash) return null;
+    var hash = window.location.hash.replace(/^#/, '');
+    if (!hash) return null;
+    var params = new URLSearchParams(hash);
+    var token = params.get('mts_token');
+    if (!token) return null;
+    params.delete('mts_token');
+    var remaining = params.toString();
+    if (window.history && window.history.replaceState) {
+      var cleanUrl = window.location.pathname + window.location.search + (remaining ? '#' + remaining : '');
+      window.history.replaceState({}, '', cleanUrl);
+    }
+    return token;
+  }
+
+  pendingCustomToken = consumeUrlHandoffToken();
 
   var state = {
     loading: true,
@@ -50,8 +69,49 @@
       var unlocked = hasEntitlement(slug);
       var lockEl = el.querySelector('[data-mts-lock]');
       var bodyEl = el.querySelector('[data-mts-unlocked]');
-      if (lockEl) lockEl.hidden = unlocked;
-      if (bodyEl) bodyEl.hidden = !unlocked;
+      var unlockUrl = el.getAttribute('data-mts-unlock-url');
+
+      if (!unlocked) {
+        if (lockEl) lockEl.hidden = false;
+        if (bodyEl) bodyEl.hidden = true;
+        return;
+      }
+
+      if (bodyEl && unlockUrl && !bodyEl.getAttribute('data-mts-loaded')) {
+        if (bodyEl.getAttribute('data-mts-loading') === '1') {
+          return;
+        }
+        bodyEl.setAttribute('data-mts-loading', '1');
+        getIdToken()
+          .then(function (token) {
+            if (!token) {
+              throw new Error('Missing auth token');
+            }
+            return fetch(unlockUrl, {
+              method: 'GET',
+              headers: { Authorization: 'Bearer ' + token },
+            });
+          })
+          .then(function (res) {
+            return res.ok ? res.json() : null;
+          })
+          .then(function (data) {
+            bodyEl.removeAttribute('data-mts-loading');
+            if (data && typeof data.html === 'string') {
+              bodyEl.innerHTML = data.html;
+              bodyEl.setAttribute('data-mts-loaded', '1');
+              if (lockEl) lockEl.hidden = true;
+              bodyEl.hidden = false;
+            }
+          })
+          .catch(function () {
+            bodyEl.removeAttribute('data-mts-loading');
+          });
+        return;
+      }
+
+      if (lockEl) lockEl.hidden = true;
+      if (bodyEl) bodyEl.hidden = false;
     });
 
     var buyButtons = document.querySelectorAll('[data-mts-buy]');
@@ -106,22 +166,31 @@
           });
         }
         firebaseAuth = window.firebase.auth();
-        firebaseAuth.onAuthStateChanged(function (user) {
-          state.user = user;
-          if (!user) {
-            state.role = 'customer';
-            state.entitlements = {};
-            state.hasBillingProfile = false;
-            state.loading = false;
-            notify();
-            return;
-          }
-          refreshEntitlements().finally(function () {
-            state.loading = false;
-            notify();
+        var tokenHandoff = pendingCustomToken
+          ? firebaseAuth.signInWithCustomToken(pendingCustomToken).catch(function () {
+              return null;
+            })
+          : Promise.resolve(null);
+        pendingCustomToken = null;
+
+        return tokenHandoff.then(function () {
+          firebaseAuth.onAuthStateChanged(function (user) {
+            state.user = user;
+            if (!user) {
+              state.role = 'customer';
+              state.entitlements = {};
+              state.hasBillingProfile = false;
+              state.loading = false;
+              notify();
+              return;
+            }
+            refreshEntitlements().finally(function () {
+              state.loading = false;
+              notify();
+            });
           });
+          return firebaseAuth;
         });
-        return firebaseAuth;
       })
       .catch(function () {
         state.loading = false;
@@ -172,6 +241,15 @@
       var provider = new window.firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       return auth.signInWithPopup(provider);
+    });
+  }
+
+  function signInWithEmail(email, password) {
+    return ensureAuth().then(function (auth) {
+      if (!auth) {
+        return Promise.reject(new Error('Firebase Auth is not configured.'));
+      }
+      return auth.signInWithEmailAndPassword(email, password);
     });
   }
 
@@ -251,7 +329,9 @@
       cb(state);
     },
     hasEntitlement: hasEntitlement,
+    getIdToken: getIdToken,
     signIn: signIn,
+    signInWithEmail: signInWithEmail,
     signOut: signOut,
     buyProduct: buyProduct,
     openBillingPortal: openBillingPortal,

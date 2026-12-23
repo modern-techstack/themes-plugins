@@ -1207,6 +1207,50 @@ function mwp_reads_share_icon_btn_html(): string
     );
 }
 
+add_action('wp_footer', static function (): void {
+    if (is_admin()) {
+        return;
+    }
+    $site_host      = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
+    $is_local       = in_array($site_host, ['localhost', '127.0.0.1'], true);
+    $techstack_base = $is_local ? 'http://localhost:3840' : 'https://modern-techstack.pro';
+    ?>
+    <dialog class="reads-signin-dialog" data-mts-signin-dialog aria-label="Modern Account">
+      <div class="reads-signin-dialog__inner">
+        <div class="reads-signin-dialog__head">
+          <h2 class="reads-signin-dialog__title" data-mts-dialog-title>Sign in</h2>
+          <button type="button" class="reads-signin-dialog__close" data-mts-signin-close aria-label="Close">&times;</button>
+        </div>
+
+        <div data-mts-signed-out-view>
+          <p class="reads-signin-dialog__copy">Sign in with your Modern account to read purchased books.</p>
+          <form class="reads-signin-form" data-mts-email-form>
+            <label class="reads-signin-form__label" for="mts-signin-email">Email</label>
+            <input id="mts-signin-email" class="reads-signin-form__input" type="email" name="email" required autocomplete="email" />
+            <label class="reads-signin-form__label" for="mts-signin-password">Password</label>
+            <input id="mts-signin-password" class="reads-signin-form__input" type="password" name="password" required autocomplete="current-password" />
+            <p class="reads-signin-form__error" data-mts-signin-error hidden></p>
+            <button type="submit" class="reads-btn reads-btn--primary" style="width:100%;justify-content:center;" data-mts-email-submit>Sign in with email</button>
+          </form>
+          <div class="reads-signin-dialog__divider"><span>or</span></div>
+          <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-google-btn>Continue with Google</button>
+          <p class="reads-signin-dialog__foot">
+            New reader? <a href="<?php echo esc_url($techstack_base . '/login?redirect='); ?>" data-mts-signup-link>Create an account</a>
+          </p>
+        </div>
+
+        <div data-mts-signed-in-view hidden>
+          <p class="reads-signin-dialog__copy">Signed in as <strong data-mts-user-email></strong></p>
+          <div style="display:flex;flex-direction:column;gap:0.65rem;">
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-portal-btn>Manage billing &amp; library</button>
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-signout-btn>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <?php
+});
+
 add_shortcode('mwp_reads_share_icon_btn', static function (): string {
     return mwp_reads_share_icon_btn_html();
 });

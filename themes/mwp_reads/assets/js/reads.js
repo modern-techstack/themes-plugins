@@ -1459,6 +1459,163 @@
     }
   }
 
+  function initAccountModal() {
+    var dialog = document.querySelector('[data-mts-signin-dialog]');
+    var accountBtn = document.querySelector('[data-mts-account-btn]');
+    if (!dialog) {
+      return;
+    }
+
+    var accountLabel = accountBtn ? accountBtn.querySelector('[data-mts-account-label]') : null;
+    var titleEl = dialog.querySelector('[data-mts-dialog-title]');
+    var closeBtn = dialog.querySelector('[data-mts-signin-close]');
+    var signedOutView = dialog.querySelector('[data-mts-signed-out-view]');
+    var signedInView = dialog.querySelector('[data-mts-signed-in-view]');
+    var userEmailEl = dialog.querySelector('[data-mts-user-email]');
+    var emailForm = dialog.querySelector('[data-mts-email-form]');
+    var emailSubmit = dialog.querySelector('[data-mts-email-submit]');
+    var errorEl = dialog.querySelector('[data-mts-signin-error]');
+    var googleBtn = dialog.querySelector('[data-mts-google-btn]');
+    var signupLink = dialog.querySelector('[data-mts-signup-link]');
+    var portalBtn = dialog.querySelector('[data-mts-portal-btn]');
+    var signoutBtn = dialog.querySelector('[data-mts-signout-btn]');
+
+    function openDialog() {
+      if (signupLink) {
+        var base = signupLink.getAttribute('href').split('?')[0];
+        signupLink.setAttribute('href', base + '?redirect=' + encodeURIComponent(window.location.href));
+      }
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', 'open');
+      }
+    }
+
+    function closeDialog() {
+      if (typeof dialog.close === 'function') {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+
+    if (accountBtn) {
+      accountBtn.addEventListener('click', openDialog);
+    }
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-mts-signin-open]') : null;
+      if (trigger) {
+        e.preventDefault();
+        openDialog();
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeDialog);
+    }
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) {
+        closeDialog();
+      }
+    });
+
+    if (emailForm) {
+      emailForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!window.mtsAccount || !window.mtsAccount.signInWithEmail) {
+          return;
+        }
+        var emailVal = emailForm.email ? emailForm.email.value.trim() : '';
+        var passVal = emailForm.password ? emailForm.password.value : '';
+        if (errorEl) {
+          errorEl.hidden = true;
+          errorEl.textContent = '';
+        }
+        if (emailSubmit) {
+          emailSubmit.disabled = true;
+          emailSubmit.textContent = 'Signing in\u2026';
+        }
+        window.mtsAccount
+          .signInWithEmail(emailVal, passVal)
+          .then(function () {
+            closeDialog();
+          })
+          .catch(function (err) {
+            if (errorEl) {
+              errorEl.textContent = err && err.message ? err.message : 'Unable to sign in.';
+              errorEl.hidden = false;
+            }
+          })
+          .finally(function () {
+            if (emailSubmit) {
+              emailSubmit.disabled = false;
+              emailSubmit.textContent = 'Sign in with email';
+            }
+          });
+      });
+    }
+
+    if (googleBtn) {
+      googleBtn.addEventListener('click', function () {
+        if (!window.mtsAccount) return;
+        window.mtsAccount
+          .signIn()
+          .then(function () {
+            closeDialog();
+          })
+          .catch(function (err) {
+            if (errorEl) {
+              errorEl.textContent = err && err.message ? err.message : 'Google sign-in failed.';
+              errorEl.hidden = false;
+            }
+          });
+      });
+    }
+
+    if (portalBtn) {
+      portalBtn.addEventListener('click', function () {
+        if (window.mtsAccount && window.mtsAccount.openBillingPortal) {
+          window.mtsAccount.openBillingPortal(window.location.href);
+        }
+      });
+    }
+
+    if (signoutBtn) {
+      signoutBtn.addEventListener('click', function () {
+        if (window.mtsAccount && window.mtsAccount.signOut) {
+          window.mtsAccount.signOut().then(closeDialog);
+        }
+      });
+    }
+
+    function syncAccountUi(state) {
+      var user = state && state.user ? state.user : null;
+      if (accountLabel) {
+        accountLabel.textContent = user ? (user.email || 'Account') : 'Sign in';
+      }
+      if (accountBtn) {
+        accountBtn.setAttribute('aria-label', user ? 'Account: ' + (user.email || '') : 'Sign in');
+      }
+      if (titleEl) {
+        titleEl.textContent = user ? 'Account' : 'Sign in';
+      }
+      if (signedOutView) signedOutView.hidden = Boolean(user);
+      if (signedInView) signedInView.hidden = !user;
+      if (userEmailEl) userEmailEl.textContent = user && user.email ? user.email : '';
+    }
+
+    if (window.mtsAccount && window.mtsAccount.onChange) {
+      window.mtsAccount.onChange(syncAccountUi);
+    }
+  }
+
   var initialized = false;
 
   function init() {
@@ -1473,6 +1630,7 @@
     initDownloadMenu();
     initPwaInstallBanner();
     initLiveSearch();
+    initAccountModal();
   }
 
   if (document.readyState !== 'loading' || document.getElementById('reads-cover-dialog')) {

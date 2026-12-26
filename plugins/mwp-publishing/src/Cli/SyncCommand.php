@@ -219,9 +219,20 @@ final class SyncCommand {
 				\wp_set_post_tags( $post_id, array( $author_tag ), false );
 			}
 
-			$category_name = trim( (string) ( $meta['category'] ?? $entry['category'] ?? '' ) );
-			if ( '' !== $category_name ) {
-				\wp_set_object_terms( $post_id, array( $category_name ), 'category', false );
+			$categories_list = $meta['categories'] ?? $entry['categories'] ?? null;
+			if ( is_array( $categories_list ) && ! empty( $categories_list ) ) {
+				$clean_cats = array_values( array_filter( array_map( static function ( $c ) {
+					return trim( (string) $c );
+				}, $categories_list ) ) );
+				if ( ! empty( $clean_cats ) ) {
+					\wp_set_object_terms( $post_id, $clean_cats, 'category', false );
+				}
+			} else {
+				$category_name = trim( (string) ( $meta['category'] ?? $entry['category'] ?? '' ) );
+				if ( '' !== $category_name ) {
+					// Append rather than replace so WordPress-assigned subcategories are preserved.
+					\wp_set_object_terms( $post_id, array( $category_name ), 'category', true );
+				}
 			}
 
 			$cover_rel  = (string) ( $meta['cover'] ?? 'Images/Cover.jpg' );

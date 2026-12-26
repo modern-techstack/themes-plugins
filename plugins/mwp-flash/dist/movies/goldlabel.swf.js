@@ -47,7 +47,7 @@ if (!z2)
 const e2 = z2.ReactJSXRuntime, $e = e2.Fragment, i = e2.jsx, u = e2.jsxs, F2 = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!F2)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const I1 = F2.gsap, M = I1, j0 = {
+const I1 = F2.gsap, C = I1, j0 = {
   hover: {
     squashDuration: 0.06,
     squashScaleX: 1.045,
@@ -84,9 +84,9 @@ function Ye() {
 }
 function e0(t) {
   if (!t) return null;
-  if (M.killTweensOf(t), Ye())
-    return M.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
-  const { hover: e } = j0, n = M.timeline();
+  if (C.killTweensOf(t), Ye())
+    return C.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
+  const { hover: e } = j0, n = C.timeline();
   return n.to(t, {
     scaleX: e.squashScaleX,
     scaleY: e.squashScaleY,
@@ -105,10 +105,10 @@ function e0(t) {
 }
 function l0(t) {
   if (!t) return null;
-  if (M.killTweensOf(t), Ye())
-    return M.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
+  if (C.killTweensOf(t), Ye())
+    return C.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
   const { press: e } = j0;
-  return M.to(t, {
+  return C.to(t, {
     scaleX: e.scaleX,
     scaleY: e.scaleY,
     y: e.y,
@@ -119,9 +119,9 @@ function l0(t) {
 }
 function w1(t, e = !1) {
   if (!t) return null;
-  if (M.killTweensOf(t), Ye())
-    return M.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
-  const { activate: n, hover: o } = j0, r = e ? o.targetScaleX : 1, a = e ? o.targetScaleY : 1, l = e ? o.targetY : 0, d = M.timeline();
+  if (C.killTweensOf(t), Ye())
+    return C.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
+  const { activate: n, hover: o } = j0, r = e ? o.targetScaleX : 1, a = e ? o.targetScaleY : 1, l = e ? o.targetY : 0, d = C.timeline();
   return d.to(t, {
     scaleX: n.squashScaleX,
     scaleY: n.squashScaleY,
@@ -140,10 +140,10 @@ function w1(t, e = !1) {
 }
 function Be(t) {
   if (!t) return null;
-  if (M.killTweensOf(t), Ye())
-    return M.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
+  if (C.killTweensOf(t), Ye())
+    return C.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
   const { rest: e } = j0;
-  return M.to(t, {
+  return C.to(t, {
     scaleX: 1,
     scaleY: 1,
     y: 0,
@@ -162,7 +162,7 @@ function T1({
   ariaLabel: a = "The Womblator",
   decorative: l = !1
 }) {
-  const d = T0().replace(/:/g, ""), s = `${d}-word`, m = `${d}-wood`, c = `${d}-pill`, p = `${d}-pill-border`, h = `${d}-the-pill`, C = `${d}-scanlines`, f = `${d}-crt-clip`, E = `${d}-nose-clip`, x = n === "dark";
+  const d = T0().replace(/:/g, ""), c = `${d}-word`, m = `${d}-wood`, s = `${d}-pill`, p = `${d}-pill-border`, h = `${d}-the-pill`, M = `${d}-scanlines`, f = `${d}-crt-clip`, g = `${d}-nose-clip`, x = n === "dark";
   return /* @__PURE__ */ i(
     "div",
     {
@@ -189,7 +189,7 @@ function T1({
           "aria-hidden": "true",
           children: [
             /* @__PURE__ */ u("defs", { children: [
-              /* @__PURE__ */ u("linearGradient", { id: s, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: c, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                 /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#ffffff" }),
                 /* @__PURE__ */ i("stop", { offset: "48%", stopColor: x ? "#fff3c4" : "#fde047" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: x ? "#fde047" : "#f59e0b" })
@@ -199,7 +199,7 @@ function T1({
                 /* @__PURE__ */ i("stop", { offset: "55%", stopColor: "#5c371d" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#3d2210" })
               ] }),
-              /* @__PURE__ */ u("linearGradient", { id: c, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: s, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                 /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#1e4d3b" }),
                 /* @__PURE__ */ i("stop", { offset: "55%", stopColor: "#133528" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#0b2219" })
@@ -214,8 +214,8 @@ function T1({
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#852016" })
               ] }),
               /* @__PURE__ */ i("clipPath", { id: f, children: /* @__PURE__ */ i("rect", { x: "10", y: "26", width: "40", height: "36", rx: "4.5" }) }),
-              /* @__PURE__ */ i("clipPath", { id: E, children: /* @__PURE__ */ i("ellipse", { cx: "52.5", cy: "46.2", rx: "6.5", ry: "4.4" }) }),
-              /* @__PURE__ */ i("pattern", { id: C, width: "4", height: "3", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ i("rect", { x: "0", y: "0", width: "4", height: "1.2", fill: "#000000", fillOpacity: "0.38" }) })
+              /* @__PURE__ */ i("clipPath", { id: g, children: /* @__PURE__ */ i("ellipse", { cx: "52.5", cy: "46.2", rx: "6.5", ry: "4.4" }) }),
+              /* @__PURE__ */ i("pattern", { id: M, width: "4", height: "3", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ i("rect", { x: "0", y: "0", width: "4", height: "1.2", fill: "#000000", fillOpacity: "0.38" }) })
             ] }),
             /* @__PURE__ */ u("g", { transform: "translate(0, 1) scale(1.2)", children: [
               /* @__PURE__ */ i(
@@ -281,7 +281,7 @@ function T1({
                     preserveAspectRatio: "xMidYMid slice"
                   }
                 ),
-                /* @__PURE__ */ i("rect", { x: "10", y: "26", width: "40", height: "36", fill: `url(#${C})`, opacity: "0.4" }),
+                /* @__PURE__ */ i("rect", { x: "10", y: "26", width: "40", height: "36", fill: `url(#${M})`, opacity: "0.4" }),
                 /* @__PURE__ */ i(
                   "path",
                   {
@@ -306,7 +306,7 @@ function T1({
                   fillOpacity: "0.35"
                 }
               ),
-              /* @__PURE__ */ i("g", { clipPath: `url(#${E})`, children: /* @__PURE__ */ i(
+              /* @__PURE__ */ i("g", { clipPath: `url(#${g})`, children: /* @__PURE__ */ i(
                 "image",
                 {
                   href: c2,
@@ -340,7 +340,7 @@ function T1({
                   width: "376",
                   height: "58",
                   rx: "14",
-                  fill: `url(#${c})`,
+                  fill: `url(#${s})`,
                   stroke: `url(#${p})`,
                   strokeWidth: "2"
                 }
@@ -369,7 +369,7 @@ function T1({
                   x: "178",
                   y: "73",
                   textAnchor: "middle",
-                  fill: `url(#${s})`,
+                  fill: `url(#${c})`,
                   stroke: "#1c140d",
                   strokeWidth: "2",
                   strokeLinejoin: "round",
@@ -494,25 +494,25 @@ const j1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYzLjI0L
   onClick: a,
   className: l,
   style: d,
-  disabled: s = !1,
+  disabled: c = !1,
   ariaLabel: m,
-  leadingIcon: c,
+  leadingIcon: s,
   trailingIcon: p,
   selected: h = !1,
-  onMouseEnter: C,
+  onMouseEnter: M,
   onMouseLeave: f
-}, E) {
-  const [x, w] = P(!1), [j, g] = P(!1), [V, $] = P(!1), F = S(null), K = S(h), Y = me(
+}, g) {
+  const [x, w] = P(!1), [j, k] = P(!1), [V, $] = P(!1), F = S(null), v = S(h), Y = me(
     (Z) => {
-      F.current = Z, typeof E == "function" ? E(Z) : E && (E.current = Z);
+      F.current = Z, typeof g == "function" ? g(Z) : g && (g.current = Z);
     },
-    [E]
+    [g]
   );
   X(() => {
-    const Z = K.current;
-    K.current = h, !(s || !F.current) && (h && !Z ? e0(F.current) : !h && Z && !x && Be(F.current));
-  }, [h, s, x]), X(() => () => {
-    F.current && M.killTweensOf(F.current);
+    const Z = v.current;
+    v.current = h, !(c || !F.current) && (h && !Z ? e0(F.current) : !h && Z && !x && Be(F.current));
+  }, [h, c, x]), X(() => () => {
+    F.current && C.killTweensOf(F.current);
   }, []);
   const L = {
     sm: {
@@ -547,30 +547,30 @@ const j1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYzLjI0L
       letterSpacing: "-0.024em",
       gap: "12px"
     }
-  }, v = L[n] ?? L.fat, { palette: U, shadows: ee } = B, ie = h || x || j;
+  }, K = L[n] ?? L.fat, { palette: U, shadows: ee } = B, ie = h || x || j;
   let I = U.primary, G = U.secondary, W = "1px solid rgba(255, 255, 255, 0.16)", N = `0 3px 12px ${U.primaryGlow}, ${ee.insetBevel}`;
-  e === "primary" ? s ? (I = "rgba(56, 88, 233, 0.3)", G = "rgba(255, 255, 255, 0.5)", W = "1px solid rgba(255, 255, 255, 0.08)", N = "none") : ie ? (I = U.secondary, G = U.textPrimary, N = `${ee.glow}, ${ee.insetBevel}`) : I = `linear-gradient(180deg, ${U.primaryHover} 0%, ${U.primary} 100%)` : e === "secondary" ? (G = U.textPrimary, I = ie ? U.secondaryHover : U.secondary, W = `1px solid ${U.borderLight}`, N = ie ? ee.glow : ee.subtle) : e === "frosted" ? (I = ie ? "rgba(255, 255, 255, 0.24)" : U.surfaceFrosted, W = `1px solid ${U.border}`, N = ee.elevated) : e === "outline" && (I = ie ? U.secondary : "transparent", G = ie ? U.textPrimary : U.secondary, W = `2px solid ${U.primary}`, N = "none"), V && !s && (N = `${N ? `${N}, ` : ""}0 0 0 4px ${B.palette.focusRing}`);
+  e === "primary" ? c ? (I = "rgba(56, 88, 233, 0.3)", G = "rgba(255, 255, 255, 0.5)", W = "1px solid rgba(255, 255, 255, 0.08)", N = "none") : ie ? (I = U.secondary, G = U.textPrimary, N = `${ee.glow}, ${ee.insetBevel}`) : I = `linear-gradient(180deg, ${U.primaryHover} 0%, ${U.primary} 100%)` : e === "secondary" ? (G = U.textPrimary, I = ie ? U.secondaryHover : U.secondary, W = `1px solid ${U.borderLight}`, N = ie ? ee.glow : ee.subtle) : e === "frosted" ? (I = ie ? "rgba(255, 255, 255, 0.24)" : U.surfaceFrosted, W = `1px solid ${U.border}`, N = ee.elevated) : e === "outline" && (I = ie ? U.secondary : "transparent", G = ie ? U.textPrimary : U.secondary, W = `2px solid ${U.primary}`, N = "none"), V && !c && (N = `${N ? `${N}, ` : ""}0 0 0 4px ${B.palette.focusRing}`);
   const O = {
     position: "relative",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    minHeight: v.minHeight,
-    padding: v.padding,
+    minHeight: K.minHeight,
+    padding: K.padding,
     borderRadius: B.radii.pill,
     fontFamily: B.typography.headlineFontFamily,
-    fontSize: v.fontSize,
-    fontWeight: v.fontWeight,
-    letterSpacing: v.letterSpacing,
+    fontSize: K.fontSize,
+    fontWeight: K.fontWeight,
+    letterSpacing: K.letterSpacing,
     lineHeight: 1.2,
-    color: s && e !== "primary" ? "rgba(0, 0, 0, 0.35)" : G,
+    color: c && e !== "primary" ? "rgba(0, 0, 0, 0.35)" : G,
     background: I,
     border: W,
     boxShadow: N,
     transformOrigin: "center center",
     willChange: "transform",
-    gap: v.gap,
-    cursor: s ? "not-allowed" : "pointer",
+    gap: K.gap,
+    cursor: c ? "not-allowed" : "pointer",
     outline: "none",
     userSelect: "none",
     WebkitUserSelect: "none",
@@ -591,34 +591,34 @@ const j1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYzLjI0L
       className: `modern-flash-theme-apple-button ${l ?? ""}`.trim(),
       style: O,
       onClick: () => {
-        s || (w1(F.current, x || h), a == null || a());
+        c || (w1(F.current, x || h), a == null || a());
       },
       onMouseEnter: (Z) => {
-        s || (w(!0), e0(F.current)), C == null || C(Z);
+        c || (w(!0), e0(F.current)), M == null || M(Z);
       },
       onMouseLeave: (Z) => {
-        w(!1), g(!1), !s && !h && Be(F.current), f == null || f(Z);
+        w(!1), k(!1), !c && !h && Be(F.current), f == null || f(Z);
       },
       onMouseDown: () => {
-        s || (g(!0), l0(F.current));
+        c || (k(!0), l0(F.current));
       },
       onMouseUp: () => {
-        s || g(!1);
+        c || k(!1);
       },
       onKeyDown: (Z) => {
-        !s && (Z.key === "Enter" || Z.key === " ") && (g(!0), l0(F.current));
+        !c && (Z.key === "Enter" || Z.key === " ") && (k(!0), l0(F.current));
       },
       onKeyUp: (Z) => {
-        !s && (Z.key === "Enter" || Z.key === " ") && g(!1);
+        !c && (Z.key === "Enter" || Z.key === " ") && k(!1);
       },
       onFocus: (Z) => $(!0),
       onBlur: () => $(!1),
-      disabled: s,
+      disabled: c,
       role: h !== void 0 ? "menuitem" : void 0,
       "aria-selected": h,
       "aria-label": m ?? (typeof o == "string" ? o : void 0),
       children: [
-        c && /* @__PURE__ */ i("span", { style: { display: "inline-flex", alignItems: "center" }, children: c }),
+        s && /* @__PURE__ */ i("span", { style: { display: "inline-flex", alignItems: "center" }, children: s }),
         /* @__PURE__ */ i(
           "span",
           {
@@ -712,8 +712,8 @@ function G1(t) {
   return e === 0 ? { x: 0, y: 0, z: -1 } : { x: t.x / e, y: t.y / e, z: t.z / e };
 }
 function f0(t, e) {
-  const n = e.rx * z0, o = e.ry * z0, r = e.rz * z0, a = Math.cos(n), l = Math.sin(n), d = Math.cos(o), s = Math.sin(o), m = Math.cos(r), c = Math.sin(r), p = t.y * a - t.z * l, h = t.y * l + t.z * a, C = t.x, f = C * d + h * s, E = -C * s + h * d, x = p, w = f * m - x * c, j = f * c + x * m;
-  return { x: w, y: j, z: E };
+  const n = e.rx * z0, o = e.ry * z0, r = e.rz * z0, a = Math.cos(n), l = Math.sin(n), d = Math.cos(o), c = Math.sin(o), m = Math.cos(r), s = Math.sin(r), p = t.y * a - t.z * l, h = t.y * l + t.z * a, M = t.x, f = M * d + h * c, g = -M * c + h * d, x = p, w = f * m - x * s, j = f * s + x * m;
+  return { x: w, y: j, z: g };
 }
 function Xe(t, e) {
   const n = Math.max(1, e.distance + t.z), o = e.focalLength / n;
@@ -731,15 +731,15 @@ function L0(t, e, n) {
 function z1(t, e = 0.14) {
   const n = Math.max(0, Math.min(0.35, e));
   if (n === 0) {
-    const [a, l, d, s] = t;
-    return `M${a.x.toFixed(2)},${a.y.toFixed(2)} L${l.x.toFixed(2)},${l.y.toFixed(2)} L${d.x.toFixed(2)},${d.y.toFixed(2)} L${s.x.toFixed(2)},${s.y.toFixed(2)} Z`;
+    const [a, l, d, c] = t;
+    return `M${a.x.toFixed(2)},${a.y.toFixed(2)} L${l.x.toFixed(2)},${l.y.toFixed(2)} L${d.x.toFixed(2)},${d.y.toFixed(2)} L${c.x.toFixed(2)},${c.y.toFixed(2)} Z`;
   }
   const o = t.map((a, l) => {
-    const d = t[(l + 3) % 4], s = t[(l + 1) % 4];
+    const d = t[(l + 3) % 4], c = t[(l + 1) % 4];
     return {
       curr: a,
       inPt: L0(a, d, n),
-      outPt: L0(a, s, n)
+      outPt: L0(a, c, n)
     };
   }), r = [
     `M${o[0].outPt.x.toFixed(2)},${o[0].outPt.y.toFixed(2)}`
@@ -763,41 +763,41 @@ function F1(t, e = 0.14) {
   const o = /* @__PURE__ */ new Map();
   for (const a of t)
     for (let l = 0; l < 4; l++) {
-      const d = a.corners[l], s = a.corners[(l + 3) % 4], m = a.corners[(l + 1) % 4], c = `${Math.round(d.x * 10)},${Math.round(d.y * 10)}`, p = {
+      const d = a.corners[l], c = a.corners[(l + 3) % 4], m = a.corners[(l + 1) % 4], s = `${Math.round(d.x * 10)},${Math.round(d.y * 10)}`, p = {
         face: a,
         curr: d,
-        inPt: L0(d, s, n),
+        inPt: L0(d, c, n),
         outPt: L0(d, m, n)
-      }, h = o.get(c);
-      h ? h.push(p) : o.set(c, [p]);
+      }, h = o.get(s);
+      h ? h.push(p) : o.set(s, [p]);
     }
   const r = [];
   for (const [a, l] of o.entries())
     if (l.length === 2) {
-      const [d, s] = l, m = [d.inPt, d.outPt], c = [s.inPt, s.outPt];
-      let p = 0, h = 0, C = 1 / 0;
+      const [d, c] = l, m = [d.inPt, d.outPt], s = [c.inPt, c.outPt];
+      let p = 0, h = 0, M = 1 / 0;
       for (let j = 0; j < 2; j++)
-        for (let g = 0; g < 2; g++) {
-          const V = p2(m[j], c[g]);
-          V < C && (C = V, p = j, h = g);
+        for (let k = 0; k < 2; k++) {
+          const V = p2(m[j], s[k]);
+          V < M && (M = V, p = j, h = k);
         }
-      const f = m[p], E = m[1 - p], x = c[1 - h], w = d.curr;
+      const f = m[p], g = m[1 - p], x = s[1 - h], w = d.curr;
       r.push({
         key: `bevel-2-${a}`,
-        path: `M${E.x.toFixed(2)},${E.y.toFixed(2)} Q${w.x.toFixed(2)},${w.y.toFixed(2)} ${x.x.toFixed(2)},${x.y.toFixed(2)} L${f.x.toFixed(2)},${f.y.toFixed(2)} Z`,
-        lightIntensity: (d.face.lightIntensity + s.face.lightIntensity) / 2,
-        primaryFaceId: s.face.id
+        path: `M${g.x.toFixed(2)},${g.y.toFixed(2)} Q${w.x.toFixed(2)},${w.y.toFixed(2)} ${x.x.toFixed(2)},${x.y.toFixed(2)} L${f.x.toFixed(2)},${f.y.toFixed(2)} Z`,
+        lightIntensity: (d.face.lightIntensity + c.face.lightIntensity) / 2,
+        primaryFaceId: c.face.id
       });
     } else if (l.length >= 3) {
       const d = [];
-      for (const s of l)
-        for (const m of [s.inPt, s.outPt])
-          d.some((c) => p2(c, m) < 1) || d.push(m);
+      for (const c of l)
+        for (const m of [c.inPt, c.outPt])
+          d.some((s) => p2(s, m) < 1) || d.push(m);
       if (d.length >= 3) {
-        const [s, m, c] = d, p = l.reduce((h, C) => h + C.face.lightIntensity, 0) / l.length;
+        const [c, m, s] = d, p = l.reduce((h, M) => h + M.face.lightIntensity, 0) / l.length;
         r.push({
           key: `bevel-3-${a}`,
-          path: `M${s.x.toFixed(2)},${s.y.toFixed(2)} L${m.x.toFixed(2)},${m.y.toFixed(2)} L${c.x.toFixed(2)},${c.y.toFixed(2)} Z`,
+          path: `M${c.x.toFixed(2)},${c.y.toFixed(2)} L${m.x.toFixed(2)},${m.y.toFixed(2)} L${s.x.toFixed(2)},${s.y.toFixed(2)} Z`,
           lightIntensity: p,
           primaryFaceId: l[l.length - 1].face.id
         });
@@ -814,16 +814,16 @@ function A1({
   cornerRatio: a = 0.14
 }) {
   const l = { x: 0, y: 0, z: -n.distance }, d = [];
-  for (const s of A2) {
-    const m = f0(s.normal, e), c = f0(s.u, e), p = f0(s.v, e), h = De(
-      F0(f0(s.center, e), t),
+  for (const c of A2) {
+    const m = f0(c.normal, e), s = f0(c.u, e), p = f0(c.v, e), h = De(
+      F0(f0(c.center, e), t),
       r
-    ), C = p0(l, h);
-    if (!(m2(m, C) > 0))
+    ), M = p0(l, h);
+    if (!(m2(m, M) > 0))
       continue;
-    const E = F0(c, t), x = F0(p, t), w = p0(p0(h, E), x), j = p0(De(h, E), x), g = De(De(h, E), x), V = De(p0(h, E), x), $ = Xe(w, n), F = Xe(j, n), K = Xe(g, n), Y = Xe(V, n), L = Xe(h, n), v = Xe(De(h, E), n), U = Xe(De(h, x), n), ee = (v.x - L.x) / 50, ie = (v.y - L.y) / 50, I = (U.x - L.x) / 50, G = (U.y - L.y) / 50, W = L.x - 50 * ee - 50 * I, N = L.y - 50 * ie - 50 * G, O = `matrix(${ee.toFixed(4)}, ${ie.toFixed(4)}, ${I.toFixed(4)}, ${G.toFixed(4)}, ${W.toFixed(2)}, ${N.toFixed(2)})`, Z = `${$.x.toFixed(2)},${$.y.toFixed(2)} ${F.x.toFixed(2)},${F.y.toFixed(2)} ${K.x.toFixed(2)},${K.y.toFixed(2)} ${Y.x.toFixed(2)},${Y.y.toFixed(2)}`, Q = [$, F, K, Y], Me = z1(Q, a), fe = m2(m, o), Ie = Math.max(0.84, Math.min(1, 0.9 + fe * 0.14));
+    const g = F0(s, t), x = F0(p, t), w = p0(p0(h, g), x), j = p0(De(h, g), x), k = De(De(h, g), x), V = De(p0(h, g), x), $ = Xe(w, n), F = Xe(j, n), v = Xe(k, n), Y = Xe(V, n), L = Xe(h, n), K = Xe(De(h, g), n), U = Xe(De(h, x), n), ee = (K.x - L.x) / 50, ie = (K.y - L.y) / 50, I = (U.x - L.x) / 50, G = (U.y - L.y) / 50, W = L.x - 50 * ee - 50 * I, N = L.y - 50 * ie - 50 * G, O = `matrix(${ee.toFixed(4)}, ${ie.toFixed(4)}, ${I.toFixed(4)}, ${G.toFixed(4)}, ${W.toFixed(2)}, ${N.toFixed(2)})`, Z = `${$.x.toFixed(2)},${$.y.toFixed(2)} ${F.x.toFixed(2)},${F.y.toFixed(2)} ${v.x.toFixed(2)},${v.y.toFixed(2)} ${Y.x.toFixed(2)},${Y.y.toFixed(2)}`, Q = [$, F, v, Y], Me = z1(Q, a), fe = m2(m, o), Ie = Math.max(0.84, Math.min(1, 0.9 + fe * 0.14));
     d.push({
-      id: s.id,
+      id: c.id,
       corners: Q,
       pointsString: Z,
       roundedPath: Me,
@@ -835,7 +835,7 @@ function A1({
       visible: !0
     });
   }
-  return d.sort((s, m) => m.depth - s.depth), d;
+  return d.sort((c, m) => m.depth - c.depth), d;
 }
 function A0(t) {
   let e = "front", n = 1 / 0;
@@ -846,10 +846,10 @@ function A0(t) {
   return e;
 }
 function h2(t, e) {
-  const n = t.replace("#", "").trim(), o = n.length === 3 ? n.split("").map((s) => s + s).join("") : n;
+  const n = t.replace("#", "").trim(), o = n.length === 3 ? n.split("").map((c) => c + c).join("") : n;
   if (!/^[0-9a-fA-F]{6}$/.test(o))
     return t;
-  const r = (s) => Math.max(0, Math.min(255, Math.round(s))), a = r(parseInt(o.slice(0, 2), 16) * e), l = r(parseInt(o.slice(2, 4), 16) * e), d = r(parseInt(o.slice(4, 6), 16) * e);
+  const r = (c) => Math.max(0, Math.min(255, Math.round(c))), a = r(parseInt(o.slice(0, 2), 16) * e), l = r(parseInt(o.slice(2, 4), 16) * e), d = r(parseInt(o.slice(4, 6), 16) * e);
   return `rgb(${a}, ${l}, ${d})`;
 }
 const Je = ({ card: t, ...e }, n) => /* @__PURE__ */ i("svg", { ...e, viewBox: "0 0 15 25", children: n });
@@ -1018,12 +1018,12 @@ const P1 = {
     [28, 76],
     [72, 76]
   ]
-}, v1 = {
+}, K1 = {
   // Vector outlines extracted from Georgia Bold, normalised to the 100x100 face coordinate space
   K: "M77.05,73.00 L58.83,73.00 Q54.72,66.68 51.41,62.43 Q48.10,58.19 42.95,51.77 L41.26,51.77 L41.26,66.22 Q41.26,67.39 41.68,68.20 Q42.11,69.01 43.37,69.56 Q43.95,69.82 45.11,70.08 Q46.26,70.34 47.39,70.47 L47.39,73.00 L22.95,73.00 L22.95,70.47 Q23.82,70.41 25.43,70.28 Q27.03,70.15 27.68,69.89 Q28.85,69.43 29.30,68.62 Q29.76,67.81 29.76,66.58 L29.76,33.97 Q29.76,32.84 29.37,32.06 Q28.98,31.28 27.68,30.66 Q26.68,30.21 25.25,29.92 Q23.82,29.63 22.95,29.53 L22.95,27.00 L48.20,27.00 L48.20,29.53 Q47.20,29.63 45.79,29.80 Q44.38,29.98 43.37,30.31 Q42.11,30.73 41.68,31.64 Q41.26,32.54 41.26,33.65 L41.26,49.14 L42.63,49.14 Q45.15,46.84 48.53,43.60 Q51.90,40.36 53.74,38.28 Q56.34,35.40 57.55,33.71 Q58.77,32.02 58.77,30.79 Q58.77,30.24 57.60,29.95 Q56.43,29.66 54.04,29.53 L54.04,27.00 L74.04,27.00 L74.04,29.53 Q70.41,29.92 67.94,30.84 Q65.48,31.77 63.05,33.94 Q59.58,37.05 57.33,39.33 Q55.07,41.62 51.54,45.19 Q54.65,48.98 59.03,54.47 Q63.40,59.97 67.75,65.19 Q68.85,66.52 70.28,67.73 Q71.70,68.95 73.42,69.69 Q74.23,70.05 75.27,70.24 Q76.31,70.44 77.05,70.47 L77.05,73.00 Z",
   Q: "M67.52,32.12 Q70.93,35.23 72.92,39.64 Q74.91,44.05 74.91,49.69 Q74.91,57.70 70.91,63.76 Q66.91,69.82 59.58,72.48 Q59.68,76.34 61.91,79.16 Q64.15,81.98 67.20,81.98 Q69.08,81.98 70.49,81.75 Q71.90,81.53 73.03,81.23 L73.03,84.09 Q71.18,84.86 67.55,85.66 Q63.92,86.45 59.94,86.45 Q54.49,86.45 50.97,83.20 Q47.46,79.94 47.03,74.10 Q42.43,73.65 38.48,71.83 Q34.52,70.02 31.51,66.94 Q28.56,63.89 26.82,59.71 Q25.09,55.53 25.09,50.50 Q25.09,44.86 27.02,40.27 Q28.95,35.69 32.32,32.41 Q35.66,29.20 40.24,27.47 Q44.83,25.74 50.02,25.74 Q55.17,25.74 59.69,27.42 Q64.21,29.11 67.52,32.12 Z M59.19,65.03 Q60.65,62.08 61.30,58.35 Q61.95,54.62 61.95,49.92 Q61.95,45.93 61.38,42.16 Q60.81,38.38 59.45,35.43 Q58.06,32.48 55.75,30.70 Q53.45,28.91 50.02,28.91 Q44.15,28.91 41.10,34.47 Q38.05,40.03 38.05,50.18 Q38.05,54.49 38.72,58.32 Q39.38,62.14 40.81,64.99 Q42.27,67.88 44.51,69.48 Q46.74,71.09 50.02,71.09 Q53.23,71.09 55.53,69.47 Q57.83,67.85 59.19,65.03 Z",
   J: "M68.62,29.53 Q67.33,29.69 66.42,29.85 Q65.51,30.01 64.38,30.31 Q63.05,30.66 62.68,31.57 Q62.30,32.48 62.30,33.65 L62.30,59.00 Q62.30,62.50 60.89,65.41 Q59.48,68.33 57.02,70.31 Q54.52,72.25 51.44,73.24 Q48.36,74.23 44.86,74.23 Q38.80,74.23 35.09,71.31 Q31.38,68.40 31.38,63.31 Q31.38,60.29 33.08,58.32 Q34.78,56.34 37.76,56.34 Q40.58,56.34 42.25,57.99 Q43.92,59.64 43.92,62.08 Q43.92,64.15 42.48,65.92 Q41.04,67.68 39.19,69.17 L39.19,69.60 Q39.48,70.24 40.45,70.70 Q41.43,71.15 42.43,71.15 Q46.32,71.15 48.54,68.36 Q50.76,65.58 50.76,59.94 L50.76,33.97 Q50.76,32.80 50.41,32.02 Q50.05,31.25 48.69,30.66 Q47.71,30.24 46.34,29.95 Q44.96,29.66 44.05,29.53 L44.05,27.00 L68.62,27.00 L68.62,29.53 Z"
-}, K1 = {
+}, v1 = {
   A: { accent: "#111827", suit: "S" },
   K: { accent: "#D9252A", suit: "H" },
   Q: { accent: "#1A2E6C", suit: "D" },
@@ -1063,8 +1063,8 @@ function w0({
   size: r,
   invert: a = !1
 }) {
-  const l = t === "S" !== a, d = n + r / 2, s = o + r / 2;
-  return /* @__PURE__ */ i("g", { transform: l ? `rotate(180 ${d} ${s})` : void 0, children: /* @__PURE__ */ i(
+  const l = t === "S" !== a, d = n + r / 2, c = o + r / 2;
+  return /* @__PURE__ */ i("g", { transform: l ? `rotate(180 ${d} ${c})` : void 0, children: /* @__PURE__ */ i(
     H1,
     {
       card: { rank: "A", suit: t, color: e },
@@ -1131,22 +1131,22 @@ function N1({
     ] });
   }
   if (typeof e == "number") {
-    const d = P1[e], s = e === 1, m = o ?? (s ? "#DC2626" : "#0F172A"), c = s ? 13.5 : 8.5;
-    return /* @__PURE__ */ i("g", { children: d.map(([p, h], C) => /* @__PURE__ */ u("g", { children: [
-      /* @__PURE__ */ i("circle", { cx: p, cy: h, r: c, fill: m }),
+    const d = P1[e], c = e === 1, m = o ?? (c ? "#DC2626" : "#0F172A"), s = c ? 13.5 : 8.5;
+    return /* @__PURE__ */ i("g", { children: d.map(([p, h], M) => /* @__PURE__ */ u("g", { children: [
+      /* @__PURE__ */ i("circle", { cx: p, cy: h, r: s, fill: m }),
       /* @__PURE__ */ i(
         "circle",
         {
-          cx: p - c * 0.25,
-          cy: h - c * 0.25,
-          r: c * 0.26,
+          cx: p - s * 0.25,
+          cy: h - s * 0.25,
+          r: s * 0.26,
           fill: "#FFFFFF",
           fillOpacity: "0.28"
         }
       )
-    ] }, C)) });
+    ] }, M)) });
   }
-  const r = K1[e], a = o ?? r.accent, l = { rank: e, suit: r.suit, color: a };
+  const r = v1[e], a = o ?? r.accent, l = { rank: e, suit: r.suit, color: a };
   return /* @__PURE__ */ u("g", { children: [
     /* @__PURE__ */ i(u2, { card: l, x: 10.5, y: 10.5, width: 10.5, height: 16.5 }),
     /* @__PURE__ */ i(w0, { suit: r.suit, color: a, x: 10.75, y: 28.5, size: 10 }),
@@ -1158,12 +1158,12 @@ function N1({
     (e === "K" || e === "Q" || e === "J") && /* @__PURE__ */ i("g", { transform: "translate(50 50) scale(0.78) translate(-50 -50)", children: /* @__PURE__ */ i(
       "path",
       {
-        d: v1[e],
+        d: K1[e],
         fill: a,
         fillRule: "nonzero"
       }
     ) }),
-    (e === "9" || e === "10") && /* @__PURE__ */ i("g", { children: W1[e].map((d, s) => /* @__PURE__ */ i(
+    (e === "9" || e === "10") && /* @__PURE__ */ i("g", { children: W1[e].map((d, c) => /* @__PURE__ */ i(
       w0,
       {
         suit: r.suit,
@@ -1173,7 +1173,7 @@ function N1({
         size: 12,
         invert: d.invert
       },
-      s
+      c
     )) })
   ] });
 }
@@ -1187,7 +1187,7 @@ function t2({
   decorative: a = !1,
   interactiveDice: l = !0
 }) {
-  const d = T0().replace(/:/g, ""), s = `${d}-gold`, m = `${d}-word-gold`, c = `${d}-crimson`, p = S(null), h = S(null), C = [
+  const d = T0().replace(/:/g, ""), c = `${d}-gold`, m = `${d}-word-gold`, s = `${d}-crimson`, p = S(null), h = S(null), M = [
     {
       key: "left",
       ref: p,
@@ -1232,7 +1232,7 @@ function t2({
             "aria-hidden": "true",
             children: [
               /* @__PURE__ */ u("defs", { children: [
-                /* @__PURE__ */ u("linearGradient", { id: s, x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [
+                /* @__PURE__ */ u("linearGradient", { id: c, x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [
                   /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#FEF3C7" }),
                   /* @__PURE__ */ i("stop", { offset: "30%", stopColor: "#F59E0B" }),
                   /* @__PURE__ */ i("stop", { offset: "60%", stopColor: "#B45309" }),
@@ -1243,7 +1243,7 @@ function t2({
                   /* @__PURE__ */ i("stop", { offset: "48%", stopColor: "#FEF08A" }),
                   /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#F59E0B" })
                 ] }),
-                /* @__PURE__ */ u("linearGradient", { id: c, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+                /* @__PURE__ */ u("linearGradient", { id: s, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                   /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#EF4444" }),
                   /* @__PURE__ */ i("stop", { offset: "55%", stopColor: "#DC2626" }),
                   /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#991B1B" })
@@ -1286,8 +1286,8 @@ function t2({
                     width: "212",
                     height: "40",
                     rx: "10",
-                    fill: `url(#${c})`,
-                    stroke: `url(#${s})`,
+                    fill: `url(#${s})`,
+                    stroke: `url(#${c})`,
                     strokeWidth: "1.8"
                   }
                 ),
@@ -1299,8 +1299,8 @@ function t2({
             ]
           }
         ),
-        C.map((f) => {
-          const E = {
+        M.map((f) => {
+          const g = {
             position: "absolute",
             top: "50%",
             transform: "translateY(-50%)",
@@ -1335,11 +1335,11 @@ function t2({
                 var w;
                 return (w = f.ref.current) == null ? void 0 : w.roll();
               },
-              style: E,
+              style: g,
               children: x
             },
             f.key
-          ) : /* @__PURE__ */ i("div", { style: E, "aria-hidden": "true", children: x }, f.key);
+          ) : /* @__PURE__ */ i("div", { style: g, "aria-hidden": "true", children: x }, f.key);
         })
       ]
     }
@@ -1362,14 +1362,14 @@ function B1({
   onExit: o,
   isResume: r = !1
 }) {
-  const a = S(null), l = S(null), d = S(null), s = S(null), m = S(!1), [c, p] = P("start");
+  const a = S(null), l = S(null), d = S(null), c = S(!1);
   X(() => {
-    const f = a.current;
-    if (!f)
+    const s = a.current;
+    if (!s)
       return;
-    const E = M.timeline();
-    return E.fromTo(
-      f,
+    const p = C.timeline();
+    return p.fromTo(
+      s,
       {
         scale: 0.97,
         opacity: 0
@@ -1381,7 +1381,7 @@ function B1({
         ease: "power2.out",
         clearProps: "transform,opacity"
       }
-    ), l.current && E.fromTo(
+    ), l.current && p.fromTo(
       l.current.children,
       { opacity: 0, y: 6 },
       {
@@ -1394,61 +1394,46 @@ function B1({
       },
       "-=0.12"
     ), () => {
-      E.kill();
+      p.kill();
     };
   }, []), X(() => {
-    var f, E;
-    n == null || n(!1), c === "exit" ? (f = s.current) == null || f.focus({ preventScroll: !0 }) : (E = d.current) == null || E.focus({ preventScroll: !0 });
-  }, [c, n]);
-  const h = (f, E = "back") => {
-    if (m.current)
+    var s;
+    n == null || n(!1), (s = d.current) == null || s.focus({ preventScroll: !0 });
+  }, [n]);
+  const m = (s, p = "back") => {
+    if (c.current)
       return;
-    m.current = !0;
-    const x = a.current;
-    if (!x) {
-      f();
+    c.current = !0;
+    const h = a.current;
+    if (!h) {
+      s();
       return;
     }
-    M.to(x, {
+    C.to(h, {
       opacity: 0,
       scale: 0.98,
       duration: 0.18,
       ease: "power2.out",
-      onComplete: f
+      onComplete: s
     });
-  }, C = () => {
-    if (typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.location.assign("/");
-      return;
-    }
-    h(() => {
-      window.location.assign("/");
-    }, "back");
   };
   return X(() => {
-    const f = (E) => {
-      switch (E.key) {
-        case "ArrowLeft":
-        case "ArrowUp":
-        case "ArrowRight":
-        case "ArrowDown": {
-          E.preventDefault(), p((x) => x === "start" ? "exit" : "start");
-          break;
-        }
+    const s = (p) => {
+      switch (p.key) {
         case "Enter":
         case " ": {
-          E.preventDefault(), c === "start" ? h(() => e == null ? void 0 : e(), "forward") : c === "exit" && C();
+          p.preventDefault(), m(() => e == null ? void 0 : e(), "forward");
           break;
         }
         case "Escape":
         case "Backspace": {
-          E.preventDefault(), t ? h(t, "back") : o && o();
+          p.preventDefault(), t ? m(t, "back") : o && o();
           break;
         }
       }
     };
-    return window.addEventListener("keydown", f), () => window.removeEventListener("keydown", f);
-  }, [c, t, o, e]), /* @__PURE__ */ i(
+    return window.addEventListener("keydown", s), () => window.removeEventListener("keydown", s);
+  }, [t, o, e]), /* @__PURE__ */ i(
     "div",
     {
       style: {
@@ -1592,7 +1577,7 @@ function B1({
                             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                             gap: "6px 12px"
                           },
-                          children: O1.map(({ rank: f, example: E }, x) => /* @__PURE__ */ u(
+                          children: O1.map(({ rank: s, example: p }, h) => /* @__PURE__ */ u(
                             "div",
                             {
                               style: {
@@ -1604,9 +1589,9 @@ function B1({
                               },
                               children: [
                                 /* @__PURE__ */ u("span", { style: { color: "rgba(255, 255, 255, 0.9)", whiteSpace: "nowrap" }, children: [
-                                  x + 1,
+                                  h + 1,
                                   ". ",
-                                  f
+                                  s
                                 ] }),
                                 /* @__PURE__ */ i(
                                   "span",
@@ -1617,19 +1602,19 @@ function B1({
                                       color: "rgba(255, 255, 255, 0.55)",
                                       whiteSpace: "nowrap"
                                     },
-                                    children: E
+                                    children: p
                                   }
                                 )
                               ]
                             },
-                            f
+                            s
                           ))
                         }
                       )
                     ]
                   }
                 ),
-                /* @__PURE__ */ u(
+                /* @__PURE__ */ i(
                   "div",
                   {
                     style: {
@@ -1638,75 +1623,34 @@ function B1({
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      gap: "12px",
                       paddingTop: "6px"
                     },
-                    children: [
-                      /* @__PURE__ */ i(
-                        "a",
-                        {
-                          ref: s,
-                          href: "/",
-                          target: "_self",
-                          onClick: (f) => {
-                            f.preventDefault(), C();
-                          },
-                          onMouseEnter: () => p("exit"),
-                          onFocus: () => p("exit"),
-                          style: {
-                            flex: 1,
-                            minWidth: 0,
-                            maxWidth: "128px",
-                            minHeight: "44px",
-                            padding: "8px 20px",
-                            borderRadius: "9999px",
-                            border: "1.5px solid rgba(255, 255, 255, 0.22)",
-                            backgroundColor: "#1E293B",
-                            color: "#FFFFFF",
-                            fontWeight: 800,
-                            fontSize: "14px",
-                            letterSpacing: "0.02em",
-                            textDecoration: "none",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            boxSizing: "border-box",
-                            cursor: "pointer",
-                            outline: c === "exit" ? "2px solid #FFFFFF" : "none",
-                            outlineOffset: "3px",
-                            boxShadow: c === "exit" ? "0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.45)" : "0 3px 12px rgba(0, 0, 0, 0.35)"
-                          },
-                          children: "Exit"
+                    children: /* @__PURE__ */ i(
+                      Ze,
+                      {
+                        ref: d,
+                        variant: "primary",
+                        size: "md",
+                        selected: !0,
+                        label: r ? "Resume" : "Play",
+                        onClick: () => m(() => e == null ? void 0 : e(), "forward"),
+                        style: {
+                          flex: 1,
+                          minWidth: 0,
+                          maxWidth: "160px",
+                          minHeight: "44px",
+                          padding: "8px 20px",
+                          fontWeight: 800,
+                          fontSize: "14px",
+                          letterSpacing: "0.02em",
+                          background: "linear-gradient(180deg, #fdfd5e 0%, #FCFF20 100%)",
+                          color: "#000000",
+                          outline: "2px solid #FFFFFF",
+                          outlineOffset: "3px",
+                          boxShadow: "0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(252, 255, 32, 0.45)"
                         }
-                      ),
-                      /* @__PURE__ */ i(
-                        Ze,
-                        {
-                          ref: d,
-                          variant: "primary",
-                          size: "md",
-                          selected: c === "start",
-                          label: r ? "Resume" : "Play",
-                          onMouseEnter: () => p("start"),
-                          onClick: () => h(() => e == null ? void 0 : e(), "forward"),
-                          style: {
-                            flex: 1,
-                            minWidth: 0,
-                            maxWidth: "128px",
-                            minHeight: "44px",
-                            padding: "8px 20px",
-                            fontWeight: 800,
-                            fontSize: "14px",
-                            letterSpacing: "0.02em",
-                            background: "linear-gradient(180deg, #fdfd5e 0%, #FCFF20 100%)",
-                            color: "#000000",
-                            outline: c === "start" ? "2px solid #FFFFFF" : "none",
-                            outlineOffset: "3px",
-                            boxShadow: c === "start" ? "0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(252, 255, 32, 0.45)" : "0 3px 12px rgba(252, 255, 32, 0.35)"
-                          }
-                        }
-                      )
-                    ]
+                      }
+                    )
                   }
                 )
               ]
@@ -4047,8 +3991,8 @@ class V1 {
         const a = this.basePath ? `${this.basePath}${n.path}` : n.path, l = await fetch(a);
         if (!l.ok)
           throw new Error(`HTTP ${l.status} loading ${a}`);
-        const d = await l.arrayBuffer(), s = await r.decodeAudioData(d);
-        return this.bufferCache.set(n.path, s), s;
+        const d = await l.arrayBuffer(), c = await r.decodeAudioData(d);
+        return this.bufferCache.set(n.path, c), c;
       } catch (r) {
         return console.warn(`[Modern Flash Sound] Failed to load "${n.path}":`, r), null;
       } finally {
@@ -4076,28 +4020,28 @@ class V1 {
     if (!r) return null;
     const a = h0[e], l = this.getCategoryGain(a.category);
     if (!l) return null;
-    const d = o.currentTime, s = o.createBufferSource();
-    s.buffer = r, s.loop = n.loop ?? !1, n.playbackRate !== void 0 && s.playbackRate.setValueAtTime(n.playbackRate, d);
-    const m = o.createGain(), c = Math.max(0, Math.min(1, n.volume ?? 1));
-    m.gain.setValueAtTime(c, d);
+    const d = o.currentTime, c = o.createBufferSource();
+    c.buffer = r, c.loop = n.loop ?? !1, n.playbackRate !== void 0 && c.playbackRate.setValueAtTime(n.playbackRate, d);
+    const m = o.createGain(), s = Math.max(0, Math.min(1, n.volume ?? 1));
+    m.gain.setValueAtTime(s, d);
     let p;
-    n.pan !== void 0 && typeof o.createStereoPanner == "function" ? (p = o.createStereoPanner(), p.pan.setValueAtTime(Math.max(-1, Math.min(1, n.pan)), d), s.connect(m), m.connect(p), p.connect(l)) : (s.connect(m), m.connect(l));
+    n.pan !== void 0 && typeof o.createStereoPanner == "function" ? (p = o.createStereoPanner(), p.pan.setValueAtTime(Math.max(-1, Math.min(1, n.pan)), d), c.connect(m), m.connect(p), p.connect(l)) : (c.connect(m), m.connect(l));
     const h = {
-      source: s,
+      source: c,
       gainNode: m,
       pannerNode: p,
       stop: () => {
         try {
-          s.stop(), s.disconnect();
+          c.stop(), c.disconnect();
         } catch {
         }
         this.activeInstances.delete(h);
       }
     };
-    return s.onended = () => {
-      var C;
-      this.activeInstances.delete(h), (C = n.onEnded) == null || C.call(n);
-    }, this.activeInstances.add(h), s.start(d, Math.max(0, n.offset ?? 0)), h;
+    return c.onended = () => {
+      var M;
+      this.activeInstances.delete(h), (M = n.onEnded) == null || M.call(n);
+    }, this.activeInstances.add(h), c.start(d, Math.max(0, n.offset ?? 0)), h;
   }
   /**
    * Stop all currently playing audio instances.
@@ -4186,8 +4130,8 @@ const k2 = [
       r.current !== null && (cancelAnimationFrame(r.current), r.current = null);
       const f = o.current;
       if (f) {
-        const E = f.getContext("2d");
-        E && E.clearRect(0, 0, f.width, f.height);
+        const g = f.getContext("2d");
+        g && g.clearRect(0, 0, f.width, f.height);
       }
       return;
     }
@@ -4195,15 +4139,15 @@ const k2 = [
     if (!a) return;
     const l = a.getContext("2d");
     if (!l) return;
-    const d = window.devicePixelRatio || 1, s = a.getBoundingClientRect(), m = s.width || window.innerWidth, c = s.height || window.innerHeight;
-    a.width = m * d, a.height = c * d, l.scale(d, d);
+    const d = window.devicePixelRatio || 1, c = a.getBoundingClientRect(), m = c.width || window.innerWidth, s = c.height || window.innerHeight;
+    a.width = m * d, a.height = s * d, l.scale(d, d);
     const p = performance.now(), h = Array.from({ length: e }, () => {
-      const f = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, E = 6 + Math.random() * 14, x = Math.random(), w = x < 0.6 ? "rect" : x < 0.85 ? "ribbon" : "circle";
+      const f = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, g = 6 + Math.random() * 14, x = Math.random(), w = x < 0.6 ? "rect" : x < 0.85 ? "ribbon" : "circle";
       return {
         x: m * 0.5 + (Math.random() - 0.5) * (m * 0.4),
-        y: c * 0.25 + (Math.random() - 0.5) * 60,
-        vx: (Math.random() - 0.5) * 12 + Math.cos(f) * E * 0.4,
-        vy: -Math.sin(f) * E,
+        y: s * 0.25 + (Math.random() - 0.5) * 60,
+        vx: (Math.random() - 0.5) * 12 + Math.cos(f) * g * 0.4,
+        vy: -Math.sin(f) * g,
         w: w === "ribbon" ? 6 + Math.random() * 6 : 8 + Math.random() * 6,
         h: w === "ribbon" ? 14 + Math.random() * 12 : 8 + Math.random() * 6,
         colour: k2[Math.floor(Math.random() * k2.length)],
@@ -4216,21 +4160,21 @@ const k2 = [
         opacity: 1,
         shape: w
       };
-    }), C = (f) => {
-      const E = f - p, x = Math.min(1, E / n);
-      l.clearRect(0, 0, m, c);
+    }), M = (f) => {
+      const g = f - p, x = Math.min(1, g / n);
+      l.clearRect(0, 0, m, s);
       let w = 0;
       for (let j = 0; j < h.length; j += 1) {
-        const g = h[j];
-        if (g.x += g.vx, g.y += g.vy, g.vy += 0.32, g.vx *= 0.985, g.vy *= 0.99, g.rotationX += g.vRotX, g.rotationY += g.vRotY, g.rotationZ += g.vRotZ, x > 0.65 && (g.opacity = Math.max(0, 1 - (x - 0.65) / 0.35)), g.y < c + 40 && g.opacity > 0.01) {
-          w += 1, l.save(), l.translate(g.x, g.y), l.rotate(g.rotationZ);
-          const V = Math.cos(g.rotationY), $ = Math.cos(g.rotationX);
-          l.scale(V, $), l.globalAlpha = g.opacity, l.fillStyle = g.colour, g.shape === "circle" ? (l.beginPath(), l.arc(0, 0, g.w * 0.5, 0, Math.PI * 2), l.fill()) : l.fillRect(-g.w * 0.5, -g.h * 0.5, g.w, g.h), l.restore();
+        const k = h[j];
+        if (k.x += k.vx, k.y += k.vy, k.vy += 0.32, k.vx *= 0.985, k.vy *= 0.99, k.rotationX += k.vRotX, k.rotationY += k.vRotY, k.rotationZ += k.vRotZ, x > 0.65 && (k.opacity = Math.max(0, 1 - (x - 0.65) / 0.35)), k.y < s + 40 && k.opacity > 0.01) {
+          w += 1, l.save(), l.translate(k.x, k.y), l.rotate(k.rotationZ);
+          const V = Math.cos(k.rotationY), $ = Math.cos(k.rotationX);
+          l.scale(V, $), l.globalAlpha = k.opacity, l.fillStyle = k.colour, k.shape === "circle" ? (l.beginPath(), l.arc(0, 0, k.w * 0.5, 0, Math.PI * 2), l.fill()) : l.fillRect(-k.w * 0.5, -k.h * 0.5, k.w, k.h), l.restore();
         }
       }
-      w > 0 && x < 1 ? r.current = requestAnimationFrame(C) : (l.clearRect(0, 0, m, c), r.current = null);
+      w > 0 && x < 1 ? r.current = requestAnimationFrame(M) : (l.clearRect(0, 0, m, s), r.current = null);
     };
-    return r.current = requestAnimationFrame(C), () => {
+    return r.current = requestAnimationFrame(M), () => {
       r.current !== null && (cancelAnimationFrame(r.current), r.current = null);
     };
   }, [t, e, n]), /* @__PURE__ */ i(
@@ -4257,9 +4201,9 @@ function q1({
   roundNumber: a,
   onExit: l
 }) {
-  const d = S(null), s = Math.max(-2, Math.min(2, t)), m = Math.round((s + 2) / 4 * 100);
+  const d = S(null), c = Math.max(-2, Math.min(2, t)), m = Math.round((c + 2) / 4 * 100);
   return X(() => {
-    d.current && M.fromTo(
+    d.current && C.fromTo(
       d.current,
       { x: t > 0 ? 6 : t < 0 ? -6 : 0, scale: 1.02 },
       { x: 0, scale: 1, duration: 0.35, ease: "elastic.out(1, 0.4)" }
@@ -4269,7 +4213,7 @@ function q1({
     {
       ref: d,
       role: "meter",
-      "aria-valuenow": s,
+      "aria-valuenow": c,
       "aria-valuemin": -2,
       "aria-valuemax": 2,
       "aria-label": "Knockout Tug of War Momentum",
@@ -4305,7 +4249,7 @@ function q1({
                 {
                   style: {
                     color: "#FCFF20",
-                    textShadow: s > 0 ? "0 0 10px rgba(252, 255, 32, 0.8)" : "none"
+                    textShadow: c > 0 ? "0 0 10px rgba(252, 255, 32, 0.8)" : "none"
                   },
                   children: "You"
                 }
@@ -4315,7 +4259,7 @@ function q1({
                 {
                   style: {
                     color: "#38BDF8",
-                    textShadow: s < 0 ? "0 0 10px rgba(56, 189, 248, 0.8)" : "none"
+                    textShadow: c < 0 ? "0 0 10px rgba(56, 189, 248, 0.8)" : "none"
                   },
                   children: "Computer"
                 }
@@ -4345,7 +4289,7 @@ function q1({
                     width: `${m}%`,
                     height: "100%",
                     background: "linear-gradient(90deg, #CA8A04 0%, #FCFF20 100%)",
-                    boxShadow: s > 0 ? "0 0 12px rgba(252, 255, 32, 0.6)" : "none",
+                    boxShadow: c > 0 ? "0 0 12px rgba(252, 255, 32, 0.6)" : "none",
                     transition: "width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
                     position: "relative"
                   }
@@ -4358,7 +4302,7 @@ function q1({
                     flex: 1,
                     height: "100%",
                     background: "linear-gradient(90deg, #0284C7 0%, #38BDF8 100%)",
-                    boxShadow: s < 0 ? "0 0 12px rgba(56, 189, 248, 0.6)" : "none",
+                    boxShadow: c < 0 ? "0 0 12px rgba(56, 189, 248, 0.6)" : "none",
                     position: "relative"
                   }
                 }
@@ -4376,7 +4320,7 @@ function q1({
                     gridTemplateColumns: "repeat(4, 1fr)",
                     pointerEvents: "none"
                   },
-                  children: Array.from({ length: 3 }).map((c, p) => /* @__PURE__ */ i(
+                  children: Array.from({ length: 3 }).map((s, p) => /* @__PURE__ */ i(
                     "div",
                     {
                       style: {
@@ -4500,20 +4444,20 @@ function _1({
   const r = S(null), a = S(null);
   X(() => {
     if (!r.current || !a.current) return;
-    const p = M.context(() => {
-      M.fromTo(
+    const p = C.context(() => {
+      C.fromTo(
         r.current,
         { opacity: 0, scale: 0.8 },
         { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }
-      ), t === "p1" ? M.fromTo(
+      ), t === "p1" ? C.fromTo(
         a.current,
         { scale: 0.2, rotation: -20 },
         { scale: 1, rotation: 0, duration: 0.5, ease: "elastic.out(1, 0.45)" }
-      ) : t === "p2" ? M.fromTo(
+      ) : t === "p2" ? C.fromTo(
         a.current,
         { scale: 0.4, y: -24 },
         { scale: 1, y: 0, duration: 0.45, ease: "bounce.out" }
-      ) : M.fromTo(
+      ) : C.fromTo(
         a.current,
         { scale: 0.5, rotation: 15 },
         { scale: 1, rotation: 0, duration: 0.4, ease: "power2.out" }
@@ -4521,7 +4465,7 @@ function _1({
     }, r);
     return () => p.revert();
   }, [t]);
-  const l = t === "p1", d = t === "p2", s = l ? "#FCFF20" : d ? "#EF4444" : "#94A3B8", m = l ? "rgba(252, 255, 32, 0.14)" : d ? "rgba(239, 68, 68, 0.16)" : "rgba(148, 163, 184, 0.14)", c = l ? "rgba(252, 255, 32, 0.6)" : d ? "rgba(239, 68, 68, 0.6)" : "rgba(148, 163, 184, 0.4)";
+  const l = t === "p1", d = t === "p2", c = l ? "#FCFF20" : d ? "#EF4444" : "#94A3B8", m = l ? "rgba(252, 255, 32, 0.14)" : d ? "rgba(239, 68, 68, 0.16)" : "rgba(148, 163, 184, 0.14)", s = l ? "rgba(252, 255, 32, 0.6)" : d ? "rgba(239, 68, 68, 0.6)" : "rgba(148, 163, 184, 0.4)";
   return /* @__PURE__ */ u(
     "div",
     {
@@ -4541,7 +4485,7 @@ function _1({
         padding: "20px 28px",
         borderRadius: B.radii.lg,
         background: "#213fd4",
-        border: `2px solid ${c}`,
+        border: `2px solid ${s}`,
         boxShadow: `0 0 32px ${m}, 0 20px 40px rgba(0, 0, 0, 0.85)`,
         backdropFilter: "blur(24px)",
         WebkitBackdropFilter: "blur(24px)",
@@ -4556,7 +4500,7 @@ function _1({
             viewBox: "0 0 120 120",
             width: "96",
             height: "96",
-            style: { overflow: "visible", filter: `drop-shadow(0 0 14px ${s}88)` },
+            style: { overflow: "visible", filter: `drop-shadow(0 0 14px ${c}88)` },
             children: l ? (
               /* Winner Graphic: Radiant Stars & Golden Trophy / Crown */
               /* @__PURE__ */ u("g", { children: [
@@ -4655,9 +4599,9 @@ function _1({
               fontWeight: 900,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: s,
+              color: c,
               fontFamily: B.typography.monoFontFamily,
-              textShadow: `0 0 16px ${s}88`
+              textShadow: `0 0 16px ${c}88`
             },
             children: e ? l ? "K.O. VICTORY" : "K.O. DEFEAT" : l ? "ROUND WON" : d ? "COMPUTER WINS" : "DRAW"
           }
@@ -4722,11 +4666,11 @@ const _e = {
 function x0(t) {
   var a, l, d;
   const e = /* @__PURE__ */ new Map();
-  t.forEach((s, m) => {
-    const c = String(s), p = e.get(c);
-    p ? p.push(m) : e.set(c, [m]);
+  t.forEach((c, m) => {
+    const s = String(c), p = e.get(s);
+    p ? p.push(m) : e.set(s, [m]);
   });
-  const n = Array.from(e.entries()).sort((s, m) => m[1].length !== s[1].length ? m[1].length - s[1].length : (_e[m[0]] ?? 0) - (_e[s[0]] ?? 0)), o = n.map(([, s]) => s.length), r = _e[((a = n[0]) == null ? void 0 : a[0]) ?? "9"] ?? 1;
+  const n = Array.from(e.entries()).sort((c, m) => m[1].length !== c[1].length ? m[1].length - c[1].length : (_e[m[0]] ?? 0) - (_e[c[0]] ?? 0)), o = n.map(([, c]) => c.length), r = _e[((a = n[0]) == null ? void 0 : a[0]) ?? "9"] ?? 1;
   if (o[0] === 5)
     return {
       rank: "five-of-a-kind",
@@ -4752,8 +4696,8 @@ function x0(t) {
       matchingIndices: [...n[0][1], ...n[1][1]]
     };
   if (n.length === 5) {
-    const s = n.map(([p]) => _e[p] ?? 0).sort((p, h) => h - p), m = s[0] === 6 && s[1] === 5 && s[2] === 4 && s[3] === 3 && s[4] === 2, c = s[0] === 5 && s[1] === 4 && s[2] === 3 && s[3] === 2 && s[4] === 1;
-    if (m || c)
+    const c = n.map(([p]) => _e[p] ?? 0).sort((p, h) => h - p), m = c[0] === 6 && c[1] === 5 && c[2] === 4 && c[3] === 3 && c[4] === 2, s = c[0] === 5 && c[1] === 4 && c[2] === 3 && c[3] === 2 && c[4] === 1;
+    if (m || s)
       return {
         rank: "straight",
         label: m ? "Ace-High Straight" : "King-High Straight",
@@ -4803,28 +4747,28 @@ function et(t) {
     return e.matchingIndices.forEach((m) => {
       n[m] = !0;
     }), n;
-  const o = t.map((m) => _e[String(m)] ?? 0), r = Array.from(new Set(o)).sort((m, c) => c - m), a = [6, 5, 4, 3].every((m) => r.includes(m)), l = [5, 4, 3, 2].every((m) => r.includes(m));
+  const o = t.map((m) => _e[String(m)] ?? 0), r = Array.from(new Set(o)).sort((m, s) => s - m), a = [6, 5, 4, 3].every((m) => r.includes(m)), l = [5, 4, 3, 2].every((m) => r.includes(m));
   if (a || l) {
-    const m = a ? [6, 5, 4, 3] : [5, 4, 3, 2], c = /* @__PURE__ */ new Set();
+    const m = a ? [6, 5, 4, 3] : [5, 4, 3, 2], s = /* @__PURE__ */ new Set();
     return t.forEach((p, h) => {
-      const C = _e[String(p)] ?? 0;
-      m.includes(C) && !c.has(C) && (n[h] = !0, c.add(C));
+      const M = _e[String(p)] ?? 0;
+      m.includes(M) && !s.has(M) && (n[h] = !0, s.add(M));
     }), n;
   }
-  let d = 0, s = -1;
-  return t.forEach((m, c) => {
+  let d = 0, c = -1;
+  return t.forEach((m, s) => {
     const p = _e[String(m)] ?? 0;
-    p > d && (d = p, s = c);
-  }), d >= 5 && s >= 0 && (n[s] = !0), n;
+    p > d && (d = p, c = s);
+  }), d >= 5 && c >= 0 && (n[c] = !0), n;
 }
-const qe = 5, Ke = 3, R0 = 2, tt = ["front", "right", "top", "left", "bottom"], it = ["top", "left", "front", "bottom", "right"];
+const qe = 5, ve = 3, R0 = 2, tt = ["front", "right", "top", "left", "bottom"], it = ["top", "left", "front", "bottom", "right"];
 function nt({
   onShowRules: t,
   onExit: e,
   onExitToSplash: n,
   onHomeFocusChange: o
 }) {
-  const r = S(null), a = S([]), l = S([null, null, null, null, null]), d = S([null, null, null, null, null]), s = S([null, null, null, null, null]), m = S([null, null, null, null, null]), c = S(null), [p, h] = P("p1-ready"), [C, f] = P(1), [E, x] = P(0), [w, j] = P(0), [g, V] = P(null), [$, F] = P(0), [K, Y] = P(!1), [L, v] = P(null), U = S($);
+  const r = S(null), a = S([]), l = S([null, null, null, null, null]), d = S([null, null, null, null, null]), c = S([null, null, null, null, null]), m = S([null, null, null, null, null]), s = S(null), [p, h] = P("p1-ready"), [M, f] = P(1), [g, x] = P(0), [w, j] = P(0), [k, V] = P(null), [$, F] = P(0), [v, Y] = P(!1), [L, K] = P(null), U = S($);
   U.current = $;
   const [ee, ie] = P(tt), [I, G] = P([!1, !1, !1, !1, !1]), [W, N] = P(0), [O, Z] = P(!1), [Q, Me] = P(it), [fe, Ie] = P([!1, !1, !1, !1, !1]), [ye, We] = P(0), [Ue, Fe] = P(!1), [q, he] = P("roll"), [ke, Qe] = P(null), Le = S(null), xe = S(null), we = S(null), Ae = S(ee);
   Ae.current = ee;
@@ -4844,8 +4788,8 @@ function nt({
   X(() => (o == null || o(!1), () => {
     Ce();
   }), [Ce, o]), X(() => {
-    if (c.current && (p === "p1-ready" || p === "p1-decision")) {
-      const b = M.to(c.current, {
+    if (s.current && (p === "p1-ready" || p === "p1-decision")) {
+      const b = C.to(s.current, {
         scale: 1.08,
         duration: 0.65,
         repeat: -1,
@@ -4853,14 +4797,14 @@ function nt({
         ease: "sine.inOut"
       });
       return () => {
-        b.kill(), c.current && M.set(c.current, { scale: 1 });
+        b.kill(), s.current && C.set(s.current, { scale: 1 });
       };
     }
   }, [p]);
   const be = c0(() => W === 0 ? null : x0(ee.map((b) => u0[b])), [ee, W]), Ge = c0(() => ye === 0 ? null : x0(Q.map((b) => u0[b])), [Q, ye]), ze = me(
     (b, R, T, te) => {
       Ce(), de("ui/hover-01", { volume: 0.28 });
-      const y = b === "p1" ? [...Ae.current] : [...Re.current], k = b === "p1" ? l.current : d.current, A = [...y];
+      const y = b === "p1" ? [...Ae.current] : [...Re.current], E = b === "p1" ? l.current : d.current, A = [...y];
       let H = 0, _ = !1;
       for (let Se = 0; Se < qe; Se += 1) {
         if (R[Se])
@@ -4869,7 +4813,7 @@ function nt({
         const k0 = Se * 40, g0 = 0.72 + Se % 3 * 0.08, C0 = k0 + g0 * 1e3;
         C0 > H && (H = C0);
         const Y0 = window.setTimeout(() => {
-          const M0 = k[Se];
+          const M0 = E[Se];
           if (M0) {
             const Q0 = M0.roll({
               duration: g0,
@@ -4894,10 +4838,10 @@ function nt({
   ), Ne = me(
     (b, R) => {
       const T = x0(b.map((H) => u0[H])), te = x0(R.map((H) => u0[H])), y = $1(T, te);
-      let k;
+      let E;
       const A = U.current;
       if (y > 0) {
-        k = "p1", x((_) => _ + 1);
+        E = "p1", x((_) => _ + 1);
         const H = Math.min(R0, A + 1);
         F(H), G((_) => {
           const ae = [..._];
@@ -4905,19 +4849,19 @@ function nt({
             ae[Se] = !0;
           }), ae;
         }), T.matchingIndices.forEach((_) => {
-          const ae = s.current[_];
-          ae && M.fromTo(
+          const ae = c.current[_];
+          ae && C.fromTo(
             ae,
             { scale: 0.94 },
             { scale: 1, duration: 0.35, ease: "back.out(2)", clearProps: "transform" }
           );
-        }), H >= R0 ? (Y(!0), v("p1"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
+        }), H >= R0 ? (Y(!0), K("p1"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
           de("jingles/win", { volume: 0.5 }), de("arcade/kerching-01", { volume: 0.45 });
         }, 350)) : (de("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
           de("pickups/coin-01", { volume: 0.4 });
         }, 200));
       } else if (y < 0) {
-        k = "p2", j((_) => _ + 1);
+        E = "p2", j((_) => _ + 1);
         const H = Math.max(-R0, A - 1);
         F(H), Ie((_) => {
           const ae = [..._];
@@ -4926,18 +4870,18 @@ function nt({
           }), ae;
         }), te.matchingIndices.forEach((_) => {
           const ae = m.current[_];
-          ae && M.fromTo(
+          ae && C.fromTo(
             ae,
             { scale: 0.94 },
             { scale: 1, duration: 0.35, ease: "back.out(2)", clearProps: "transform" }
           );
-        }), H <= -R0 ? (Y(!0), v("p2"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
+        }), H <= -R0 ? (Y(!0), K("p2"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
           de("jingles/gameover", { volume: 0.5 }), de("impact/hurt-01", { volume: 0.4 });
         }, 350)) : (de("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
           de("ui/hover-01", { volume: 0.3 });
         }, 200));
       } else
-        k = "tie", de("ui/confirm-01", { volume: 0.4 }), G((H) => {
+        E = "tie", de("ui/confirm-01", { volume: 0.4 }), G((H) => {
           const _ = [...H];
           return T.matchingIndices.forEach((ae) => {
             _[ae] = !0;
@@ -4948,32 +4892,32 @@ function nt({
             _[ae] = !0;
           }), _;
         });
-      V(k), h("showdown");
+      V(E), h("showdown");
     },
     []
   ), n0 = me(() => {
-    const b = He.current, R = ue.current || Ee.current >= Ke;
-    if (pe.current || b >= Ke) {
+    const b = He.current, R = ue.current || Ee.current >= ve;
+    if (pe.current || b >= ve) {
       R ? Ne(Ae.current, Re.current) : h("p1-decision");
       return;
     }
     h("p2-thinking"), de("arcade/beep-01", { volume: 0.2 });
     const te = window.setTimeout(() => {
-      const y = Re.current.map((A) => u0[A]), k = et(y);
-      if (Ie(k), k.every(Boolean)) {
-        Fe(!0), pe.current = !0, de("ui/confirm-01", { volume: 0.3 }), ue.current || Ee.current >= Ke ? Ne(Ae.current, Re.current) : h("p1-decision");
+      const y = Re.current.map((A) => u0[A]), E = et(y);
+      if (Ie(E), E.every(Boolean)) {
+        Fe(!0), pe.current = !0, de("ui/confirm-01", { volume: 0.3 }), ue.current || Ee.current >= ve ? Ne(Ae.current, Re.current) : h("p1-decision");
         return;
       }
-      h("p2-rolling"), ze("p2", k, b + 1, (A) => {
+      h("p2-rolling"), ze("p2", E, b + 1, (A) => {
         const H = b + 1;
         He.current = H;
-        const _ = ue.current || Ee.current >= Ke, ae = pe.current || H >= Ke || k.every(Boolean);
+        const _ = ue.current || Ee.current >= ve, ae = pe.current || H >= ve || E.every(Boolean);
         _ && ae ? Ne(Ae.current, A) : _ ? n0() : h("p1-decision");
       });
     }, 650);
     a.current.push(te);
   }, [ze, Ne]), Pe = me(() => {
-    const b = ue.current || Ee.current >= Ke, R = pe.current || He.current >= Ke;
+    const b = ue.current || Ee.current >= ve, R = pe.current || He.current >= ve;
     if (b && R) {
       Ne(Ae.current, Re.current);
       return;
@@ -4994,7 +4938,7 @@ function nt({
       a.current.push(b);
     }));
   }, [ze, p]);
-  X(() => (Oe(), r.current && M.fromTo(
+  X(() => (Oe(), r.current && C.fromTo(
     r.current,
     { opacity: 0 },
     { opacity: 1, duration: 0.22, ease: "power2.out", clearProps: "opacity" }
@@ -5006,8 +4950,8 @@ function nt({
       p === "p1-decision" && G((R) => {
         const T = [...R];
         T[b] = !T[b];
-        const te = s.current[b];
-        return te && M.fromTo(
+        const te = c.current[b];
+        return te && C.fromTo(
           te,
           { scale: T[b] ? 0.94 : 1.05 },
           { scale: 1, duration: 0.2, ease: "back.out(2)" }
@@ -5022,7 +4966,7 @@ function nt({
       return;
     }
     const b = Ee.current;
-    if (b >= Ke) {
+    if (b >= ve) {
       Z(!0), ue.current = !0, Pe();
       return;
     }
@@ -5040,7 +4984,7 @@ function nt({
     var b, R, T, te;
     if (!(p !== "p1-ready" && p !== "p1-decision")) {
       if (p === "p1-decision" && ke !== null) {
-        (b = s.current[ke]) == null || b.focus({ preventScroll: !0 });
+        (b = c.current[ke]) == null || b.focus({ preventScroll: !0 });
         return;
       }
       q === "exit" ? (R = Le.current) == null || R.focus({ preventScroll: !0 }) : q === "stand" && p === "p1-decision" ? (T = xe.current) == null || T.focus({ preventScroll: !0 }) : (te = we.current) == null || te.focus({ preventScroll: !0 });
@@ -5070,7 +5014,7 @@ function nt({
           break;
         case " ":
         case "Enter":
-          R.preventDefault(), p === "p1-ready" ? q === "exit" ? Te() : o0() : p === "p1-decision" ? ke !== null ? r0(ke) : q === "exit" ? Te() : q === "stand" ? Ve() : d0() : p === "showdown" && (K ? (F(0), Y(!1), v(null), f(1)) : f((T) => T + 1), Oe());
+          R.preventDefault(), p === "p1-ready" ? q === "exit" ? Te() : o0() : p === "p1-decision" ? ke !== null ? r0(ke) : q === "exit" ? Te() : q === "stand" ? Ve() : d0() : p === "showdown" && (v ? (F(0), Y(!1), K(null), f(1)) : f((T) => T + 1), Oe());
           break;
         case "s":
         case "S":
@@ -5088,13 +5032,13 @@ function nt({
     d0,
     Ve,
     r0,
-    K,
+    v,
     q,
     ke,
     p,
     Oe
   ]);
-  const a0 = p === "p1-ready" || p === "p1-decision" || p === "p1-rolling", m0 = p === "p2-roll1" || p === "p2-thinking" || p === "p2-rolling", ve = Math.max(0, Ke - W);
+  const a0 = p === "p1-ready" || p === "p1-decision" || p === "p1-rolling", m0 = p === "p2-roll1" || p === "p2-thinking" || p === "p2-rolling", Ke = Math.max(0, ve - W);
   return /* @__PURE__ */ u(
     "div",
     {
@@ -5119,18 +5063,18 @@ function nt({
       },
       children: [
         /* @__PURE__ */ i(i2, {}),
-        p === "showdown" && g && /* @__PURE__ */ i(
+        p === "showdown" && k && /* @__PURE__ */ i(
           _1,
           {
-            outcome: g,
-            isKnockout: K,
+            outcome: k,
+            isKnockout: v,
             onExit: Te,
             onNextRound: () => {
-              K ? (F(0), Y(!1), v(null), f(1)) : f((b) => b + 1), Oe();
+              v ? (F(0), Y(!1), K(null), f(1)) : f((b) => b + 1), Oe();
             }
           }
         ),
-        /* @__PURE__ */ i(X1, { active: p === "showdown" && (g === "p1" || L === "p1") }),
+        /* @__PURE__ */ i(X1, { active: p === "showdown" && (k === "p1" || L === "p1") }),
         /* @__PURE__ */ i(
           "header",
           {
@@ -5192,7 +5136,7 @@ function nt({
                     padding: "6px",
                     borderRadius: B.radii.lg,
                     background: a0 ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
-                    border: a0 ? `1.5px solid ${B.palette.primary}` : g === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
+                    border: a0 ? `1.5px solid ${B.palette.primary}` : k === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
                     WebkitBackdropFilter: "blur(10px)",
                     boxSizing: "border-box",
@@ -5273,18 +5217,18 @@ function nt({
                           gap: "4px"
                         },
                         children: Array.from({ length: qe }).map((b, R) => {
-                          const T = I[R], te = p === "showdown" && (g === "p1" || g === "tie") && ((be == null ? void 0 : be.matchingIndices.includes(R)) ?? !1), y = T || te, k = p === "p1-decision", A = k && ke === R;
+                          const T = I[R], te = p === "showdown" && (k === "p1" || k === "tie") && ((be == null ? void 0 : be.matchingIndices.includes(R)) ?? !1), y = T || te, E = p === "p1-decision", A = E && ke === R;
                           return /* @__PURE__ */ i(
                             "button",
                             {
                               ref: (H) => {
-                                s.current[R] = H;
+                                c.current[R] = H;
                               },
                               type: "button",
-                              disabled: !k,
+                              disabled: !E,
                               onClick: () => r0(R),
                               onFocus: () => {
-                                k && Qe(R);
+                                E && Qe(R);
                               },
                               "aria-pressed": y,
                               style: {
@@ -5298,7 +5242,7 @@ function nt({
                                 border: te ? "2px solid #22C55E" : y ? `2px solid ${B.palette.primary}` : "1px solid rgba(255, 255, 255, 0.09)",
                                 borderRadius: B.radii.md,
                                 padding: "2px",
-                                cursor: k ? "pointer" : "default",
+                                cursor: E ? "pointer" : "default",
                                 outline: A ? "2px solid #FFFFFF" : "none",
                                 outlineOffset: "2px",
                                 boxShadow: te ? "0 0 22px rgba(34, 197, 94, 0.65), inset 0 0 10px rgba(34, 197, 94, 0.35)" : y ? "0 0 16px rgba(252, 255, 32, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
@@ -5361,7 +5305,7 @@ function nt({
                     padding: "6px",
                     borderRadius: B.radii.lg,
                     background: m0 ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
-                    border: m0 ? "1.5px solid #38BDF8" : g === "p2" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
+                    border: m0 ? "1.5px solid #38BDF8" : k === "p2" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
                     WebkitBackdropFilter: "blur(10px)",
                     boxSizing: "border-box",
@@ -5442,12 +5386,12 @@ function nt({
                           gap: "4px"
                         },
                         children: Array.from({ length: qe }).map((b, R) => {
-                          const T = fe[R], te = p === "showdown" && (g === "p2" || g === "tie") && ((Ge == null ? void 0 : Ge.matchingIndices.includes(R)) ?? !1), y = T || te;
+                          const T = fe[R], te = p === "showdown" && (k === "p2" || k === "tie") && ((Ge == null ? void 0 : Ge.matchingIndices.includes(R)) ?? !1), y = T || te;
                           return /* @__PURE__ */ i(
                             "div",
                             {
-                              ref: (k) => {
-                                m.current[R] = k;
+                              ref: (E) => {
+                                m.current[R] = E;
                               },
                               style: {
                                 flex: 1,
@@ -5479,8 +5423,8 @@ function nt({
                                   children: /* @__PURE__ */ i(
                                     X0,
                                     {
-                                      ref: (k) => {
-                                        d.current[R] = k;
+                                      ref: (E) => {
+                                        d.current[R] = E;
                                       },
                                       size: "100%",
                                       width: "100%",
@@ -5549,7 +5493,7 @@ function nt({
                     }
                   }
                 ),
-                /* @__PURE__ */ i("div", { ref: c, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
+                /* @__PURE__ */ i("div", { ref: s, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
                   Ze,
                   {
                     ref: we,
@@ -5568,7 +5512,7 @@ function nt({
                   }
                 ) })
               ] }),
-              p === "p1-decision" && ve > 0 && !O && /* @__PURE__ */ u($e, { children: [
+              p === "p1-decision" && Ke > 0 && !O && /* @__PURE__ */ u($e, { children: [
                 /* @__PURE__ */ i(
                   Ze,
                   {
@@ -5616,14 +5560,14 @@ function nt({
                     onClick: Ve
                   }
                 ),
-                /* @__PURE__ */ i("div", { ref: c, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
+                /* @__PURE__ */ i("div", { ref: s, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
                   Ze,
                   {
                     ref: we,
                     variant: "primary",
                     size: "md",
                     selected: ke === null && q === "roll",
-                    label: `Roll (${ve})`,
+                    label: `Roll (${Ke})`,
                     onMouseEnter: () => {
                       Qe(null), he("roll");
                     },
@@ -5687,11 +5631,11 @@ function nt({
               q1,
               {
                 momentum: $,
-                isKnockout: K,
+                isKnockout: v,
                 winner: L,
-                p1Wins: E,
+                p1Wins: g,
                 p2Wins: w,
-                roundNumber: C
+                roundNumber: M
               }
             )
           }
@@ -5750,30 +5694,30 @@ function rt() {
   })(P0)), P0.exports;
 }
 var at = rt();
-const v2 = /* @__PURE__ */ P2(at);
-var S0 = { exports: {} }, J0 = { exports: {} }, v0, C2;
+const K2 = /* @__PURE__ */ P2(at);
+var S0 = { exports: {} }, J0 = { exports: {} }, K0, C2;
 function st() {
-  if (C2) return v0;
+  if (C2) return K0;
   C2 = 1;
   var t = 1e3, e = t * 60, n = e * 60, o = n * 24, r = o * 365.25;
-  v0 = function(m, c) {
-    c = c || {};
+  K0 = function(m, s) {
+    s = s || {};
     var p = typeof m;
     if (p === "string" && m.length > 0)
       return a(m);
     if (p === "number" && isNaN(m) === !1)
-      return c.long ? d(m) : l(m);
+      return s.long ? d(m) : l(m);
     throw new Error(
       "val is not a non-empty string or a valid number. val=" + JSON.stringify(m)
     );
   };
   function a(m) {
     if (m = String(m), !(m.length > 100)) {
-      var c = /^((?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|years?|yrs?|y)?$/i.exec(
+      var s = /^((?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|years?|yrs?|y)?$/i.exec(
         m
       );
-      if (c) {
-        var p = parseFloat(c[1]), h = (c[2] || "ms").toLowerCase();
+      if (s) {
+        var p = parseFloat(s[1]), h = (s[2] || "ms").toLowerCase();
         switch (h) {
           case "years":
           case "year":
@@ -5819,69 +5763,69 @@ function st() {
     return m >= o ? Math.round(m / o) + "d" : m >= n ? Math.round(m / n) + "h" : m >= e ? Math.round(m / e) + "m" : m >= t ? Math.round(m / t) + "s" : m + "ms";
   }
   function d(m) {
-    return s(m, o, "day") || s(m, n, "hour") || s(m, e, "minute") || s(m, t, "second") || m + " ms";
+    return c(m, o, "day") || c(m, n, "hour") || c(m, e, "minute") || c(m, t, "second") || m + " ms";
   }
-  function s(m, c, p) {
-    if (!(m < c))
-      return m < c * 1.5 ? Math.floor(m / c) + " " + p : Math.ceil(m / c) + " " + p + "s";
+  function c(m, s, p) {
+    if (!(m < s))
+      return m < s * 1.5 ? Math.floor(m / s) + " " + p : Math.ceil(m / s) + " " + p + "s";
   }
-  return v0;
+  return K0;
 }
 var M2;
 function ct() {
   return M2 || (M2 = 1, (function(t, e) {
-    e = t.exports = r.debug = r.default = r, e.coerce = s, e.disable = l, e.enable = a, e.enabled = d, e.humanize = st(), e.names = [], e.skips = [], e.formatters = {};
+    e = t.exports = r.debug = r.default = r, e.coerce = c, e.disable = l, e.enable = a, e.enabled = d, e.humanize = st(), e.names = [], e.skips = [], e.formatters = {};
     var n;
     function o(m) {
-      var c = 0, p;
+      var s = 0, p;
       for (p in m)
-        c = (c << 5) - c + m.charCodeAt(p), c |= 0;
-      return e.colors[Math.abs(c) % e.colors.length];
+        s = (s << 5) - s + m.charCodeAt(p), s |= 0;
+      return e.colors[Math.abs(s) % e.colors.length];
     }
     function r(m) {
-      function c() {
-        if (c.enabled) {
-          var p = c, h = +/* @__PURE__ */ new Date(), C = h - (n || h);
-          p.diff = C, p.prev = n, p.curr = h, n = h;
-          for (var f = new Array(arguments.length), E = 0; E < f.length; E++)
-            f[E] = arguments[E];
+      function s() {
+        if (s.enabled) {
+          var p = s, h = +/* @__PURE__ */ new Date(), M = h - (n || h);
+          p.diff = M, p.prev = n, p.curr = h, n = h;
+          for (var f = new Array(arguments.length), g = 0; g < f.length; g++)
+            f[g] = arguments[g];
           f[0] = e.coerce(f[0]), typeof f[0] != "string" && f.unshift("%O");
           var x = 0;
-          f[0] = f[0].replace(/%([a-zA-Z%])/g, function(j, g) {
+          f[0] = f[0].replace(/%([a-zA-Z%])/g, function(j, k) {
             if (j === "%%") return j;
             x++;
-            var V = e.formatters[g];
+            var V = e.formatters[k];
             if (typeof V == "function") {
               var $ = f[x];
               j = V.call(p, $), f.splice(x, 1), x--;
             }
             return j;
           }), e.formatArgs.call(p, f);
-          var w = c.log || e.log || console.log.bind(console);
+          var w = s.log || e.log || console.log.bind(console);
           w.apply(p, f);
         }
       }
-      return c.namespace = m, c.enabled = e.enabled(m), c.useColors = e.useColors(), c.color = o(m), typeof e.init == "function" && e.init(c), c;
+      return s.namespace = m, s.enabled = e.enabled(m), s.useColors = e.useColors(), s.color = o(m), typeof e.init == "function" && e.init(s), s;
     }
     function a(m) {
       e.save(m), e.names = [], e.skips = [];
-      for (var c = (typeof m == "string" ? m : "").split(/[\s,]+/), p = c.length, h = 0; h < p; h++)
-        c[h] && (m = c[h].replace(/\*/g, ".*?"), m[0] === "-" ? e.skips.push(new RegExp("^" + m.substr(1) + "$")) : e.names.push(new RegExp("^" + m + "$")));
+      for (var s = (typeof m == "string" ? m : "").split(/[\s,]+/), p = s.length, h = 0; h < p; h++)
+        s[h] && (m = s[h].replace(/\*/g, ".*?"), m[0] === "-" ? e.skips.push(new RegExp("^" + m.substr(1) + "$")) : e.names.push(new RegExp("^" + m + "$")));
     }
     function l() {
       e.enable("");
     }
     function d(m) {
-      var c, p;
-      for (c = 0, p = e.skips.length; c < p; c++)
-        if (e.skips[c].test(m))
+      var s, p;
+      for (s = 0, p = e.skips.length; s < p; s++)
+        if (e.skips[s].test(m))
           return !1;
-      for (c = 0, p = e.names.length; c < p; c++)
-        if (e.names[c].test(m))
+      for (s = 0, p = e.names.length; s < p; s++)
+        if (e.names[s].test(m))
           return !0;
       return !1;
     }
-    function s(m) {
+    function c(m) {
       return m instanceof Error ? m.stack || m.message : m;
     }
   })(J0, J0.exports)), J0.exports;
@@ -5904,40 +5848,40 @@ function lt() {
       typeof navigator < "u" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/) && parseInt(RegExp.$1, 10) >= 31 || // double check webkit in userAgent just in case we are in a worker
       typeof navigator < "u" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
     }
-    e.formatters.j = function(s) {
+    e.formatters.j = function(c) {
       try {
-        return JSON.stringify(s);
+        return JSON.stringify(c);
       } catch (m) {
         return "[UnexpectedJSONParseError]: " + m.message;
       }
     };
-    function o(s) {
+    function o(c) {
       var m = this.useColors;
-      if (s[0] = (m ? "%c" : "") + this.namespace + (m ? " %c" : " ") + s[0] + (m ? "%c " : " ") + "+" + e.humanize(this.diff), !!m) {
-        var c = "color: " + this.color;
-        s.splice(1, 0, c, "color: inherit");
+      if (c[0] = (m ? "%c" : "") + this.namespace + (m ? " %c" : " ") + c[0] + (m ? "%c " : " ") + "+" + e.humanize(this.diff), !!m) {
+        var s = "color: " + this.color;
+        c.splice(1, 0, s, "color: inherit");
         var p = 0, h = 0;
-        s[0].replace(/%[a-zA-Z%]/g, function(C) {
-          C !== "%%" && (p++, C === "%c" && (h = p));
-        }), s.splice(h, 0, c);
+        c[0].replace(/%[a-zA-Z%]/g, function(M) {
+          M !== "%%" && (p++, M === "%c" && (h = p));
+        }), c.splice(h, 0, s);
       }
     }
     function r() {
       return typeof console == "object" && console.log && Function.prototype.apply.call(console.log, console, arguments);
     }
-    function a(s) {
+    function a(c) {
       try {
-        s == null ? e.storage.removeItem("debug") : e.storage.debug = s;
+        c == null ? e.storage.removeItem("debug") : e.storage.debug = c;
       } catch {
       }
     }
     function l() {
-      var s;
+      var c;
       try {
-        s = e.storage.debug;
+        c = e.storage.debug;
       } catch {
       }
-      return !s && typeof process < "u" && "env" in process && (s = process.env.DEBUG), s;
+      return !c && typeof process < "u" && "env" in process && (c = process.env.DEBUG), c;
     }
     e.enable(l());
     function d() {
@@ -5948,38 +5892,38 @@ function lt() {
     }
   })(S0, S0.exports)), S0.exports;
 }
-var K0, w2;
+var v0, w2;
 function dt() {
-  if (w2) return K0;
+  if (w2) return v0;
   w2 = 1;
   var t = lt()("jsonp");
-  K0 = o;
+  v0 = o;
   var e = 0;
   function n() {
   }
   function o(r, a, l) {
     typeof a == "function" && (l = a, a = {}), a || (a = {});
-    var d = a.prefix || "__jp", s = a.name || d + e++, m = a.param || "callback", c = a.timeout != null ? a.timeout : 6e4, p = encodeURIComponent, h = document.getElementsByTagName("script")[0] || document.head, C, f;
-    c && (f = setTimeout(function() {
-      E(), l && l(new Error("Timeout"));
-    }, c));
-    function E() {
-      C.parentNode && C.parentNode.removeChild(C), window[s] = n, f && clearTimeout(f);
+    var d = a.prefix || "__jp", c = a.name || d + e++, m = a.param || "callback", s = a.timeout != null ? a.timeout : 6e4, p = encodeURIComponent, h = document.getElementsByTagName("script")[0] || document.head, M, f;
+    s && (f = setTimeout(function() {
+      g(), l && l(new Error("Timeout"));
+    }, s));
+    function g() {
+      M.parentNode && M.parentNode.removeChild(M), window[c] = n, f && clearTimeout(f);
     }
     function x() {
-      window[s] && E();
+      window[c] && g();
     }
-    return window[s] = function(w) {
-      t("jsonp got", w), E(), l && l(null, w);
-    }, r += (~r.indexOf("?") ? "&" : "?") + m + "=" + p(s), r = r.replace("?&", "?"), t('jsonp req "%s"', r), C = document.createElement("script"), C.src = r, h.parentNode.insertBefore(C, h), x;
+    return window[c] = function(w) {
+      t("jsonp got", w), g(), l && l(null, w);
+    }, r += (~r.indexOf("?") ? "&" : "?") + m + "=" + p(c), r = r.replace("?&", "?"), t('jsonp req "%s"', r), M = document.createElement("script"), M.src = r, h.parentNode.insertBefore(M, h), x;
   }
-  return K0;
+  return v0;
 }
 var mt = dt();
 const t0 = /* @__PURE__ */ P2(mt);
-var pt = Object.defineProperty, ht = Object.defineProperties, ut = Object.getOwnPropertyDescriptors, b0 = Object.getOwnPropertySymbols, K2 = Object.prototype.hasOwnProperty, W2 = Object.prototype.propertyIsEnumerable, R2 = (t, e, n) => e in t ? pt(t, e, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[e] = n, J = (t, e) => {
+var pt = Object.defineProperty, ht = Object.defineProperties, ut = Object.getOwnPropertyDescriptors, b0 = Object.getOwnPropertySymbols, v2 = Object.prototype.hasOwnProperty, W2 = Object.prototype.propertyIsEnumerable, R2 = (t, e, n) => e in t ? pt(t, e, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[e] = n, J = (t, e) => {
   for (var n in e || (e = {}))
-    K2.call(e, n) && R2(t, n, e[n]);
+    v2.call(e, n) && R2(t, n, e[n]);
   if (b0)
     for (var n of b0(e))
       W2.call(e, n) && R2(t, n, e[n]);
@@ -5987,7 +5931,7 @@ var pt = Object.defineProperty, ht = Object.defineProperties, ut = Object.getOwn
 }, z = (t, e) => ht(t, ut(e)), oe = (t, e) => {
   var n = {};
   for (var o in t)
-    K2.call(t, o) && e.indexOf(o) < 0 && (n[o] = t[o]);
+    v2.call(t, o) && e.indexOf(o) < 0 && (n[o] = t[o]);
   if (t != null && b0)
     for (var o of b0(t))
       e.indexOf(o) < 0 && W2.call(t, o) && (n[o] = t[o]);
@@ -6004,7 +5948,7 @@ function le(t) {
     color: a,
     iconFillColor: l = "white",
     round: d = !1,
-    size: s = 64
+    size: c = 64
   } = e, m = oe(e, [
     "bgStyle",
     "borderRadius",
@@ -6014,8 +5958,8 @@ function le(t) {
     "round",
     "size"
   ]);
-  const c = ft(r, l);
-  return /* @__PURE__ */ u("svg", z(J({ viewBox: "0 0 64 64", width: s, height: s }, m), { children: [
+  const s = ft(r, l);
+  return /* @__PURE__ */ u("svg", z(J({ viewBox: "0 0 64 64", width: c, height: c }, m), { children: [
     d ? /* @__PURE__ */ i("circle", { cx: "32", cy: "32", r: "32", fill: a, style: n }) : /* @__PURE__ */ i(
       "rect",
       {
@@ -6027,7 +5971,7 @@ function le(t) {
         style: n
       }
     ),
-    c
+    s
   ] }));
 }
 function yt(t) {
@@ -6104,7 +6048,7 @@ function It(t, e, n) {
     resizable: "no",
     centerscreen: "yes",
     chrome: "yes"
-  }, l), s = window.open(
+  }, l), c = window.open(
     t,
     "",
     Object.keys(d).map((m) => `${m}=${d[m]}`).join(", ")
@@ -6112,13 +6056,13 @@ function It(t, e, n) {
   if (n) {
     const m = window.setInterval(() => {
       try {
-        (s === null || s.closed) && (window.clearInterval(m), n(s));
-      } catch (c) {
-        console.error(c);
+        (c === null || c.closed) && (window.clearInterval(m), n(c));
+      } catch (s) {
+        console.error(s);
       }
     }, 1e3);
   }
-  return s;
+  return c;
 }
 function ce(t) {
   var e = t, {
@@ -6128,22 +6072,22 @@ function ce(t) {
     children: a,
     className: l,
     disabled: d,
-    disabledStyle: s = { opacity: 0.6 },
+    disabledStyle: c = { opacity: 0.6 },
     forwardedRef: m,
-    htmlTitle: c,
+    htmlTitle: s,
     networkLink: p,
     networkName: h,
-    onClick: C,
+    onClick: M,
     onShareWindowClose: f,
-    openShareDialogOnClick: E = !0,
+    openShareDialogOnClick: g = !0,
     opts: x,
     resetButtonStyle: w = !0,
     style: j,
-    title: g,
+    title: k,
     type: V = "button",
     url: $,
     windowHeight: F = 400,
-    windowPosition: K = "windowCenter",
+    windowPosition: v = "windowCenter",
     windowWidth: Y = 550
   } = e, L = oe(e, [
     "aria-label",
@@ -6173,7 +6117,7 @@ function ce(t) {
     "windowPosition",
     "windowWidth"
   ]);
-  const v = Mt(a), U = !n && !o && !N2(a) ? Et[h] : void 0, ee = async (G) => {
+  const K = Mt(a), U = !n && !o && !N2(a) ? Et[h] : void 0, ee = async (G) => {
     if (d)
       return;
     const W = p($, x);
@@ -6181,15 +6125,15 @@ function ce(t) {
       const N = r();
       kt(N) && await N;
     }
-    if (E) {
+    if (g) {
       const N = J({
         height: F,
         width: Y
-      }, K === "windowCenter" ? gt(Y, F) : Ct(Y, F));
+      }, v === "windowCenter" ? gt(Y, F) : Ct(Y, F));
       It(W, N, f);
     }
-    C && C(G, W);
-  }, ie = v2(
+    M && M(G, W);
+  }, ie = K2(
     "react-share__ShareButton",
     {
       "react-share__ShareButton--disabled": !!d,
@@ -6201,12 +6145,12 @@ function ce(t) {
     border: "none",
     padding: 0,
     display: "inline-flex",
-    borderRadius: v,
+    borderRadius: K,
     outlineOffset: 2,
     font: "inherit",
     color: "inherit",
     cursor: "pointer"
-  } : {}, j), d && s);
+  } : {}, j), d && c);
   return /* @__PURE__ */ i(
     "button",
     z(J({}, L), {
@@ -6217,7 +6161,7 @@ function ce(t) {
       onClick: ee,
       ref: m,
       style: I,
-      title: c,
+      title: s,
       type: V,
       children: a
     })
@@ -6261,8 +6205,8 @@ const St = ne(
         forwardedRef: e,
         networkName: "email",
         networkLink: Rt,
-        onClick: (d, s) => {
-          window.location.href = s;
+        onClick: (d, c) => {
+          window.location.href = c;
         },
         openShareDialogOnClick: !1,
         opts: {
@@ -6343,12 +6287,12 @@ function jt(t) {
     "getCount",
     "url"
   ]);
-  const d = Tt(), [s, m] = P(void 0), [c, p] = P(!1);
+  const d = Tt(), [c, m] = P(void 0), [s, p] = P(!1);
   return X(() => {
     p(!0), r(a, (h) => {
       d() && (m(h), p(!1));
     });
-  }, [a]), /* @__PURE__ */ i("span", z(J({ className: v2("react-share__ShareCount", o) }, l), { children: !c && s !== void 0 && n(s) }));
+  }, [a]), /* @__PURE__ */ i("span", z(J({ className: K2("react-share__ShareCount", o) }, l), { children: !s && c !== void 0 && n(c) }));
 }
 function i0(t) {
   const e = (n) => /* @__PURE__ */ i(jt, J({ getCount: t }, n));
@@ -6455,10 +6399,10 @@ const D2 = ne(
   }
 );
 D2.displayName = "LineShareButton";
-function vt(t) {
+function Kt(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#0077B5" }, t), { children: /* @__PURE__ */ i("path", { d: "M20.4,44h5.4V26.6h-5.4V44z M23.1,18c-1.7,0-3.1,1.4-3.1,3.1c0,1.7,1.4,3.1,3.1,3.1 c1.7,0,3.1-1.4,3.1-3.1C26.2,19.4,24.8,18,23.1,18z M39.5,26.2c-2.6,0-4.4,1.4-5.1,2.8h-0.1v-2.4h-5.2V44h5.4v-8.6 c0-2.3,0.4-4.5,3.2-4.5c2.8,0,2.8,2.6,2.8,4.6V44H46v-9.5C46,29.8,45,26.2,39.5,26.2z" }) }));
 }
-function Kt(t, { title: e, summary: n, source: o }) {
+function vt(t, { title: e, summary: n, source: o }) {
   return se(t, "linkedin.url"), "https://linkedin.com/shareArticle" + re({ url: t, mini: "true", title: e, summary: n, source: o });
 }
 const X2 = ne(
@@ -6469,7 +6413,7 @@ const X2 = ne(
       z(J({}, l), {
         forwardedRef: e,
         networkName: "linkedin",
-        networkLink: Kt,
+        networkLink: vt,
         opts: { title: a, summary: r, source: o },
         windowHeight: 600,
         windowWidth: 750
@@ -6576,8 +6520,8 @@ function Dt(t, e) {
   window.OK || (window.OK = {
     Share: {
       count: function(a, l) {
-        var d, s;
-        (s = (d = window.OK.callbacks)[a]) == null || s.call(d, l);
+        var d, c;
+        (c = (d = window.OK.callbacks)[a]) == null || c.call(d, l);
       }
     },
     callbacks: []
@@ -6586,8 +6530,8 @@ function Dt(t, e) {
   return window.ODKL = {
     updateCount(r, a) {
       var l, d;
-      const s = r === "" ? 0 : parseInt(r.replace("react-share-", ""), 10);
-      (d = (l = window.OK.callbacks)[s]) == null || d.call(l, a === "" ? void 0 : parseInt(a, 10));
+      const c = r === "" ? 0 : parseInt(r.replace("react-share-", ""), 10);
+      (d = (l = window.OK.callbacks)[c]) == null || d.call(l, a === "" ? void 0 : parseInt(a, 10));
     }
   }, window.OK.callbacks.push(e), t0(
     n + re({
@@ -6643,7 +6587,7 @@ i0(_t);
 function $t(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#EF3F56" }, t), { children: /* @__PURE__ */ i("path", { d: "M41.084 29.065l-7.528 7.882a2.104 2.104 0 0 1-1.521.666 2.106 2.106 0 0 1-1.522-.666l-7.528-7.882c-.876-.914-.902-2.43-.065-3.384.84-.955 2.228-.987 3.1-.072l6.015 6.286 6.022-6.286c.88-.918 2.263-.883 3.102.071.841.938.82 2.465-.06 3.383l-.015.002zm6.777-10.976C47.463 16.84 46.361 16 45.14 16H18.905c-1.2 0-2.289.82-2.716 2.044-.125.363-.189.743-.189 1.125v10.539l.112 2.096c.464 4.766 2.73 8.933 6.243 11.838.06.053.125.102.19.153l.04.033c1.882 1.499 3.986 2.514 6.259 3.014a14.662 14.662 0 0 0 6.13.052c.118-.042.235-.065.353-.087.03 0 .065-.022.098-.042a15.395 15.395 0 0 0 6.011-2.945l.039-.045.18-.153c3.502-2.902 5.765-7.072 6.248-11.852L48 29.674v-10.52c0-.366-.041-.728-.161-1.08l.022.015z" }) }));
 }
-function ei(t, { title: e }) {
+function e4(t, { title: e }) {
   return se(t, "pocket.url"), "https://getpocket.com/save" + re({
     url: t,
     title: e
@@ -6657,7 +6601,7 @@ const t1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "pocket",
-        networkLink: ei,
+        networkLink: e4,
         opts: { title: o },
         windowHeight: 500,
         windowWidth: 500
@@ -6666,10 +6610,10 @@ const t1 = ne(
   }
 );
 t1.displayName = "PocketShareButton";
-function ti(t) {
+function t4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#FF4500" }, t), { children: /* @__PURE__ */ i("path", { d: "M 53.34375 32 C 53.277344 30.160156 52.136719 28.53125 50.429688 27.839844 C 48.722656 27.148438 46.769531 27.523438 45.441406 28.800781 C 41.800781 26.324219 37.519531 24.957031 33.121094 24.863281 L 35.199219 14.878906 L 42.046875 16.320312 C 42.214844 17.882812 43.496094 19.09375 45.066406 19.171875 C 46.636719 19.253906 48.03125 18.183594 48.359375 16.644531 C 48.6875 15.105469 47.847656 13.558594 46.382812 12.992188 C 44.914062 12.425781 43.253906 13.007812 42.464844 14.367188 L 34.625 12.800781 C 34.363281 12.742188 34.09375 12.792969 33.871094 12.9375 C 33.648438 13.082031 33.492188 13.308594 33.441406 13.566406 L 31.070312 24.671875 C 26.617188 24.738281 22.277344 26.105469 18.59375 28.609375 C 17.242188 27.339844 15.273438 26.988281 13.570312 27.707031 C 11.863281 28.429688 10.746094 30.089844 10.71875 31.941406 C 10.691406 33.789062 11.757812 35.484375 13.441406 36.257812 C 13.402344 36.726562 13.402344 37.195312 13.441406 37.664062 C 13.441406 44.832031 21.792969 50.65625 32.097656 50.65625 C 42.398438 50.65625 50.753906 44.832031 50.753906 37.664062 C 50.789062 37.195312 50.789062 36.726562 50.753906 36.257812 C 52.363281 35.453125 53.371094 33.800781 53.34375 32 Z M 21.34375 35.199219 C 21.34375 33.433594 22.777344 32 24.542969 32 C 26.3125 32 27.742188 33.433594 27.742188 35.199219 C 27.742188 36.96875 26.3125 38.398438 24.542969 38.398438 C 22.777344 38.398438 21.34375 36.96875 21.34375 35.199219 Z M 39.9375 44 C 37.664062 45.710938 34.871094 46.582031 32.03125 46.464844 C 29.191406 46.582031 26.398438 45.710938 24.128906 44 C 23.847656 43.65625 23.871094 43.15625 24.183594 42.839844 C 24.5 42.527344 25 42.503906 25.34375 42.785156 C 27.269531 44.195312 29.617188 44.90625 32 44.800781 C 34.386719 44.929688 36.746094 44.242188 38.6875 42.847656 C 39.042969 42.503906 39.605469 42.511719 39.953125 42.863281 C 40.296875 43.21875 40.289062 43.785156 39.9375 44.128906 Z M 39.359375 38.527344 C 37.59375 38.527344 36.160156 37.09375 36.160156 35.328125 C 36.160156 33.5625 37.59375 32.128906 39.359375 32.128906 C 41.128906 32.128906 42.558594 33.5625 42.558594 35.328125 C 42.59375 36.203125 42.269531 37.054688 41.65625 37.6875 C 41.046875 38.316406 40.203125 38.664062 39.328125 38.65625 Z M 39.359375 38.527344" }) }));
 }
-function ii(t, { title: e }) {
+function i4(t, { title: e }) {
   return se(t, "reddit.url"), "https://www.reddit.com/submit" + re({
     url: t,
     title: e
@@ -6683,7 +6627,7 @@ const i1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "reddit",
-        networkLink: ii,
+        networkLink: i4,
         opts: { title: o },
         windowHeight: 460,
         windowPosition: "windowCenter",
@@ -6693,7 +6637,7 @@ const i1 = ne(
   }
 );
 i1.displayName = "RedditShareButton";
-function ni(t, { title: e }) {
+function n4(t, { title: e }) {
   return se(t, "gab.url"), "https://gab.com/compose" + re({
     url: t,
     text: e
@@ -6707,7 +6651,7 @@ const n1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "gab",
-        networkLink: ni,
+        networkLink: n4,
         opts: { title: o },
         windowHeight: 640,
         windowPosition: "windowCenter",
@@ -6717,10 +6661,10 @@ const n1 = ne(
   }
 );
 n1.displayName = "GabShareButton";
-function oi(t) {
+function o4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#00d178" }, t), { children: /* @__PURE__ */ i("path", { d: "m17.0506,23.97457l5.18518,0l0,14.23933c0,6.82699 -3.72695,10.09328 -9.33471,10.09328c-2.55969,0 -4.82842,-0.87286 -6.22084,-2.0713l2.07477,-3.88283c1.19844,0.81051 2.33108,1.29543 3.85511,1.29543c2.75366,0 4.44049,-1.97432 4.44049,-4.82149l0,-0.87286c-1.16728,1.39242 -2.81947,2.0713 -4.63446,2.0713c-4.44048,0 -7.81068,-3.68885 -7.81068,-8.28521c0,-4.59289 3.37019,-8.28174 7.81068,-8.28174c1.81499,0 3.46718,0.67888 4.63446,2.0713l0,-1.55521zm-3.62997,11.39217c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm25.7077,4.13913l-5.18518,0l0,-1.29197c-1.00448,1.13264 -2.3969,1.81152 -4.21188,1.81152c-3.62997,0 -5.63893,-2.52504 -5.63893,-5.4034c0,-4.27076 5.251,-5.85715 9.78846,-4.49937c-0.09698,-1.39241 -0.9733,-2.39343 -2.78829,-2.39343c-1.26426,0 -2.72248,0.48492 -3.62997,1.00102l-1.5552,-3.72003c1.19844,-0.77587 3.40136,-1.55174 5.96452,-1.55174c3.78931,0 7.25648,2.13365 7.25648,7.95962l0,8.08777zm-5.18518,-6.14809c-2.42806,-0.77587 -4.66563,-0.3533 -4.66563,1.36124c0,1.00101 0.84168,1.6799 1.84616,1.6799c1.20191,0 2.56315,-0.96984 2.81947,-3.04115zm13.00626,-17.66495l0,9.83695c1.16727,-1.39242 2.81946,-2.0713 4.63445,-2.0713c4.44048,0 7.81068,3.68885 7.81068,8.28174c0,4.59636 -3.37019,8.28521 -7.81068,8.28521c-1.81499,0 -3.46718,-0.67888 -4.63445,-2.0713l0,1.55174l-5.18519,0l0,-23.81304l5.18519,0zm3.62997,19.67391c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm0,0" }) }));
 }
-function ri(t, e) {
+function r4(t, e) {
   const n = `https://www.reddit.com/api/info.json?limit=1&url=${t}`;
   t0(n, { param: "jsonp" }, (o, r) => {
     e(
@@ -6728,11 +6672,11 @@ function ri(t, e) {
     );
   });
 }
-i0(ri);
-function ai(t) {
+i0(r4);
+function a4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#26A5E4" }, t), { children: /* @__PURE__ */ i("path", { d: "m45.90873,15.44335c-0.6901,-0.0281 -1.37668,0.14048 -1.96142,0.41265c-0.84989,0.32661 -8.63939,3.33986 -16.5237,6.39174c-3.9685,1.53296 -7.93349,3.06593 -10.98537,4.24067c-3.05012,1.1765 -5.34694,2.05098 -5.4681,2.09312c-0.80775,0.28096 -1.89996,0.63566 -2.82712,1.72788c-0.23354,0.27218 -0.46884,0.62161 -0.58825,1.10275c-0.11941,0.48114 -0.06673,1.09222 0.16682,1.5716c0.46533,0.96052 1.25376,1.35737 2.18443,1.71383c3.09051,0.99037 6.28638,1.93508 8.93263,2.8236c0.97632,3.44171 1.91401,6.89571 2.84116,10.34268c0.30554,0.69185 0.97105,0.94823 1.65764,0.95525l-0.00351,0.03512c0,0 0.53908,0.05268 1.06412,-0.07375c0.52679,-0.12292 1.18879,-0.42846 1.79109,-0.99212c0.662,-0.62161 2.45836,-2.38812 3.47683,-3.38552l7.6736,5.66477l0.06146,0.03512c0,0 0.84989,0.59703 2.09312,0.68132c0.62161,0.04214 1.4399,-0.07726 2.14229,-0.59176c0.70766,-0.51626 1.1765,-1.34683 1.396,-2.29506c0.65673,-2.86224 5.00979,-23.57745 5.75257,-27.00686l-0.02107,0.08077c0.51977,-1.93157 0.32837,-3.70159 -0.87096,-4.74991c-0.60054,-0.52152 -1.2924,-0.7498 -1.98425,-0.77965l0,0.00176zm-0.2072,3.29069c0.04741,0.0439 0.0439,0.0439 0.00351,0.04741c-0.01229,-0.00351 0.14048,0.2072 -0.15804,1.32576l-0.01229,0.04214l-0.00878,0.03863c-0.75858,3.50668 -5.15554,24.40802 -5.74203,26.96472c-0.08077,0.34417 -0.11414,0.31959 -0.09482,0.29852c-0.1756,-0.02634 -0.50045,-0.16506 -0.52679,-0.1756l-13.13468,-9.70175c4.4988,-4.33199 9.09945,-8.25307 13.744,-12.43229c0.8218,-0.41265 0.68483,-1.68573 -0.29852,-1.70681c-1.04305,0.24584 -1.92279,0.99564 -2.8798,1.47502c-5.49971,3.2626 -11.11882,6.13186 -16.55882,9.49279c-2.792,-0.97105 -5.57873,-1.77704 -8.15298,-2.57601c2.2336,-0.89555 4.00889,-1.55579 5.75608,-2.23009c3.05188,-1.1765 7.01687,-2.7042 10.98537,-4.24067c7.94051,-3.06944 15.92667,-6.16346 16.62028,-6.43037l0.05619,-0.02283l0.05268,-0.02283c0.19316,-0.0878 0.30378,-0.09658 0.35471,-0.10009c0,0 -0.01756,-0.05795 -0.00351,-0.04566l-0.00176,0zm-20.91715,22.0638l2.16687,1.60145c-0.93418,0.91311 -1.81743,1.77353 -2.45485,2.38812l0.28798,-3.98957" }) }));
 }
-function si(t, { title: e }) {
+function s4(t, { title: e }) {
   return se(t, "telegram.url"), "https://telegram.me/share/url" + re({
     url: t,
     text: e
@@ -6746,7 +6690,7 @@ const o1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "telegram",
-        networkLink: si,
+        networkLink: s4,
         opts: { title: o },
         windowHeight: 400,
         windowWidth: 550
@@ -6755,10 +6699,10 @@ const o1 = ne(
   }
 );
 o1.displayName = "TelegramShareButton";
-function ci(t) {
+function c4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#000000" }, t), { children: /* @__PURE__ */ i("path", { d: "M41.4569 31.0027C41.2867 30.9181 41.1138 30.8366 40.9386 30.7586C40.6336 24.9274 37.5624 21.5891 32.4055 21.5549C32.3821 21.5548 32.3589 21.5548 32.3355 21.5548C29.251 21.5548 26.6857 22.9207 25.1067 25.4063L27.9429 27.4247C29.1224 25.5681 30.9736 25.1723 32.3369 25.1723C32.3526 25.1723 32.3684 25.1723 32.384 25.1724C34.082 25.1837 35.3633 25.6958 36.1926 26.6947C36.7961 27.4218 37.1997 28.4267 37.3996 29.6949C35.8941 29.4294 34.266 29.3478 32.5255 29.4513C27.6225 29.7443 24.4705 32.711 24.6822 36.8332C24.7896 38.9242 25.7937 40.7231 27.5094 41.8982C28.96 42.8916 30.8282 43.3774 32.7699 43.2674C35.3341 43.1216 37.3456 42.1066 38.749 40.2507C39.8148 38.8413 40.4889 37.0149 40.7865 34.7136C42.0085 35.4787 42.9142 36.4855 43.4144 37.6959C44.2649 39.7534 44.3145 43.1344 41.6553 45.8908C39.3255 48.3055 36.525 49.3501 32.2926 49.3824C27.5977 49.3463 24.0471 47.7842 21.7385 44.7396C19.5768 41.8886 18.4595 37.7706 18.4179 32.5C18.4595 27.2293 19.5768 23.1113 21.7385 20.2604C24.0471 17.2157 27.5977 15.6537 32.2925 15.6175C37.0215 15.654 40.634 17.2235 43.0309 20.2829C44.2062 21.7831 45.0923 23.6698 45.6764 25.8696L49 24.9496C48.2919 22.2419 47.1778 19.9087 45.6616 17.9736C42.5888 14.0514 38.0947 12.0417 32.3041 12H32.2809C26.5022 12.0415 22.0584 14.0589 19.073 17.9961C16.4165 21.4997 15.0462 26.3747 15.0001 32.4856L15 32.5L15.0001 32.5144C15.0462 38.6252 16.4165 43.5004 19.073 47.004C22.0584 50.941 26.5022 52.9586 32.2809 53H32.3041C37.4418 52.9631 41.0632 51.5676 44.0465 48.4753C47.9496 44.4297 47.8321 39.3587 46.5457 36.2457C45.6227 34.0134 43.8631 32.2002 41.4569 31.0027ZM32.5863 39.6551C30.4374 39.7807 28.205 38.78 28.0949 36.6367C28.0133 35.0476 29.185 33.2743 32.7182 33.0631C33.1228 33.0389 33.5199 33.027 33.9099 33.027C35.1933 33.027 36.3939 33.1564 37.4854 33.4039C37.0783 38.6788 34.6902 39.5353 32.5863 39.6551Z" }) }));
 }
-function li(t, { title: e }) {
+function l4(t, { title: e }) {
   return se(t, "threads.url"), "https://threads.net/intent/post" + re({
     url: t,
     text: e
@@ -6772,7 +6716,7 @@ const r1 = ne(
       z(J({}, d), {
         forwardedRef: e,
         networkName: "threads",
-        networkLink: li,
+        networkLink: l4,
         opts: { title: a },
         windowHeight: 600,
         windowWidth: 550
@@ -6781,10 +6725,10 @@ const r1 = ne(
   }
 );
 r1.displayName = "ThreadsShareButton";
-function di(t) {
+function d4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#36465D" }, t), { children: /* @__PURE__ */ i("path", { d: "M39.2,41c-0.6,0.3-1.6,0.5-2.4,0.5c-2.4,0.1-2.9-1.7-2.9-3v-9.3h6v-4.5h-6V17c0,0-4.3,0-4.4,0 c-0.1,0-0.2,0.1-0.2,0.2c-0.3,2.3-1.4,6.4-5.9,8.1v3.9h3V39c0,3.4,2.5,8.1,9,8c2.2,0,4.7-1,5.2-1.8L39.2,41z" }) }));
 }
-function mi(t, {
+function m4(t, {
   title: e,
   caption: n,
   tags: o,
@@ -6806,7 +6750,7 @@ const a1 = ne(
       z(J({}, d), {
         forwardedRef: e,
         networkName: "tumblr",
-        networkLink: mi,
+        networkLink: m4,
         opts: {
           title: l,
           tags: (a || []).join(","),
@@ -6820,7 +6764,7 @@ const a1 = ne(
   }
 );
 a1.displayName = "TumblrShareButton";
-function pi(t, e) {
+function p4(t, e) {
   return t0(
     "https://api.tumblr.com/v2/share/stats" + re({
       url: t
@@ -6830,8 +6774,8 @@ function pi(t, e) {
     }
   );
 }
-i0(pi);
-function hi(t, {
+i0(p4);
+function h4(t, {
   title: e,
   via: n,
   hashtags: o = [],
@@ -6853,7 +6797,7 @@ const s1 = ne(
       z(J({}, d), {
         forwardedRef: e,
         networkName: "twitter",
-        networkLink: hi,
+        networkLink: h4,
         opts: {
           hashtags: o,
           title: a,
@@ -6869,10 +6813,10 @@ const s1 = ne(
 s1.displayName = "XShareButton";
 const c1 = ne((t, e) => /* @__PURE__ */ i(s1, z(J({}, t), { ref: e })));
 c1.displayName = "TwitterShareButton";
-function ui(t) {
+function u4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#7360F2" }, t), { children: /* @__PURE__ */ i("path", { d: "m31.0,12.3c9.0,0.2 16.4,6.2 18.0,15.2c0.2,1.5 0.3,3.0 0.4,4.6a1.0,1.0 0 0 1 -0.8,1.2l-0.1,0a1.1,1.1 0 0 1 -1.0,-1.2l0,0c-0.0,-1.2 -0.1,-2.5 -0.3,-3.8a16.1,16.1 0 0 0 -13.0,-13.5c-1.0,-0.1 -2.0,-0.2 -3.0,-0.3c-0.6,-0.0 -1.4,-0.1 -1.6,-0.8a1.1,1.1 0 0 1 0.9,-1.2l0.6,0l0.0,-0.0zm10.6,39.2a19.9,19.9 0 0 1 -2.1,-0.6c-6.9,-2.9 -13.2,-6.6 -18.3,-12.2a47.5,47.5 0 0 1 -7.0,-10.7c-0.8,-1.8 -1.6,-3.7 -2.4,-5.6c-0.6,-1.7 0.3,-3.4 1.4,-4.7a11.3,11.3 0 0 1 3.7,-2.8a2.4,2.4 0 0 1 3.0,0.7a39.0,39.0 0 0 1 4.7,6.5a3.1,3.1 0 0 1 -0.8,4.2c-0.3,0.2 -0.6,0.5 -1.0,0.8a3.3,3.3 0 0 0 -0.7,0.7a2.1,2.1 0 0 0 -0.1,1.9c1.7,4.9 4.7,8.7 9.7,10.8a5.0,5.0 0 0 0 2.5,0.6c1.5,-0.1 2.0,-1.8 3.1,-2.7a2.9,2.9 0 0 1 3.5,-0.1c1.1,0.7 2.2,1.4 3.3,2.2a37.8,37.8 0 0 1 3.1,2.4a2.4,2.4 0 0 1 0.7,3.0a10.4,10.4 0 0 1 -4.4,4.8a10.8,10.8 0 0 1 -1.9,0.6c-0.7,-0.2 0.6,-0.2 0,0l0.0,0l0,-0.0zm3.1,-21.4a4.2,4.2 0 0 1 -0.0,0.6a1.0,1.0 0 0 1 -1.9,0.1a2.7,2.7 0 0 1 -0.1,-0.8a10.9,10.9 0 0 0 -1.4,-5.5a10.2,10.2 0 0 0 -4.2,-4.0a12.3,12.3 0 0 0 -3.4,-1.0c-0.5,-0.0 -1.0,-0.1 -1.5,-0.2a0.9,0.9 0 0 1 -0.9,-1.0l0,-0.1a0.9,0.9 0 0 1 0.9,-0.9l0.1,0a14.1,14.1 0 0 1 5.9,1.5a11.9,11.9 0 0 1 6.5,9.3c0,0.1 0.0,0.3 0.0,0.5c0,0.4 0.0,0.9 0.0,1.5l0,0l0.0,0.0zm-5.6,-0.2a1.1,1.1 0 0 1 -1.2,-0.9l0,-0.1a11.3,11.3 0 0 0 -0.2,-1.4a4.0,4.0 0 0 0 -1.5,-2.3a3.9,3.9 0 0 0 -1.2,-0.5c-0.5,-0.1 -1.1,-0.1 -1.6,-0.2a1.0,1.0 0 0 1 -0.8,-1.1l0,0l0,0a1.0,1.0 0 0 1 1.1,-0.8c3.4,0.2 6.0,2.0 6.3,6.2a2.8,2.8 0 0 1 0,0.8a0.8,0.8 0 0 1 -0.8,0.7l0,0l0.0,-0.0z" }) }));
 }
-function fi(t, { title: e, separator: n }) {
+function f4(t, { title: e, separator: n }) {
   return se(t, "viber.url"), "viber://forward" + re({
     text: e ? e + n + t : t
   });
@@ -6885,7 +6829,7 @@ const l1 = ne(
       z(J({}, a), {
         forwardedRef: e,
         networkName: "viber",
-        networkLink: fi,
+        networkLink: f4,
         opts: {
           title: r,
           separator: o || " "
@@ -6897,10 +6841,10 @@ const l1 = ne(
   }
 );
 l1.displayName = "ViberShareButton";
-function yi(t) {
+function y4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#0077FF" }, t), { children: /* @__PURE__ */ i("path", { d: "M44.94,44.84h-0.2c-2.17-.36-3.66-1.92-4.92-3.37C39.1,40.66,38,38.81,36.7,39c-1.85.3-.93,3.52-1.71,4.9-0.62,1.11-3.29.91-5.12,0.71-5.79-.62-8.75-3.77-11.35-7.14A64.13,64.13,0,0,1,11.6,26a10.59,10.59,0,0,1-1.51-4.49C11,20.7,12.56,21,14.11,21c1.31,0,3.36-.29,4.32.2C19,21.46,19.57,23,20,24a37.18,37.18,0,0,0,3.31,5.82c0.56,0.81,1.41,2.35,2.41,2.14s1.06-2.63,1.1-4.18c0-1.77,0-4-.5-4.9S25,22,24.15,21.47c0.73-1.49,2.72-1.63,5.12-1.63,2,0,4.84-.23,5.62,1.12s0.25,3.85.2,5.71c-0.06,2.09-.41,4.25,1,5.21,1.09-.12,1.68-1.2,2.31-2A28,28,0,0,0,41.72,24c0.44-1,.91-2.65,1.71-3,1.21-.47,3.15-0.1,4.92-0.1,1.46,0,4.05-.41,4.52.61,0.39,0.85-.75,3-1.1,3.57a61.88,61.88,0,0,1-4.12,5.61c-0.58.78-1.78,2-1.71,3.27,0.05,0.94,1,1.67,1.71,2.35a33.12,33.12,0,0,1,3.92,4.18c0.47,0.62,1.5,2,1.4,2.76C52.66,45.81,46.88,44.24,44.94,44.84Z" }) }));
 }
-function xi(t, { title: e, image: n, noParse: o, noVkLinks: r }) {
+function x4(t, { title: e, image: n, noParse: o, noVkLinks: r }) {
   return se(t, "vk.url"), "https://vk.com/share.php" + re({
     url: t,
     title: e,
@@ -6917,7 +6861,7 @@ const d1 = ne(
       z(J({}, d), {
         forwardedRef: e,
         networkName: "vk",
-        networkLink: xi,
+        networkLink: x4,
         opts: {
           title: l,
           image: o,
@@ -6931,7 +6875,7 @@ const d1 = ne(
   }
 );
 d1.displayName = "VKShareButton";
-function Ei(t, e) {
+function E4(t, e) {
   window.VK || (window.VK = {}), window.VK.Share = {
     count: (r, a) => {
       var l, d;
@@ -6947,11 +6891,11 @@ function Ei(t, e) {
     })
   );
 }
-i0(Ei);
-function ki(t) {
+i0(E4);
+function k4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#E6162D" }, t), { children: /* @__PURE__ */ i("path", { d: "M40.9756152,15.0217119 C40.5000732,15.0546301 39.9999314,15.1204666 39.5325878,15.2192213 C38.6634928,15.4085016 38.0977589,16.2643757 38.2863368,17.1284787 C38.4667163,18.0008129 39.3194143,18.5686519 40.1885094,18.3793715 C42.8613908,17.8115326 45.7720411,18.6427174 47.7316073,20.8153207 C49.6911735,22.996153 50.2077122,25.975254 49.3714112,28.5840234 C49.1008441,29.4316684 49.5763861,30.3533789 50.4208857,30.6249537 C51.2653852,30.8965286 52.1754769,30.4192153 52.4542425,29.5715703 C53.6349013,25.9011885 52.9133876,21.7699494 50.1585171,18.7085538 C48.0923641,16.4042776 45.2063093,15.1533848 42.3530505,15.0217119 C41.8775084,14.9970227 41.4511594,14.9887937 40.9756152,15.0217119 Z M27.9227762,19.8277737 C24.9957268,20.140498 20.863421,22.4365431 17.2312548,26.0822378 C13.2711279,30.0571148 11,34.2871065 11,37.9328012 C11,44.9032373 19.8713401,49.125 28.5786978,49.125 C39.9917329,49.125 47.600423,42.4261409 47.600423,37.1427636 C47.600423,33.9496952 44.9603397,32.1638816 42.549827,31.4149913 C41.9594976,31.2339421 41.5167516,31.1434164 41.8283133,30.3616079 C42.5006339,28.66632 42.6236176,27.1932286 41.8939054,26.1480742 C40.5328692,24.1894405 36.7203236,24.2881952 32.448635,26.0822378 C32.448635,26.0822378 31.1203949,26.6912261 31.4647526,25.6213825 C32.1206742,23.4981576 32.0304845,21.712342 31.0056075,20.6836478 C30.2840938,19.9512176 29.2510184,19.6878718 27.9227762,19.8277737 Z M42.0906819,20.6836478 C41.6233383,20.6589586 41.1723917,20.716566 40.7132466,20.8153207 C39.9671353,20.9716828 39.4997917,21.7781784 39.6637721,22.5270687 C39.8277525,23.275959 40.5574647,23.7450433 41.303576,23.5804521 C42.1972686,23.3911718 43.2057485,23.6380596 43.8616701,24.3704897 C44.5175916,25.1029198 44.6733735,26.0657797 44.3864073,26.9381118 C44.1486363,27.6705419 44.5093932,28.4770397 45.2391054,28.7156963 C45.9688176,28.9461239 46.780521,28.5922524 47.0100936,27.8598223 C47.584026,26.0740087 47.2396661,24.0248493 45.8950269,22.5270687 C44.886547,21.4078489 43.4845162,20.7494842 42.0906819,20.6836478 Z M29.496988,29.9665891 C35.3100922,30.1723275 39.9917329,33.0691319 40.3852858,37.0769272 C40.8362324,41.6607904 35.5970585,45.9319315 28.6442899,46.6232144 C21.6915214,47.3144973 15.6488446,44.154347 15.197898,39.5787128 C14.7469514,34.9948495 20.059916,30.7237084 27.004486,30.0324256 C27.8735831,29.950131 28.6688875,29.9336709 29.496988,29.9665891 Z M25.5614586,34.3776322 C23.183744,34.5916017 20.9372116,35.9577073 19.9205332,37.9328012 C18.5348994,40.6238672 19.9041362,43.6029661 23.0689567,44.582284 C26.340366,45.5945202 30.1857056,44.0638213 31.5303448,41.1587879 C32.8503864,38.3195909 31.1613894,35.3734082 27.9227762,34.5751416 C27.1438688,34.3776322 26.356763,34.3035667 25.5614586,34.3776322 Z M24.052839,38.7228388 C24.3316067,38.7310678 24.5857748,38.8215935 24.8399449,38.9203482 C25.8648218,39.3400561 26.1845841,40.4428158 25.5614586,41.4221338 C24.9219361,42.3932227 23.5690963,42.8623069 22.5442194,42.4096807 C21.5357395,41.9652856 21.2487754,40.8542948 21.8882979,39.9078951 C22.3638421,39.2001542 23.2247386,38.7146097 24.052839,38.7228388 Z" }) }));
 }
-function gi(t, { title: e, image: n }) {
+function g4(t, { title: e, image: n }) {
   return se(t, "weibo.url"), "http://service.weibo.com/share/share.php" + re({
     url: t,
     title: e,
@@ -6966,7 +6910,7 @@ const m1 = ne(
       z(J({}, a), {
         forwardedRef: e,
         networkName: "weibo",
-        networkLink: gi,
+        networkLink: g4,
         opts: {
           title: r,
           image: o
@@ -6979,10 +6923,10 @@ const m1 = ne(
   }
 );
 m1.displayName = "WeiboShareButton";
-function Ci(t) {
+function C4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#25D366" }, t), { children: /* @__PURE__ */ i("path", { d: "m42.32286,33.93287c-0.5178,-0.2589 -3.04726,-1.49644 -3.52105,-1.66732c-0.4712,-0.17346 -0.81554,-0.2589 -1.15987,0.2589c-0.34175,0.51004 -1.33075,1.66474 -1.63108,2.00648c-0.30032,0.33658 -0.60064,0.36247 -1.11327,0.12945c-0.5178,-0.2589 -2.17994,-0.80259 -4.14759,-2.56312c-1.53269,-1.37217 -2.56312,-3.05503 -2.86603,-3.57283c-0.30033,-0.5178 -0.03366,-0.80259 0.22524,-1.06149c0.23301,-0.23301 0.5178,-0.59547 0.7767,-0.90616c0.25372,-0.31068 0.33657,-0.5178 0.51262,-0.85437c0.17088,-0.36246 0.08544,-0.64725 -0.04402,-0.90615c-0.12945,-0.2589 -1.15987,-2.79613 -1.58964,-3.80584c-0.41424,-1.00971 -0.84142,-0.88027 -1.15987,-0.88027c-0.29773,-0.02588 -0.64208,-0.02588 -0.98382,-0.02588c-0.34693,0 -0.90616,0.12945 -1.37736,0.62136c-0.4712,0.5178 -1.80194,1.76053 -1.80194,4.27186c0,2.51134 1.84596,4.945 2.10227,5.30747c0.2589,0.33657 3.63497,5.51458 8.80262,7.74113c1.23237,0.5178 2.1903,0.82848 2.94111,1.08738c1.23237,0.38836 2.35599,0.33657 3.24402,0.20712c0.99159,-0.15534 3.04985,-1.24272 3.47963,-2.45956c0.44013,-1.21683 0.44013,-2.22654 0.31068,-2.45955c-0.12945,-0.23301 -0.46601,-0.36247 -0.98382,-0.59548m-9.40068,12.84407l-0.02589,0c-3.05503,0 -6.08417,-0.82849 -8.72495,-2.38189l-0.62136,-0.37023l-6.47252,1.68286l1.73463,-6.29129l-0.41424,-0.64725c-1.70875,-2.71846 -2.6149,-5.85116 -2.6149,-9.07706c0,-9.39809 7.68934,-17.06155 17.15993,-17.06155c4.58253,0 8.88029,1.78642 12.11655,5.02268c3.23625,3.21036 5.02267,7.50812 5.02267,12.06476c-0.0078,9.3981 -7.69712,17.06155 -17.14699,17.06155m14.58906,-31.58846c-3.93529,-3.80584 -9.1133,-5.95471 -14.62789,-5.95471c-11.36055,0 -20.60848,9.2065 -20.61625,20.52564c0,3.61684 0.94757,7.14565 2.75211,10.26282l-2.92557,10.63564l10.93337,-2.85309c3.0136,1.63108 6.4052,2.4958 9.85634,2.49839l0.01037,0c11.36574,0 20.61884,-9.2091 20.62403,-20.53082c0,-5.48093 -2.14111,-10.64081 -6.03239,-14.51915" }) }));
 }
-function Mi(t, { title: e, separator: n }) {
+function M4(t, { title: e, separator: n }) {
   return se(t, "whatsapp.url"), "https://api.whatsapp.com/send" + re({
     text: e ? e + n + t : t
   });
@@ -6995,7 +6939,7 @@ const p1 = ne(
       z(J({}, a), {
         forwardedRef: e,
         networkName: "whatsapp",
-        networkLink: Mi,
+        networkLink: M4,
         opts: {
           title: r,
           separator: o || " "
@@ -7007,10 +6951,10 @@ const p1 = ne(
   }
 );
 p1.displayName = "WhatsappShareButton";
-function Ii(t) {
+function I4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#4526CE" }, t), { children: /* @__PURE__ */ i("path", { d: "M34.019,10.292c0.21,0.017,0.423,0.034,0.636,0.049 c3.657,0.262,6.976,1.464,9.929,3.635c3.331,2.448,5.635,5.65,6.914,9.584c0.699,2.152,0.983,4.365,0.885,6.623 c-0.136,3.171-1.008,6.13-2.619,8.867c-0.442,0.75-0.908,1.492-1.495,2.141c-0.588,0.651-1.29,1.141-2.146,1.383 c-1.496,0.426-3.247-0.283-3.961-1.642c-0.26-0.494-0.442-1.028-0.654-1.548c-1.156-2.838-2.311-5.679-3.465-8.519 c-0.017-0.042-0.037-0.082-0.065-0.145c-0.101,0.245-0.192,0.472-0.284,0.698c-1.237,3.051-2.475,6.103-3.711,9.155 c-0.466,1.153-1.351,1.815-2.538,2.045c-1.391,0.267-2.577-0.154-3.496-1.247c-0.174-0.209-0.31-0.464-0.415-0.717 c-2.128-5.22-4.248-10.442-6.37-15.665c-0.012-0.029-0.021-0.059-0.036-0.104c0.054-0.003,0.103-0.006,0.15-0.006 c1.498-0.001,2.997,0,4.495-0.004c0.12-0.001,0.176,0.03,0.222,0.146c1.557,3.846,3.117,7.691,4.679,11.536 c0.018,0.046,0.039,0.091,0.067,0.159c0.273-0.673,0.536-1.32,0.797-1.968c1.064-2.627,2.137-5.25,3.19-7.883 c0.482-1.208,1.376-1.917,2.621-2.135c1.454-0.255,2.644,0.257,3.522,1.449c0.133,0.18,0.229,0.393,0.313,0.603 c1.425,3.495,2.848,6.991,4.269,10.488c0.02,0.047,0.04,0.093,0.073,0.172c0.196-0.327,0.385-0.625,0.559-0.935 c0.783-1.397,1.323-2.886,1.614-4.461c0.242-1.312,0.304-2.634,0.187-3.962c-0.242-2.721-1.16-5.192-2.792-7.38 c-2.193-2.939-5.086-4.824-8.673-5.625c-1.553-0.346-3.124-0.405-4.705-0.257c-3.162,0.298-6.036,1.366-8.585,3.258 c-3.414,2.534-5.638,5.871-6.623,10.016c-0.417,1.76-0.546,3.547-0.384,5.348c0.417,4.601,2.359,8.444,5.804,11.517 c2.325,2.073,5.037,3.393,8.094,3.989c1.617,0.317,3.247,0.395,4.889,0.242c1-0.094,1.982-0.268,2.952-0.529 c0.04-0.01,0.081-0.018,0.128-0.028c0,1.526,0,3.047,0,4.586c-0.402,0.074-0.805,0.154-1.21,0.221 c-0.861,0.14-1.728,0.231-2.601,0.258c-0.035,0.002-0.071,0.013-0.108,0.021c-0.493,0-0.983,0-1.476,0 c-0.049-0.007-0.1-0.018-0.149-0.022c-0.315-0.019-0.629-0.033-0.945-0.058c-1.362-0.105-2.702-0.346-4.017-0.716 c-3.254-0.914-6.145-2.495-8.66-4.752c-2.195-1.971-3.926-4.29-5.176-6.963c-1.152-2.466-1.822-5.057-1.993-7.774 c-0.014-0.226-0.033-0.451-0.05-0.676c0-0.502,0-1.003,0-1.504c0.008-0.049,0.02-0.099,0.022-0.148 c0.036-1.025,0.152-2.043,0.338-3.052c0.481-2.616,1.409-5.066,2.8-7.331c2.226-3.625,5.25-6.386,9.074-8.254 c2.536-1.24,5.217-1.947,8.037-2.126c0.23-0.015,0.461-0.034,0.691-0.051C33.052,10.292,33.535,10.292,34.019,10.292z" }) }));
 }
-function wi(t, { quote: e, hashtag: n }) {
+function w4(t, { quote: e, hashtag: n }) {
   return se(t, "workplace.url"), "https://work.facebook.com/sharer.php" + re({
     u: t,
     quote: e,
@@ -7025,7 +6969,7 @@ const h1 = ne(
       z(J({}, a), {
         forwardedRef: e,
         networkName: "workplace",
-        networkLink: wi,
+        networkLink: w4,
         opts: {
           quote: r,
           hashtag: o
@@ -7037,15 +6981,15 @@ const h1 = ne(
   }
 );
 h1.displayName = "WorkplaceShareButton";
-function Ri(t) {
+function R4(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#000000" }, t), { children: /* @__PURE__ */ i("path", { d: "M 41.116 18.375 h 4.962 l -10.8405 12.39 l 12.753 16.86 H 38.005 l -7.821 -10.2255 L 21.235 47.625 H 16.27 l 11.595 -13.2525 L 15.631 18.375 H 25.87 l 7.0695 9.3465 z m -1.7415 26.28 h 2.7495 L 24.376 21.189 H 21.4255 z" }) }));
 }
-const Si = "Modern Flash", Ji = "Interactive vector graphics, physics, and retro audio built with Modern Flash.", Zi = "/modern-flash-og.png", o2 = "https://modern-flash.pro", Li = (t) => typeof window > "u" ? () => {
-} : (window.addEventListener("popstate", t), () => window.removeEventListener("popstate", t)), bi = () => typeof window < "u" ? window.location.href : o2, Ti = () => o2, u1 = [
+const S4 = "Modern Flash", J4 = "Interactive vector graphics, physics, and retro audio built with Modern Flash.", Z4 = "/modern-flash-og.png", o2 = "https://modern-flash.pro", L4 = (t) => typeof window > "u" ? () => {
+} : (window.addEventListener("popstate", t), () => window.removeEventListener("popstate", t)), b4 = () => typeof window < "u" ? window.location.href : o2, T4 = () => o2, u1 = [
   {
     name: "WhatsApp",
     Button: p1,
-    Icon: Ci,
+    Icon: C4,
     getProps: (t, e) => ({ url: t, title: e, separator: " - " })
   },
   {
@@ -7057,25 +7001,25 @@ const Si = "Modern Flash", Ji = "Interactive vector graphics, physics, and retro
   {
     name: "Twitter",
     Button: c1,
-    Icon: Ri,
+    Icon: R4,
     getProps: (t, e, n) => ({ url: t, title: `${e} - ${n}` })
   },
   {
     name: "LinkedIn",
     Button: X2,
-    Icon: vt,
+    Icon: Kt,
     getProps: (t, e, n) => ({ url: t, title: e, summary: n })
   },
   {
     name: "Reddit",
     Button: i1,
-    Icon: ti,
+    Icon: t4,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
     name: "Telegram",
     Button: o1,
-    Icon: ai,
+    Icon: a4,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
@@ -7087,7 +7031,7 @@ const Si = "Modern Flash", Ji = "Interactive vector graphics, physics, and retro
   {
     name: "Threads",
     Button: r1,
-    Icon: ci,
+    Icon: c4,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
@@ -7105,7 +7049,7 @@ const Si = "Modern Flash", Ji = "Interactive vector graphics, physics, and retro
   {
     name: "Tumblr",
     Button: a1,
-    Icon: di,
+    Icon: d4,
     getProps: (t, e, n) => ({ url: t, title: e, caption: n })
   },
   {
@@ -7117,25 +7061,25 @@ const Si = "Modern Flash", Ji = "Interactive vector graphics, physics, and retro
   {
     name: "Viber",
     Button: l1,
-    Icon: ui,
+    Icon: u4,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
     name: "VK",
     Button: d1,
-    Icon: yi,
+    Icon: y4,
     getProps: (t, e, n, o) => ({ url: t, title: e, description: n, image: o })
   },
   {
     name: "Weibo",
     Button: m1,
-    Icon: ki,
+    Icon: k4,
     getProps: (t, e, n, o) => ({ url: t, title: e, image: o })
   },
   {
     name: "Workplace",
     Button: h1,
-    Icon: Ii,
+    Icon: I4,
     getProps: (t, e) => ({ url: t, quote: e })
   },
   {
@@ -7171,11 +7115,11 @@ const Si = "Modern Flash", Ji = "Interactive vector graphics, physics, and retro
   {
     name: "Gab",
     Button: n1,
-    Icon: oi,
+    Icon: o4,
     getProps: (t, e) => ({ url: t, title: e })
   }
-], ji = u1.slice(0, 4), Yi = u1.slice(4);
-function Qi(t, e) {
+], j4 = u1.slice(0, 4), Y4 = u1.slice(4);
+function Q4(t, e) {
   if (/^https?:\/\//i.test(t)) return t;
   try {
     const n = new URL(e);
@@ -7184,7 +7128,7 @@ function Qi(t, e) {
     return t;
   }
 }
-function Gi(t) {
+function G4(t) {
   return typeof navigator < "u" && navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : new Promise((e, n) => {
     try {
       const o = document.createElement("textarea");
@@ -7194,17 +7138,17 @@ function Gi(t) {
     }
   });
 }
-function zi({
+function z4({
   isOpen: t,
   onClose: e,
   url: n,
-  title: o = Si,
-  description: r = Ji,
+  title: o = S4,
+  description: r = J4,
   image: a,
   theme: l = "default"
 }) {
   var Y;
-  const c = l === "budbuddies" ? {
+  const s = l === "budbuddies" ? {
     backdrop: "rgba(17, 6, 23, 0.82)",
     panelBg: "linear-gradient(160deg, #2D1538 0%, #1B0B24 100%)",
     panelBorder: "1px solid rgba(138, 106, 173, 0.35)",
@@ -7304,7 +7248,7 @@ function zi({
     copiedBadgeText: "#5eead4",
     copiedBadgeBg: "rgba(21, 134, 143, 0.25)",
     copiedBadgeBorder: "rgba(21, 134, 143, 0.45)"
-  }, [p, h] = P(!1), [C, f] = P(!1), E = S(null), x = C1(Li, bi, Ti), w = n || x || o2, j = typeof document < "u" && ((Y = document.querySelector('meta[property="og:image"]')) == null ? void 0 : Y.getAttribute("content")) || void 0, g = a || j || Zi, V = Qi(g, w), $ = (() => {
+  }, [p, h] = P(!1), [M, f] = P(!1), g = S(null), x = C1(L4, b4, T4), w = n || x || o2, j = typeof document < "u" && ((Y = document.querySelector('meta[property="og:image"]')) == null ? void 0 : Y.getAttribute("content")) || void 0, k = a || j || Z4, V = Q4(k, w), $ = (() => {
     try {
       return new URL(w).hostname.replace(/^www\./, "");
     } catch {
@@ -7313,27 +7257,27 @@ function zi({
   })();
   if (X(() => {
     if (!t) return;
-    const L = (v) => {
-      v.key === "Escape" && (v.stopPropagation(), e());
+    const L = (K) => {
+      K.key === "Escape" && (K.stopPropagation(), e());
     };
     return window.addEventListener("keydown", L, !0), () => {
       window.removeEventListener("keydown", L, !0);
     };
   }, [t, e]), X(() => () => {
-    E.current !== null && window.clearTimeout(E.current);
+    g.current !== null && window.clearTimeout(g.current);
   }, []), !t || typeof document > "u")
     return null;
   const F = async () => {
     try {
-      await Gi(w), h(!0), E.current !== null && window.clearTimeout(E.current), E.current = window.setTimeout(() => {
+      await G4(w), h(!0), g.current !== null && window.clearTimeout(g.current), g.current = window.setTimeout(() => {
         h(!1);
       }, 2e3);
     } catch {
     }
-  }, K = ({ name: L, Button: v, Icon: U, getProps: ee }) => {
+  }, v = ({ name: L, Button: K, Icon: U, getProps: ee }) => {
     const ie = ee(w, o, r, V);
     return /* @__PURE__ */ i(
-      v,
+      K,
       {
         ...ie,
         className: "pd-share-network-btn",
@@ -7371,7 +7315,7 @@ function zi({
           position: fixed;
           inset: 0;
           z-index: 9999;
-          background: ${c.backdrop};
+          background: ${s.backdrop};
           backdrop-filter: blur(6px);
           display: flex;
           align-items: center;
@@ -7383,9 +7327,9 @@ function zi({
           width: 100%;
           max-width: 720px;
           max-height: min(88dvh, 720px);
-          background: ${c.panelBg};
-          color: ${c.headingText};
-          border: ${c.panelBorder};
+          background: ${s.panelBg};
+          color: ${s.headingText};
+          border: ${s.panelBorder};
           border-radius: 20px;
           box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
           display: flex;
@@ -7407,16 +7351,16 @@ function zi({
           }
           .pd-share-col-right {
             padding-left: 20px;
-            border-left: 1px solid ${c.divider};
+            border-left: 1px solid ${s.divider};
           }
         }
         .pd-share-close-btn {
           min-width: 44px;
           min-height: 44px;
           border-radius: 12px;
-          border: 1px solid ${c.surfaceBorder};
-          background: ${c.surfaceBg};
-          color: ${c.bodyText};
+          border: 1px solid ${s.surfaceBorder};
+          background: ${s.surfaceBg};
+          color: ${s.bodyText};
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -7424,15 +7368,15 @@ function zi({
           transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-close-btn:hover {
-          background: ${c.surfaceHoverBg};
-          border-color: ${c.accentBorder};
-          color: ${c.headingText};
+          background: ${s.surfaceHoverBg};
+          border-color: ${s.accentBorder};
+          color: ${s.headingText};
         }
         .pd-share-close-btn:focus-visible,
         .pd-share-copy-btn:focus-visible,
         .pd-share-more-btn:focus-visible,
         .pd-share-network-btn:focus-visible {
-          outline: 2px solid ${c.accent};
+          outline: 2px solid ${s.accent};
           outline-offset: 2px;
         }
         .pd-share-copy-btn {
@@ -7443,16 +7387,16 @@ function zi({
           min-height: 44px;
           padding: 8px 10px;
           border-radius: 12px;
-          border: 1px solid ${c.surfaceBorder};
-          background: ${c.surfaceBg};
+          border: 1px solid ${s.surfaceBorder};
+          background: ${s.surfaceBg};
           color: inherit;
           text-align: left;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-copy-btn:hover {
-          background: ${c.surfaceHoverBg};
-          border-color: ${c.accentBorder};
+          background: ${s.surfaceHoverBg};
+          border-color: ${s.accentBorder};
         }
         .pd-share-network-btn {
           display: flex !important;
@@ -7471,15 +7415,15 @@ function zi({
           min-height: 44px;
           padding: 8px 14px;
           border-radius: 12px;
-          background: ${c.surfaceBg};
-          border: 1px solid ${c.surfaceBorder};
-          color: ${c.headingText};
+          background: ${s.surfaceBg};
+          border: 1px solid ${s.surfaceBorder};
+          color: ${s.headingText};
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-network-row:hover {
-          background: ${c.surfaceHoverBg};
-          border-color: ${c.accentBorder};
+          background: ${s.surfaceHoverBg};
+          border-color: ${s.accentBorder};
         }
         .pd-share-more-btn {
           display: flex;
@@ -7489,18 +7433,18 @@ function zi({
           min-height: 44px;
           padding: 10px 14px;
           border-radius: 12px;
-          border: 1px solid ${c.surfaceBorder};
-          background: ${c.surfaceBg};
-          color: ${c.bodyText};
+          border: 1px solid ${s.surfaceBorder};
+          background: ${s.surfaceBg};
+          color: ${s.bodyText};
           font-size: 13px;
           font-weight: 700;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-more-btn:hover {
-          background: ${c.surfaceHoverBg};
-          border-color: ${c.accentBorder};
-          color: ${c.headingText};
+          background: ${s.surfaceHoverBg};
+          border-color: ${s.accentBorder};
+          color: ${s.headingText};
         }
       ` }),
           /* @__PURE__ */ u("div", { className: "pd-share-panel", children: [
@@ -7512,8 +7456,8 @@ function zi({
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "14px 20px",
-                  borderBottom: `1px solid ${c.divider}`,
-                  background: c.headerBg
+                  borderBottom: `1px solid ${s.divider}`,
+                  background: s.headerBg
                 },
                 children: [
                   /* @__PURE__ */ u("div", { style: { display: "flex", alignItems: "center", gap: "10px" }, children: [
@@ -7521,7 +7465,7 @@ function zi({
                       "div",
                       {
                         style: {
-                          color: c.headingText,
+                          color: s.headingText,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -7536,7 +7480,7 @@ function zi({
                         ] })
                       }
                     ),
-                    /* @__PURE__ */ i("h2", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: c.headingText }, children: "Share" })
+                    /* @__PURE__ */ i("h2", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: s.headingText }, children: "Share" })
                   ] }),
                   /* @__PURE__ */ i(
                     "button",
@@ -7563,8 +7507,8 @@ function zi({
                       margin: 0,
                       borderRadius: "14px",
                       overflow: "hidden",
-                      border: `1px solid ${c.surfaceBorder}`,
-                      background: c.figureBg,
+                      border: `1px solid ${s.surfaceBorder}`,
+                      background: s.figureBg,
                       display: "flex",
                       flexDirection: "column"
                     },
@@ -7577,13 +7521,13 @@ function zi({
                             width: "100%",
                             aspectRatio: "1.91 / 1",
                             overflow: "hidden",
-                            background: c.previewBg
+                            background: s.previewBg
                           },
                           children: [
                             /* @__PURE__ */ i(
                               "img",
                               {
-                                src: g,
+                                src: k,
                                 alt: o,
                                 style: {
                                   width: "100%",
@@ -7605,13 +7549,13 @@ function zi({
                                   gap: "4px",
                                   padding: "3px 8px",
                                   borderRadius: "999px",
-                                  background: c.previewBadgeBg,
-                                  color: c.previewBadgeText,
+                                  background: s.previewBadgeBg,
+                                  color: s.previewBadgeText,
                                   fontSize: "10px",
                                   fontWeight: 700,
                                   letterSpacing: "0.06em",
                                   textTransform: "uppercase",
-                                  border: `1px solid ${c.previewBadgeBorder}`
+                                  border: `1px solid ${s.previewBadgeBorder}`
                                 },
                                 children: [
                                   /* @__PURE__ */ u("svg", { width: "12", height: "12", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
@@ -7630,8 +7574,8 @@ function zi({
                         {
                           style: {
                             padding: "12px 14px",
-                            borderTop: `1px solid ${c.divider}`,
-                            background: c.figcaptionBg
+                            borderTop: `1px solid ${s.divider}`,
+                            background: s.figcaptionBg
                           },
                           children: [
                             /* @__PURE__ */ i(
@@ -7642,14 +7586,14 @@ function zi({
                                   fontWeight: 700,
                                   textTransform: "uppercase",
                                   letterSpacing: "0.06em",
-                                  color: c.mutedText,
+                                  color: s.mutedText,
                                   display: "block"
                                 },
                                 children: $
                               }
                             ),
-                            /* @__PURE__ */ i("p", { style: { margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: c.headingText }, children: o }),
-                            r && /* @__PURE__ */ i("p", { style: { margin: "4px 0 0", fontSize: "11px", color: c.bodyText, lineHeight: 1.4 }, children: r })
+                            /* @__PURE__ */ i("p", { style: { margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: s.headingText }, children: o }),
+                            r && /* @__PURE__ */ i("p", { style: { margin: "4px 0 0", fontSize: "11px", color: s.bodyText, lineHeight: 1.4 }, children: r })
                           ]
                         }
                       )
@@ -7674,7 +7618,7 @@ function zi({
                             alignItems: "center",
                             justifyContent: "center",
                             flexShrink: 0,
-                            background: p ? c.copiedIconBg : c.copyIconBg,
+                            background: p ? s.copiedIconBg : s.copyIconBg,
                             color: "#ffffff"
                           },
                           children: p ? /* @__PURE__ */ i("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ i("polyline", { points: "20 6 9 17 4 12" }) }) : /* @__PURE__ */ u("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
@@ -7685,18 +7629,18 @@ function zi({
                       ),
                       /* @__PURE__ */ u("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }, children: [
                         /* @__PURE__ */ u("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }, children: [
-                          /* @__PURE__ */ i("span", { style: { fontSize: "13px", fontWeight: 700, color: c.headingText }, children: p ? "Link Copied!" : "Copy Link" }),
+                          /* @__PURE__ */ i("span", { style: { fontSize: "13px", fontWeight: 700, color: s.headingText }, children: p ? "Link Copied!" : "Copy Link" }),
                           p && /* @__PURE__ */ i(
                             "span",
                             {
                               style: {
                                 fontSize: "10px",
                                 fontWeight: 800,
-                                color: c.copiedBadgeText,
-                                background: c.copiedBadgeBg,
+                                color: s.copiedBadgeText,
+                                background: s.copiedBadgeBg,
                                 padding: "2px 6px",
                                 borderRadius: "6px",
-                                border: `1px solid ${c.copiedBadgeBorder}`
+                                border: `1px solid ${s.copiedBadgeBorder}`
                               },
                               children: "Copied"
                             }
@@ -7707,7 +7651,7 @@ function zi({
                           {
                             style: {
                               fontSize: "11px",
-                              color: c.mutedText,
+                              color: s.mutedText,
                               overflow: "hidden",
                               textOverflow: "ellipsis",
                               whiteSpace: "nowrap",
@@ -7722,16 +7666,16 @@ function zi({
                 )
               ] }),
               /* @__PURE__ */ u("div", { className: "pd-share-col-right", style: { display: "flex", flexDirection: "column", gap: "8px" }, children: [
-                ji.map(K),
+                j4.map(v),
                 /* @__PURE__ */ u(
                   "button",
                   {
                     type: "button",
                     onClick: () => f((L) => !L),
-                    "aria-expanded": C,
+                    "aria-expanded": M,
                     className: "pd-share-more-btn",
                     children: [
-                      /* @__PURE__ */ i("span", { children: C ? "Fewer platforms" : "More platforms" }),
+                      /* @__PURE__ */ i("span", { children: M ? "Fewer platforms" : "More platforms" }),
                       /* @__PURE__ */ i(
                         "svg",
                         {
@@ -7745,7 +7689,7 @@ function zi({
                           strokeLinejoin: "round",
                           "aria-hidden": "true",
                           style: {
-                            transform: C ? "rotate(180deg)" : "rotate(0deg)",
+                            transform: M ? "rotate(180deg)" : "rotate(0deg)",
                             transition: "transform 0.2s ease"
                           },
                           children: /* @__PURE__ */ i("polyline", { points: "6 9 12 15 18 9" })
@@ -7754,7 +7698,7 @@ function zi({
                     ]
                   }
                 ),
-                C && /* @__PURE__ */ i("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: Yi.map(K) })
+                M && /* @__PURE__ */ i("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: Y4.map(v) })
               ] })
             ] })
           ] })
@@ -7764,7 +7708,7 @@ function zi({
     document.body
   );
 }
-function Fi({ size: t = 20 }) {
+function F4({ size: t = 20 }) {
   return /* @__PURE__ */ u(
     "svg",
     {
@@ -7792,7 +7736,7 @@ const S2 = {
   md: { dimension: "44px", iconSize: 19 },
   lg: { dimension: "50px", iconSize: 22 },
   fat: { dimension: "56px", iconSize: 24 }
-}, Ai = ne(function({
+}, A4 = ne(function({
   size: e = "md",
   onClick: n,
   ariaLabel: o = "Share",
@@ -7800,21 +7744,21 @@ const S2 = {
   className: a,
   style: l,
   soundEnabled: d = !0,
-  url: s,
+  url: c,
   title: m,
-  description: c,
+  description: s,
   image: p,
   tone: h = "light",
-  dialogTheme: C = "default"
+  dialogTheme: M = "default"
 }, f) {
-  const [E, x] = P(!1), [w, j] = P(!1), [g, V] = P(!1), [$, F] = P(!1), K = S2[e] ?? S2.md, Y = E || w, L = h === "dark" ? "#0F172A" : "#FFFFFF", v = h === "dark" ? "#0F172A" : "#FFFFFF", U = {
+  const [g, x] = P(!1), [w, j] = P(!1), [k, V] = P(!1), [$, F] = P(!1), v = S2[e] ?? S2.md, Y = g || w, L = h === "dark" ? "#0F172A" : "#FFFFFF", K = h === "dark" ? "#0F172A" : "#FFFFFF", U = {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    width: K.dimension,
-    height: K.dimension,
-    minWidth: K.dimension,
-    minHeight: K.dimension,
+    width: v.dimension,
+    height: v.dimension,
+    minWidth: v.dimension,
+    minHeight: v.dimension,
     padding: 0,
     borderRadius: "9999px",
     border: Y ? h === "dark" ? "1px solid rgba(15, 23, 42, 0.14)" : "1px solid rgba(255, 255, 255, 0.18)" : "1px solid transparent",
@@ -7825,7 +7769,7 @@ const S2 = {
     transition: "background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease",
     cursor: r ? "not-allowed" : "pointer",
     opacity: r ? 0.4 : 1,
-    outline: g ? `2px solid ${v}` : "none",
+    outline: k ? `2px solid ${K}` : "none",
     outlineOffset: "2px",
     userSelect: "none",
     WebkitTapHighlightColor: "transparent",
@@ -7870,30 +7814,30 @@ const S2 = {
         onBlur: () => {
           V(!1), j(!1);
         },
-        children: /* @__PURE__ */ i(Fi, { size: K.iconSize })
+        children: /* @__PURE__ */ i(F4, { size: v.iconSize })
       }
     ),
     !n && /* @__PURE__ */ i(
-      zi,
+      z4,
       {
         isOpen: $,
         onClose: () => F(!1),
-        url: s,
+        url: c,
         title: m,
-        description: c,
+        description: s,
         image: p,
-        theme: C
+        theme: M
       }
     )
   ] });
-}), Hi = {
+}), H4 = {
   front: "A",
   right: "K",
   top: "Q",
   left: "J",
   bottom: "10",
   back: "9"
-}, Pi = {
+}, P4 = {
   front: 1,
   back: 6,
   right: 2,
@@ -7907,7 +7851,7 @@ const S2 = {
   "left",
   "bottom",
   "back"
-], s0 = 320, vi = 58, X0 = ne(
+], s0 = 320, K4 = 58, X0 = ne(
   function({
     size: e = 320,
     width: n = "100%",
@@ -7916,25 +7860,25 @@ const S2 = {
     style: a,
     color: l = "#FFFFFF",
     pipColor: d,
-    strokeColor: s,
+    strokeColor: c,
     cornerRadius: m = 12,
-    faces: c,
+    faces: s,
     initialRotation: p,
     rotation: h,
-    focalLength: C = V0.focalLength,
+    focalLength: M = V0.focalLength,
     cameraDistance: f = V0.distance,
-    autoSpin: E = !0,
+    autoSpin: g = !0,
     autoSpinSpeed: x,
     interactive: w = !0,
     showControls: j = !0,
-    shareRightOffset: g,
+    shareRightOffset: k,
     onRollComplete: V,
     onFaceChange: $,
     onHomeFocusChange: F,
-    onPlay: K,
+    onPlay: v,
     onComplete: Y
   }, L) {
-    const [v, U] = P("poker"), [ee, ie] = P(E), [I, G] = P(!1), [W, N] = P(!1), [O, Z] = P("settings"), [Q, Me] = P(!1), [fe, Ie] = P(0), [ye, We] = P(j ? "splash" : "showcase"), Ue = `pokerDiceFloorShadow-${T0().replace(/:/g, "")}`, Fe = S(null), q = S(null), he = S(null), ke = S(null), Qe = S(null), Le = c0(() => ({ ...v === "poker" ? Hi : Pi, ...c }), [v, c]), xe = S({
+    const [K, U] = P("poker"), [ee, ie] = P(g), [I, G] = P(!1), [W, N] = P(!1), [O, Z] = P("settings"), [Q, Me] = P(!1), [fe, Ie] = P(0), [ye, We] = P(j ? "splash" : "showcase"), Ue = `pokerDiceFloorShadow-${T0().replace(/:/g, "")}`, Fe = S(null), q = S(null), he = S(null), ke = S(null), Qe = S(null), Le = c0(() => ({ ...K === "poker" ? H4 : P4, ...s }), [K, s]), xe = S({
       rx: (p == null ? void 0 : p.rx) ?? -24,
       ry: (p == null ? void 0 : p.ry) ?? 34,
       rz: (p == null ? void 0 : p.rz) ?? 0,
@@ -7952,32 +7896,32 @@ const S2 = {
     ), ue = me(() => {
       const y = { ...xe.current };
       Ae(y);
-      const k = A0(y);
-      k !== He.current && (He.current = k, $ == null || $(k));
+      const E = A0(y);
+      E !== He.current && (He.current = E, $ == null || $(E));
     }, [$]), pe = me(() => {
       Re.current && (Re.current.kill(), Re.current = null);
     }, []), Ce = me(
-      (y, k = 0.75) => {
+      (y, E = 0.75) => {
         pe(), ie(!1);
         const A = xe.current;
-        Re.current = M.to(A, {
+        Re.current = C.to(A, {
           rx: y.rx ?? A.rx,
           ry: y.ry ?? A.ry,
           rz: y.rz ?? A.rz,
           liftY: 0,
           scale: 1,
-          duration: k,
+          duration: E,
           ease: "power3.out",
           onUpdate: ue
         });
       },
       [pe, ue]
     ), be = me(
-      (y, k = 90, A = 0.55) => {
+      (y, E = 90, A = 0.55) => {
         pe(), ie(!1);
         const H = xe.current, _ = y === "x" ? "rx" : y === "y" ? "ry" : "rz";
-        Re.current = M.to(H, {
-          [_]: H[_] + k,
+        Re.current = C.to(H, {
+          [_]: H[_] + E,
           duration: A,
           ease: "power2.inOut",
           onUpdate: ue
@@ -7985,10 +7929,10 @@ const S2 = {
       },
       [pe, ue]
     ), Ge = me(
-      (y, k) => {
+      (y, E) => {
         var r2, a2, s2;
         pe(), ie(!1);
-        const A = (k == null ? void 0 : k.duration) ?? 1.15, H = (k == null ? void 0 : k.spins) ?? 2, _ = d2[y], ae = xe.current, Se = Math.round(ae.rx / 360), k0 = Math.round(ae.ry / 360), g0 = Math.round(ae.rz / 360), C0 = ((r2 = k == null ? void 0 : k.tilt) == null ? void 0 : r2.rx) ?? 0, Y0 = ((a2 = k == null ? void 0 : k.tilt) == null ? void 0 : a2.ry) ?? 0, M0 = ((s2 = k == null ? void 0 : k.tilt) == null ? void 0 : s2.rz) ?? 0, Q0 = (Se + H) * 360 + _.rx + C0, y1 = (k0 + H) * 360 + _.ry + Y0, x1 = (g0 + (H > 0 ? 1 : 0)) * 360 + _.rz + M0, G0 = M.timeline({
+        const A = (E == null ? void 0 : E.duration) ?? 1.15, H = (E == null ? void 0 : E.spins) ?? 2, _ = d2[y], ae = xe.current, Se = Math.round(ae.rx / 360), k0 = Math.round(ae.ry / 360), g0 = Math.round(ae.rz / 360), C0 = ((r2 = E == null ? void 0 : E.tilt) == null ? void 0 : r2.rx) ?? 0, Y0 = ((a2 = E == null ? void 0 : E.tilt) == null ? void 0 : a2.ry) ?? 0, M0 = ((s2 = E == null ? void 0 : E.tilt) == null ? void 0 : s2.rz) ?? 0, Q0 = (Se + H) * 360 + _.rx + C0, y1 = (k0 + H) * 360 + _.ry + Y0, x1 = (g0 + (H > 0 ? 1 : 0)) * 360 + _.rz + M0, G0 = C.timeline({
           onUpdate: ue,
           onComplete: () => {
             V == null || V(y, Le[y]);
@@ -8027,8 +7971,8 @@ const S2 = {
       [Le, V, pe, ue]
     ), ze = me(
       (y) => {
-        const k = W0[Math.floor(Math.random() * W0.length)];
-        return Ge(k, y), k;
+        const E = W0[Math.floor(Math.random() * W0.length)];
+        return Ge(E, y), E;
       },
       [Ge]
     ), Ne = me(() => {
@@ -8059,22 +8003,22 @@ const S2 = {
       if (!ee)
         return;
       pe();
-      const y = (k, A) => {
+      const y = (E, A) => {
         const H = Math.min(A, 50) / 1e3;
         xe.current.rx += Pe * H, xe.current.ry += Oe * H, xe.current.rz += o0 * H, ue();
       };
-      return M.ticker.add(y), () => {
-        M.ticker.remove(y);
+      return C.ticker.add(y), () => {
+        C.ticker.remove(y);
       };
     }, [ee, Pe, Oe, o0, pe, ue]), X(() => () => {
       pe();
     }, [pe]), X(() => {
-      he.current && M.to(he.current, {
+      he.current && C.to(he.current, {
         rotation: I ? 45 : 0,
         scale: I ? 1.08 : 1,
         duration: 0.28,
         ease: "back.out(1.7)"
-      }), I && Fe.current && M.fromTo(
+      }), I && Fe.current && C.fromTo(
         Fe.current,
         { xPercent: -50, opacity: 0, y: 12, scale: 0.94 },
         { xPercent: -50, opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" }
@@ -8086,16 +8030,16 @@ const S2 = {
     }, [F]), X(() => {
       if (!j || ye !== "showcase")
         return;
-      const y = (k) => {
-        switch (k.key) {
+      const y = (E) => {
+        switch (E.key) {
           case "ArrowLeft":
           case "ArrowUp":
           case "Backspace": {
-            if (k.preventDefault(), I) {
+            if (E.preventDefault(), I) {
               G(!1), Z("settings");
               return;
             }
-            if (k.key === "Backspace" && O === "home") {
+            if (E.key === "Backspace" && O === "home") {
               Y == null || Y();
               return;
             }
@@ -8104,16 +8048,16 @@ const S2 = {
           }
           case "ArrowRight":
           case "ArrowDown": {
-            k.preventDefault(), I && G(!1), Z((A) => A === "home" ? "settings" : "home");
+            E.preventDefault(), I && G(!1), Z((A) => A === "home" ? "settings" : "home");
             break;
           }
           case "Enter":
           case " ": {
-            k.preventDefault(), O === "settings" ? G((A) => !A) : O === "home" && (G(!1), Y == null || Y());
+            E.preventDefault(), O === "settings" ? G((A) => !A) : O === "home" && (G(!1), Y == null || Y());
             break;
           }
           case "Escape": {
-            k.preventDefault(), I ? G(!1) : Y == null || Y();
+            E.preventDefault(), I ? G(!1) : Y == null || Y();
             break;
           }
         }
@@ -8122,9 +8066,9 @@ const S2 = {
     }, [I, O, Y, j, ye]), X(() => {
       if (!I)
         return;
-      const y = (k) => {
+      const y = (E) => {
         var H, _;
-        const A = k.target;
+        const A = E.target;
         A && !((H = Fe.current) != null && H.contains(A)) && !((_ = q.current) != null && _.contains(A)) && G(!1);
       };
       return window.addEventListener("pointerdown", y), () => {
@@ -8141,16 +8085,16 @@ const S2 = {
     }, d0 = (y) => {
       if (!Ee.current.active)
         return;
-      const k = y.clientX - Ee.current.lastX, A = y.clientY - Ee.current.lastY;
-      Ee.current.lastX = y.clientX, Ee.current.lastY = y.clientY, y.shiftKey ? xe.current.rz += k * 0.7 : (xe.current.ry -= k * 0.65, xe.current.rx += A * 0.65), ue();
+      const E = y.clientX - Ee.current.lastX, A = y.clientY - Ee.current.lastY;
+      Ee.current.lastX = y.clientX, Ee.current.lastY = y.clientY, y.shiftKey ? xe.current.rz += E * 0.7 : (xe.current.ry -= E * 0.65, xe.current.rx += A * 0.65), ue();
     }, Ve = (y) => {
       Ee.current.active && Ee.current.pointerId === y.pointerId && (Ee.current.active = !1, y.currentTarget.hasPointerCapture(y.pointerId) && y.currentTarget.releasePointerCapture(y.pointerId));
     }, Te = Math.max(0, Math.min(0.28, m / 12 * 0.14)), a0 = c0(
       () => A1({
-        halfSize: vi * we.scale,
+        halfSize: K4 * we.scale,
         rotation: we,
         camera: {
-          focalLength: C,
+          focalLength: M,
           distance: f,
           cx: s0 / 2,
           cy: s0 / 2 - 12
@@ -8158,11 +8102,11 @@ const S2 = {
         offset: { x: 0, y: we.liftY, z: 0 },
         cornerRatio: Te
       }),
-      [f, Te, C, we]
+      [f, Te, M, we]
     ), m0 = c0(
       () => F1(a0, Te),
       [a0, Te]
-    ), ve = c0(
+    ), Ke = c0(
       () => A0(we),
       [we]
     ), b = Math.max(0.65, 1 + we.liftY / 110), R = Math.max(0.18, 0.36 + we.liftY / 160), T = (y) => `${(Math.round(y) % 360 + 360) % 360}°`, te = (y) => ({
@@ -8206,13 +8150,13 @@ const S2 = {
               style: {
                 position: "absolute",
                 bottom: "clamp(12px, 2vh, 20px)",
-                right: g ?? "clamp(12px, 2vw, 24px)",
+                right: k ?? "clamp(12px, 2vw, 24px)",
                 zIndex: 36,
                 display: "flex",
                 justifyContent: "flex-end"
               },
               children: /* @__PURE__ */ i(
-                Ai,
+                A4,
                 {
                   size: "fat",
                   title: "Poker Dice",
@@ -8228,7 +8172,7 @@ const S2 = {
               isResume: Q,
               onBack: Ne,
               onStart: () => {
-                Me(!0), Ie((y) => y + 1), We("playing"), K == null || K();
+                Me(!0), Ie((y) => y + 1), We("playing"), v == null || v();
               },
               onHomeFocusChange: F,
               onExit: Y
@@ -8265,7 +8209,7 @@ const S2 = {
                     viewBox: `0 0 ${s0} ${s0}`,
                     role: "img",
                     "aria-label": `3D die showing ${String(
-                      typeof Le[ve] == "object" ? Le[ve].label ?? ve : Le[ve]
+                      typeof Le[Ke] == "object" ? Le[Ke].label ?? Ke : Le[Ke]
                     )}`,
                     onPointerDown: r0,
                     onPointerMove: d0,
@@ -8297,7 +8241,7 @@ const S2 = {
                         }
                       ),
                       m0.length > 0 && /* @__PURE__ */ i("g", { children: m0.map((y) => {
-                        const k = Le[y.primaryFaceId], A = typeof k == "object" && k.background ? k.background : l, H = h2(
+                        const E = Le[y.primaryFaceId], A = typeof E == "object" && E.background ? E.background : l, H = h2(
                           A,
                           Math.max(0.38, y.lightIntensity * 0.92)
                         );
@@ -8314,15 +8258,15 @@ const S2 = {
                         );
                       }) }),
                       /* @__PURE__ */ i("g", { children: a0.map((y) => {
-                        const k = Le[y.id], A = typeof k == "object" && k.background ? k.background : l, H = h2(A, y.lightIntensity);
+                        const E = Le[y.id], A = typeof E == "object" && E.background ? E.background : l, H = h2(A, y.lightIntensity);
                         return /* @__PURE__ */ u("g", { children: [
                           /* @__PURE__ */ i(
                             "path",
                             {
                               d: y.roundedPath,
                               fill: H,
-                              stroke: s ?? H,
-                              strokeWidth: s ? 2.5 : 0.75,
+                              stroke: c ?? H,
+                              strokeWidth: c ? 2.5 : 0.75,
                               strokeLinejoin: "round"
                             }
                           ),
@@ -8330,7 +8274,7 @@ const S2 = {
                             N1,
                             {
                               faceId: y.id,
-                              value: k,
+                              value: E,
                               lightIntensity: y.lightIntensity,
                               pipColor: d
                             }
@@ -8469,7 +8413,7 @@ const S2 = {
                       {
                         style: {
                           display: "grid",
-                          gridTemplateColumns: c ? "1fr" : "repeat(2, 1fr)",
+                          gridTemplateColumns: s ? "1fr" : "repeat(2, 1fr)",
                           gap: "8px"
                         },
                         children: [
@@ -8482,12 +8426,12 @@ const S2 = {
                               onClick: () => ie((y) => !y)
                             }
                           ),
-                          !c && /* @__PURE__ */ i(
+                          !s && /* @__PURE__ */ i(
                             Ze,
                             {
                               variant: "secondary",
                               size: "sm",
-                              label: v === "poker" ? "Pips (1-6)" : "Poker (A-9)",
+                              label: K === "poker" ? "Pips (1-6)" : "Poker (A-9)",
                               onClick: () => U((y) => y === "poker" ? "pips" : "poker")
                             }
                           )
@@ -8503,7 +8447,7 @@ const S2 = {
                           gap: "6px"
                         },
                         children: W0.map((y) => {
-                          const k = Le[y], A = typeof k == "object" ? k.label ?? y : String(k), H = y === ve;
+                          const E = Le[y], A = typeof E == "object" ? E.label ?? y : String(E), H = y === Ke;
                           return /* @__PURE__ */ i(
                             "button",
                             {
@@ -8537,7 +8481,7 @@ const S2 = {
                           " ",
                           T(we.rz),
                           " | Face: ",
-                          ve.toUpperCase()
+                          Ke.toUpperCase()
                         ]
                       }
                     )
@@ -8625,7 +8569,7 @@ const S2 = {
     );
   }
 );
-function Ki({
+function v4({
   width: t = "100%",
   height: e = "auto",
   className: n,
@@ -8633,7 +8577,7 @@ function Ki({
   ariaLabel: r = "Time Machine",
   decorative: a = !1
 }) {
-  const l = T0().replace(/:/g, ""), d = `${l}-metal`, s = `${l}-word`, m = `${l}-emerald`;
+  const l = T0().replace(/:/g, ""), d = `${l}-metal`, c = `${l}-word`, m = `${l}-emerald`;
   return /* @__PURE__ */ i(
     "div",
     {
@@ -8666,7 +8610,7 @@ function Ki({
                 /* @__PURE__ */ i("stop", { offset: "70%", stopColor: "#475569" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#F8FAFC" })
               ] }),
-              /* @__PURE__ */ u("linearGradient", { id: s, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: c, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                 /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#FFFFFF" }),
                 /* @__PURE__ */ i("stop", { offset: "45%", stopColor: "#A7F3D0" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#22C55E" })
@@ -8702,7 +8646,7 @@ function Ki({
                   x: "150",
                   y: "53",
                   textAnchor: "middle",
-                  fill: `url(#${s})`,
+                  fill: `url(#${c})`,
                   stroke: "#050811",
                   strokeWidth: "5",
                   strokeLinejoin: "round",
@@ -8856,14 +8800,14 @@ function Ki({
     }
   );
 }
-function Wi({
+function W4({
   background: t = "linear-gradient(180deg, #020408 0%, #060A14 40%, #0B1322 75%, #121C2E 100%)"
 } = {}) {
   const e = S(null);
   X(() => {
     const o = e.current;
     if (!o || Ye()) return;
-    const r = M.to(o, {
+    const r = C.to(o, {
       xPercent: -50,
       duration: 24,
       ease: "none",
@@ -9009,7 +8953,7 @@ const Z0 = [
   return X(() => {
     const d = r.current;
     return () => {
-      d && M.killTweensOf(d);
+      d && C.killTweensOf(d);
     };
   }, []), /* @__PURE__ */ u(
     "a",
@@ -9065,7 +9009,7 @@ const Z0 = [
       ]
     }
   );
-}, Ni = ({
+}, N4 = ({
   card: t,
   hasSelection: e,
   isSelected: n,
@@ -9074,35 +9018,35 @@ const Z0 = [
   registerRef: a,
   onSelect: l
 }) => {
-  const d = S(null), s = S(null), m = S(null), [c, p] = P(!1), [h, C] = P(!1), f = (L) => {
+  const d = S(null), c = S(null), m = S(null), [s, p] = P(!1), [h, M] = P(!1), f = (L) => {
     d.current = L, a(L);
   };
   X(() => {
     const L = d.current;
     return () => {
-      L && M.killTweensOf(L);
+      L && C.killTweensOf(L);
     };
   }, []), X(() => {
-    const L = s.current, v = m.current;
+    const L = c.current, K = m.current;
     if (!(!o || !L)) {
       if (Ye()) {
-        M.set(L, { opacity: 1, y: 0 }), v && M.set(v, { opacity: 1, x: 0 });
+        C.set(L, { opacity: 1, y: 0 }), K && C.set(K, { opacity: 1, x: 0 });
         return;
       }
-      return M.fromTo(
+      return C.fromTo(
         L,
         { opacity: 0, y: 8 },
         { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }
-      ), v && M.fromTo(
-        v,
+      ), K && C.fromTo(
+        K,
         { opacity: 0, x: 12 },
         { opacity: 1, x: 0, duration: 0.28, ease: "power2.out", delay: 0.04 }
       ), () => {
-        M.killTweensOf(L), v && M.killTweensOf(v);
+        C.killTweensOf(L), K && C.killTweensOf(K);
       };
     }
   }, [o]);
-  const E = () => {
+  const g = () => {
     p(!0), e || e0(d.current);
   }, x = () => {
     p(!1), e || Be(d.current);
@@ -9110,16 +9054,16 @@ const Z0 = [
     e || l0(d.current);
   }, j = () => {
     l(t.id);
-  }, g = (L) => {
+  }, k = (L) => {
     try {
-      L.currentTarget.matches(":focus-visible") && (C(!0), e || e0(d.current));
+      L.currentTarget.matches(":focus-visible") && (M(!0), e || e0(d.current));
     } catch {
     }
   }, V = () => {
-    C(!1), !c && !e && Be(d.current);
+    M(!1), !s && !e && Be(d.current);
   }, $ = (L) => {
     !e && (L.key === " " || L.key === "Enter") && l0(d.current);
-  }, F = t.id === "modern-flash", K = F && n, Y = r ? K ? Math.round(r * 0.55) : r : null;
+  }, F = t.id === "modern-flash", v = F && n, Y = r ? v ? Math.round(r * 0.55) : r : null;
   return /* @__PURE__ */ u(
     "div",
     {
@@ -9149,11 +9093,11 @@ const Z0 = [
             type: "button",
             "aria-label": t.title,
             tabIndex: e && !n ? -1 : void 0,
-            onMouseEnter: E,
+            onMouseEnter: g,
             onMouseLeave: x,
             onPointerDown: w,
             onClick: j,
-            onFocus: g,
+            onFocus: k,
             onBlur: V,
             onKeyDown: $,
             style: {
@@ -9179,9 +9123,9 @@ const Z0 = [
             draggable: !1,
             style: {
               position: "absolute",
-              top: Y ? K ? "calc(50% + 28px)" : "calc(50% - 28px)" : "50%",
-              left: K ? "max(24px, calc(50% - 244px))" : "50%",
-              transform: K ? "translate(0, -50%)" : "translate(-50%, -50%)",
+              top: Y ? v ? "calc(50% + 28px)" : "calc(50% - 28px)" : "50%",
+              left: v ? "max(24px, calc(50% - 244px))" : "50%",
+              transform: v ? "translate(0, -50%)" : "translate(-50%, -50%)",
               display: "block",
               width: Y ? `${Y}px` : "100%",
               height: Y ? `${Y}px` : "100%",
@@ -9195,15 +9139,15 @@ const Z0 = [
           /* @__PURE__ */ u(
             "span",
             {
-              ref: s,
+              ref: c,
               style: {
                 position: "absolute",
-                top: K ? `calc(50% - ${Math.round(Y / 2) + 28}px)` : `calc(50% + ${Math.round(r / 2) - 24}px)`,
-                left: K ? "max(24px, calc(50% - 244px))" : 0,
-                right: K ? "auto" : 0,
+                top: v ? `calc(50% - ${Math.round(Y / 2) + 28}px)` : `calc(50% + ${Math.round(r / 2) - 24}px)`,
+                left: v ? "max(24px, calc(50% - 244px))" : 0,
+                right: v ? "auto" : 0,
                 display: "block",
-                padding: K ? 0 : "0 24px",
-                textAlign: K ? "left" : "center",
+                padding: v ? 0 : "0 24px",
+                textAlign: v ? "left" : "center",
                 fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
                 pointerEvents: "none",
                 userSelect: "none"
@@ -9339,9 +9283,9 @@ const Z0 = [
                   {
                     href: "https://modern-flash.pro/timemachine",
                     label: "Time Machine",
-                    background: /* @__PURE__ */ i(Wi, {}),
+                    background: /* @__PURE__ */ i(W4, {}),
                     children: /* @__PURE__ */ i(
-                      Ki,
+                      v4,
                       {
                         width: "100%",
                         height: "auto",
@@ -9360,16 +9304,16 @@ const Z0 = [
   );
 }, f1 = ne(
   ({ mode: t, onCardClick: e }, n) => {
-    const o = S(null), r = S([]), a = S([]), l = S(null), [d, s] = P(null), [m, c] = P(null), [p, h] = P(null);
+    const o = S(null), r = S([]), a = S([]), l = S(null), [d, c] = P(null), [m, s] = P(null), [p, h] = P(null);
     X(() => () => {
       var f;
       (f = l.current) == null || f.kill();
     }, []), X(() => {
       if (!d) return;
-      const f = o.current, E = Z0.findIndex((g) => g.id === d), x = E >= 0 ? r.current[E] : null, w = E >= 0 ? a.current[E] : null;
+      const f = o.current, g = Z0.findIndex((k) => k.id === d), x = g >= 0 ? r.current[g] : null, w = g >= 0 ? a.current[g] : null;
       if (!f || !x || !w || typeof ResizeObserver > "u") return;
       const j = new ResizeObserver(() => {
-        M.set(w, {
+        C.set(w, {
           x: -x.offsetLeft,
           y: -x.offsetTop,
           width: f.clientWidth,
@@ -9378,30 +9322,30 @@ const Z0 = [
       });
       return j.observe(f), () => j.disconnect();
     }, [d]);
-    const C = (f) => {
+    const M = (f) => {
       var ie;
-      const E = o.current, x = Z0.findIndex((I) => I.id === f), w = x >= 0 ? r.current[x] : null, j = x >= 0 ? a.current[x] : null;
-      if (!E || !w || !j) {
-        s((I) => I === f ? null : f), e == null || e(f);
+      const g = o.current, x = Z0.findIndex((I) => I.id === f), w = x >= 0 ? r.current[x] : null, j = x >= 0 ? a.current[x] : null;
+      if (!g || !w || !j) {
+        c((I) => I === f ? null : f), e == null || e(f);
         return;
       }
-      const g = Z0.map((I, G) => ({
+      const k = Z0.map((I, G) => ({
         el: a.current[G],
         idx: G,
         id: I.id
       })).filter(
         (I) => !!(I.el && I.id !== f)
-      ), V = g.map((I) => I.el);
-      if ((ie = l.current) == null || ie.kill(), M.killTweensOf([j, ...V]), d === f) {
-        if (c(null), s(null), e == null || e(f), Ye()) {
-          M.set(j, {
+      ), V = k.map((I) => I.el);
+      if ((ie = l.current) == null || ie.kill(), C.killTweensOf([j, ...V]), d === f) {
+        if (s(null), c(null), e == null || e(f), Ye()) {
+          C.set(j, {
             clearProps: "width,height,zIndex,transformOrigin,x,y,scaleX,scaleY"
-          }), M.set(V, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }), h(null);
+          }), C.set(V, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }), h(null);
           return;
         }
-        const I = M.timeline({
+        const I = C.timeline({
           onComplete: () => {
-            M.set(j, {
+            C.set(j, {
               clearProps: "width,height,zIndex,transformOrigin,x,y,scaleX,scaleY"
             }), h(null);
           }
@@ -9440,33 +9384,33 @@ const Z0 = [
         return;
       }
       const $ = w.offsetWidth;
-      c(null), h($), s(f), e == null || e(f);
-      const F = -w.offsetLeft, K = -w.offsetTop, Y = E.clientWidth, L = E.clientHeight;
-      if (M.set(j, {
+      s(null), h($), c(f), e == null || e(f);
+      const F = -w.offsetLeft, v = -w.offsetTop, Y = g.clientWidth, L = g.clientHeight;
+      if (C.set(j, {
         zIndex: 10,
         width: $,
         height: w.offsetHeight
       }), Ye()) {
-        M.set(V, { opacity: 0 }), M.set(j, {
+        C.set(V, { opacity: 0 }), C.set(j, {
           x: F,
-          y: K,
+          y: v,
           width: Y,
           height: L,
           scaleX: 1,
           scaleY: 1
-        }), c(f);
+        }), s(f);
         return;
       }
-      const v = M.timeline({
+      const K = C.timeline({
         onComplete: () => {
-          c(f);
+          s(f);
         }
       });
-      l.current = v;
+      l.current = K;
       const U = w.offsetLeft + w.offsetWidth / 2, ee = (typeof window < "u" ? window.innerHeight : 900) + 140;
-      g.forEach((I, G) => {
+      k.forEach((I, G) => {
         const W = r.current[I.idx], O = (W ? W.offsetLeft + W.offsetWidth / 2 : U) - U, Z = Math.abs(O) > 4 ? Math.sign(O) : I.idx % 2 === 0 ? -1 : 1, Q = (he, ke) => he + Math.random() * (ke - he), Me = G * 0.035 + Q(0, 0.035), fe = Q(0.15, 0.21), Ie = Q(0.32, 0.4), ye = fe + Ie, We = Z * Q(120, 230) + Q(-28, 28), Ue = -Q(36, 84), Fe = Z * Q(14, 34) + Q(-6, 6), q = Q(0.7, 0.82);
-        v.to(
+        K.to(
           I.el,
           {
             x: We,
@@ -9476,7 +9420,7 @@ const Z0 = [
             ease: "power1.out"
           },
           Me
-        ), v.to(
+        ), K.to(
           I.el,
           {
             y: Ue,
@@ -9484,7 +9428,7 @@ const Z0 = [
             ease: "power2.out"
           },
           Me
-        ), v.to(
+        ), K.to(
           I.el,
           {
             y: ee,
@@ -9492,7 +9436,7 @@ const Z0 = [
             ease: "power2.in"
           },
           Me + fe
-        ), v.to(
+        ), K.to(
           I.el,
           {
             opacity: 0,
@@ -9501,11 +9445,11 @@ const Z0 = [
           },
           Me + ye - 0.18
         );
-      }), v.to(
+      }), K.to(
         j,
         {
           x: F,
-          y: K,
+          y: v,
           width: Y,
           height: L,
           scaleX: 1,
@@ -9520,7 +9464,7 @@ const Z0 = [
       n,
       () => ({
         goHome: () => {
-          d && C(d);
+          d && M(d);
         }
       }),
       [d]
@@ -9583,15 +9527,15 @@ const Z0 = [
           }
         }
       ` }),
-          Z0.map((f, E) => /* @__PURE__ */ i(
+          Z0.map((f, g) => /* @__PURE__ */ i(
             "div",
             {
               ref: (x) => {
-                r.current[E] = x;
+                r.current[g] = x;
               },
               className: "flash-goldlabel-card-slot",
               children: /* @__PURE__ */ i(
-                Ni,
+                N4,
                 {
                   card: f,
                   hasSelection: d !== null,
@@ -9599,9 +9543,9 @@ const Z0 = [
                   isSettled: m === f.id,
                   lockedSize: d === f.id ? p : null,
                   registerRef: (x) => {
-                    a.current[E] = x;
+                    a.current[g] = x;
                   },
-                  onSelect: C
+                  onSelect: M
                 }
               )
             },
@@ -9690,7 +9634,7 @@ function L2() {
   }
   return typeof window < "u" && ((t = window.matchMedia) != null && t.call(window, "(prefers-color-scheme: dark)").matches) ? "dark" : "light";
 }
-const Oi = ({
+const O4 = ({
   width: t = "100%",
   height: e = "100%",
   mode: n,
@@ -9699,12 +9643,12 @@ const Oi = ({
   loop: a = !1,
   speed: l = 1,
   holdDuration: d = 3,
-  onComplete: s,
+  onComplete: c,
   onCardClick: m,
-  className: c,
+  className: s,
   style: p
 }) => {
-  const h = () => n || o || L2(), [C, f] = P(h);
+  const h = () => n || o || L2(), [M, f] = P(h);
   X(() => {
     n ? f(n) : o && f(o);
   }, [n, o]), X(() => {
@@ -9735,10 +9679,10 @@ const Oi = ({
       window.removeEventListener("flash:mode", G), window.removeEventListener("goldlabel:mode", G), window.removeEventListener("theme-change", G), N.disconnect(), O == null || O.removeEventListener("change", W);
     };
   }, [n, o]);
-  const E = S(null), x = S(null), w = S(null), j = S([]), g = S(null), V = S(null), $ = S(null), F = (G) => {
+  const g = S(null), x = S(null), w = S(null), j = S([]), k = S(null), V = S(null), $ = S(null), F = (G) => {
     G.forEach((W, N) => {
       const O = O0[N], Z = N % 2 === 0 ? -12 : 12;
-      M.set(W, {
+      C.set(W, {
         opacity: 0,
         y: 14,
         scale: 0.86,
@@ -9746,8 +9690,8 @@ const Oi = ({
         svgOrigin: `${O.cx} ${O.cy}`
       });
     });
-  }, K = () => {
-    Ye() || !x.current || (M.killTweensOf(x.current), M.to(x.current, {
+  }, v = () => {
+    Ye() || !x.current || (C.killTweensOf(x.current), C.to(x.current, {
       scale: 1.04,
       y: -3,
       duration: 0.36,
@@ -9755,7 +9699,7 @@ const Oi = ({
       svgOrigin: "615 260"
     }));
   }, Y = () => {
-    Ye() || !x.current || (M.killTweensOf(x.current), M.to(x.current, {
+    Ye() || !x.current || (C.killTweensOf(x.current), C.to(x.current, {
       scale: 1,
       y: 0,
       duration: 0.32,
@@ -9764,32 +9708,32 @@ const Oi = ({
     }));
   }, L = () => {
     var G;
-    (G = w.current) == null || G.goHome(), !Ye() && x.current && (M.killTweensOf(x.current), M.fromTo(
+    (G = w.current) == null || G.goHome(), !Ye() && x.current && (C.killTweensOf(x.current), C.fromTo(
       x.current,
       { scale: 0.96, y: 1, svgOrigin: "615 260" },
       { scale: 1, y: 0, duration: 0.4, ease: "elastic.out(1.1, 0.5)", svgOrigin: "615 260" }
     ));
-  }, v = (G) => {
+  }, K = (G) => {
     (G.key === "Enter" || G.key === " ") && (G.preventDefault(), L());
   };
   X(() => {
-    const G = E.current, W = j.current.filter((Me) => Me !== null), N = g.current, O = V.current;
+    const G = g.current, W = j.current.filter((Me) => Me !== null), N = k.current, O = V.current;
     if (!G || W.length !== O0.length || !N || !O)
       return;
     const Z = [N, O];
     if (Ye()) {
-      M.set(W, { opacity: 1, y: 0, scale: 1, rotation: 0 }), M.set(Z, { x: J2, y: Z2, scale: 1, opacity: 1 }), M.set(N, { visibility: "hidden" }), M.set(O, { visibility: "visible" }), s == null || s();
+      C.set(W, { opacity: 1, y: 0, scale: 1, rotation: 0 }), C.set(Z, { x: J2, y: Z2, scale: 1, opacity: 1 }), C.set(N, { visibility: "hidden" }), C.set(O, { visibility: "visible" }), c == null || c();
       return;
     }
-    const Q = M.timeline({
+    const Q = C.timeline({
       paused: !r,
       repeat: a ? -1 : 0,
       repeatDelay: 0.4,
       onComplete: () => {
-        s == null || s();
+        c == null || c();
       }
     });
-    return $.current = Q, Q.timeScale(l), F(W), M.set(Z, {
+    return $.current = Q, Q.timeScale(l), F(W), C.set(Z, {
       opacity: 0,
       x: -220,
       y: -620,
@@ -9798,7 +9742,7 @@ const Oi = ({
       scaleY: 4.4,
       rotation: -45,
       transformOrigin: "12px 12px"
-    }), M.set(N, { visibility: "hidden" }), M.set(O, { visibility: "visible" }), Q.to(
+    }), C.set(N, { visibility: "hidden" }), C.set(O, { visibility: "visible" }), Q.to(
       W,
       {
         opacity: 1,
@@ -9931,17 +9875,17 @@ const Oi = ({
       },
       "<0.04"
     )), () => {
-      Q.kill(), x.current && M.killTweensOf(x.current);
+      Q.kill(), x.current && C.killTweensOf(x.current);
     };
-  }, [r, a, l, d, s]);
-  const U = C === "dark", ee = "transparent", ie = U ? "#F8FAFC" : "#0F172A", I = "#15868F";
+  }, [r, a, l, d, c]);
+  const U = M === "dark", ee = "transparent", ie = U ? "#F8FAFC" : "#0F172A", I = "#15868F";
   return /* @__PURE__ */ u(
     "div",
     {
-      ref: E,
-      className: `flash-goldlabel ${c ?? ""}`.trim(),
+      ref: g,
+      className: `flash-goldlabel ${s ?? ""}`.trim(),
       "data-movieclip": "goldlabel",
-      "data-mode": C,
+      "data-mode": M,
       style: {
         position: "relative",
         width: t,
@@ -9988,7 +9932,7 @@ const Oi = ({
                   ] }) }),
                   /* @__PURE__ */ i("rect", { width: "1200", height: "630", fill: ee }),
                   /* @__PURE__ */ i("rect", { width: "1200", height: "630", fill: "url(#gl-ambient-glow)", pointerEvents: "none" }),
-                  /* @__PURE__ */ u("g", { ref: g, transform: "translate(-220, -620)", style: { pointerEvents: "none" }, children: [
+                  /* @__PURE__ */ u("g", { ref: k, transform: "translate(-220, -620)", style: { pointerEvents: "none" }, children: [
                     /* @__PURE__ */ i(
                       "path",
                       {
@@ -10011,10 +9955,10 @@ const Oi = ({
                       role: "button",
                       tabIndex: 0,
                       "aria-label": "Goldlabel home",
-                      onMouseEnter: K,
+                      onMouseEnter: v,
                       onMouseLeave: Y,
                       onClick: L,
-                      onKeyDown: v,
+                      onKeyDown: K,
                       style: { cursor: "pointer", outline: "none" },
                       children: [
                         /* @__PURE__ */ i("g", { "aria-label": "Goldlabel", transform: "translate(0, -81.71)", children: O0.map((G, W) => /* @__PURE__ */ i(
@@ -10054,7 +9998,7 @@ const Oi = ({
             )
           }
         ),
-        /* @__PURE__ */ i(f1, { ref: w, mode: C, onCardClick: m })
+        /* @__PURE__ */ i(f1, { ref: w, mode: M, onCardClick: m })
       ]
     }
   );
@@ -10078,7 +10022,7 @@ const Oi = ({
     holdDuration: 3
   }
 };
-function Bi(t) {
+function B4(t) {
   const e = t.container, n = M1(e);
   let o = {
     ...q0.defaultProps,
@@ -10089,7 +10033,7 @@ function Bi(t) {
     }
   };
   const r = (a) => {
-    n.render(D.createElement(Oi, a));
+    n.render(D.createElement(O4, a));
   };
   return r(o), {
     play() {
@@ -10116,15 +10060,15 @@ function Bi(t) {
     }
   };
 }
-const Ui = {
+const U4 = {
   manifest: q0,
-  mount: Bi
+  mount: B4
 };
 var Y2;
-typeof window < "u" && ((Y2 = window.FlashPlayer) == null || Y2.registerMovie(Ui));
+typeof window < "u" && ((Y2 = window.FlashPlayer) == null || Y2.registerMovie(U4));
 export {
-  Ui as default,
-  Ui as definition,
+  U4 as default,
+  U4 as definition,
   q0 as manifest,
-  Bi as mount
+  B4 as mount
 };

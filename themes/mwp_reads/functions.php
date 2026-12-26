@@ -362,6 +362,8 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
     ob_start();
     ?>
     <aside class="reads-col-left" aria-label="Reading progress and bookshelves">
+      <a class="reads-btn reads-btn--primary" style="width:100%;justify-content:center;" href="/submit-book/">Submit book</a>
+
       <?php // echo mwp_reads_reading_challenge_html(); ?>
 
       <?php // echo mwp_reads_reader_pulse_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -1859,7 +1861,7 @@ add_shortcode('mwp_reads_footer', static function (): string {
           <h2 class="reads-footer__heading">Community</h2>
           <ul class="reads-footer__links">
             <li><a href="/how-it-works/">How It Works</a></li>
-            <li><a href="/submit/">Submit a Book</a></li>
+            <li><a href="/submit-book/">Submit book</a></li>
             <li><a href="/authors/">Authors</a></li>
             <li><a href="/readers/">Readers</a></li>
           </ul>
@@ -1887,7 +1889,7 @@ add_shortcode('mwp_reads_footer', static function (): string {
 add_filter('mwp_share_should_auto_inject', '__return_false');
 
 add_filter('mwp_featured_image_fallback_enabled', static function (bool $enabled): bool {
-    if (is_page(['submit', 'how-it-works'])) {
+    if (is_page(['submit-book', 'how-it-works'])) {
         return false;
     }
     return $enabled;
@@ -1914,6 +1916,10 @@ add_shortcode('mwp_reads_submit_manuscript', static function (): string {
       .mwp-submit-field label{font-weight:600;font-size:.9375rem}
       .mwp-submit-optional,.mwp-submit-muted{color:var(--wp--preset--color--muted,#64748b);font-weight:400}
       .mwp-submit-field input,.mwp-submit-field textarea{width:100%;padding:.65rem .8rem;border:1px solid #cbd5e1;border-radius:6px;font:inherit;background:#fff;color:#0f172a;box-sizing:border-box}
+      .mwp-password-wrap{position:relative;display:flex;align-items:center}
+      .mwp-password-wrap input{padding-right:2.5rem}
+      .mwp-password-toggle{position:absolute;right:.5rem;display:inline-flex;align-items:center;justify-content:center;padding:.25rem;border:0;background:transparent;color:#64748b;cursor:pointer;border-radius:4px}
+      .mwp-password-toggle:hover,.mwp-password-toggle:focus-visible{color:#0f172a}
       .mwp-submit-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
       .mwp-submit-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.75rem}
       .mwp-submit-btn{background:#0f172a;color:#fff;border:0;border-radius:6px;padding:.7rem 1.25rem;font:inherit;font-weight:600;cursor:pointer}
@@ -1924,6 +1930,16 @@ add_shortcode('mwp_reads_submit_manuscript', static function (): string {
       .mwp-submit-feedback{margin:.5rem 0;font-size:.9375rem}
       .mwp-submit-feedback.is-error{color:#b91c1c}
       .mwp-submit-feedback.is-success{color:#15803d}
+      .mwp-submit-banner{display:flex;align-items:flex-start;gap:.75rem;margin:1rem 0;padding:1rem 1.1rem;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a}
+      .mwp-submit-banner[hidden]{display:none}
+      .mwp-submit-banner__icon{flex-shrink:0;margin-top:.1rem}
+      .mwp-submit-banner__body{display:flex;flex-direction:column;gap:.25rem;font-size:.9375rem;line-height:1.5}
+      .mwp-submit-banner__body p{margin:0}
+      .mwp-submit-banner--success{background:#f0fdf4;border-color:#86efac;color:#14532d}
+      .mwp-submit-banner--success .mwp-submit-banner__icon{color:#16a34a}
+      .mwp-submit-banner--error{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}
+      .mwp-submit-banner--error .mwp-submit-banner__icon{color:#dc2626}
+      .mwp-submit-banner--info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
       .mwp-submissions-history{padding-top:1.5rem;border-top:1px solid #e2e8f0}
       .mwp-submission-list{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.75rem}
       .mwp-submission-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:8px;flex-wrap:wrap}

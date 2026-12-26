@@ -1748,12 +1748,6 @@
       }
     }
 
-    if (accountBtn) {
-      accountBtn.addEventListener('click', function () {
-        openDialog({ mode: 'signin' });
-      });
-    }
-
     if (modeToggle) {
       modeToggle.addEventListener('click', function () {
         setAuthMode(authMode === 'signup' ? 'signin' : 'signup');
@@ -1761,10 +1755,23 @@
     }
 
     document.addEventListener('click', function (e) {
-      var trigger = e.target && e.target.closest ? e.target.closest('[data-mts-signin-open]') : null;
-      if (trigger) {
+      if (!e.target || !e.target.closest) return;
+      var accountTrigger = e.target.closest('[data-mts-account-btn]');
+      if (accountTrigger) {
         e.preventDefault();
         openDialog({ mode: 'signin' });
+        return;
+      }
+      var signinTrigger = e.target.closest('[data-mts-signin-open]');
+      if (signinTrigger) {
+        e.preventDefault();
+        openDialog({ mode: 'signin' });
+        return;
+      }
+      var signupTrigger = e.target.closest('[data-mts-signup-open]');
+      if (signupTrigger) {
+        e.preventDefault();
+        openDialog({ mode: 'signup' });
       }
     });
 
@@ -1888,7 +1895,7 @@
     if (addBookSignup) {
       addBookSignup.addEventListener('click', function () {
         closeAddBookMenu();
-        openDialog({ mode: 'signup', redirect: '/submit/' });
+        openDialog({ mode: 'signup', redirect: '/submit-book/' });
       });
     }
 

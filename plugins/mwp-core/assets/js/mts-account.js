@@ -264,7 +264,13 @@
       }
       var provider = new window.firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
-      return auth.signInWithPopup(provider);
+      return auth.signInWithPopup(provider).catch(function (err) {
+        var code = err && err.code ? String(err.code) : '';
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+          return auth.signInWithRedirect(provider);
+        }
+        throw err;
+      });
     });
   }
 

@@ -2,7 +2,7 @@
 /**
  * Per-Book Progressive Web App (PWA) Support
  *
- * Gives each book its own Web App Manifest, scope, start_url (?book_mode=1),
+ * Gives each book its own Web App Manifest, scope, start_url (?read=1),
  * square PNG icons, iOS meta tags, and Save App install banner.
  *
  * @package mwp_reads
@@ -210,7 +210,7 @@ add_filter('mwp_pwa_manifest_data', static function (array $data, ?WP_REST_Reque
         'name'             => $title,
         'short_name'       => $short_name,
         'description'      => $desc,
-        'start_url'        => add_query_arg('book_mode', '1', $book_path),
+        'start_url'        => add_query_arg('read', '1', $book_path),
         'scope'            => $book_path,
         'display'          => 'standalone',
         'orientation'      => 'portrait-primary',

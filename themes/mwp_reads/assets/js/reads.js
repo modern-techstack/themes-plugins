@@ -462,6 +462,27 @@
       return 0;
     }
 
+    var preloaderText = dialog.querySelector('[data-kindle-preloader-text]');
+
+    function formatKb(bytes) {
+      return Math.max(0, Math.round(bytes / 1024));
+    }
+
+    function updatePreloaderText(loadedBytes, totalBytes) {
+      if (!preloaderText) {
+        return;
+      }
+      if (totalBytes > 0) {
+        var totalKb = Math.max(1, formatKb(totalBytes));
+        var loadedKb = Math.min(totalKb, formatKb(loadedBytes));
+        preloaderText.textContent = 'Loaded ' + loadedKb + ' of ' + totalKb + ' KB';
+      } else if (loadedBytes > 0) {
+        preloaderText.textContent = 'Loaded ' + formatKb(loadedBytes) + ' KB';
+      } else {
+        preloaderText.textContent = 'Loading\u2026';
+      }
+    }
+
     function loadBook() {
       if (loaded || loading) {
         return;
@@ -472,6 +493,7 @@
       }
       var restNonce = dialog.getAttribute('data-rest-nonce') || '';
       loading = true;
+      updatePreloaderText(0, 0);
       var tokenPromise = (window.mtsAccount && typeof window.mtsAccount.getIdToken === 'function')
         ? window.mtsAccount.getIdToken().catch(function () { return null; })
         : Promise.resolve(null);
@@ -493,7 +515,42 @@
           if (!res.ok) {
             throw new Error('HTTP ' + res.status);
           }
-          return res.json();
+          var payloadHeader = res.headers.get('X-Payload-Size');
+          var contentEncoding = res.headers.get('Content-Encoding');
+          var contentLengthHeader = !contentEncoding ? res.headers.get('Content-Length') : null;
+          var totalBytes = parseInt(payloadHeader || contentLengthHeader || '0', 10) || 0;
+
+          if (!res.body || typeof res.body.getReader !== 'function' || typeof TextDecoder !== 'function') {
+            return res.json();
+          }
+
+          var reader = res.body.getReader();
+          var chunks = [];
+          var receivedBytes = 0;
+          updatePreloaderText(0, totalBytes);
+
+          function pump() {
+            return reader.read().then(function (result) {
+              if (result.done) {
+                updatePreloaderText(totalBytes > 0 ? totalBytes : receivedBytes, totalBytes);
+                var all = new Uint8Array(receivedBytes);
+                var offset = 0;
+                for (var i = 0; i < chunks.length; i += 1) {
+                  all.set(chunks[i], offset);
+                  offset += chunks[i].byteLength;
+                }
+                return JSON.parse(new TextDecoder('utf-8').decode(all));
+              }
+              if (result.value) {
+                chunks.push(result.value);
+                receivedBytes += result.value.byteLength;
+                updatePreloaderText(receivedBytes, totalBytes);
+              }
+              return pump();
+            });
+          }
+
+          return pump();
         })
         .then(function (data) {
           sections = Array.isArray(data && data.sections) ? data.sections : [];
@@ -546,10 +603,27 @@
       dialog.setAttribute('tabindex', '-1');
     }
 
+    function syncReaderUrlParam(isOpen) {
+      try {
+        if (!window.history || !window.history.replaceState) {
+          return;
+        }
+        var url = new URL(window.location.href);
+        url.searchParams.delete('book_mode');
+        if (isOpen) {
+          url.searchParams.set('read', '1');
+        } else {
+          url.searchParams.delete('read');
+        }
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      } catch (_e) {}
+    }
+
     function openDialog() {
       if (dialog.open) {
         return;
       }
+      syncReaderUrlParam(true);
       openedAt = Date.now();
       lastFocused = document.activeElement;
       previousOverflow = document.documentElement.style.overflow;
@@ -581,6 +655,7 @@
       if (!dialog.open) {
         return;
       }
+      syncReaderUrlParam(false);
       if (typeof dialog.close === 'function') {
         dialog.close();
       } else {
@@ -1034,7 +1109,7 @@
     function shouldAutoOpenBookMode() {
       try {
         var params = new URLSearchParams(window.location.search);
-        if (params.has('book_mode')) {
+        if (params.has('read') || params.has('book_mode')) {
           return true;
         }
         if (window.navigator && window.navigator.standalone === true) {

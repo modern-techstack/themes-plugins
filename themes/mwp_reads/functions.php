@@ -1153,7 +1153,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '<span class="reads-kindle-frame__progress" data-kindle-progress></span>'
                 . '</div>';
 
-            $reader_share_url = add_query_arg('book_mode', '1', (string) get_permalink($book_id));
+            $reader_share_url = add_query_arg('read', '1', (string) get_permalink($book_id));
             $share_btn        = sprintf(
                 '<button type="button" class="reads-kindle-frame__tool-btn mwp-book-reader-trigger" %1$s data-share-url="%2$s" aria-haspopup="dialog" aria-controls="mwp-reader-dialog" aria-label="%3$s" title="%3$s">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -1234,6 +1234,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '<path d="M0 0H14.667C20.534 0 25.334 4.8 25.334 10.667V42.667C22.4 41.067 18.667 40 14.667 40H0V0Z" fill="currentColor"/>'
                 . '<path d="M53.334 0H38.667C32.8 0 28 4.8 28 10.667V42.667C30.934 41.067 34.667 40 38.667 40H53.334V0Z" fill="currentColor"/>'
                 . '</svg>'
+                . '<span class="reads-kindle-preloader__text" data-kindle-preloader-text>Loading&hellip;</span>'
                 . '</p></div></div>'
                 . '</div>'
                 . '<div class="reads-kindle-frame__side reads-kindle-frame__side--right">%s</div>'
@@ -1825,7 +1826,7 @@ add_shortcode('mwp_reads_footer', static function (): string {
     $non_fiction_books = get_posts([
         'post_type'           => 'book',
         'post_status'         => 'publish',
-        'post_name__in'       => ['open-banking', 'open-claw', 'modern-flash'],
+        'post_name__in'       => ['open-banking', 'modern-flash'],
         'posts_per_page'      => 3,
         'orderby'             => 'post_name__in',
         'no_found_rows'       => true,

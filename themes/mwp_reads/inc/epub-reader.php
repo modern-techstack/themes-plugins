@@ -330,15 +330,43 @@ add_action('rest_api_init', static function (): void {
                 }
             }
 
-            $epub_id   = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);
-            $epub_path = $epub_id > 0 ? (string) get_attached_file($epub_id) : '';
-            $mtime     = ('' !== $epub_path && file_exists($epub_path)) ? (int) filemtime($epub_path) : 0;
+            $epub_id    = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);
+            $epub_path  = $epub_id > 0 ? (string) get_attached_file($epub_id) : '';
+            $mtime      = ('' !== $epub_path && file_exists($epub_path)) ? (int) filemtime($epub_path) : 0;
+            $post_mtime = (int) get_post_modified_time('U', true, $book_id);
+            $etag       = sprintf('"mwp-reads-%d-%d-%d"', $book_id, $mtime, $post_mtime);
+            $cache_ctrl = $book_price > 0.0
+                ? 'private, no-cache'
+                : 'private, max-age=3600, must-revalidate';
+
+            $if_none_match = (string) $request->get_header('if_none_match');
+            if ('' !== $if_none_match) {
+                $candidates = array_map('trim', explode(',', $if_none_match));
+                foreach ($candidates as $candidate) {
+                    $normalized = 0 === strpos($candidate, 'W/') ? trim(substr($candidate, 2)) : $candidate;
+                    if ('*' === $normalized || $normalized === $etag) {
+                        $not_modified = new WP_REST_Response(null, 304);
+                        $not_modified->header('ETag', $etag);
+                        $not_modified->header('Cache-Control', $cache_ctrl);
+                        if ($book_price > 0.0) {
+                            $not_modified->header('Vary', 'Authorization');
+                        }
+                        return $not_modified;
+                    }
+                }
+            }
+
             $cache_key = sprintf('mwp_reads_epub_v3_%d_%d', $book_id, $mtime);
 
             $cached = get_transient($cache_key);
             if (is_array($cached) && !empty($cached['sections'])) {
                 $response = rest_ensure_response($cached);
                 $response->header('X-Payload-Size', (string) strlen((string) wp_json_encode($cached)));
+                $response->header('ETag', $etag);
+                $response->header('Cache-Control', $cache_ctrl);
+                if ($book_price > 0.0) {
+                    $response->header('Vary', 'Authorization');
+                }
                 return $response;
             }
 
@@ -365,6 +393,11 @@ add_action('rest_api_init', static function (): void {
 
             $response = rest_ensure_response($payload);
             $response->header('X-Payload-Size', (string) strlen((string) wp_json_encode($payload)));
+            $response->header('ETag', $etag);
+            $response->header('Cache-Control', $cache_ctrl);
+            if ($book_price > 0.0) {
+                $response->header('Vary', 'Authorization');
+            }
             return $response;
         },
     ]);

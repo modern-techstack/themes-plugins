@@ -198,23 +198,7 @@ add_filter('render_block_core/template-part', static function (string $block_con
  * Helper to render accessible star ratings.
  */
 function mwp_reads_stars_html(int $rating): string {
-    $rating     = max(1, min(5, $rating));
-    $stars_html = '';
-
-    for ($i = 1; $i <= 5; $i++) {
-        $is_filled   = $i <= $rating;
-        $stars_html .= sprintf(
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="%s" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
-            $is_filled ? 'currentColor' : 'none'
-        );
-    }
-
-    return sprintf(
-        '<span class="reads-stars" role="img" aria-label="%d out of 5 stars">%s <span class="reads-stars__label">%d.0</span></span>',
-        $rating,
-        $stars_html,
-        $rating
-    );
+    return '';
 }
 
 function mwp_reads_clean_html(string $html): string {
@@ -327,7 +311,52 @@ function mwp_reads_categories_panel_html(): string {
 }
 
 /**
- * Left Sidebar: Reading Challenge, Sponsored Banner, Categories.
+ * Render the Authors sidebar panel, ordered by published book count.
+ */
+function mwp_reads_authors_panel_html(): string {
+    $authors = array_values(array_filter(
+        mwp_reads_all_authors(),
+        static fn (array $author): bool => !empty($author['books'])
+    ));
+
+    if (empty($authors)) {
+        return '';
+    }
+
+    usort($authors, static function (array $a, array $b): int {
+        $cmp = count($b['books']) <=> count($a['books']);
+        return 0 !== $cmp ? $cmp : strcasecmp($a['name'], $b['name']);
+    });
+
+    $authors       = array_slice($authors, 0, 5);
+    $active_author = sanitize_title((string) get_query_var('mwp_author_slug'));
+
+    ob_start();
+    ?>
+    <section class="reads-panel" aria-label="Authors">
+      <h2 class="reads-section-title">Authors</h2>
+      <ul class="reads-shelf-list reads-shelf-list--nested">
+        <?php foreach ($authors as $author) : ?>
+          <?php
+          $is_active = '' !== $active_author && $active_author === $author['slug'];
+          $url       = mwp_reads_author_url($author['name']);
+          $count     = count($author['books']);
+          ?>
+          <li>
+            <div class="reads-shelf-row">
+              <a href="<?php echo esc_url($url); ?>"<?php echo $is_active ? ' class="is-active" aria-current="true"' : ''; ?>><?php echo esc_html($author['name']); ?></a>
+              <span class="reads-shelf-count"><?php echo esc_html((string) $count); ?></span>
+            </div>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </section>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/**
+ * Left Sidebar: Reading Challenge, Sponsored Banner, Categories, Authors.
  */
 add_shortcode('mwp_reads_sidebar_left', static function (): string {
     ob_start();
@@ -339,6 +368,8 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
 
       <?php echo mwp_reads_categories_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
+      <?php echo mwp_reads_authors_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+
     </aside>
     <?php
     $html = mwp_reads_clean_html((string) ob_get_clean());
@@ -349,20 +380,15 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
  * Centre Column: Catalogue Grid with Pagination.
  */
 add_shortcode('mwp_reads_feed', static function (): string {
-    $allowed_per_page = [12, 24, 48, 96];
-    $per_page         = isset($_GET['per_page']) ? absint(wp_unslash($_GET['per_page'])) : 12; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    if (!in_array($per_page, $allowed_per_page, true)) {
-        $per_page = 12;
-    }
     $current_page = isset($_GET['catalogue_page']) ? max(1, absint(wp_unslash($_GET['catalogue_page']))) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $selected_cat = isset($_GET['category']) ? sanitize_title(wp_unslash($_GET['category'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $categories   = mwp_reads_get_live_categories();
 
     $query_args = [
-        'post_type'                 => 'book',
-        'post_status'               => 'publish',
-        'posts_per_page'            => $per_page,
-        'paged'          => $current_page,
+        'post_type'      => 'book',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'no_found_rows'  => true,
         'orderby'        => [
             'menu_order' => 'ASC',
             'modified'   => 'DESC',
@@ -382,7 +408,6 @@ add_shortcode('mwp_reads_feed', static function (): string {
 
     $catalogue_query = new WP_Query($query_args);
     $books           = $catalogue_query->posts;
-    $total_pages     = max(1, (int) $catalogue_query->max_num_pages);
 
     ob_start();
     ?>
@@ -392,9 +417,6 @@ add_shortcode('mwp_reads_feed', static function (): string {
           <h2 class="reads-section-title">Library</h2>
           <?php if (!empty($categories)) : ?>
             <form class="reads-library-filter" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-              <?php if (12 !== $per_page) : ?>
-                <input type="hidden" name="per_page" value="<?php echo esc_attr((string) $per_page); ?>" />
-              <?php endif; ?>
               <label class="screen-reader-text" for="reads-library-category">Filter library by category</label>
               <select id="reads-library-category" name="category" class="reads-library-select" onchange="if(this.value){this.form.submit();}else{window.location.href=this.form.action;}">
                 <option value="">All Categories</option>
@@ -411,7 +433,7 @@ add_shortcode('mwp_reads_feed', static function (): string {
         <?php if (empty($books)) : ?>
           <p style="margin:0;color:#59524C;">No books found in this category.</p>
         <?php else : ?>
-        <div class="reads-shelf-strip">
+        <div class="reads-shelf-strip" data-responsive-library="1" data-current-page="<?php echo esc_attr((string) $current_page); ?>">
           <?php foreach ($books as $book) :
               $cover       = get_the_post_thumbnail_url($book->ID, 'large') ?: mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
               $author      = (string) get_post_meta($book->ID, '_mwp_book_author', true) ?: 'Modern Publishing';
@@ -433,38 +455,13 @@ add_shortcode('mwp_reads_feed', static function (): string {
             </article>
           <?php endforeach; ?>
         </div>
-        <?php endif; ?>
-        <?php if (!empty($books)) : ?>
-          <nav class="reads-pagination" aria-label="Library pagination">
-            <?php if ($total_pages > 1) : ?>
-              <div class="reads-pagination__pages">
-                <?php
-                echo paginate_links([
-                    'base'      => esc_url_raw(add_query_arg('catalogue_page', '%#%')),
-                    'format'    => '',
-                    'current'   => $current_page,
-                    'total'     => $total_pages,
-                    'prev_text' => '&larr; Previous',
-                    'next_text' => 'Next &rarr;',
-                ]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                ?>
-              </div>
-            <?php endif; ?>
-            <form class="reads-pagination__size" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-              <?php if ('' !== $selected_cat) : ?>
-                <input type="hidden" name="category" value="<?php echo esc_attr($selected_cat); ?>" />
-              <?php endif; ?>
-              <label class="reads-pagination__size-label" for="reads-library-per-page">Per page</label>
-              <select id="reads-library-per-page" name="per_page" class="reads-library-select" onchange="this.form.submit();">
-                <?php foreach ($allowed_per_page as $size_option) : ?>
-                  <option value="<?php echo esc_attr((string) $size_option); ?>" <?php selected($per_page, $size_option); ?>>
-                    <?php echo esc_html((string) $size_option); ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
-              <noscript><button type="submit" class="reads-btn">Apply</button></noscript>
-            </form>
-          </nav>
+        <nav class="reads-pagination" aria-label="Library pagination" hidden>
+          <div class="reads-pagination__pages"></div>
+          <div class="reads-pagination__size">
+            <label class="reads-pagination__size-label" for="reads-library-per-page">Per page</label>
+            <select id="reads-library-per-page" class="reads-library-select"></select>
+          </div>
+        </nav>
         <?php endif; ?>
       </section>
     </div>
@@ -751,10 +748,12 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
     $epub_id       = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);
     $epub_url      = $epub_id > 0 ? (string) wp_get_attachment_url($epub_id) : '';
     $amazon        = (string) get_post_meta($book_id, '_mwp_book_amazon_url', true);
+    $repo          = (string) get_post_meta($book_id, '_mwp_book_repo', true);
     $is_preview    = mwp_reads_is_book_preview($book_id);
     $can_read      = $force_allow || mwp_reads_can_open_reader($book_id);
     $download_html = mwp_reads_download_buttons_html($book_id, $force_allow);
-    if ((!$can_read || '' === $epub_url) && '' === $download_html && '' === $amazon) {
+    $repo_html     = $can_read ? mwp_reads_repo_button_html($repo) : '';
+    if ((!$can_read || '' === $epub_url) && '' === $download_html && '' === $repo_html && '' === $amazon) {
         return '';
     }
 
@@ -777,8 +776,9 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
       <button type="button" class="reads-btn" data-reads-open-reader><?php echo $read_icon; ?> <?php echo esc_html($read_label); ?></button>
     <?php endif;
     echo $download_html;
+    echo $repo_html;
     if ('' !== $amazon) : ?>
-      <a class="reads-btn reads-btn--secondary" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Buy</a>
+      <a class="reads-btn reads-btn--secondary" style="margin-left:0.35rem;" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Buy</a>
     <?php endif;
     return mwp_reads_clean_html((string) ob_get_clean());
 }
@@ -885,26 +885,7 @@ add_shortcode('mwp_reads_chapter_book_actions', static function (): string {
  * Chapter Sidebar Actions: GitHub ("Code") button under the chapter cover art.
  */
 add_shortcode('mwp_reads_chapter_actions', static function (): string {
-    $chapter_id = get_queried_object_id();
-    if (!$chapter_id || 'chapter' !== get_post_type($chapter_id)) {
-        return '';
-    }
-
-    $book_id   = (int) get_post_meta($chapter_id, '_mwp_chapter_book_id', true);
-    $repo      = $book_id > 0 ? (string) get_post_meta($book_id, '_mwp_book_repo', true) : '';
-    $repo_html = mwp_reads_repo_button_html($repo);
-    if ('' === $repo_html) {
-        return '';
-    }
-
-    ob_start();
-    ?>
-    <div class="reads-sidebar-actions">
-      <?php echo $repo_html; ?>
-    </div>
-    <?php
-    $html = mwp_reads_clean_html((string) ob_get_clean());
-    return (string) preg_replace('/>\s+</u', '><', $html);
+    return '';
 });
 
 /**
@@ -1005,29 +986,7 @@ add_shortcode('mwp_reads_chapter_nav', static function (): string {
  * Book Sidebar Actions: GitHub ("Code") button under the book cover art.
  */
 add_shortcode('mwp_reads_book_actions', static function (): string {
-    $post_id = get_queried_object_id();
-    if (!$post_id || 'book' !== get_post_type($post_id)) {
-        return '';
-    }
-
-    if (mwp_reads_book_price($post_id) > 0 && !mwp_reads_can_open_reader($post_id)) {
-        return '';
-    }
-
-    $repo = (string) get_post_meta($post_id, '_mwp_book_repo', true);
-    $repo_html = mwp_reads_repo_button_html($repo);
-    if ('' === $repo_html) {
-        return '';
-    }
-
-    ob_start();
-    ?>
-    <div class="reads-sidebar-actions">
-      <?php echo $repo_html; ?>
-    </div>
-    <?php
-    $html = mwp_reads_clean_html((string) ob_get_clean());
-    return (string) preg_replace('/>\s+</u', '><', $html);
+    return '';
 });
 
 /**
@@ -1045,17 +1004,28 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
     $year         = (string) get_post_meta($post_id, '_mwp_book_year', true) ?: '2026';
     $actions_html = mwp_reads_book_action_row_html($post_id);
     $toc_chapters = mwp_reads_resolve_book_toc($post_id);
+    $cover_html   = has_post_thumbnail($post_id)
+        ? get_the_post_thumbnail($post_id, 'medium', ['alt' => $title . ' cover'])
+        : '';
 
     ob_start();
     ?>
     <article class="reads-panel" style="padding:1.5rem;">
-      <h1 class="reads-book-hero__title"><?php echo esc_html($title); ?></h1>
-      <?php if ($subtitle) : ?>
-        <p class="reads-book-hero__subtitle"><?php echo esc_html($subtitle); ?></p>
-      <?php endif; ?>
-      <p class="reads-book-hero__author">by <strong><a href="<?php echo esc_url(mwp_reads_author_url($author)); ?>"><?php echo esc_html($author); ?></a></strong> · <?php echo esc_html($year); ?></p>
-      <?php echo mwp_reads_book_badges_html($post_id); ?>
-      <div style="margin-bottom:<?php echo '' !== $actions_html ? '0.75rem' : '1rem'; ?>;"><?php echo mwp_reads_stars_html(5); ?></div>
+      <div class="reads-mobile-header">
+        <?php if ('' !== $cover_html) : ?>
+          <div class="reads-chapter-cover reads-mobile-cover">
+            <figure class="wp-block-post-featured-image"><?php echo $cover_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+          </div>
+        <?php endif; ?>
+        <div class="reads-mobile-header__text">
+          <h1 class="reads-book-hero__title"><?php echo esc_html($title); ?></h1>
+          <?php if ($subtitle) : ?>
+            <p class="reads-book-hero__subtitle"><?php echo esc_html($subtitle); ?></p>
+          <?php endif; ?>
+          <p class="reads-book-hero__author">by <strong><a href="<?php echo esc_url(mwp_reads_author_url($author)); ?>"><?php echo esc_html($author); ?></a></strong> · <?php echo esc_html($year); ?></p>
+          <?php echo mwp_reads_book_badges_html($post_id); ?>
+        </div>
+      </div>
       <?php echo $actions_html; ?>
 
       <?php
@@ -1115,16 +1085,24 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
         return '';
     }
 
-    $can_read  = mwp_reads_can_open_reader($book_id);
-    $epub_id   = $can_read ? (int) get_post_meta($book_id, '_mwp_book_epub_id', true) : 0;
-    $epub_url  = $epub_id > 0 ? (string) wp_get_attachment_url($epub_id) : '';
-    $cover_url = (string) get_the_post_thumbnail_url($book_id, 'full');
-    $rest_url  = rest_url('mwp-reads/v1/book/' . $book_id . '/epub');
+    $can_read     = mwp_reads_can_open_reader($book_id);
+    $epub_id      = $can_read ? (int) get_post_meta($book_id, '_mwp_book_epub_id', true) : 0;
+    $epub_url     = $epub_id > 0 ? (string) wp_get_attachment_url($epub_id) : '';
+    $epub_path    = $epub_id > 0 ? (string) get_attached_file($epub_id) : '';
+    $epub_mtime   = ('' !== $epub_path && file_exists($epub_path)) ? (int) filemtime($epub_path) : 0;
+    $post_mtime   = (int) get_post_modified_time('U', true, $book_id);
+    $book_version = sprintf('%d-%d', $epub_mtime, $post_mtime);
+    $requires_auth = ((float) get_post_meta($book_id, '_mwp_book_price', true)) > 0.0;
+    $cover_url    = (string) get_the_post_thumbnail_url($book_id, 'full');
+    $rest_url     = rest_url('mwp-reads/v1/book/' . $book_id . '/epub');
+    if (!$requires_auth) {
+        $rest_url = add_query_arg('v', $book_version, $rest_url);
+    }
 
     static $rendered = false;
     if (!$rendered) {
         $rendered = true;
-        add_action('wp_footer', static function () use ($book_id, $book_title, $rest_url, $epub_url, $cover_url, $chapter_title): void {
+        add_action('wp_footer', static function () use ($book_id, $book_title, $rest_url, $epub_url, $cover_url, $chapter_title, $book_version, $requires_auth): void {
             $prev_btn = '<button type="button" class="reads-kindle-frame__nav-btn" data-kindle-prev aria-label="Previous page" title="Previous page">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
                 . '<polyline points="15 18 9 12 15 6"></polyline>'
@@ -1220,9 +1198,11 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
             $cover_attr = '' !== $cover_url
                 ? sprintf(' data-cover-url="%s"', esc_url($cover_url))
                 : '';
+            $version_attr = sprintf(' data-book-version="%s"', esc_attr($book_version));
+            $auth_attr    = $requires_auth ? ' data-book-requires-auth="1"' : '';
 
             printf(
-                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-rest-nonce="%s" data-epub-url="%s"%s%s>'
+                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-rest-nonce="%s" data-epub-url="%s"%s%s%s%s>'
                 . '<div class="reads-kindle-frame">'
                 . '<header class="reads-kindle-frame__header">%s</header>'
                 . '<div class="reads-kindle-frame__body">'
@@ -1249,6 +1229,8 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 esc_url($epub_url),
                 $chapter_attr,
                 $cover_attr,
+                $version_attr,
+                $auth_attr,
                 $header_html,
                 $prev_btn,
                 $panels_html,

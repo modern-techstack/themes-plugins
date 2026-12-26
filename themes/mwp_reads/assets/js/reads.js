@@ -483,6 +483,99 @@
       }
     }
 
+    var BOOK_CACHE_DB = 'mwp_reads_book_cache_v1';
+    var BOOK_CACHE_STORE = 'books';
+
+    function openBookCacheDb() {
+      return new Promise(function (resolve, reject) {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        var req = window.indexedDB.open(BOOK_CACHE_DB, 1);
+        req.onupgradeneeded = function (event) {
+          var db = event.target.result;
+          if (!db.objectStoreNames.contains(BOOK_CACHE_STORE)) {
+            db.createObjectStore(BOOK_CACHE_STORE, { keyPath: 'bookId' });
+          }
+        };
+        req.onsuccess = function (event) {
+          resolve(event.target.result);
+        };
+        req.onerror = function () {
+          reject(req.error || new Error('IndexedDB open failed'));
+        };
+      });
+    }
+
+    function readCachedBook(bookIdKey) {
+      if (!bookIdKey) {
+        return Promise.resolve(null);
+      }
+      return openBookCacheDb().then(function (db) {
+        return new Promise(function (resolve) {
+          try {
+            var tx = db.transaction(BOOK_CACHE_STORE, 'readonly');
+            var store = tx.objectStore(BOOK_CACHE_STORE);
+            var getReq = store.get(bookIdKey);
+            getReq.onsuccess = function () {
+              resolve(getReq.result || null);
+            };
+            getReq.onerror = function () {
+              resolve(null);
+            };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }).catch(function () {
+        return null;
+      });
+    }
+
+    function writeCachedBook(bookIdKey, version, etag, data) {
+      if (!bookIdKey || !data) {
+        return Promise.resolve();
+      }
+      return openBookCacheDb().then(function (db) {
+        return new Promise(function (resolve) {
+          try {
+            var tx = db.transaction(BOOK_CACHE_STORE, 'readwrite');
+            var store = tx.objectStore(BOOK_CACHE_STORE);
+            store.put({
+              bookId: bookIdKey,
+              version: version || '',
+              etag: etag || '',
+              data: data,
+              updatedAt: Date.now()
+            });
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { resolve(); };
+          } catch (e) {
+            resolve();
+          }
+        });
+      }).catch(function () {});
+    }
+
+    function deleteCachedBook(bookIdKey) {
+      if (!bookIdKey) {
+        return Promise.resolve();
+      }
+      return openBookCacheDb().then(function (db) {
+        return new Promise(function (resolve) {
+          try {
+            var tx = db.transaction(BOOK_CACHE_STORE, 'readwrite');
+            tx.objectStore(BOOK_CACHE_STORE).delete(bookIdKey);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { resolve(); };
+          } catch (e) {
+            resolve();
+          }
+        });
+      }).catch(function () {});
+    }
+
     function loadBook() {
       if (loaded || loading) {
         return;
@@ -491,67 +584,94 @@
       if (!restUrl) {
         return;
       }
+      var bookIdKey = dialog.getAttribute('data-book-id') || '';
+      var bookVersion = dialog.getAttribute('data-book-version') || '';
+      var requiresAuth = dialog.getAttribute('data-book-requires-auth') === '1';
       var restNonce = dialog.getAttribute('data-rest-nonce') || '';
       loading = true;
       updatePreloaderText(0, 0);
-      var tokenPromise = (window.mtsAccount && typeof window.mtsAccount.getIdToken === 'function')
-        ? window.mtsAccount.getIdToken().catch(function () { return null; })
-        : Promise.resolve(null);
 
-      tokenPromise.then(function (token) {
-        var headers = {};
-        if (restNonce) {
-          headers['X-WP-Nonce'] = restNonce;
+      readCachedBook(bookIdKey).then(function (cached) {
+        if (!requiresAuth && cached && bookVersion && cached.version === bookVersion && cached.data) {
+          return cached.data;
         }
-        if (token) {
-          headers.Authorization = 'Bearer ' + token;
-        }
-        return fetch(restUrl, {
-          credentials: 'same-origin',
-          headers: headers
-        });
-      })
-        .then(function (res) {
+
+        var tokenPromise = (window.mtsAccount && typeof window.mtsAccount.getIdToken === 'function')
+          ? window.mtsAccount.getIdToken().catch(function () { return null; })
+          : Promise.resolve(null);
+
+        return tokenPromise.then(function (token) {
+          var headers = {};
+          if (restNonce) {
+            headers['X-WP-Nonce'] = restNonce;
+          }
+          if (token) {
+            headers.Authorization = 'Bearer ' + token;
+          }
+          if (cached && cached.etag && (!bookVersion || cached.version === bookVersion) && cached.data) {
+            headers['If-None-Match'] = cached.etag;
+          }
+          return fetch(restUrl, {
+            credentials: 'same-origin',
+            headers: headers
+          });
+        }).then(function (res) {
+          if (res.status === 304 && cached && cached.data) {
+            return cached.data;
+          }
+          if (res.status === 401 || res.status === 403) {
+            deleteCachedBook(bookIdKey);
+          }
           if (!res.ok) {
             throw new Error('HTTP ' + res.status);
           }
+          var responseEtag = res.headers.get('ETag') || '';
           var payloadHeader = res.headers.get('X-Payload-Size');
           var contentEncoding = res.headers.get('Content-Encoding');
           var contentLengthHeader = !contentEncoding ? res.headers.get('Content-Length') : null;
           var totalBytes = parseInt(payloadHeader || contentLengthHeader || '0', 10) || 0;
 
+          var parsePromise;
           if (!res.body || typeof res.body.getReader !== 'function' || typeof TextDecoder !== 'function') {
-            return res.json();
-          }
+            parsePromise = res.json();
+          } else {
+            var reader = res.body.getReader();
+            var chunks = [];
+            var receivedBytes = 0;
+            updatePreloaderText(0, totalBytes);
 
-          var reader = res.body.getReader();
-          var chunks = [];
-          var receivedBytes = 0;
-          updatePreloaderText(0, totalBytes);
-
-          function pump() {
-            return reader.read().then(function (result) {
-              if (result.done) {
-                updatePreloaderText(totalBytes > 0 ? totalBytes : receivedBytes, totalBytes);
-                var all = new Uint8Array(receivedBytes);
-                var offset = 0;
-                for (var i = 0; i < chunks.length; i += 1) {
-                  all.set(chunks[i], offset);
-                  offset += chunks[i].byteLength;
+            function pump() {
+              return reader.read().then(function (result) {
+                if (result.done) {
+                  updatePreloaderText(totalBytes > 0 ? totalBytes : receivedBytes, totalBytes);
+                  var all = new Uint8Array(receivedBytes);
+                  var offset = 0;
+                  for (var i = 0; i < chunks.length; i += 1) {
+                    all.set(chunks[i], offset);
+                    offset += chunks[i].byteLength;
+                  }
+                  return JSON.parse(new TextDecoder('utf-8').decode(all));
                 }
-                return JSON.parse(new TextDecoder('utf-8').decode(all));
-              }
-              if (result.value) {
-                chunks.push(result.value);
-                receivedBytes += result.value.byteLength;
-                updatePreloaderText(receivedBytes, totalBytes);
-              }
-              return pump();
-            });
+                if (result.value) {
+                  chunks.push(result.value);
+                  receivedBytes += result.value.byteLength;
+                  updatePreloaderText(receivedBytes, totalBytes);
+                }
+                return pump();
+              });
+            }
+
+            parsePromise = pump();
           }
 
-          return pump();
-        })
+          return parsePromise.then(function (data) {
+            if (data && Array.isArray(data.sections) && data.sections.length) {
+              writeCachedBook(bookIdKey, bookVersion, responseEtag, data);
+            }
+            return data;
+          });
+        });
+      })
         .then(function (data) {
           sections = Array.isArray(data && data.sections) ? data.sections : [];
           loaded = true;
@@ -1703,11 +1823,203 @@
 
   var initialized = false;
 
+  function initLibraryPagination() {
+    var strip = document.querySelector('.reads-shelf-strip[data-responsive-library="1"]');
+    if (!strip) {
+      return;
+    }
+    var panel = strip.closest('.reads-panel');
+    var nav = panel ? panel.querySelector('.reads-pagination') : null;
+    if (!nav) {
+      return;
+    }
+    var pagesEl = nav.querySelector('.reads-pagination__pages');
+    var sizeSelect = nav.querySelector('#reads-library-per-page');
+    var items = Array.prototype.slice.call(strip.querySelectorAll('.reads-shelf-item'));
+    if (!items.length) {
+      return;
+    }
+
+    var storageKey = 'mwp_reads_library_rows';
+    var rowsPref = '3';
+    try {
+      var savedRows = window.localStorage.getItem(storageKey);
+      if (savedRows === '2' || savedRows === '3' || savedRows === '4' || savedRows === 'all') {
+        rowsPref = savedRows;
+      }
+    } catch (e) {
+      rowsPref = '3';
+    }
+
+    var currentPage = parseInt(strip.getAttribute('data-current-page') || '1', 10);
+    if (Number.isNaN(currentPage) || currentPage < 1) {
+      currentPage = 1;
+    }
+
+    function getColumnCount() {
+      var cols = window.getComputedStyle(strip).gridTemplateColumns;
+      if (!cols || cols === 'none') {
+        return 1;
+      }
+      var parts = cols.trim().split(/\s+/).filter(Boolean);
+      return Math.max(1, parts.length);
+    }
+
+    function updateUrlPage(page) {
+      if (!window.history || typeof window.history.replaceState !== 'function') {
+        return;
+      }
+      try {
+        var url = new URL(window.location.href);
+        if (page <= 1) {
+          url.searchParams.delete('catalogue_page');
+        } else {
+          url.searchParams.set('catalogue_page', String(page));
+        }
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {
+        // Ignore URL update errors.
+      }
+    }
+
+    function renderSizeOptions(cols) {
+      if (!sizeSelect) {
+        return;
+      }
+      var rowChoices = [2, 3, 4];
+      var html = '';
+      rowChoices.forEach(function (r) {
+        var count = cols * r;
+        if (count < items.length) {
+          html += '<option value="' + r + '">' + count + ' (' + r + ' rows)</option>';
+        }
+      });
+      html += '<option value="all">All (' + items.length + ')</option>';
+      sizeSelect.innerHTML = html;
+
+      var hasPref = Array.prototype.some.call(sizeSelect.options, function (opt) {
+        return opt.value === rowsPref;
+      });
+      if (!hasPref) {
+        rowsPref = 'all';
+      }
+      sizeSelect.value = rowsPref;
+    }
+
+    function makePageBtn(label, targetPage, isCurrent, isDisabled) {
+      if (isCurrent) {
+        var span = document.createElement('span');
+        span.className = 'page-numbers current';
+        span.setAttribute('aria-current', 'page');
+        span.textContent = label;
+        return span;
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'page-numbers';
+      btn.textContent = label;
+      if (isDisabled) {
+        btn.disabled = true;
+      } else {
+        btn.addEventListener('click', function () {
+          currentPage = targetPage;
+          updateUrlPage(currentPage);
+          render();
+          if (panel && panel.getBoundingClientRect().top < 0) {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+      return btn;
+    }
+
+    function renderPages(totalPages) {
+      if (!pagesEl) {
+        return;
+      }
+      pagesEl.innerHTML = '';
+      if (totalPages <= 1) {
+        return;
+      }
+      if (currentPage > 1) {
+        pagesEl.appendChild(makePageBtn('\u2190 Previous', currentPage - 1, false, false));
+      }
+      for (var p = 1; p <= totalPages; p += 1) {
+        if (p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1) {
+          pagesEl.appendChild(makePageBtn(String(p), p, p === currentPage, false));
+        } else if (p === currentPage - 2 || p === currentPage + 2) {
+          var dots = document.createElement('span');
+          dots.className = 'page-numbers dots';
+          dots.textContent = '\u2026';
+          pagesEl.appendChild(dots);
+        }
+      }
+      if (currentPage < totalPages) {
+        pagesEl.appendChild(makePageBtn('Next \u2192', currentPage + 1, false, false));
+      }
+    }
+
+    var lastCols = 0;
+    function render() {
+      var cols = getColumnCount();
+      if (cols !== lastCols) {
+        lastCols = cols;
+        renderSizeOptions(cols);
+      }
+      var perPage = rowsPref === 'all' ? items.length : cols * parseInt(rowsPref, 10);
+      if (!perPage || perPage < 1) {
+        perPage = items.length;
+      }
+      var totalPages = Math.max(1, Math.ceil(items.length / perPage));
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+        updateUrlPage(currentPage);
+      }
+      var start = (currentPage - 1) * perPage;
+      var end = start + perPage;
+      items.forEach(function (item, idx) {
+        item.hidden = !(idx >= start && idx < end);
+      });
+      renderPages(totalPages);
+      nav.hidden = items.length <= cols * 2;
+    }
+
+    if (sizeSelect) {
+      sizeSelect.addEventListener('change', function () {
+        rowsPref = sizeSelect.value || '3';
+        try {
+          window.localStorage.setItem(storageKey, rowsPref);
+        } catch (e) {
+          // Ignore storage errors.
+        }
+        currentPage = 1;
+        updateUrlPage(currentPage);
+        render();
+      });
+    }
+
+    render();
+
+    if (typeof window.ResizeObserver === 'function') {
+      var rafId = 0;
+      var ro = new window.ResizeObserver(function () {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+        }
+        rafId = window.requestAnimationFrame(render);
+      });
+      ro.observe(strip);
+    } else {
+      window.addEventListener('resize', render);
+    }
+  }
+
   function init() {
     if (initialized) {
       return;
     }
     initialized = true;
+    initLibraryPagination();
     initFeedTabs();
     initLikeButtons();
     initShareButtons();

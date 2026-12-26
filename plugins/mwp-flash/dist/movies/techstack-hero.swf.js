@@ -16,23 +16,23 @@ const p1 = Q.cloneElement;
 Q.createContext;
 Q.createElement;
 Q.createRef;
-const X = Q.forwardRef, Ut = Q.isValidElement;
+const q = Q.forwardRef, Ut = Q.isValidElement;
 Q.lazy;
 Q.memo;
 Q.startTransition;
 Q.use;
 Q.useActionState;
-const ne = Q.useCallback;
+const oe = Q.useCallback;
 Q.useContext;
 Q.useDebugValue;
 Q.useDeferredValue;
-const U = Q.useEffect, B0 = Q.useId, u1 = Q.useImperativeHandle;
+const X = Q.useEffect, B0 = Q.useId, u1 = Q.useImperativeHandle;
 Q.useInsertionEffect;
 Q.useLayoutEffect;
-const rt = Q.useMemo;
+const Ze = Q.useMemo;
 Q.useOptimistic;
 Q.useReducer;
-const z = Q.useRef, M = Q.useState, m1 = Q.useSyncExternalStore;
+const z = Q.useRef, P = Q.useState, m1 = Q.useSyncExternalStore;
 Q.useTransition;
 Q.version;
 const Nt = globalThis.__MODERN_FLASH_RUNTIME__;
@@ -47,7 +47,7 @@ if (!L0)
 const Xt = L0.ReactJSXRuntime, nt = Xt.Fragment, n = Xt.jsx, h = Xt.jsxs, A0 = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!A0)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const pt = A0.gsap, j = pt, h1 = "M258.878016,41.1855427 L249.0453,75.8135012 L239,79 L251.824278,39.0621663 L256.099037,38 C258.66447,38.4244841 259.305107,39.4866503 258.878016,41.1855427 Z M231.719826,93.0257201 L233,99 L169.407124,68.4900767 C167.912787,67.636471 167.700545,66.5697039 168.340152,64.8634526 C170.047691,63.7966855 171.968433,63.7966855 173.035405,64.4371298 L231.719826,92.1740348 L231.719826,93.0257201 L231.719826,93.0257201 Z M232.110696,89 L204.239946,42.0162492 C203.591404,40.5285133 204.239946,39.4646147 206.400454,39.0398207 C208.560962,38.8274237 210.072929,39.4646147 211.154155,40.9533073 L236,81.9842013 L232.110696,89 L232.110696,89 Z M251,76.7899027 L297.188502,57.4255798 C299.113184,56.5742429 301.252467,57 303.388863,58.7021063 C305.100867,60.6173749 305.100867,61.8939014 303.388863,62.9578331 L265.968247,79.7681454 L267.678326,80.4068874 L331.187036,93.8128098 C334.395479,94.6641467 336.534763,96.3668205 337.175682,98.9198735 C337.601999,101.686479 336.106521,102.750411 332.470798,102.111669 L279.439091,91.0462044 L339.741282,130.412635 C343.590644,132.965688 345.087084,135.732293 343.162403,138.925046 C341.880565,141.691651 338.886723,141.691651 334.610081,138.925046 L281.149171,102.750411 L280.936493,97.8559418 C279.011812,89.5570831 274.734208,84.0248298 267.678326,80.4068874 L265.112726,79.7681454 L265.968247,79.7681454 C262.759803,78.279024 258.697763,77.2141347 254.206519,76.7889451 L251,76.7889451 L251,76.7899027 Z M175.724742,132.41536 L236.436658,104 C239.665933,108.736216 244.186724,112.395183 250,114.547744 L184.767293,147.484258 C178.954017,150.282975 174.648317,149.205725 171.419042,144.254447 C168.620918,138.873044 169.912435,134.998046 175.724742,132.41536 L175.724742,132.41536 Z M318.081668,177.354452 C313.747999,179.084896 310.278528,177.354452 307.02852,171.94499 L273,113.737032 C276.90157,111.573247 279.936016,108.32757 281.020653,104 L320.032453,166.750737 C323.284412,172.1602 322.417288,175.406851 318.081668,177.354452 Z M270,115 L254.655035,182.10175 C253.163603,188.357886 249.327123,190.516413 243.360436,187.927734 C237.179865,185.337113 234.835775,181.455065 236.540132,175.412548 L254.016261,115 L259.982948,116.078778 L270,115 L270,115 Z", a0 = h1, I = {
+const pt = A0.gsap, j = pt, h1 = "M258.878016,41.1855427 L249.0453,75.8135012 L239,79 L251.824278,39.0621663 L256.099037,38 C258.66447,38.4244841 259.305107,39.4866503 258.878016,41.1855427 Z M231.719826,93.0257201 L233,99 L169.407124,68.4900767 C167.912787,67.636471 167.700545,66.5697039 168.340152,64.8634526 C170.047691,63.7966855 171.968433,63.7966855 173.035405,64.4371298 L231.719826,92.1740348 L231.719826,93.0257201 L231.719826,93.0257201 Z M232.110696,89 L204.239946,42.0162492 C203.591404,40.5285133 204.239946,39.4646147 206.400454,39.0398207 C208.560962,38.8274237 210.072929,39.4646147 211.154155,40.9533073 L236,81.9842013 L232.110696,89 L232.110696,89 Z M251,76.7899027 L297.188502,57.4255798 C299.113184,56.5742429 301.252467,57 303.388863,58.7021063 C305.100867,60.6173749 305.100867,61.8939014 303.388863,62.9578331 L265.968247,79.7681454 L267.678326,80.4068874 L331.187036,93.8128098 C334.395479,94.6641467 336.534763,96.3668205 337.175682,98.9198735 C337.601999,101.686479 336.106521,102.750411 332.470798,102.111669 L279.439091,91.0462044 L339.741282,130.412635 C343.590644,132.965688 345.087084,135.732293 343.162403,138.925046 C341.880565,141.691651 338.886723,141.691651 334.610081,138.925046 L281.149171,102.750411 L280.936493,97.8559418 C279.011812,89.5570831 274.734208,84.0248298 267.678326,80.4068874 L265.112726,79.7681454 L265.968247,79.7681454 C262.759803,78.279024 258.697763,77.2141347 254.206519,76.7889451 L251,76.7889451 L251,76.7899027 Z M175.724742,132.41536 L236.436658,104 C239.665933,108.736216 244.186724,112.395183 250,114.547744 L184.767293,147.484258 C178.954017,150.282975 174.648317,149.205725 171.419042,144.254447 C168.620918,138.873044 169.912435,134.998046 175.724742,132.41536 L175.724742,132.41536 Z M318.081668,177.354452 C313.747999,179.084896 310.278528,177.354452 307.02852,171.94499 L273,113.737032 C276.90157,111.573247 279.936016,108.32757 281.020653,104 L320.032453,166.750737 C323.284412,172.1602 322.417288,175.406851 318.081668,177.354452 Z M270,115 L254.655035,182.10175 C253.163603,188.357886 249.327123,190.516413 243.360436,187.927734 C237.179865,185.337113 234.835775,181.455065 236.540132,175.412548 L254.016261,115 L259.982948,116.078778 L270,115 L270,115 Z", a0 = h1, E = {
   palette: {
     primary: "#3858E9",
     primaryHover: "#4f6cf0",
@@ -157,7 +157,7 @@ function g1(t, e = !1) {
   if (!t) return null;
   if (j.killTweensOf(t), Tt())
     return j.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
-  const { activate: r, hover: a } = Rt, o = e ? a.targetScaleX : 1, i = e ? a.targetScaleY : 1, l = e ? a.targetY : 0, u = j.timeline();
+  const { activate: r, hover: a } = Rt, o = e ? a.targetScaleX : 1, i = e ? a.targetScaleY : 1, d = e ? a.targetY : 0, u = j.timeline();
   return u.to(t, {
     scaleX: r.squashScaleX,
     scaleY: r.squashScaleY,
@@ -168,7 +168,7 @@ function g1(t, e = !1) {
   }).to(t, {
     scaleX: o,
     scaleY: i,
-    y: l,
+    y: d,
     duration: r.reboundDuration,
     ease: r.ease,
     transformOrigin: "center center"
@@ -188,35 +188,35 @@ function gt(t) {
     transformOrigin: "center center"
   });
 }
-const Fe = X(function({
+const Fe = q(function({
   variant: e = "primary",
   size: r = "fat",
   label: a,
   children: o,
   onClick: i,
-  className: l,
+  className: d,
   style: u,
   disabled: c = !1,
   ariaLabel: p,
   leadingIcon: s,
-  trailingIcon: d,
+  trailingIcon: l,
   selected: m = !1,
-  onMouseEnter: w,
+  onMouseEnter: b,
   onMouseLeave: x
 }, S) {
-  const [C, R] = M(!1), [D, y] = M(!1), [Z, G] = M(!1), T = z(null), V = z(m), k = ne(
-    (H) => {
-      T.current = H, typeof S == "function" ? S(H) : S && (S.current = H);
+  const [v, T] = P(!1), [D, y] = P(!1), [H, te] = P(!1), M = z(null), Y = z(m), I = oe(
+    (Z) => {
+      M.current = Z, typeof S == "function" ? S(Z) : S && (S.current = Z);
     },
     [S]
   );
-  U(() => {
-    const H = V.current;
-    V.current = m, !(c || !T.current) && (m && !H ? Lt(T.current) : !m && H && !C && gt(T.current));
-  }, [m, c, C]), U(() => () => {
-    T.current && j.killTweensOf(T.current);
+  X(() => {
+    const Z = Y.current;
+    Y.current = m, !(c || !M.current) && (m && !Z ? Lt(M.current) : !m && Z && !v && gt(M.current));
+  }, [m, c, v]), X(() => () => {
+    M.current && j.killTweensOf(M.current);
   }, []);
-  const P = {
+  const W = {
     sm: {
       minHeight: "36px",
       padding: "8px 18px",
@@ -249,29 +249,29 @@ const Fe = X(function({
       letterSpacing: "-0.024em",
       gap: "12px"
     }
-  }, W = P[r] ?? P.fat, { palette: K, shadows: Y } = I, ee = m || C || D;
-  let E = K.primary, re = K.secondary, oe = "1px solid rgba(255, 255, 255, 0.16)", se = `0 3px 12px ${K.primaryGlow}, ${Y.insetBevel}`;
-  e === "primary" ? c ? (E = "rgba(56, 88, 233, 0.3)", re = "rgba(255, 255, 255, 0.5)", oe = "1px solid rgba(255, 255, 255, 0.08)", se = "none") : ee ? (E = K.secondary, re = K.textPrimary, se = `${Y.glow}, ${Y.insetBevel}`) : E = `linear-gradient(180deg, ${K.primaryHover} 0%, ${K.primary} 100%)` : e === "secondary" ? (re = K.textPrimary, E = ee ? K.secondaryHover : K.secondary, oe = `1px solid ${K.borderLight}`, se = ee ? Y.glow : Y.subtle) : e === "frosted" ? (E = ee ? "rgba(255, 255, 255, 0.24)" : K.surfaceFrosted, oe = `1px solid ${K.border}`, se = Y.elevated) : e === "outline" && (E = ee ? K.secondary : "transparent", re = ee ? K.textPrimary : K.secondary, oe = `2px solid ${K.primary}`, se = "none"), Z && !c && (se = `${se ? `${se}, ` : ""}0 0 0 4px ${I.palette.focusRing}`);
-  const pe = {
+  }, U = W[r] ?? W.fat, { palette: $, shadows: k } = E, K = m || v || D;
+  let R = $.primary, N = $.secondary, re = "1px solid rgba(255, 255, 255, 0.16)", ae = `0 3px 12px ${$.primaryGlow}, ${k.insetBevel}`;
+  e === "primary" ? c ? (R = "rgba(56, 88, 233, 0.3)", N = "rgba(255, 255, 255, 0.5)", re = "1px solid rgba(255, 255, 255, 0.08)", ae = "none") : K ? (R = $.secondary, N = $.textPrimary, ae = `${k.glow}, ${k.insetBevel}`) : R = `linear-gradient(180deg, ${$.primaryHover} 0%, ${$.primary} 100%)` : e === "secondary" ? (N = $.textPrimary, R = K ? $.secondaryHover : $.secondary, re = `1px solid ${$.borderLight}`, ae = K ? k.glow : k.subtle) : e === "frosted" ? (R = K ? "rgba(255, 255, 255, 0.24)" : $.surfaceFrosted, re = `1px solid ${$.border}`, ae = k.elevated) : e === "outline" && (R = K ? $.secondary : "transparent", N = K ? $.textPrimary : $.secondary, re = `2px solid ${$.primary}`, ae = "none"), H && !c && (ae = `${ae ? `${ae}, ` : ""}0 0 0 4px ${E.palette.focusRing}`);
+  const ce = {
     position: "relative",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    minHeight: W.minHeight,
-    padding: W.padding,
-    borderRadius: I.radii.pill,
-    fontFamily: I.typography.headlineFontFamily,
-    fontSize: W.fontSize,
-    fontWeight: W.fontWeight,
-    letterSpacing: W.letterSpacing,
+    minHeight: U.minHeight,
+    padding: U.padding,
+    borderRadius: E.radii.pill,
+    fontFamily: E.typography.headlineFontFamily,
+    fontSize: U.fontSize,
+    fontWeight: U.fontWeight,
+    letterSpacing: U.letterSpacing,
     lineHeight: 1.2,
-    color: c && e !== "primary" ? "rgba(0, 0, 0, 0.35)" : re,
-    background: E,
-    border: oe,
-    boxShadow: se,
+    color: c && e !== "primary" ? "rgba(0, 0, 0, 0.35)" : N,
+    background: R,
+    border: re,
+    boxShadow: ae,
     transformOrigin: "center center",
     willChange: "transform",
-    gap: W.gap,
+    gap: U.gap,
     cursor: c ? "not-allowed" : "pointer",
     outline: "none",
     userSelect: "none",
@@ -288,33 +288,33 @@ const Fe = X(function({
   return /* @__PURE__ */ h(
     "button",
     {
-      ref: k,
+      ref: I,
       type: "button",
-      className: `modern-flash-theme-apple-button ${l ?? ""}`.trim(),
-      style: pe,
+      className: `modern-flash-theme-apple-button ${d ?? ""}`.trim(),
+      style: ce,
       onClick: () => {
-        c || (g1(T.current, C || m), i == null || i());
+        c || (g1(M.current, v || m), i == null || i());
       },
-      onMouseEnter: (H) => {
-        c || (R(!0), Lt(T.current)), w == null || w(H);
+      onMouseEnter: (Z) => {
+        c || (T(!0), Lt(M.current)), b == null || b(Z);
       },
-      onMouseLeave: (H) => {
-        R(!1), y(!1), !c && !m && gt(T.current), x == null || x(H);
+      onMouseLeave: (Z) => {
+        T(!1), y(!1), !c && !m && gt(M.current), x == null || x(Z);
       },
       onMouseDown: () => {
-        c || (y(!0), Vt(T.current));
+        c || (y(!0), Vt(M.current));
       },
       onMouseUp: () => {
         c || y(!1);
       },
-      onKeyDown: (H) => {
-        !c && (H.key === "Enter" || H.key === " ") && (y(!0), Vt(T.current));
+      onKeyDown: (Z) => {
+        !c && (Z.key === "Enter" || Z.key === " ") && (y(!0), Vt(M.current));
       },
-      onKeyUp: (H) => {
-        !c && (H.key === "Enter" || H.key === " ") && y(!1);
+      onKeyUp: (Z) => {
+        !c && (Z.key === "Enter" || Z.key === " ") && y(!1);
       },
-      onFocus: (H) => G(!0),
-      onBlur: () => G(!1),
+      onFocus: (Z) => te(!0),
+      onBlur: () => te(!1),
       disabled: c,
       role: m !== void 0 ? "menuitem" : void 0,
       "aria-selected": m,
@@ -333,7 +333,7 @@ const Fe = X(function({
             children: a ?? o
           }
         ),
-        d && /* @__PURE__ */ n("span", { style: { display: "inline-flex", alignItems: "center" }, children: d })
+        l && /* @__PURE__ */ n("span", { style: { display: "inline-flex", alignItems: "center" }, children: l })
       ]
     }
   );
@@ -414,8 +414,8 @@ function x1(t) {
   return e === 0 ? { x: 0, y: 0, z: -1 } : { x: t.x / e, y: t.y / e, z: t.z / e };
 }
 function ut(t, e) {
-  const r = e.rx * Et, a = e.ry * Et, o = e.rz * Et, i = Math.cos(r), l = Math.sin(r), u = Math.cos(a), c = Math.sin(a), p = Math.cos(o), s = Math.sin(o), d = t.y * i - t.z * l, m = t.y * l + t.z * i, w = t.x, x = w * u + m * c, S = -w * c + m * u, C = d, R = x * p - C * s, D = x * s + C * p;
-  return { x: R, y: D, z: S };
+  const r = e.rx * Et, a = e.ry * Et, o = e.rz * Et, i = Math.cos(r), d = Math.sin(r), u = Math.cos(a), c = Math.sin(a), p = Math.cos(o), s = Math.sin(o), l = t.y * i - t.z * d, m = t.y * d + t.z * i, b = t.x, x = b * u + m * c, S = -b * c + m * u, v = l, T = x * p - v * s, D = x * s + v * p;
+  return { x: T, y: D, z: S };
 }
 function Ne(t, e) {
   const r = Math.max(1, e.distance + t.z), a = e.focalLength / r;
@@ -433,11 +433,11 @@ function At(t, e, r) {
 function b1(t, e = 0.14) {
   const r = Math.max(0, Math.min(0.35, e));
   if (r === 0) {
-    const [i, l, u, c] = t;
-    return `M${i.x.toFixed(2)},${i.y.toFixed(2)} L${l.x.toFixed(2)},${l.y.toFixed(2)} L${u.x.toFixed(2)},${u.y.toFixed(2)} L${c.x.toFixed(2)},${c.y.toFixed(2)} Z`;
+    const [i, d, u, c] = t;
+    return `M${i.x.toFixed(2)},${i.y.toFixed(2)} L${d.x.toFixed(2)},${d.y.toFixed(2)} L${u.x.toFixed(2)},${u.y.toFixed(2)} L${c.x.toFixed(2)},${c.y.toFixed(2)} Z`;
   }
-  const a = t.map((i, l) => {
-    const u = t[(l + 3) % 4], c = t[(l + 1) % 4];
+  const a = t.map((i, d) => {
+    const u = t[(d + 3) % 4], c = t[(d + 1) % 4];
     return {
       curr: i,
       inPt: At(i, u, r),
@@ -447,9 +447,9 @@ function b1(t, e = 0.14) {
     `M${a[0].outPt.x.toFixed(2)},${a[0].outPt.y.toFixed(2)}`
   ];
   for (let i = 1; i <= 4; i++) {
-    const l = a[i % 4];
-    o.push(`L${l.inPt.x.toFixed(2)},${l.inPt.y.toFixed(2)}`), o.push(
-      `Q${l.curr.x.toFixed(2)},${l.curr.y.toFixed(2)} ${l.outPt.x.toFixed(2)},${l.outPt.y.toFixed(2)}`
+    const d = a[i % 4];
+    o.push(`L${d.inPt.x.toFixed(2)},${d.inPt.y.toFixed(2)}`), o.push(
+      `Q${d.curr.x.toFixed(2)},${d.curr.y.toFixed(2)} ${d.outPt.x.toFixed(2)},${d.outPt.y.toFixed(2)}`
     );
   }
   return o.push("Z"), o.join(" ");
@@ -464,44 +464,44 @@ function w1(t, e = 0.14) {
     return [];
   const a = /* @__PURE__ */ new Map();
   for (const i of t)
-    for (let l = 0; l < 4; l++) {
-      const u = i.corners[l], c = i.corners[(l + 3) % 4], p = i.corners[(l + 1) % 4], s = `${Math.round(u.x * 10)},${Math.round(u.y * 10)}`, d = {
+    for (let d = 0; d < 4; d++) {
+      const u = i.corners[d], c = i.corners[(d + 3) % 4], p = i.corners[(d + 1) % 4], s = `${Math.round(u.x * 10)},${Math.round(u.y * 10)}`, l = {
         face: i,
         curr: u,
         inPt: At(u, c, r),
         outPt: At(u, p, r)
       }, m = a.get(s);
-      m ? m.push(d) : a.set(s, [d]);
+      m ? m.push(l) : a.set(s, [l]);
     }
   const o = [];
-  for (const [i, l] of a.entries())
-    if (l.length === 2) {
-      const [u, c] = l, p = [u.inPt, u.outPt], s = [c.inPt, c.outPt];
-      let d = 0, m = 0, w = 1 / 0;
+  for (const [i, d] of a.entries())
+    if (d.length === 2) {
+      const [u, c] = d, p = [u.inPt, u.outPt], s = [c.inPt, c.outPt];
+      let l = 0, m = 0, b = 1 / 0;
       for (let D = 0; D < 2; D++)
         for (let y = 0; y < 2; y++) {
-          const Z = s0(p[D], s[y]);
-          Z < w && (w = Z, d = D, m = y);
+          const H = s0(p[D], s[y]);
+          H < b && (b = H, l = D, m = y);
         }
-      const x = p[d], S = p[1 - d], C = s[1 - m], R = u.curr;
+      const x = p[l], S = p[1 - l], v = s[1 - m], T = u.curr;
       o.push({
         key: `bevel-2-${i}`,
-        path: `M${S.x.toFixed(2)},${S.y.toFixed(2)} Q${R.x.toFixed(2)},${R.y.toFixed(2)} ${C.x.toFixed(2)},${C.y.toFixed(2)} L${x.x.toFixed(2)},${x.y.toFixed(2)} Z`,
+        path: `M${S.x.toFixed(2)},${S.y.toFixed(2)} Q${T.x.toFixed(2)},${T.y.toFixed(2)} ${v.x.toFixed(2)},${v.y.toFixed(2)} L${x.x.toFixed(2)},${x.y.toFixed(2)} Z`,
         lightIntensity: (u.face.lightIntensity + c.face.lightIntensity) / 2,
         primaryFaceId: c.face.id
       });
-    } else if (l.length >= 3) {
+    } else if (d.length >= 3) {
       const u = [];
-      for (const c of l)
+      for (const c of d)
         for (const p of [c.inPt, c.outPt])
           u.some((s) => s0(s, p) < 1) || u.push(p);
       if (u.length >= 3) {
-        const [c, p, s] = u, d = l.reduce((m, w) => m + w.face.lightIntensity, 0) / l.length;
+        const [c, p, s] = u, l = d.reduce((m, b) => m + b.face.lightIntensity, 0) / d.length;
         o.push({
           key: `bevel-3-${i}`,
           path: `M${c.x.toFixed(2)},${c.y.toFixed(2)} L${p.x.toFixed(2)},${p.y.toFixed(2)} L${s.x.toFixed(2)},${s.y.toFixed(2)} Z`,
-          lightIntensity: d,
-          primaryFaceId: l[l.length - 1].face.id
+          lightIntensity: l,
+          primaryFaceId: d[d.length - 1].face.id
         });
       }
     }
@@ -515,25 +515,25 @@ function C1({
   offset: o = { x: 0, y: 0, z: 0 },
   cornerRatio: i = 0.14
 }) {
-  const l = { x: 0, y: 0, z: -r.distance }, u = [];
+  const d = { x: 0, y: 0, z: -r.distance }, u = [];
   for (const c of z0) {
-    const p = ut(c.normal, e), s = ut(c.u, e), d = ut(c.v, e), m = He(
+    const p = ut(c.normal, e), s = ut(c.u, e), l = ut(c.v, e), m = He(
       Dt(ut(c.center, e), t),
       o
-    ), w = ct(l, m);
-    if (!(i0(p, w) > 0))
+    ), b = ct(d, m);
+    if (!(i0(p, b) > 0))
       continue;
-    const S = Dt(s, t), C = Dt(d, t), R = ct(ct(m, S), C), D = ct(He(m, S), C), y = He(He(m, S), C), Z = He(ct(m, S), C), G = Ne(R, r), T = Ne(D, r), V = Ne(y, r), k = Ne(Z, r), P = Ne(m, r), W = Ne(He(m, S), r), K = Ne(He(m, C), r), Y = (W.x - P.x) / 50, ee = (W.y - P.y) / 50, E = (K.x - P.x) / 50, re = (K.y - P.y) / 50, oe = P.x - 50 * Y - 50 * E, se = P.y - 50 * ee - 50 * re, pe = `matrix(${Y.toFixed(4)}, ${ee.toFixed(4)}, ${E.toFixed(4)}, ${re.toFixed(4)}, ${oe.toFixed(2)}, ${se.toFixed(2)})`, H = `${G.x.toFixed(2)},${G.y.toFixed(2)} ${T.x.toFixed(2)},${T.y.toFixed(2)} ${V.x.toFixed(2)},${V.y.toFixed(2)} ${k.x.toFixed(2)},${k.y.toFixed(2)}`, ze = [G, T, V, k], je = b1(ze, i), at = i0(p, a), Ke = Math.max(0.84, Math.min(1, 0.9 + at * 0.14));
+    const S = Dt(s, t), v = Dt(l, t), T = ct(ct(m, S), v), D = ct(He(m, S), v), y = He(He(m, S), v), H = He(ct(m, S), v), te = Ne(T, r), M = Ne(D, r), Y = Ne(y, r), I = Ne(H, r), W = Ne(m, r), U = Ne(He(m, S), r), $ = Ne(He(m, v), r), k = (U.x - W.x) / 50, K = (U.y - W.y) / 50, R = ($.x - W.x) / 50, N = ($.y - W.y) / 50, re = W.x - 50 * k - 50 * R, ae = W.y - 50 * K - 50 * N, ce = `matrix(${k.toFixed(4)}, ${K.toFixed(4)}, ${R.toFixed(4)}, ${N.toFixed(4)}, ${re.toFixed(2)}, ${ae.toFixed(2)})`, Z = `${te.x.toFixed(2)},${te.y.toFixed(2)} ${M.x.toFixed(2)},${M.y.toFixed(2)} ${Y.x.toFixed(2)},${Y.y.toFixed(2)} ${I.x.toFixed(2)},${I.y.toFixed(2)}`, ze = [te, M, Y, I], je = b1(ze, i), at = i0(p, a), Ke = Math.max(0.84, Math.min(1, 0.9 + at * 0.14));
     u.push({
       id: c.id,
       corners: ze,
-      pointsString: H,
+      pointsString: Z,
       roundedPath: je,
-      center: P,
+      center: W,
       depth: m.z,
       normal: p,
       lightIntensity: Ke,
-      svgMatrix: pe,
+      svgMatrix: ce,
       visible: !0
     });
   }
@@ -551,8 +551,8 @@ function c0(t, e) {
   const r = t.replace("#", "").trim(), a = r.length === 3 ? r.split("").map((c) => c + c).join("") : r;
   if (!/^[0-9a-fA-F]{6}$/.test(a))
     return t;
-  const o = (c) => Math.max(0, Math.min(255, Math.round(c))), i = o(parseInt(a.slice(0, 2), 16) * e), l = o(parseInt(a.slice(2, 4), 16) * e), u = o(parseInt(a.slice(4, 6), 16) * e);
-  return `rgb(${i}, ${l}, ${u})`;
+  const o = (c) => Math.max(0, Math.min(255, Math.round(c))), i = o(parseInt(a.slice(0, 2), 16) * e), d = o(parseInt(a.slice(2, 4), 16) * e), u = o(parseInt(a.slice(4, 6), 16) * e);
+  return `rgb(${i}, ${d}, ${u})`;
 }
 const ve = ({ card: t, ...e }, r) => /* @__PURE__ */ n("svg", { ...e, viewBox: "0 0 15 25", children: r });
 function l0(t) {
@@ -765,8 +765,8 @@ function vt({
   size: o,
   invert: i = !1
 }) {
-  const l = t === "S" !== i, u = r + o / 2, c = a + o / 2;
-  return /* @__PURE__ */ n("g", { transform: l ? `rotate(180 ${u} ${c})` : void 0, children: /* @__PURE__ */ n(
+  const d = t === "S" !== i, u = r + o / 2, c = a + o / 2;
+  return /* @__PURE__ */ n("g", { transform: d ? `rotate(180 ${u} ${c})` : void 0, children: /* @__PURE__ */ n(
     k1,
     {
       card: { rank: "A", suit: t, color: e },
@@ -834,26 +834,26 @@ function L1({
   }
   if (typeof e == "number") {
     const u = v1[e], c = e === 1, p = a ?? (c ? "#DC2626" : "#0F172A"), s = c ? 13.5 : 8.5;
-    return /* @__PURE__ */ n("g", { children: u.map(([d, m], w) => /* @__PURE__ */ h("g", { children: [
-      /* @__PURE__ */ n("circle", { cx: d, cy: m, r: s, fill: p }),
+    return /* @__PURE__ */ n("g", { children: u.map(([l, m], b) => /* @__PURE__ */ h("g", { children: [
+      /* @__PURE__ */ n("circle", { cx: l, cy: m, r: s, fill: p }),
       /* @__PURE__ */ n(
         "circle",
         {
-          cx: d - s * 0.25,
+          cx: l - s * 0.25,
           cy: m - s * 0.25,
           r: s * 0.26,
           fill: "#FFFFFF",
           fillOpacity: "0.28"
         }
       )
-    ] }, w)) });
+    ] }, b)) });
   }
-  const o = B1[e], i = a ?? o.accent, l = { rank: e, suit: o.suit, color: i };
+  const o = B1[e], i = a ?? o.accent, d = { rank: e, suit: o.suit, color: i };
   return /* @__PURE__ */ h("g", { children: [
-    /* @__PURE__ */ n(l0, { card: l, x: 10.5, y: 10.5, width: 10.5, height: 16.5 }),
+    /* @__PURE__ */ n(l0, { card: d, x: 10.5, y: 10.5, width: 10.5, height: 16.5 }),
     /* @__PURE__ */ n(vt, { suit: o.suit, color: i, x: 10.75, y: 28.5, size: 10 }),
     /* @__PURE__ */ h("g", { transform: "rotate(180 50 50)", children: [
-      /* @__PURE__ */ n(l0, { card: l, x: 10.5, y: 10.5, width: 10.5, height: 16.5 }),
+      /* @__PURE__ */ n(l0, { card: d, x: 10.5, y: 10.5, width: 10.5, height: 16.5 }),
       /* @__PURE__ */ n(vt, { suit: o.suit, color: i, x: 10.75, y: 28.5, size: 10 })
     ] }),
     e === "A" && /* @__PURE__ */ n(vt, { suit: o.suit, color: i, x: 24, y: 24, size: 52 }),
@@ -887,12 +887,12 @@ function qt({
   style: a,
   ariaLabel: o = "Poker Dice",
   decorative: i = !1,
-  interactiveDice: l = !0
+  interactiveDice: d = !0
 }) {
-  const u = B0().replace(/:/g, ""), c = `${u}-gold`, p = `${u}-word-gold`, s = `${u}-crimson`, d = z(null), m = z(null), w = [
+  const u = B0().replace(/:/g, ""), c = `${u}-gold`, p = `${u}-word-gold`, s = `${u}-crimson`, l = z(null), m = z(null), b = [
     {
       key: "left",
-      ref: d,
+      ref: l,
       label: "Roll left Poker die",
       positionStyle: { left: "0%" },
       initialRotation: { rx: -22, ry: 38, rz: -14 },
@@ -1001,7 +1001,7 @@ function qt({
             ]
           }
         ),
-        w.map((x) => {
+        b.map((x) => {
           const S = {
             position: "absolute",
             top: "50%",
@@ -1012,10 +1012,10 @@ function qt({
             margin: 0,
             border: "none",
             background: "transparent",
-            cursor: l ? "pointer" : "inherit",
-            pointerEvents: l ? "auto" : "none",
+            cursor: d ? "pointer" : "inherit",
+            pointerEvents: d ? "auto" : "none",
             ...x.positionStyle
-          }, C = /* @__PURE__ */ n("div", { style: { width: "100%", height: "100%", pointerEvents: "none" }, children: /* @__PURE__ */ n(
+          }, v = /* @__PURE__ */ n("div", { style: { width: "100%", height: "100%", pointerEvents: "none" }, children: /* @__PURE__ */ n(
             _t,
             {
               ref: x.ref,
@@ -1028,20 +1028,20 @@ function qt({
               initialRotation: x.initialRotation
             }
           ) });
-          return l ? /* @__PURE__ */ n(
+          return d ? /* @__PURE__ */ n(
             "button",
             {
               type: "button",
               "aria-label": x.label,
               onClick: () => {
-                var R;
-                return (R = x.ref.current) == null ? void 0 : R.roll();
+                var T;
+                return (T = x.ref.current) == null ? void 0 : T.roll();
               },
               style: S,
-              children: C
+              children: v
             },
             x.key
-          ) : /* @__PURE__ */ n("div", { style: S, "aria-hidden": "true", children: C }, x.key);
+          ) : /* @__PURE__ */ n("div", { style: S, "aria-hidden": "true", children: v }, x.key);
         })
       ]
     }
@@ -1064,13 +1064,13 @@ function z1({
   onExit: a,
   isResume: o = !1
 }) {
-  const i = z(null), l = z(null), u = z(null), c = z(!1);
-  U(() => {
+  const i = z(null), d = z(null), u = z(null), c = z(!1);
+  X(() => {
     const s = i.current;
     if (!s)
       return;
-    const d = j.timeline();
-    return d.fromTo(
+    const l = j.timeline();
+    return l.fromTo(
       s,
       {
         scale: 0.97,
@@ -1083,8 +1083,8 @@ function z1({
         ease: "power2.out",
         clearProps: "transform,opacity"
       }
-    ), l.current && d.fromTo(
-      l.current.children,
+    ), d.current && l.fromTo(
+      d.current.children,
       { opacity: 0, y: 6 },
       {
         opacity: 1,
@@ -1096,13 +1096,13 @@ function z1({
       },
       "-=0.12"
     ), () => {
-      d.kill();
+      l.kill();
     };
-  }, []), U(() => {
+  }, []), X(() => {
     var s;
     r == null || r(!1), (s = u.current) == null || s.focus({ preventScroll: !0 });
   }, [r]);
-  const p = (s, d = "back") => {
+  const p = (s, l = "back") => {
     if (c.current)
       return;
     c.current = !0;
@@ -1119,17 +1119,17 @@ function z1({
       onComplete: s
     });
   };
-  return U(() => {
-    const s = (d) => {
-      switch (d.key) {
+  return X(() => {
+    const s = (l) => {
+      switch (l.key) {
         case "Enter":
         case " ": {
-          d.preventDefault(), p(() => e == null ? void 0 : e(), "forward");
+          l.preventDefault(), p(() => e == null ? void 0 : e(), "forward");
           break;
         }
         case "Escape":
         case "Backspace": {
-          d.preventDefault(), t ? p(t, "back") : a && a();
+          l.preventDefault(), t ? p(t, "back") : a && a();
           break;
         }
       }
@@ -1158,14 +1158,14 @@ function z1({
             maxHeight: "100%",
             overflowY: "auto",
             padding: "clamp(16px, 3vw, 28px)",
-            borderRadius: I.radii.lg,
+            borderRadius: E.radii.lg,
             border: "1.5px solid rgba(255, 255, 255, 0.2)",
             background: "rgba(24, 24, 28, 0.88)",
             backdropFilter: "blur(24px)",
             WebkitBackdropFilter: "blur(24px)",
-            boxShadow: I.shadows.elevated,
+            boxShadow: E.shadows.elevated,
             color: "#FFFFFF",
-            fontFamily: I.typography.fontFamily,
+            fontFamily: E.typography.fontFamily,
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column"
@@ -1173,7 +1173,7 @@ function z1({
           children: /* @__PURE__ */ h(
             "div",
             {
-              ref: l,
+              ref: d,
               style: {
                 display: "flex",
                 flexDirection: "column",
@@ -1250,7 +1250,7 @@ function z1({
                   {
                     style: {
                       padding: "10px 12px",
-                      borderRadius: I.radii.md,
+                      borderRadius: E.radii.md,
                       background: "rgba(255, 255, 255, 0.05)",
                       border: "1px solid rgba(255, 255, 255, 0.1)",
                       display: "flex",
@@ -1263,10 +1263,10 @@ function z1({
                         {
                           style: {
                             fontSize: "11px",
-                            fontWeight: I.typography.weights.bold,
+                            fontWeight: E.typography.weights.bold,
                             letterSpacing: "0.06em",
                             textTransform: "uppercase",
-                            color: I.palette.primary
+                            color: E.palette.primary
                           },
                           children: "Hand Rankings (Highest to Lowest)"
                         }
@@ -1279,7 +1279,7 @@ function z1({
                             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                             gap: "6px 12px"
                           },
-                          children: A1.map(({ rank: s, example: d }, m) => /* @__PURE__ */ h(
+                          children: A1.map(({ rank: s, example: l }, m) => /* @__PURE__ */ h(
                             "div",
                             {
                               style: {
@@ -1299,12 +1299,12 @@ function z1({
                                   "span",
                                   {
                                     style: {
-                                      fontFamily: I.typography.monoFontFamily,
+                                      fontFamily: E.typography.monoFontFamily,
                                       fontSize: "11px",
                                       color: "rgba(255, 255, 255, 0.55)",
                                       whiteSpace: "nowrap"
                                     },
-                                    children: d
+                                    children: l
                                   }
                                 )
                               ]
@@ -3690,10 +3690,10 @@ class R1 {
       try {
         const o = this.getAudioContext();
         if (!o) return null;
-        const i = this.basePath ? `${this.basePath}${r.path}` : r.path, l = await fetch(i);
-        if (!l.ok)
-          throw new Error(`HTTP ${l.status} loading ${i}`);
-        const u = await l.arrayBuffer(), c = await o.decodeAudioData(u);
+        const i = this.basePath ? `${this.basePath}${r.path}` : r.path, d = await fetch(i);
+        if (!d.ok)
+          throw new Error(`HTTP ${d.status} loading ${i}`);
+        const u = await d.arrayBuffer(), c = await o.decodeAudioData(u);
         return this.bufferCache.set(r.path, c), c;
       } catch (o) {
         return console.warn(`[Modern Flash Sound] Failed to load "${r.path}":`, o), null;
@@ -3720,18 +3720,18 @@ class R1 {
     if (!a || this.isMuted()) return null;
     const o = await this.loadSound(e);
     if (!o) return null;
-    const i = lt[e], l = this.getCategoryGain(i.category);
-    if (!l) return null;
+    const i = lt[e], d = this.getCategoryGain(i.category);
+    if (!d) return null;
     const u = a.currentTime, c = a.createBufferSource();
     c.buffer = o, c.loop = r.loop ?? !1, r.playbackRate !== void 0 && c.playbackRate.setValueAtTime(r.playbackRate, u);
     const p = a.createGain(), s = Math.max(0, Math.min(1, r.volume ?? 1));
     p.gain.setValueAtTime(s, u);
-    let d;
-    r.pan !== void 0 && typeof a.createStereoPanner == "function" ? (d = a.createStereoPanner(), d.pan.setValueAtTime(Math.max(-1, Math.min(1, r.pan)), u), c.connect(p), p.connect(d), d.connect(l)) : (c.connect(p), p.connect(l));
+    let l;
+    r.pan !== void 0 && typeof a.createStereoPanner == "function" ? (l = a.createStereoPanner(), l.pan.setValueAtTime(Math.max(-1, Math.min(1, r.pan)), u), c.connect(p), p.connect(l), l.connect(d)) : (c.connect(p), p.connect(d));
     const m = {
       source: c,
       gainNode: p,
-      pannerNode: d,
+      pannerNode: l,
       stop: () => {
         try {
           c.stop(), c.disconnect();
@@ -3741,8 +3741,8 @@ class R1 {
       }
     };
     return c.onended = () => {
-      var w;
-      this.activeInstances.delete(m), (w = r.onEnded) == null || w.call(r);
+      var b;
+      this.activeInstances.delete(m), (b = r.onEnded) == null || b.call(r);
     }, this.activeInstances.add(m), c.start(u, Math.max(0, r.offset ?? 0)), m;
   }
   /**
@@ -3803,7 +3803,7 @@ class R1 {
   }
 }
 const T1 = new R1();
-function le(t, e) {
+function de(t, e) {
   return T1.play(t, e);
 }
 const f0 = [
@@ -3827,7 +3827,7 @@ const f0 = [
   durationMs: r = 3600
 }) => {
   const a = z(null), o = z(null);
-  return U(() => {
+  return X(() => {
     if (!t) {
       o.current !== null && (cancelAnimationFrame(o.current), o.current = null);
       const x = a.current;
@@ -3839,19 +3839,19 @@ const f0 = [
     }
     const i = a.current;
     if (!i) return;
-    const l = i.getContext("2d");
-    if (!l) return;
+    const d = i.getContext("2d");
+    if (!d) return;
     const u = window.devicePixelRatio || 1, c = i.getBoundingClientRect(), p = c.width || window.innerWidth, s = c.height || window.innerHeight;
-    i.width = p * u, i.height = s * u, l.scale(u, u);
-    const d = performance.now(), m = Array.from({ length: e }, () => {
-      const x = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, S = 6 + Math.random() * 14, C = Math.random(), R = C < 0.6 ? "rect" : C < 0.85 ? "ribbon" : "circle";
+    i.width = p * u, i.height = s * u, d.scale(u, u);
+    const l = performance.now(), m = Array.from({ length: e }, () => {
+      const x = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, S = 6 + Math.random() * 14, v = Math.random(), T = v < 0.6 ? "rect" : v < 0.85 ? "ribbon" : "circle";
       return {
         x: p * 0.5 + (Math.random() - 0.5) * (p * 0.4),
         y: s * 0.25 + (Math.random() - 0.5) * 60,
         vx: (Math.random() - 0.5) * 12 + Math.cos(x) * S * 0.4,
         vy: -Math.sin(x) * S,
-        w: R === "ribbon" ? 6 + Math.random() * 6 : 8 + Math.random() * 6,
-        h: R === "ribbon" ? 14 + Math.random() * 12 : 8 + Math.random() * 6,
+        w: T === "ribbon" ? 6 + Math.random() * 6 : 8 + Math.random() * 6,
+        h: T === "ribbon" ? 14 + Math.random() * 12 : 8 + Math.random() * 6,
         colour: f0[Math.floor(Math.random() * f0.length)],
         rotationX: Math.random() * Math.PI * 2,
         rotationY: Math.random() * Math.PI * 2,
@@ -3860,23 +3860,23 @@ const f0 = [
         vRotY: (Math.random() - 0.5) * 0.2,
         vRotZ: (Math.random() - 0.5) * 0.1,
         opacity: 1,
-        shape: R
+        shape: T
       };
-    }), w = (x) => {
-      const S = x - d, C = Math.min(1, S / r);
-      l.clearRect(0, 0, p, s);
-      let R = 0;
+    }), b = (x) => {
+      const S = x - l, v = Math.min(1, S / r);
+      d.clearRect(0, 0, p, s);
+      let T = 0;
       for (let D = 0; D < m.length; D += 1) {
         const y = m[D];
-        if (y.x += y.vx, y.y += y.vy, y.vy += 0.32, y.vx *= 0.985, y.vy *= 0.99, y.rotationX += y.vRotX, y.rotationY += y.vRotY, y.rotationZ += y.vRotZ, C > 0.65 && (y.opacity = Math.max(0, 1 - (C - 0.65) / 0.35)), y.y < s + 40 && y.opacity > 0.01) {
-          R += 1, l.save(), l.translate(y.x, y.y), l.rotate(y.rotationZ);
-          const Z = Math.cos(y.rotationY), G = Math.cos(y.rotationX);
-          l.scale(Z, G), l.globalAlpha = y.opacity, l.fillStyle = y.colour, y.shape === "circle" ? (l.beginPath(), l.arc(0, 0, y.w * 0.5, 0, Math.PI * 2), l.fill()) : l.fillRect(-y.w * 0.5, -y.h * 0.5, y.w, y.h), l.restore();
+        if (y.x += y.vx, y.y += y.vy, y.vy += 0.32, y.vx *= 0.985, y.vy *= 0.99, y.rotationX += y.vRotX, y.rotationY += y.vRotY, y.rotationZ += y.vRotZ, v > 0.65 && (y.opacity = Math.max(0, 1 - (v - 0.65) / 0.35)), y.y < s + 40 && y.opacity > 0.01) {
+          T += 1, d.save(), d.translate(y.x, y.y), d.rotate(y.rotationZ);
+          const H = Math.cos(y.rotationY), te = Math.cos(y.rotationX);
+          d.scale(H, te), d.globalAlpha = y.opacity, d.fillStyle = y.colour, y.shape === "circle" ? (d.beginPath(), d.arc(0, 0, y.w * 0.5, 0, Math.PI * 2), d.fill()) : d.fillRect(-y.w * 0.5, -y.h * 0.5, y.w, y.h), d.restore();
         }
       }
-      R > 0 && C < 1 ? o.current = requestAnimationFrame(w) : (l.clearRect(0, 0, p, s), o.current = null);
+      T > 0 && v < 1 ? o.current = requestAnimationFrame(b) : (d.clearRect(0, 0, p, s), o.current = null);
     };
-    return o.current = requestAnimationFrame(w), () => {
+    return o.current = requestAnimationFrame(b), () => {
       o.current !== null && (cancelAnimationFrame(o.current), o.current = null);
     };
   }, [t, e, r]), /* @__PURE__ */ n(
@@ -3901,10 +3901,10 @@ function I1({
   p1Wins: a,
   p2Wins: o,
   roundNumber: i,
-  onExit: l
+  onExit: d
 }) {
   const u = z(null), c = Math.max(-2, Math.min(2, t)), p = Math.round((c + 2) / 4 * 100);
-  return U(() => {
+  return X(() => {
     u.current && j.fromTo(
       u.current,
       { x: t > 0 ? 6 : t < 0 ? -6 : 0, scale: 1.02 },
@@ -4022,16 +4022,16 @@ function I1({
                     gridTemplateColumns: "repeat(4, 1fr)",
                     pointerEvents: "none"
                   },
-                  children: Array.from({ length: 3 }).map((s, d) => /* @__PURE__ */ n(
+                  children: Array.from({ length: 3 }).map((s, l) => /* @__PURE__ */ n(
                     "div",
                     {
                       style: {
-                        borderRight: d === 1 ? "2px solid #FFFFFF" : "1px solid rgba(0, 0, 0, 0.5)",
+                        borderRight: l === 1 ? "2px solid #FFFFFF" : "1px solid rgba(0, 0, 0, 0.5)",
                         height: "100%",
-                        opacity: d === 1 ? 0.9 : 0.45
+                        opacity: l === 1 ? 0.9 : 0.45
                       }
                     },
-                    d
+                    l
                   ))
                 }
               ),
@@ -4144,9 +4144,9 @@ function P1({
   onExit: a
 }) {
   const o = z(null), i = z(null);
-  U(() => {
+  X(() => {
     if (!o.current || !i.current) return;
-    const d = j.context(() => {
+    const l = j.context(() => {
       j.fromTo(
         o.current,
         { opacity: 0, scale: 0.8 },
@@ -4165,15 +4165,15 @@ function P1({
         { scale: 1, rotation: 0, duration: 0.4, ease: "power2.out" }
       );
     }, o);
-    return () => d.revert();
+    return () => l.revert();
   }, [t]);
-  const l = t === "p1", u = t === "p2", c = l ? "#FCFF20" : u ? "#EF4444" : "#94A3B8", p = l ? "rgba(252, 255, 32, 0.14)" : u ? "rgba(239, 68, 68, 0.16)" : "rgba(148, 163, 184, 0.14)", s = l ? "rgba(252, 255, 32, 0.6)" : u ? "rgba(239, 68, 68, 0.6)" : "rgba(148, 163, 184, 0.4)";
+  const d = t === "p1", u = t === "p2", c = d ? "#FCFF20" : u ? "#EF4444" : "#94A3B8", p = d ? "rgba(252, 255, 32, 0.14)" : u ? "rgba(239, 68, 68, 0.16)" : "rgba(148, 163, 184, 0.14)", s = d ? "rgba(252, 255, 32, 0.6)" : u ? "rgba(239, 68, 68, 0.6)" : "rgba(148, 163, 184, 0.4)";
   return /* @__PURE__ */ h(
     "div",
     {
       ref: o,
       role: "dialog",
-      "aria-label": l ? "Victory" : u ? "Computer Wins" : "Draw",
+      "aria-label": d ? "Victory" : u ? "Computer Wins" : "Draw",
       style: {
         position: "absolute",
         top: "50%",
@@ -4185,7 +4185,7 @@ function P1({
         alignItems: "center",
         justifyContent: "center",
         padding: "20px 28px",
-        borderRadius: I.radii.lg,
+        borderRadius: E.radii.lg,
         background: "#213fd4",
         border: `2px solid ${s}`,
         boxShadow: `0 0 32px ${p}, 0 20px 40px rgba(0, 0, 0, 0.85)`,
@@ -4203,7 +4203,7 @@ function P1({
             width: "96",
             height: "96",
             style: { overflow: "visible", filter: `drop-shadow(0 0 14px ${c}88)` },
-            children: l ? (
+            children: d ? (
               /* Winner Graphic: Radiant Stars & Golden Trophy / Crown */
               /* @__PURE__ */ h("g", { children: [
                 /* @__PURE__ */ n("circle", { cx: "60", cy: "60", r: "48", fill: "none", stroke: "#FCFF20", strokeWidth: "1", strokeDasharray: "4 6", opacity: "0.4" }),
@@ -4302,10 +4302,10 @@ function P1({
               letterSpacing: "0.08em",
               textTransform: "uppercase",
               color: c,
-              fontFamily: I.typography.monoFontFamily,
+              fontFamily: E.typography.monoFontFamily,
               textShadow: `0 0 16px ${c}88`
             },
-            children: e ? l ? "K.O. VICTORY" : "K.O. DEFEAT" : l ? "ROUND WON" : u ? "COMPUTER WINS" : "DRAW"
+            children: e ? d ? "K.O. VICTORY" : "K.O. DEFEAT" : d ? "ROUND WON" : u ? "COMPUTER WINS" : "DRAW"
           }
         ),
         /* @__PURE__ */ h("div", { style: { display: "flex", gap: "8px", marginTop: "6px", alignItems: "center" }, children: [
@@ -4344,7 +4344,7 @@ function P1({
     }
   );
 }
-const Ze = {
+const Ge = {
   A: 6,
   K: 5,
   Q: 4,
@@ -4366,13 +4366,13 @@ const Ze = {
   back: "9"
 };
 function ft(t) {
-  var i, l, u;
+  var i, d, u;
   const e = /* @__PURE__ */ new Map();
   t.forEach((c, p) => {
-    const s = String(c), d = e.get(s);
-    d ? d.push(p) : e.set(s, [p]);
+    const s = String(c), l = e.get(s);
+    l ? l.push(p) : e.set(s, [p]);
   });
-  const r = Array.from(e.entries()).sort((c, p) => p[1].length !== c[1].length ? p[1].length - c[1].length : (Ze[p[0]] ?? 0) - (Ze[c[0]] ?? 0)), a = r.map(([, c]) => c.length), o = Ze[((i = r[0]) == null ? void 0 : i[0]) ?? "9"] ?? 1;
+  const r = Array.from(e.entries()).sort((c, p) => p[1].length !== c[1].length ? p[1].length - c[1].length : (Ge[p[0]] ?? 0) - (Ge[c[0]] ?? 0)), a = r.map(([, c]) => c.length), o = Ge[((i = r[0]) == null ? void 0 : i[0]) ?? "9"] ?? 1;
   if (a[0] === 5)
     return {
       rank: "five-of-a-kind",
@@ -4398,7 +4398,7 @@ function ft(t) {
       matchingIndices: [...r[0][1], ...r[1][1]]
     };
   if (r.length === 5) {
-    const c = r.map(([d]) => Ze[d] ?? 0).sort((d, m) => m - d), p = c[0] === 6 && c[1] === 5 && c[2] === 4 && c[3] === 3 && c[4] === 2, s = c[0] === 5 && c[1] === 4 && c[2] === 3 && c[3] === 2 && c[4] === 1;
+    const c = r.map(([l]) => Ge[l] ?? 0).sort((l, m) => m - l), p = c[0] === 6 && c[1] === 5 && c[2] === 4 && c[3] === 3 && c[4] === 2, s = c[0] === 5 && c[1] === 4 && c[2] === 3 && c[3] === 2 && c[4] === 1;
     if (p || s)
       return {
         rank: "straight",
@@ -4428,7 +4428,7 @@ function ft(t) {
     matchingIndices: r[0][1]
   } : {
     rank: "high-card",
-    label: `High Card (${((l = r[0]) == null ? void 0 : l[0]) ?? "9"})`,
+    label: `High Card (${((d = r[0]) == null ? void 0 : d[0]) ?? "9"})`,
     tier: 1,
     points: 50 + o * 5,
     matchingIndices: ((u = r[0]) == null ? void 0 : u[1]) ?? [0]
@@ -4449,18 +4449,18 @@ function D1(t) {
     return e.matchingIndices.forEach((p) => {
       r[p] = !0;
     }), r;
-  const a = t.map((p) => Ze[String(p)] ?? 0), o = Array.from(new Set(a)).sort((p, s) => s - p), i = [6, 5, 4, 3].every((p) => o.includes(p)), l = [5, 4, 3, 2].every((p) => o.includes(p));
-  if (i || l) {
+  const a = t.map((p) => Ge[String(p)] ?? 0), o = Array.from(new Set(a)).sort((p, s) => s - p), i = [6, 5, 4, 3].every((p) => o.includes(p)), d = [5, 4, 3, 2].every((p) => o.includes(p));
+  if (i || d) {
     const p = i ? [6, 5, 4, 3] : [5, 4, 3, 2], s = /* @__PURE__ */ new Set();
-    return t.forEach((d, m) => {
-      const w = Ze[String(d)] ?? 0;
-      p.includes(w) && !s.has(w) && (r[m] = !0, s.add(w));
+    return t.forEach((l, m) => {
+      const b = Ge[String(l)] ?? 0;
+      p.includes(b) && !s.has(b) && (r[m] = !0, s.add(b));
     }), r;
   }
   let u = 0, c = -1;
   return t.forEach((p, s) => {
-    const d = Ze[String(p)] ?? 0;
-    d > u && (u = d, c = s);
+    const l = Ge[String(p)] ?? 0;
+    l > u && (u = l, c = s);
   }), u >= 5 && c >= 0 && (r[c] = !0), r;
 }
 const Ve = 5, De = 3, Ft = 2, K1 = ["front", "right", "top", "left", "bottom"], Q1 = ["top", "left", "front", "bottom", "right"];
@@ -4470,27 +4470,27 @@ function W1({
   onExitToSplash: r,
   onHomeFocusChange: a
 }) {
-  const o = z(null), i = z([]), l = z([null, null, null, null, null]), u = z([null, null, null, null, null]), c = z([null, null, null, null, null]), p = z([null, null, null, null, null]), s = z(null), [d, m] = M("p1-ready"), [w, x] = M(1), [S, C] = M(0), [R, D] = M(0), [y, Z] = M(null), [G, T] = M(0), [V, k] = M(!1), [P, W] = M(null), K = z(G);
-  K.current = G;
-  const [Y, ee] = M(K1), [E, re] = M([!1, !1, !1, !1, !1]), [oe, se] = M(0), [pe, H] = M(!1), [ze, je] = M(Q1), [at, Ke] = M([!1, !1, !1, !1, !1]), [xe, Ue] = M(0), [ot, $e] = M(!1), [O, ge] = M("roll"), [be, _e] = M(null), Be = z(null), me = z(null), we = z(null), Me = z(Y);
-  Me.current = Y;
+  const o = z(null), i = z([]), d = z([null, null, null, null, null]), u = z([null, null, null, null, null]), c = z([null, null, null, null, null]), p = z([null, null, null, null, null]), s = z(null), [l, m] = P("p1-ready"), [b, x] = P(1), [S, v] = P(0), [T, D] = P(0), [y, H] = P(null), [te, M] = P(0), [Y, I] = P(!1), [W, U] = P(null), $ = z(te);
+  $.current = te;
+  const [k, K] = P(K1), [R, N] = P([!1, !1, !1, !1, !1]), [re, ae] = P(0), [ce, Z] = P(!1), [ze, je] = P(Q1), [at, Ke] = P([!1, !1, !1, !1, !1]), [xe, Xe] = P(0), [ot, $e] = P(!1), [V, ge] = P("roll"), [be, _e] = P(null), Be = z(null), me = z(null), we = z(null), Me = z(k);
+  Me.current = k;
   const Ce = z(ze);
   Ce.current = ze;
-  const fe = z(oe);
-  fe.current = oe;
+  const fe = z(re);
+  fe.current = re;
   const Ie = z(xe);
   Ie.current = xe;
-  const ue = z(pe);
-  ue.current = pe;
-  const de = z(ot);
-  de.current = ot;
-  const ye = ne(() => {
+  const ue = z(ce);
+  ue.current = ce;
+  const pe = z(ot);
+  pe.current = ot;
+  const ye = oe(() => {
     i.current.forEach((F) => window.clearTimeout(F)), i.current = [];
   }, []);
-  U(() => (a == null || a(!1), () => {
+  X(() => (a == null || a(!1), () => {
     ye();
-  }), [ye, a]), U(() => {
-    if (s.current && (d === "p1-ready" || d === "p1-decision")) {
+  }), [ye, a]), X(() => {
+    if (s.current && (l === "p1-ready" || l === "p1-decision")) {
       const F = j.to(s.current, {
         scale: 1.08,
         duration: 0.65,
@@ -4502,16 +4502,16 @@ function W1({
         F.kill(), s.current && j.set(s.current, { scale: 1 });
       };
     }
-  }, [d]);
-  const Se = rt(() => oe === 0 ? null : ft(Y.map((F) => dt[F])), [Y, oe]), Re = rt(() => xe === 0 ? null : ft(ze.map((F) => dt[F])), [ze, xe]), Te = ne(
-    (F, b, B, N) => {
-      ye(), le("ui/hover-01", { volume: 0.28 });
-      const f = F === "p1" ? [...Me.current] : [...Ce.current], g = F === "p1" ? l.current : u.current, A = [...f];
-      let _ = 0, $ = !1;
+  }, [l]);
+  const Se = Ze(() => re === 0 ? null : ft(k.map((F) => dt[F])), [k, re]), Re = Ze(() => xe === 0 ? null : ft(ze.map((F) => dt[F])), [ze, xe]), Te = oe(
+    (F, w, B, G) => {
+      ye(), de("ui/hover-01", { volume: 0.28 });
+      const f = F === "p1" ? [...Me.current] : [...Ce.current], g = F === "p1" ? d.current : u.current, A = [...f];
+      let _ = 0, O = !1;
       for (let ke = 0; ke < Ve; ke += 1) {
-        if (b[ke])
+        if (w[ke])
           continue;
-        $ = !0;
+        O = !0;
         const xt = ke * 40, bt = 0.72 + ke % 3 * 0.08, wt = xt + bt * 1e3;
         wt > _ && (_ = wt);
         const Mt = window.setTimeout(() => {
@@ -4527,110 +4527,110 @@ function W1({
         }, xt);
         i.current.push(Mt);
       }
-      if (!$) {
-        N(A);
+      if (!O) {
+        G(A);
         return;
       }
-      const te = window.setTimeout(() => {
-        F === "p1" ? (fe.current = B, ee([...A]), se(B)) : (Ie.current = B, je([...A]), Ue(B)), N(A);
+      const ne = window.setTimeout(() => {
+        F === "p1" ? (fe.current = B, K([...A]), ae(B)) : (Ie.current = B, je([...A]), Xe(B)), G(A);
       }, _ + 50);
-      i.current.push(te);
+      i.current.push(ne);
     },
     [ye]
-  ), Qe = ne(
-    (F, b) => {
-      const B = ft(F.map((_) => dt[_])), N = ft(b.map((_) => dt[_])), f = E1(B, N);
+  ), Qe = oe(
+    (F, w) => {
+      const B = ft(F.map((_) => dt[_])), G = ft(w.map((_) => dt[_])), f = E1(B, G);
       let g;
-      const A = K.current;
+      const A = $.current;
       if (f > 0) {
-        g = "p1", C(($) => $ + 1);
+        g = "p1", v((O) => O + 1);
         const _ = Math.min(Ft, A + 1);
-        T(_), re(($) => {
-          const te = [...$];
+        M(_), N((O) => {
+          const ne = [...O];
           return B.matchingIndices.forEach((ke) => {
-            te[ke] = !0;
-          }), te;
-        }), B.matchingIndices.forEach(($) => {
-          const te = c.current[$];
-          te && j.fromTo(
-            te,
+            ne[ke] = !0;
+          }), ne;
+        }), B.matchingIndices.forEach((O) => {
+          const ne = c.current[O];
+          ne && j.fromTo(
+            ne,
             { scale: 0.94 },
             { scale: 1, duration: 0.35, ease: "back.out(2)", clearProps: "transform" }
           );
-        }), _ >= Ft ? (k(!0), W("p1"), le("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
-          le("jingles/win", { volume: 0.5 }), le("arcade/kerching-01", { volume: 0.45 });
-        }, 350)) : (le("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
-          le("pickups/coin-01", { volume: 0.4 });
+        }), _ >= Ft ? (I(!0), U("p1"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
+          de("jingles/win", { volume: 0.5 }), de("arcade/kerching-01", { volume: 0.45 });
+        }, 350)) : (de("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
+          de("pickups/coin-01", { volume: 0.4 });
         }, 200));
       } else if (f < 0) {
-        g = "p2", D(($) => $ + 1);
+        g = "p2", D((O) => O + 1);
         const _ = Math.max(-Ft, A - 1);
-        T(_), Ke(($) => {
-          const te = [...$];
-          return N.matchingIndices.forEach((ke) => {
-            te[ke] = !0;
-          }), te;
-        }), N.matchingIndices.forEach(($) => {
-          const te = p.current[$];
-          te && j.fromTo(
-            te,
+        M(_), Ke((O) => {
+          const ne = [...O];
+          return G.matchingIndices.forEach((ke) => {
+            ne[ke] = !0;
+          }), ne;
+        }), G.matchingIndices.forEach((O) => {
+          const ne = p.current[O];
+          ne && j.fromTo(
+            ne,
             { scale: 0.94 },
             { scale: 1, duration: 0.35, ease: "back.out(2)", clearProps: "transform" }
           );
-        }), _ <= -Ft ? (k(!0), W("p2"), le("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
-          le("jingles/gameover", { volume: 0.5 }), le("impact/hurt-01", { volume: 0.4 });
-        }, 350)) : (le("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
-          le("ui/hover-01", { volume: 0.3 });
+        }), _ <= -Ft ? (I(!0), U("p2"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
+          de("jingles/gameover", { volume: 0.5 }), de("impact/hurt-01", { volume: 0.4 });
+        }, 350)) : (de("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
+          de("ui/hover-01", { volume: 0.3 });
         }, 200));
       } else
-        g = "tie", le("ui/confirm-01", { volume: 0.4 }), re((_) => {
-          const $ = [..._];
-          return B.matchingIndices.forEach((te) => {
-            $[te] = !0;
-          }), $;
+        g = "tie", de("ui/confirm-01", { volume: 0.4 }), N((_) => {
+          const O = [..._];
+          return B.matchingIndices.forEach((ne) => {
+            O[ne] = !0;
+          }), O;
         }), Ke((_) => {
-          const $ = [..._];
-          return N.matchingIndices.forEach((te) => {
-            $[te] = !0;
-          }), $;
+          const O = [..._];
+          return G.matchingIndices.forEach((ne) => {
+            O[ne] = !0;
+          }), O;
         });
-      Z(g), m("showdown");
+      H(g), m("showdown");
     },
     []
-  ), Xe = ne(() => {
-    const F = Ie.current, b = ue.current || fe.current >= De;
-    if (de.current || F >= De) {
-      b ? Qe(Me.current, Ce.current) : m("p1-decision");
+  ), qe = oe(() => {
+    const F = Ie.current, w = ue.current || fe.current >= De;
+    if (pe.current || F >= De) {
+      w ? Qe(Me.current, Ce.current) : m("p1-decision");
       return;
     }
-    m("p2-thinking"), le("arcade/beep-01", { volume: 0.2 });
-    const N = window.setTimeout(() => {
+    m("p2-thinking"), de("arcade/beep-01", { volume: 0.2 });
+    const G = window.setTimeout(() => {
       const f = Ce.current.map((A) => dt[A]), g = D1(f);
       if (Ke(g), g.every(Boolean)) {
-        $e(!0), de.current = !0, le("ui/confirm-01", { volume: 0.3 }), ue.current || fe.current >= De ? Qe(Me.current, Ce.current) : m("p1-decision");
+        $e(!0), pe.current = !0, de("ui/confirm-01", { volume: 0.3 }), ue.current || fe.current >= De ? Qe(Me.current, Ce.current) : m("p1-decision");
         return;
       }
       m("p2-rolling"), Te("p2", g, F + 1, (A) => {
         const _ = F + 1;
         Ie.current = _;
-        const $ = ue.current || fe.current >= De, te = de.current || _ >= De || g.every(Boolean);
-        $ && te ? Qe(Me.current, A) : $ ? Xe() : m("p1-decision");
+        const O = ue.current || fe.current >= De, ne = pe.current || _ >= De || g.every(Boolean);
+        O && ne ? Qe(Me.current, A) : O ? qe() : m("p1-decision");
       });
     }, 650);
-    i.current.push(N);
-  }, [Te, Qe]), Pe = ne(() => {
-    const F = ue.current || fe.current >= De, b = de.current || Ie.current >= De;
-    if (F && b) {
+    i.current.push(G);
+  }, [Te, Qe]), Pe = oe(() => {
+    const F = ue.current || fe.current >= De, w = pe.current || Ie.current >= De;
+    if (F && w) {
       Qe(Me.current, Ce.current);
       return;
     }
-    Xe();
-  }, [Qe, Xe]), We = ne(() => {
-    ye(), Z(null), re([!1, !1, !1, !1, !1]), Ke([!1, !1, !1, !1, !1]), se(0), Ue(0), fe.current = 0, Ie.current = 0, H(!1), $e(!1), ue.current = !1, de.current = !1, le("jingles/start", { volume: 0.45 });
-    const F = ["front", "back", "right", "left", "top", "bottom"], b = () => F[Math.floor(Math.random() * F.length)], B = Array.from({ length: Ve }, () => b()), N = Array.from({ length: Ve }, () => b());
-    ee(B), je(N), Me.current = B, Ce.current = N, m("p1-ready");
-  }, [ye]), qe = ne(() => {
-    d === "p1-ready" && (m("p1-rolling"), Te("p1", [!1, !1, !1, !1, !1], 1, () => {
+    qe();
+  }, [Qe, qe]), We = oe(() => {
+    ye(), H(null), N([!1, !1, !1, !1, !1]), Ke([!1, !1, !1, !1, !1]), ae(0), Xe(0), fe.current = 0, Ie.current = 0, Z(!1), $e(!1), ue.current = !1, pe.current = !1, de("jingles/start", { volume: 0.45 });
+    const F = ["front", "back", "right", "left", "top", "bottom"], w = () => F[Math.floor(Math.random() * F.length)], B = Array.from({ length: Ve }, () => w()), G = Array.from({ length: Ve }, () => w());
+    K(B), je(G), Me.current = B, Ce.current = G, m("p1-ready");
+  }, [ye]), Je = oe(() => {
+    l === "p1-ready" && (m("p1-rolling"), Te("p1", [!1, !1, !1, !1, !1], 1, () => {
       m("p2-roll1");
       const F = window.setTimeout(() => {
         Te("p2", [!1, !1, !1, !1, !1], 1, () => {
@@ -4639,108 +4639,108 @@ function W1({
       }, 300);
       i.current.push(F);
     }));
-  }, [Te, d]);
-  U(() => (We(), o.current && j.fromTo(
+  }, [Te, l]);
+  X(() => (We(), o.current && j.fromTo(
     o.current,
     { opacity: 0 },
     { opacity: 1, duration: 0.22, ease: "power2.out", clearProps: "opacity" }
   ), () => {
     ye();
   }), [ye, We]);
-  const Je = ne(
+  const et = oe(
     (F) => {
-      d === "p1-decision" && re((b) => {
-        const B = [...b];
+      l === "p1-decision" && N((w) => {
+        const B = [...w];
         B[F] = !B[F];
-        const N = c.current[F];
-        return N && j.fromTo(
-          N,
+        const G = c.current[F];
+        return G && j.fromTo(
+          G,
           { scale: B[F] ? 0.94 : 1.05 },
           { scale: 1, duration: 0.2, ease: "back.out(2)" }
-        ), le(B[F] ? "ui/toggle-on" : "ui/toggle-off", { volume: 0.22 }), B;
+        ), de(B[F] ? "ui/toggle-on" : "ui/toggle-off", { volume: 0.22 }), B;
       });
     },
-    [d]
-  ), it = ne(() => {
-    if (d !== "p1-decision") return;
-    if (E.every(Boolean)) {
-      H(!0), ue.current = !0, le("ui/confirm-01", { volume: 0.3 }), Pe();
+    [l]
+  ), it = oe(() => {
+    if (l !== "p1-decision") return;
+    if (R.every(Boolean)) {
+      Z(!0), ue.current = !0, de("ui/confirm-01", { volume: 0.3 }), Pe();
       return;
     }
     const F = fe.current;
     if (F >= De) {
-      H(!0), ue.current = !0, Pe();
+      Z(!0), ue.current = !0, Pe();
       return;
     }
-    m("p1-rolling"), Te("p1", E, F + 1, () => {
+    m("p1-rolling"), Te("p1", R, F + 1, () => {
       Pe();
     });
-  }, [Te, E, Pe, d]), Oe = ne(() => {
-    d === "p1-decision" && (H(!0), ue.current = !0, le("ui/confirm-01", { volume: 0.35 }), Pe());
-  }, [Pe, d]), Le = ne(() => {
-    ye(), le("ui/confirm-01", { volume: 0.3 }), r ? r() : t ? t() : e && e();
+  }, [Te, R, Pe, l]), Oe = oe(() => {
+    l === "p1-decision" && (Z(!0), ue.current = !0, de("ui/confirm-01", { volume: 0.35 }), Pe());
+  }, [Pe, l]), Le = oe(() => {
+    ye(), de("ui/confirm-01", { volume: 0.3 }), r ? r() : t ? t() : e && e();
   }, [ye, e, r, t]);
-  U(() => {
-    (d === "p1-ready" || d === "p1-decision") && (ge("roll"), _e(null));
-  }, [d]), U(() => {
-    var F, b, B, N;
-    if (!(d !== "p1-ready" && d !== "p1-decision")) {
-      if (d === "p1-decision" && be !== null) {
+  X(() => {
+    (l === "p1-ready" || l === "p1-decision") && (ge("roll"), _e(null));
+  }, [l]), X(() => {
+    var F, w, B, G;
+    if (!(l !== "p1-ready" && l !== "p1-decision")) {
+      if (l === "p1-decision" && be !== null) {
         (F = c.current[be]) == null || F.focus({ preventScroll: !0 });
         return;
       }
-      O === "exit" ? (b = Be.current) == null || b.focus({ preventScroll: !0 }) : O === "stand" && d === "p1-decision" ? (B = me.current) == null || B.focus({ preventScroll: !0 }) : (N = we.current) == null || N.focus({ preventScroll: !0 });
+      V === "exit" ? (w = Be.current) == null || w.focus({ preventScroll: !0 }) : V === "stand" && l === "p1-decision" ? (B = me.current) == null || B.focus({ preventScroll: !0 }) : (G = we.current) == null || G.focus({ preventScroll: !0 });
     }
-  }, [O, be, d]), U(() => {
-    const F = (b) => {
-      if (b.key >= "1" && b.key <= "5") {
-        b.preventDefault(), Je(Number(b.key) - 1);
+  }, [V, be, l]), X(() => {
+    const F = (w) => {
+      if (w.key >= "1" && w.key <= "5") {
+        w.preventDefault(), et(Number(w.key) - 1);
         return;
       }
-      switch (b.key) {
+      switch (w.key) {
         case "ArrowUp":
-          d === "p1-ready" ? (b.preventDefault(), ge((B) => B === "roll" ? "exit" : "roll")) : d === "p1-decision" && (b.preventDefault(), _e((B) => B === null ? Ve - 1 : B > 0 ? B - 1 : null));
+          l === "p1-ready" ? (w.preventDefault(), ge((B) => B === "roll" ? "exit" : "roll")) : l === "p1-decision" && (w.preventDefault(), _e((B) => B === null ? Ve - 1 : B > 0 ? B - 1 : null));
           break;
         case "ArrowDown":
-          d === "p1-ready" ? (b.preventDefault(), ge((B) => B === "exit" ? "roll" : "exit")) : d === "p1-decision" && (b.preventDefault(), _e((B) => B === null ? 0 : B < Ve - 1 ? B + 1 : null));
+          l === "p1-ready" ? (w.preventDefault(), ge((B) => B === "exit" ? "roll" : "exit")) : l === "p1-decision" && (w.preventDefault(), _e((B) => B === null ? 0 : B < Ve - 1 ? B + 1 : null));
           break;
         case "ArrowLeft":
-          d === "p1-ready" ? (b.preventDefault(), ge((B) => B === "roll" ? "exit" : "roll")) : d === "p1-decision" && (b.preventDefault(), _e(null), ge(
+          l === "p1-ready" ? (w.preventDefault(), ge((B) => B === "roll" ? "exit" : "roll")) : l === "p1-decision" && (w.preventDefault(), _e(null), ge(
             (B) => B === "roll" ? "stand" : B === "stand" ? "exit" : "roll"
           ));
           break;
         case "ArrowRight":
-          d === "p1-ready" ? (b.preventDefault(), ge((B) => B === "exit" ? "roll" : "exit")) : d === "p1-decision" && (b.preventDefault(), _e(null), ge(
+          l === "p1-ready" ? (w.preventDefault(), ge((B) => B === "exit" ? "roll" : "exit")) : l === "p1-decision" && (w.preventDefault(), _e(null), ge(
             (B) => B === "exit" ? "stand" : B === "stand" ? "roll" : "exit"
           ));
           break;
         case " ":
         case "Enter":
-          b.preventDefault(), d === "p1-ready" ? O === "exit" ? Le() : qe() : d === "p1-decision" ? be !== null ? Je(be) : O === "exit" ? Le() : O === "stand" ? Oe() : it() : d === "showdown" && (V ? (T(0), k(!1), W(null), x(1)) : x((B) => B + 1), We());
+          w.preventDefault(), l === "p1-ready" ? V === "exit" ? Le() : Je() : l === "p1-decision" ? be !== null ? et(be) : V === "exit" ? Le() : V === "stand" ? Oe() : it() : l === "showdown" && (Y ? (M(0), I(!1), U(null), x(1)) : x((B) => B + 1), We());
           break;
         case "s":
         case "S":
-          d === "p1-decision" && (b.preventDefault(), Oe());
+          l === "p1-decision" && (w.preventDefault(), Oe());
           break;
         case "Escape":
-          b.preventDefault(), Le();
+          w.preventDefault(), Le();
           break;
       }
     };
     return window.addEventListener("keydown", F), () => window.removeEventListener("keydown", F);
   }, [
     Le,
-    qe,
+    Je,
     it,
     Oe,
-    Je,
+    et,
+    Y,
     V,
-    O,
     be,
-    d,
+    l,
     We
   ]);
-  const et = d === "p1-ready" || d === "p1-decision" || d === "p1-rolling", st = d === "p2-roll1" || d === "p2-thinking" || d === "p2-rolling", Ee = Math.max(0, De - oe);
+  const tt = l === "p1-ready" || l === "p1-decision" || l === "p1-rolling", st = l === "p2-roll1" || l === "p2-thinking" || l === "p2-rolling", Ee = Math.max(0, De - re);
   return /* @__PURE__ */ h(
     "div",
     {
@@ -4757,7 +4757,7 @@ function W1({
         boxSizing: "border-box",
         overflow: "hidden",
         userSelect: "none",
-        fontFamily: I.typography.fontFamily,
+        fontFamily: E.typography.fontFamily,
         color: "#FFFFFF",
         padding: "16px clamp(6px, 1.5vw, 16px)",
         gap: "8px",
@@ -4765,18 +4765,18 @@ function W1({
       },
       children: [
         /* @__PURE__ */ n(R0, {}),
-        d === "showdown" && y && /* @__PURE__ */ n(
+        l === "showdown" && y && /* @__PURE__ */ n(
           P1,
           {
             outcome: y,
-            isKnockout: V,
+            isKnockout: Y,
             onExit: Le,
             onNextRound: () => {
-              V ? (T(0), k(!1), W(null), x(1)) : x((F) => F + 1), We();
+              Y ? (M(0), I(!1), U(null), x(1)) : x((F) => F + 1), We();
             }
           }
         ),
-        /* @__PURE__ */ n(M1, { active: d === "showdown" && (y === "p1" || P === "p1") }),
+        /* @__PURE__ */ n(M1, { active: l === "showdown" && (y === "p1" || W === "p1") }),
         /* @__PURE__ */ n(
           "header",
           {
@@ -4836,9 +4836,9 @@ function W1({
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "6px",
-                    borderRadius: I.radii.lg,
-                    background: et ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
-                    border: et ? `1.5px solid ${I.palette.primary}` : y === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
+                    borderRadius: E.radii.lg,
+                    background: tt ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
+                    border: tt ? `1.5px solid ${E.palette.primary}` : y === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
                     WebkitBackdropFilter: "blur(10px)",
                     boxSizing: "border-box",
@@ -4877,8 +4877,8 @@ function W1({
                                     width: "7px",
                                     height: "7px",
                                     borderRadius: "50%",
-                                    background: F <= oe ? I.palette.primary : "rgba(255, 255, 255, 0.18)",
-                                    boxShadow: F <= oe ? "0 0 6px rgba(252, 255, 32, 0.5)" : "none"
+                                    background: F <= re ? E.palette.primary : "rgba(255, 255, 255, 0.18)",
+                                    boxShadow: F <= re ? "0 0 6px rgba(252, 255, 32, 0.5)" : "none"
                                   }
                                 },
                                 F
@@ -4918,19 +4918,19 @@ function W1({
                           alignItems: "center",
                           gap: "4px"
                         },
-                        children: Array.from({ length: Ve }).map((F, b) => {
-                          const B = E[b], N = d === "showdown" && (y === "p1" || y === "tie") && ((Se == null ? void 0 : Se.matchingIndices.includes(b)) ?? !1), f = B || N, g = d === "p1-decision", A = g && be === b;
+                        children: Array.from({ length: Ve }).map((F, w) => {
+                          const B = R[w], G = l === "showdown" && (y === "p1" || y === "tie") && ((Se == null ? void 0 : Se.matchingIndices.includes(w)) ?? !1), f = B || G, g = l === "p1-decision", A = g && be === w;
                           return /* @__PURE__ */ n(
                             "button",
                             {
                               ref: (_) => {
-                                c.current[b] = _;
+                                c.current[w] = _;
                               },
                               type: "button",
                               disabled: !g,
-                              onClick: () => Je(b),
+                              onClick: () => et(w),
                               onFocus: () => {
-                                g && _e(b);
+                                g && _e(w);
                               },
                               "aria-pressed": f,
                               style: {
@@ -4940,14 +4940,14 @@ function W1({
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                background: N ? "rgba(34, 197, 94, 0.28)" : f ? "rgba(252, 255, 32, 0.16)" : "rgba(0, 0, 0, 0.25)",
-                                border: N ? "2px solid #22C55E" : f ? `2px solid ${I.palette.primary}` : "1px solid rgba(255, 255, 255, 0.09)",
-                                borderRadius: I.radii.md,
+                                background: G ? "rgba(34, 197, 94, 0.28)" : f ? "rgba(252, 255, 32, 0.16)" : "rgba(0, 0, 0, 0.25)",
+                                border: G ? "2px solid #22C55E" : f ? `2px solid ${E.palette.primary}` : "1px solid rgba(255, 255, 255, 0.09)",
+                                borderRadius: E.radii.md,
                                 padding: "2px",
                                 cursor: g ? "pointer" : "default",
                                 outline: A ? "2px solid #FFFFFF" : "none",
                                 outlineOffset: "2px",
-                                boxShadow: N ? "0 0 22px rgba(34, 197, 94, 0.65), inset 0 0 10px rgba(34, 197, 94, 0.35)" : f ? "0 0 16px rgba(252, 255, 32, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
+                                boxShadow: G ? "0 0 22px rgba(34, 197, 94, 0.65), inset 0 0 10px rgba(34, 197, 94, 0.35)" : f ? "0 0 16px rgba(252, 255, 32, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
                                 boxSizing: "border-box",
                                 transition: "border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease"
                               },
@@ -4967,7 +4967,7 @@ function W1({
                                     _t,
                                     {
                                       ref: (_) => {
-                                        l.current[b] = _;
+                                        d.current[w] = _;
                                       },
                                       size: "100%",
                                       width: "100%",
@@ -4976,16 +4976,16 @@ function W1({
                                       interactive: !1,
                                       showControls: !1,
                                       initialRotation: {
-                                        rx: -24 - b * 5 % 10,
-                                        ry: (b % 2 === 0 ? 1 : -1) * (24 + b * 7 % 12),
-                                        rz: b * 5 % 14 - 7
+                                        rx: -24 - w * 5 % 10,
+                                        ry: (w % 2 === 0 ? 1 : -1) * (24 + w * 7 % 12),
+                                        rz: w * 5 % 14 - 7
                                       }
                                     }
                                   )
                                 }
                               )
                             },
-                            b
+                            w
                           );
                         })
                       }
@@ -5005,7 +5005,7 @@ function W1({
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "6px",
-                    borderRadius: I.radii.lg,
+                    borderRadius: E.radii.lg,
                     background: st ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
                     border: st ? "1.5px solid #38BDF8" : y === "p2" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
@@ -5087,13 +5087,13 @@ function W1({
                           alignItems: "center",
                           gap: "4px"
                         },
-                        children: Array.from({ length: Ve }).map((F, b) => {
-                          const B = at[b], N = d === "showdown" && (y === "p2" || y === "tie") && ((Re == null ? void 0 : Re.matchingIndices.includes(b)) ?? !1), f = B || N;
+                        children: Array.from({ length: Ve }).map((F, w) => {
+                          const B = at[w], G = l === "showdown" && (y === "p2" || y === "tie") && ((Re == null ? void 0 : Re.matchingIndices.includes(w)) ?? !1), f = B || G;
                           return /* @__PURE__ */ n(
                             "div",
                             {
                               ref: (g) => {
-                                p.current[b] = g;
+                                p.current[w] = g;
                               },
                               style: {
                                 flex: 1,
@@ -5102,11 +5102,11 @@ function W1({
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                background: N ? "rgba(56, 189, 248, 0.28)" : f ? "rgba(56, 189, 248, 0.16)" : "rgba(0, 0, 0, 0.25)",
-                                border: N || f ? "2px solid #38BDF8" : "1px solid rgba(255, 255, 255, 0.09)",
-                                borderRadius: I.radii.md,
+                                background: G ? "rgba(56, 189, 248, 0.28)" : f ? "rgba(56, 189, 248, 0.16)" : "rgba(0, 0, 0, 0.25)",
+                                border: G || f ? "2px solid #38BDF8" : "1px solid rgba(255, 255, 255, 0.09)",
+                                borderRadius: E.radii.md,
                                 padding: "2px",
-                                boxShadow: N ? "0 0 22px rgba(56, 189, 248, 0.65), inset 0 0 10px rgba(56, 189, 248, 0.35)" : f ? "0 0 16px rgba(56, 189, 248, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
+                                boxShadow: G ? "0 0 22px rgba(56, 189, 248, 0.65), inset 0 0 10px rgba(56, 189, 248, 0.35)" : f ? "0 0 16px rgba(56, 189, 248, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
                                 boxSizing: "border-box",
                                 transition: "border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease"
                               },
@@ -5126,7 +5126,7 @@ function W1({
                                     _t,
                                     {
                                       ref: (g) => {
-                                        u.current[b] = g;
+                                        u.current[w] = g;
                                       },
                                       size: "100%",
                                       width: "100%",
@@ -5135,16 +5135,16 @@ function W1({
                                       interactive: !1,
                                       showControls: !1,
                                       initialRotation: {
-                                        rx: -24 - (b + 2) * 5 % 10,
-                                        ry: ((b + 1) % 2 === 0 ? 1 : -1) * (24 + (b + 3) * 7 % 12),
-                                        rz: (b + 2) * 5 % 14 - 7
+                                        rx: -24 - (w + 2) * 5 % 10,
+                                        ry: ((w + 1) % 2 === 0 ? 1 : -1) * (24 + (w + 3) * 7 % 12),
+                                        rz: (w + 2) * 5 % 14 - 7
                                       }
                                     }
                                   )
                                 }
                               )
                             },
-                            b
+                            w
                           );
                         })
                       }
@@ -5172,14 +5172,14 @@ function W1({
               zIndex: 2
             },
             children: [
-              d === "p1-ready" && /* @__PURE__ */ h(nt, { children: [
+              l === "p1-ready" && /* @__PURE__ */ h(nt, { children: [
                 /* @__PURE__ */ n(
                   Fe,
                   {
                     ref: Be,
                     variant: "outline",
                     size: "md",
-                    selected: O === "exit",
+                    selected: V === "exit",
                     label: "Exit",
                     onMouseEnter: () => ge("exit"),
                     onClick: Le,
@@ -5190,7 +5190,7 @@ function W1({
                       boxShadow: "none",
                       minWidth: "90px",
                       fontWeight: 700,
-                      outline: O === "exit" ? "2px solid #FFFFFF" : "none",
+                      outline: V === "exit" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     }
                   }
@@ -5201,27 +5201,27 @@ function W1({
                     ref: we,
                     variant: "primary",
                     size: "md",
-                    selected: O === "roll",
+                    selected: V === "roll",
                     label: "Roll",
                     onMouseEnter: () => ge("roll"),
-                    onClick: qe,
+                    onClick: Je,
                     style: {
                       minWidth: "130px",
                       fontWeight: 800,
-                      outline: O === "roll" ? "2px solid #FFFFFF" : "none",
+                      outline: V === "roll" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     }
                   }
                 ) })
               ] }),
-              d === "p1-decision" && Ee > 0 && !pe && /* @__PURE__ */ h(nt, { children: [
+              l === "p1-decision" && Ee > 0 && !ce && /* @__PURE__ */ h(nt, { children: [
                 /* @__PURE__ */ n(
                   Fe,
                   {
                     ref: Be,
                     variant: "outline",
                     size: "md",
-                    selected: be === null && O === "exit",
+                    selected: be === null && V === "exit",
                     label: "Exit",
                     onMouseEnter: () => {
                       _e(null), ge("exit");
@@ -5234,7 +5234,7 @@ function W1({
                       boxShadow: "none",
                       minWidth: "90px",
                       fontWeight: 700,
-                      outline: be === null && O === "exit" ? "2px solid #FFFFFF" : "none",
+                      outline: be === null && V === "exit" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     }
                   }
@@ -5245,7 +5245,7 @@ function W1({
                     ref: me,
                     variant: "outline",
                     size: "md",
-                    selected: be === null && O === "stand",
+                    selected: be === null && V === "stand",
                     label: "Stand",
                     onMouseEnter: () => {
                       _e(null), ge("stand");
@@ -5256,7 +5256,7 @@ function W1({
                       color: "rgba(255, 255, 255, 0.85)",
                       boxShadow: "none",
                       minWidth: "90px",
-                      outline: be === null && O === "stand" ? "2px solid #FFFFFF" : "none",
+                      outline: be === null && V === "stand" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     },
                     onClick: Oe
@@ -5268,7 +5268,7 @@ function W1({
                     ref: we,
                     variant: "primary",
                     size: "md",
-                    selected: be === null && O === "roll",
+                    selected: be === null && V === "roll",
                     label: `Roll (${Ee})`,
                     onMouseEnter: () => {
                       _e(null), ge("roll");
@@ -5277,18 +5277,18 @@ function W1({
                     style: {
                       minWidth: "120px",
                       fontWeight: 800,
-                      outline: be === null && O === "roll" ? "2px solid #FFFFFF" : "none",
+                      outline: be === null && V === "roll" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     }
                   }
                 ) })
               ] }),
-              d === "p1-rolling" && /* @__PURE__ */ n(
+              l === "p1-rolling" && /* @__PURE__ */ n(
                 "div",
                 {
                   style: {
                     padding: "8px 18px",
-                    borderRadius: I.radii.pill,
+                    borderRadius: E.radii.pill,
                     background: "rgba(255, 255, 255, 0.08)",
                     fontSize: "13px",
                     fontWeight: 600,
@@ -5297,12 +5297,12 @@ function W1({
                   children: "Rolling..."
                 }
               ),
-              (d === "p2-roll1" || d === "p2-rolling" || d === "p2-thinking") && /* @__PURE__ */ n(
+              (l === "p2-roll1" || l === "p2-rolling" || l === "p2-thinking") && /* @__PURE__ */ n(
                 "div",
                 {
                   style: {
                     padding: "8px 18px",
-                    borderRadius: I.radii.pill,
+                    borderRadius: E.radii.pill,
                     background: "rgba(56, 189, 248, 0.12)",
                     border: "1px solid rgba(56, 189, 248, 0.3)",
                     fontSize: "13px",
@@ -5332,12 +5332,12 @@ function W1({
             children: /* @__PURE__ */ n(
               I1,
               {
-                momentum: G,
-                isKnockout: V,
-                winner: P,
+                momentum: te,
+                isKnockout: Y,
+                winner: W,
                 p1Wins: S,
-                p2Wins: R,
-                roundNumber: w
+                p2Wins: T,
+                roundNumber: b
               }
             )
           }
@@ -5368,8 +5368,8 @@ function $1() {
     (function() {
       var e = {}.hasOwnProperty;
       function r() {
-        for (var i = "", l = 0; l < arguments.length; l++) {
-          var u = arguments[l];
+        for (var i = "", d = 0; d < arguments.length; d++) {
+          var u = arguments[d];
           u && (i = o(i, a(u)));
         }
         return i;
@@ -5383,13 +5383,13 @@ function $1() {
           return r.apply(null, i);
         if (i.toString !== Object.prototype.toString && !i.toString.toString().includes("[native code]"))
           return i.toString();
-        var l = "";
+        var d = "";
         for (var u in i)
-          e.call(i, u) && i[u] && (l = o(l, u));
-        return l;
+          e.call(i, u) && i[u] && (d = o(d, u));
+        return d;
       }
-      function o(i, l) {
-        return l ? i ? i + " " + l : i + l : i;
+      function o(i, d) {
+        return d ? i ? i + " " + d : i + d : i;
       }
       t.exports ? (r.default = r, t.exports = r) : window.classNames = r;
     })();
@@ -5404,11 +5404,11 @@ function H1() {
   var t = 1e3, e = t * 60, r = e * 60, a = r * 24, o = a * 365.25;
   jt = function(p, s) {
     s = s || {};
-    var d = typeof p;
-    if (d === "string" && p.length > 0)
+    var l = typeof p;
+    if (l === "string" && p.length > 0)
       return i(p);
-    if (d === "number" && isNaN(p) === !1)
-      return s.long ? u(p) : l(p);
+    if (l === "number" && isNaN(p) === !1)
+      return s.long ? u(p) : d(p);
     throw new Error(
       "val is not a non-empty string or a valid number. val=" + JSON.stringify(p)
     );
@@ -5419,110 +5419,110 @@ function H1() {
         p
       );
       if (s) {
-        var d = parseFloat(s[1]), m = (s[2] || "ms").toLowerCase();
+        var l = parseFloat(s[1]), m = (s[2] || "ms").toLowerCase();
         switch (m) {
           case "years":
           case "year":
           case "yrs":
           case "yr":
           case "y":
-            return d * o;
+            return l * o;
           case "days":
           case "day":
           case "d":
-            return d * a;
+            return l * a;
           case "hours":
           case "hour":
           case "hrs":
           case "hr":
           case "h":
-            return d * r;
+            return l * r;
           case "minutes":
           case "minute":
           case "mins":
           case "min":
           case "m":
-            return d * e;
+            return l * e;
           case "seconds":
           case "second":
           case "secs":
           case "sec":
           case "s":
-            return d * t;
+            return l * t;
           case "milliseconds":
           case "millisecond":
           case "msecs":
           case "msec":
           case "ms":
-            return d;
+            return l;
           default:
             return;
         }
       }
     }
   }
-  function l(p) {
+  function d(p) {
     return p >= a ? Math.round(p / a) + "d" : p >= r ? Math.round(p / r) + "h" : p >= e ? Math.round(p / e) + "m" : p >= t ? Math.round(p / t) + "s" : p + "ms";
   }
   function u(p) {
     return c(p, a, "day") || c(p, r, "hour") || c(p, e, "minute") || c(p, t, "second") || p + " ms";
   }
-  function c(p, s, d) {
+  function c(p, s, l) {
     if (!(p < s))
-      return p < s * 1.5 ? Math.floor(p / s) + " " + d : Math.ceil(p / s) + " " + d + "s";
+      return p < s * 1.5 ? Math.floor(p / s) + " " + l : Math.ceil(p / s) + " " + l + "s";
   }
   return jt;
 }
 var y0;
 function N1() {
   return y0 || (y0 = 1, (function(t, e) {
-    e = t.exports = o.debug = o.default = o, e.coerce = c, e.disable = l, e.enable = i, e.enabled = u, e.humanize = H1(), e.names = [], e.skips = [], e.formatters = {};
+    e = t.exports = o.debug = o.default = o, e.coerce = c, e.disable = d, e.enable = i, e.enabled = u, e.humanize = H1(), e.names = [], e.skips = [], e.formatters = {};
     var r;
     function a(p) {
-      var s = 0, d;
-      for (d in p)
-        s = (s << 5) - s + p.charCodeAt(d), s |= 0;
+      var s = 0, l;
+      for (l in p)
+        s = (s << 5) - s + p.charCodeAt(l), s |= 0;
       return e.colors[Math.abs(s) % e.colors.length];
     }
     function o(p) {
       function s() {
         if (s.enabled) {
-          var d = s, m = +/* @__PURE__ */ new Date(), w = m - (r || m);
-          d.diff = w, d.prev = r, d.curr = m, r = m;
+          var l = s, m = +/* @__PURE__ */ new Date(), b = m - (r || m);
+          l.diff = b, l.prev = r, l.curr = m, r = m;
           for (var x = new Array(arguments.length), S = 0; S < x.length; S++)
             x[S] = arguments[S];
           x[0] = e.coerce(x[0]), typeof x[0] != "string" && x.unshift("%O");
-          var C = 0;
+          var v = 0;
           x[0] = x[0].replace(/%([a-zA-Z%])/g, function(D, y) {
             if (D === "%%") return D;
-            C++;
-            var Z = e.formatters[y];
-            if (typeof Z == "function") {
-              var G = x[C];
-              D = Z.call(d, G), x.splice(C, 1), C--;
+            v++;
+            var H = e.formatters[y];
+            if (typeof H == "function") {
+              var te = x[v];
+              D = H.call(l, te), x.splice(v, 1), v--;
             }
             return D;
-          }), e.formatArgs.call(d, x);
-          var R = s.log || e.log || console.log.bind(console);
-          R.apply(d, x);
+          }), e.formatArgs.call(l, x);
+          var T = s.log || e.log || console.log.bind(console);
+          T.apply(l, x);
         }
       }
       return s.namespace = p, s.enabled = e.enabled(p), s.useColors = e.useColors(), s.color = a(p), typeof e.init == "function" && e.init(s), s;
     }
     function i(p) {
       e.save(p), e.names = [], e.skips = [];
-      for (var s = (typeof p == "string" ? p : "").split(/[\s,]+/), d = s.length, m = 0; m < d; m++)
+      for (var s = (typeof p == "string" ? p : "").split(/[\s,]+/), l = s.length, m = 0; m < l; m++)
         s[m] && (p = s[m].replace(/\*/g, ".*?"), p[0] === "-" ? e.skips.push(new RegExp("^" + p.substr(1) + "$")) : e.names.push(new RegExp("^" + p + "$")));
     }
-    function l() {
+    function d() {
       e.enable("");
     }
     function u(p) {
-      var s, d;
-      for (s = 0, d = e.skips.length; s < d; s++)
+      var s, l;
+      for (s = 0, l = e.skips.length; s < l; s++)
         if (e.skips[s].test(p))
           return !1;
-      for (s = 0, d = e.names.length; s < d; s++)
+      for (s = 0, l = e.names.length; s < l; s++)
         if (e.names[s].test(p))
           return !0;
       return !1;
@@ -5535,7 +5535,7 @@ function N1() {
 var x0;
 function V1() {
   return x0 || (x0 = 1, (function(t, e) {
-    e = t.exports = N1(), e.log = o, e.formatArgs = a, e.save = i, e.load = l, e.useColors = r, e.storage = typeof chrome < "u" && typeof chrome.storage < "u" ? chrome.storage.local : u(), e.colors = [
+    e = t.exports = N1(), e.log = o, e.formatArgs = a, e.save = i, e.load = d, e.useColors = r, e.storage = typeof chrome < "u" && typeof chrome.storage < "u" ? chrome.storage.local : u(), e.colors = [
       "lightseagreen",
       "forestgreen",
       "goldenrod",
@@ -5562,9 +5562,9 @@ function V1() {
       if (c[0] = (p ? "%c" : "") + this.namespace + (p ? " %c" : " ") + c[0] + (p ? "%c " : " ") + "+" + e.humanize(this.diff), !!p) {
         var s = "color: " + this.color;
         c.splice(1, 0, s, "color: inherit");
-        var d = 0, m = 0;
-        c[0].replace(/%[a-zA-Z%]/g, function(w) {
-          w !== "%%" && (d++, w === "%c" && (m = d));
+        var l = 0, m = 0;
+        c[0].replace(/%[a-zA-Z%]/g, function(b) {
+          b !== "%%" && (l++, b === "%c" && (m = l));
         }), c.splice(m, 0, s);
       }
     }
@@ -5577,7 +5577,7 @@ function V1() {
       } catch {
       }
     }
-    function l() {
+    function d() {
       var c;
       try {
         c = e.storage.debug;
@@ -5585,7 +5585,7 @@ function V1() {
       }
       return !c && typeof process < "u" && "env" in process && (c = process.env.DEBUG), c;
     }
-    e.enable(l());
+    e.enable(d());
     function u() {
       try {
         return window.localStorage;
@@ -5603,34 +5603,34 @@ function Z1() {
   var e = 0;
   function r() {
   }
-  function a(o, i, l) {
-    typeof i == "function" && (l = i, i = {}), i || (i = {});
-    var u = i.prefix || "__jp", c = i.name || u + e++, p = i.param || "callback", s = i.timeout != null ? i.timeout : 6e4, d = encodeURIComponent, m = document.getElementsByTagName("script")[0] || document.head, w, x;
+  function a(o, i, d) {
+    typeof i == "function" && (d = i, i = {}), i || (i = {});
+    var u = i.prefix || "__jp", c = i.name || u + e++, p = i.param || "callback", s = i.timeout != null ? i.timeout : 6e4, l = encodeURIComponent, m = document.getElementsByTagName("script")[0] || document.head, b, x;
     s && (x = setTimeout(function() {
-      S(), l && l(new Error("Timeout"));
+      S(), d && d(new Error("Timeout"));
     }, s));
     function S() {
-      w.parentNode && w.parentNode.removeChild(w), window[c] = r, x && clearTimeout(x);
+      b.parentNode && b.parentNode.removeChild(b), window[c] = r, x && clearTimeout(x);
     }
-    function C() {
+    function v() {
       window[c] && S();
     }
-    return window[c] = function(R) {
-      t("jsonp got", R), S(), l && l(null, R);
-    }, o += (~o.indexOf("?") ? "&" : "?") + p + "=" + d(c), o = o.replace("?&", "?"), t('jsonp req "%s"', o), w = document.createElement("script"), w.src = o, m.parentNode.insertBefore(w, m), C;
+    return window[c] = function(T) {
+      t("jsonp got", T), S(), d && d(null, T);
+    }, o += (~o.indexOf("?") ? "&" : "?") + p + "=" + l(c), o = o.replace("?&", "?"), t('jsonp req "%s"', o), b = document.createElement("script"), b.src = o, m.parentNode.insertBefore(b, m), v;
   }
   return $t;
 }
 var G1 = Z1();
-const Ge = /* @__PURE__ */ T0(G1);
-var Y1 = Object.defineProperty, U1 = Object.defineProperties, X1 = Object.getOwnPropertyDescriptors, zt = Object.getOwnPropertySymbols, I0 = Object.prototype.hasOwnProperty, P0 = Object.prototype.propertyIsEnumerable, w0 = (t, e, r) => e in t ? Y1(t, e, { enumerable: !0, configurable: !0, writable: !0, value: r }) : t[e] = r, v = (t, e) => {
+const Ye = /* @__PURE__ */ T0(G1);
+var Y1 = Object.defineProperty, U1 = Object.defineProperties, X1 = Object.getOwnPropertyDescriptors, zt = Object.getOwnPropertySymbols, I0 = Object.prototype.hasOwnProperty, P0 = Object.prototype.propertyIsEnumerable, w0 = (t, e, r) => e in t ? Y1(t, e, { enumerable: !0, configurable: !0, writable: !0, value: r }) : t[e] = r, C = (t, e) => {
   for (var r in e || (e = {}))
     I0.call(e, r) && w0(t, r, e[r]);
   if (zt)
     for (var r of zt(e))
       P0.call(e, r) && w0(t, r, e[r]);
   return t;
-}, L = (t, e) => U1(t, X1(e)), q = (t, e) => {
+}, L = (t, e) => U1(t, X1(e)), J = (t, e) => {
   var r = {};
   for (var a in t)
     I0.call(t, a) && e.indexOf(a) < 0 && (r[a] = t[a]);
@@ -5642,16 +5642,16 @@ var Y1 = Object.defineProperty, U1 = Object.defineProperties, X1 = Object.getOwn
 function q1(t, e) {
   return Yt.map(t, (r) => !Ut(r) || r.props.fill !== void 0 ? r : p1(r, { fill: e }));
 }
-function ce(t) {
+function le(t) {
   var e = t, {
     bgStyle: r = {},
     borderRadius: a = 0,
     children: o,
     color: i,
-    iconFillColor: l = "white",
+    iconFillColor: d = "white",
     round: u = !1,
     size: c = 64
-  } = e, p = q(e, [
+  } = e, p = J(e, [
     "bgStyle",
     "borderRadius",
     "children",
@@ -5660,8 +5660,8 @@ function ce(t) {
     "round",
     "size"
   ]);
-  const s = q1(o, l);
-  return /* @__PURE__ */ h("svg", L(v({ viewBox: "0 0 64 64", width: c, height: c }, p), { children: [
+  const s = q1(o, d);
+  return /* @__PURE__ */ h("svg", L(C({ viewBox: "0 0 64 64", width: c, height: c }, p), { children: [
     u ? /* @__PURE__ */ n("circle", { cx: "32", cy: "32", r: "32", fill: i, style: r }) : /* @__PURE__ */ n(
       "rect",
       {
@@ -5677,18 +5677,18 @@ function ce(t) {
   ] }));
 }
 function J1(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#1185FE" }, t), { children: /* @__PURE__ */ n("path", { d: "M21.945 18.886C26.015 21.941 30.393 28.137 32 31.461 33.607 28.137 37.985 21.941 42.055 18.886 44.992 16.681 49.75 14.975 49.75 20.403 49.75 21.487 49.128 29.51 48.764 30.813 47.497 35.341 42.879 36.496 38.772 35.797 45.951 37.019 47.778 41.067 43.833 45.114 36.342 52.801 33.066 43.186 32.227 40.722 32.073 40.27 32.001 40.059 32 40.238 31.999 40.059 31.927 40.27 31.773 40.722 30.934 43.186 27.658 52.801 20.167 45.114 16.222 41.067 18.049 37.019 25.228 35.797 21.121 36.496 16.503 35.341 15.236 30.813 14.872 29.51 14.25 21.487 14.25 20.403 14.25 14.975 19.008 16.681 21.945 18.886Z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#1185FE" }, t), { children: /* @__PURE__ */ n("path", { d: "M21.945 18.886C26.015 21.941 30.393 28.137 32 31.461 33.607 28.137 37.985 21.941 42.055 18.886 44.992 16.681 49.75 14.975 49.75 20.403 49.75 21.487 49.128 29.51 48.764 30.813 47.497 35.341 42.879 36.496 38.772 35.797 45.951 37.019 47.778 41.067 43.833 45.114 36.342 52.801 33.066 43.186 32.227 40.722 32.073 40.27 32.001 40.059 32 40.238 31.999 40.059 31.927 40.27 31.773 40.722 30.934 43.186 27.658 52.801 20.167 45.114 16.222 41.067 18.049 37.019 25.228 35.797 21.121 36.496 16.503 35.341 15.236 30.813 14.872 29.51 14.25 21.487 14.25 20.403 14.25 14.975 19.008 16.681 21.945 18.886Z" }) }));
 }
 class er extends Error {
   constructor(e) {
     super(e), this.name = "AssertionError";
   }
 }
-function ae(t, e) {
+function ie(t, e) {
   if (!t)
     throw new er(e);
 }
-function J(t) {
+function ee(t) {
   const e = Object.entries(t).filter(([, r]) => r != null).map(([r, a]) => `${encodeURIComponent(r)}=${encodeURIComponent(String(a))}`);
   return e.length > 0 ? `?${e.join("&")}` : "";
 }
@@ -5737,8 +5737,8 @@ function E0(t) {
   return Yt.toArray(t).some((e) => typeof e == "string" ? e.trim().length > 0 : typeof e == "number" ? !0 : Ut(e) ? E0(e.props.children) : !1);
 }
 function ir(t, e, r) {
-  var a = e, { height: o, width: i } = a, l = q(a, ["height", "width"]);
-  const u = v({
+  var a = e, { height: o, width: i } = a, d = J(a, ["height", "width"]);
+  const u = C({
     height: o,
     width: i,
     location: "no",
@@ -5750,7 +5750,7 @@ function ir(t, e, r) {
     resizable: "no",
     centerscreen: "yes",
     chrome: "yes"
-  }, l), c = window.open(
+  }, d), c = window.open(
     t,
     "",
     Object.keys(u).map((p) => `${p}=${u[p]}`).join(", ")
@@ -5766,32 +5766,32 @@ function ir(t, e, r) {
   }
   return c;
 }
-function ie(t) {
+function se(t) {
   var e = t, {
     "aria-label": r,
     "aria-labelledby": a,
     beforeOnClick: o,
     children: i,
-    className: l,
+    className: d,
     disabled: u,
     disabledStyle: c = { opacity: 0.6 },
     forwardedRef: p,
     htmlTitle: s,
-    networkLink: d,
+    networkLink: l,
     networkName: m,
-    onClick: w,
+    onClick: b,
     onShareWindowClose: x,
     openShareDialogOnClick: S = !0,
-    opts: C,
-    resetButtonStyle: R = !0,
+    opts: v,
+    resetButtonStyle: T = !0,
     style: D,
     title: y,
-    type: Z = "button",
-    url: G,
-    windowHeight: T = 400,
-    windowPosition: V = "windowCenter",
-    windowWidth: k = 550
-  } = e, P = q(e, [
+    type: H = "button",
+    url: te,
+    windowHeight: M = 400,
+    windowPosition: Y = "windowCenter",
+    windowWidth: I = 550
+  } = e, W = J(e, [
     "aria-label",
     "aria-labelledby",
     "beforeOnClick",
@@ -5819,35 +5819,35 @@ function ie(t) {
     "windowPosition",
     "windowWidth"
   ]);
-  const W = or(i), K = !r && !a && !E0(i) ? tr[m] : void 0, Y = async (re) => {
+  const U = or(i), $ = !r && !a && !E0(i) ? tr[m] : void 0, k = async (N) => {
     if (u)
       return;
-    const oe = d(G, C);
-    if (re.preventDefault(), o) {
-      const se = o();
-      rr(se) && await se;
+    const re = l(te, v);
+    if (N.preventDefault(), o) {
+      const ae = o();
+      rr(ae) && await ae;
     }
     if (S) {
-      const se = v({
-        height: T,
-        width: k
-      }, V === "windowCenter" ? nr(k, T) : ar(k, T));
-      ir(oe, se, x);
+      const ae = C({
+        height: M,
+        width: I
+      }, Y === "windowCenter" ? nr(I, M) : ar(I, M));
+      ir(re, ae, x);
     }
-    w && w(re, oe);
-  }, ee = M0(
+    b && b(N, re);
+  }, K = M0(
     "react-share__ShareButton",
     {
       "react-share__ShareButton--disabled": !!u,
       disabled: !!u
     },
-    l
-  ), E = v(v(R ? {
+    d
+  ), R = C(C(T ? {
     backgroundColor: "transparent",
     border: "none",
     padding: 0,
     display: "inline-flex",
-    borderRadius: W,
+    borderRadius: U,
     outlineOffset: 2,
     font: "inherit",
     color: "inherit",
@@ -5855,31 +5855,31 @@ function ie(t) {
   } : {}, D), u && c);
   return /* @__PURE__ */ n(
     "button",
-    L(v({}, P), {
-      "aria-label": r || K,
+    L(C({}, W), {
+      "aria-label": r || $,
       "aria-labelledby": a,
-      className: ee,
+      className: K,
       disabled: u,
-      onClick: Y,
+      onClick: k,
       ref: p,
-      style: E,
+      style: R,
       title: s,
-      type: Z,
+      type: H,
       children: i
     })
   );
 }
 function sr(t, { title: e, separator: r }) {
-  return ae(t, "bluesky.url"), "https://bsky.app/intent/compose" + J({
+  return ie(t, "bluesky.url"), "https://bsky.app/intent/compose" + ee({
     text: e ? e + r + t : t
   });
 }
-const D0 = X(
+const D0 = q(
   (t, e) => {
-    var r = t, { separator: a, title: o } = r, i = q(r, ["separator", "title"]);
+    var r = t, { separator: a, title: o } = r, i = J(r, ["separator", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, i), {
+      se,
+      L(C({}, i), {
         forwardedRef: e,
         networkName: "bluesky",
         networkLink: sr,
@@ -5896,14 +5896,14 @@ const D0 = X(
 );
 D0.displayName = "BlueskyShareButton";
 function cr(t, { subject: e, body: r, separator: a }) {
-  return "mailto:" + J({ subject: e, body: r ? r + a + t : t });
+  return "mailto:" + ee({ subject: e, body: r ? r + a + t : t });
 }
-const lr = X(
+const lr = q(
   (t, e) => {
-    var r = t, { body: a, separator: o, subject: i } = r, l = q(r, ["body", "separator", "subject"]);
+    var r = t, { body: a, separator: o, subject: i } = r, d = J(r, ["body", "separator", "subject"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, l), {
+      se,
+      L(C({}, d), {
         forwardedRef: e,
         networkName: "email",
         networkLink: cr,
@@ -5922,21 +5922,21 @@ const lr = X(
 );
 lr.displayName = "EmailShareButton";
 function dr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#0866FF" }, t), { children: /* @__PURE__ */ n("path", { d: "M34.1,47V33.3h4.6l0.7-5.3h-5.3v-3.4c0-1.5,0.4-2.6,2.6-2.6l2.8,0v-4.8c-0.5-0.1-2.2-0.2-4.1-0.2 c-4.1,0-6.9,2.5-6.9,7V28H24v5.3h4.6V47H34.1z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#0866FF" }, t), { children: /* @__PURE__ */ n("path", { d: "M34.1,47V33.3h4.6l0.7-5.3h-5.3v-3.4c0-1.5,0.4-2.6,2.6-2.6l2.8,0v-4.8c-0.5-0.1-2.2-0.2-4.1-0.2 c-4.1,0-6.9,2.5-6.9,7V28H24v5.3h4.6V47H34.1z" }) }));
 }
 function pr(t, { appId: e, redirectUri: r, to: a }) {
-  return "https://www.facebook.com/dialog/send" + J({
+  return "https://www.facebook.com/dialog/send" + ee({
     link: t,
     redirect_uri: r || t,
     app_id: e,
     to: a
   });
 }
-const ur = X((t, e) => {
-  var r = t, { appId: a, redirectUri: o, to: i } = r, l = q(r, ["appId", "redirectUri", "to"]);
+const ur = q((t, e) => {
+  var r = t, { appId: a, redirectUri: o, to: i } = r, d = J(r, ["appId", "redirectUri", "to"]);
   return /* @__PURE__ */ n(
-    ie,
-    L(v({}, l), {
+    se,
+    L(C({}, d), {
       forwardedRef: e,
       networkName: "facebookmessenger",
       networkLink: pr,
@@ -5952,14 +5952,14 @@ const ur = X((t, e) => {
 });
 ur.displayName = "FacebookMessengerShareButton";
 function mr(t, { hashtag: e }) {
-  return ae(t, "facebook.url"), "https://www.facebook.com/sharer/sharer.php" + J({ u: t, hashtag: e });
+  return ie(t, "facebook.url"), "https://www.facebook.com/sharer/sharer.php" + ee({ u: t, hashtag: e });
 }
-const K0 = X(
+const K0 = q(
   (t, e) => {
-    var r = t, { hashtag: a } = r, o = q(r, ["hashtag"]);
+    var r = t, { hashtag: a } = r, o = J(r, ["hashtag"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, o), {
+      se,
+      L(C({}, o), {
         forwardedRef: e,
         networkName: "facebook",
         networkLink: mr,
@@ -5973,9 +5973,9 @@ const K0 = X(
 K0.displayName = "FacebookShareButton";
 function fr() {
   const t = z(!1);
-  return U(() => (t.current = !0, () => {
+  return X(() => (t.current = !0, () => {
     t.current = !1;
-  }), []), ne(() => t.current, []);
+  }), []), oe(() => t.current, []);
 }
 function hr(t) {
   var e = t, {
@@ -5983,44 +5983,44 @@ function hr(t) {
     className: a,
     getCount: o,
     url: i
-  } = e, l = q(e, [
+  } = e, d = J(e, [
     "children",
     "className",
     "getCount",
     "url"
   ]);
-  const u = fr(), [c, p] = M(void 0), [s, d] = M(!1);
-  return U(() => {
-    d(!0), o(i, (m) => {
-      u() && (p(m), d(!1));
+  const u = fr(), [c, p] = P(void 0), [s, l] = P(!1);
+  return X(() => {
+    l(!0), o(i, (m) => {
+      u() && (p(m), l(!1));
     });
-  }, [i]), /* @__PURE__ */ n("span", L(v({ className: M0("react-share__ShareCount", a) }, l), { children: !s && c !== void 0 && r(c) }));
+  }, [i]), /* @__PURE__ */ n("span", L(C({ className: M0("react-share__ShareCount", a) }, d), { children: !s && c !== void 0 && r(c) }));
 }
-function Ye(t) {
-  const e = (r) => /* @__PURE__ */ n(hr, v({ getCount: t }, r));
+function Ue(t) {
+  const e = (r) => /* @__PURE__ */ n(hr, C({ getCount: t }, r));
   return e.displayName = `ShareCount(${t.name})`, e;
 }
 function gr(t, e) {
   const r = `https://graph.facebook.com/?id=${t}&fields=og_object{engagement}`;
-  Ge(r, (a, o) => {
+  Ye(r, (a, o) => {
     e(
       !a && o && o.og_object && o.og_object.engagement ? o.og_object.engagement.count : void 0
     );
   });
 }
-Ye(gr);
+Ue(gr);
 function yr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#00A4DE" }, t), { children: /* @__PURE__ */ n("path", { d: "M 36.164062 33.554688 C 34.988281 32.234375 33.347656 31.5 31.253906 31.34375 C 33.125 30.835938 34.476562 30.09375 35.335938 29.09375 C 36.191406 28.09375 36.609375 26.78125 36.609375 25.101562 C 36.628906 23.875 36.332031 22.660156 35.75 21.578125 C 35.160156 20.558594 34.292969 19.71875 33.253906 19.160156 C 32.304688 18.640625 31.175781 18.265625 29.847656 18.042969 C 28.523438 17.824219 26.195312 17.730469 22.867188 17.730469 L 14.769531 17.730469 L 14.769531 47.269531 L 23.113281 47.269531 C 26.46875 47.269531 28.886719 47.15625 30.367188 46.929688 C 31.851562 46.695312 33.085938 46.304688 34.085938 45.773438 C 35.289062 45.148438 36.28125 44.179688 36.933594 42.992188 C 37.597656 41.796875 37.933594 40.402344 37.933594 38.816406 C 37.933594 36.621094 37.347656 34.867188 36.164062 33.554688 Z M 22.257812 24.269531 L 23.984375 24.269531 C 25.988281 24.269531 27.332031 24.496094 28.015625 24.945312 C 28.703125 25.402344 29.042969 26.183594 29.042969 27.285156 C 29.042969 28.390625 28.664062 29.105469 27.9375 29.550781 C 27.210938 29.992188 25.84375 30.199219 23.855469 30.199219 L 22.257812 30.199219 Z M 29.121094 41.210938 C 28.328125 41.691406 26.976562 41.925781 25.078125 41.925781 L 22.257812 41.925781 L 22.257812 35.488281 L 25.195312 35.488281 C 27.144531 35.488281 28.496094 35.738281 29.210938 36.230469 C 29.925781 36.726562 30.304688 37.582031 30.304688 38.832031 C 30.304688 40.078125 29.914062 40.742188 29.105469 41.222656 Z M 29.121094 41.210938 M 46.488281 39.792969 C 44.421875 39.792969 42.742188 41.46875 42.742188 43.535156 C 42.742188 45.605469 44.421875 47.28125 46.488281 47.28125 C 48.554688 47.28125 50.230469 45.605469 50.230469 43.535156 C 50.230469 41.46875 48.554688 39.792969 46.488281 39.792969 Z M 46.488281 39.792969 M 43.238281 17.730469 L 49.738281 17.730469 L 49.738281 37.429688 L 43.238281 37.429688 Z M 43.238281 17.730469 " }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#00A4DE" }, t), { children: /* @__PURE__ */ n("path", { d: "M 36.164062 33.554688 C 34.988281 32.234375 33.347656 31.5 31.253906 31.34375 C 33.125 30.835938 34.476562 30.09375 35.335938 29.09375 C 36.191406 28.09375 36.609375 26.78125 36.609375 25.101562 C 36.628906 23.875 36.332031 22.660156 35.75 21.578125 C 35.160156 20.558594 34.292969 19.71875 33.253906 19.160156 C 32.304688 18.640625 31.175781 18.265625 29.847656 18.042969 C 28.523438 17.824219 26.195312 17.730469 22.867188 17.730469 L 14.769531 17.730469 L 14.769531 47.269531 L 23.113281 47.269531 C 26.46875 47.269531 28.886719 47.15625 30.367188 46.929688 C 31.851562 46.695312 33.085938 46.304688 34.085938 45.773438 C 35.289062 45.148438 36.28125 44.179688 36.933594 42.992188 C 37.597656 41.796875 37.933594 40.402344 37.933594 38.816406 C 37.933594 36.621094 37.347656 34.867188 36.164062 33.554688 Z M 22.257812 24.269531 L 23.984375 24.269531 C 25.988281 24.269531 27.332031 24.496094 28.015625 24.945312 C 28.703125 25.402344 29.042969 26.183594 29.042969 27.285156 C 29.042969 28.390625 28.664062 29.105469 27.9375 29.550781 C 27.210938 29.992188 25.84375 30.199219 23.855469 30.199219 L 22.257812 30.199219 Z M 29.121094 41.210938 C 28.328125 41.691406 26.976562 41.925781 25.078125 41.925781 L 22.257812 41.925781 L 22.257812 35.488281 L 25.195312 35.488281 C 27.144531 35.488281 28.496094 35.738281 29.210938 36.230469 C 29.925781 36.726562 30.304688 37.582031 30.304688 38.832031 C 30.304688 40.078125 29.914062 40.742188 29.105469 41.222656 Z M 29.121094 41.210938 M 46.488281 39.792969 C 44.421875 39.792969 42.742188 41.46875 42.742188 43.535156 C 42.742188 45.605469 44.421875 47.28125 46.488281 47.28125 C 48.554688 47.28125 50.230469 45.605469 50.230469 43.535156 C 50.230469 41.46875 48.554688 39.792969 46.488281 39.792969 Z M 46.488281 39.792969 M 43.238281 17.730469 L 49.738281 17.730469 L 49.738281 37.429688 L 43.238281 37.429688 Z M 43.238281 17.730469 " }) }));
 }
 function xr(t, { title: e }) {
-  return ae(t, "hatena.url"), `http://b.hatena.ne.jp/add?mode=confirm&url=${t}&title=${e}`;
+  return ie(t, "hatena.url"), `http://b.hatena.ne.jp/add?mode=confirm&url=${t}&title=${e}`;
 }
-const Q0 = X(
+const Q0 = q(
   (t, e) => {
-    var r = t, { title: a } = r, o = q(r, ["title"]);
+    var r = t, { title: a } = r, o = J(r, ["title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, o), {
+      se,
+      L(C({}, o), {
         forwardedRef: e,
         networkName: "hatena",
         networkLink: xr,
@@ -6034,8 +6034,8 @@ const Q0 = X(
 );
 Q0.displayName = "HatenaShareButton";
 function br(t, e) {
-  Ge(
-    "https://bookmark.hatenaapis.com/count/entry" + J({
+  Ye(
+    "https://bookmark.hatenaapis.com/count/entry" + ee({
       url: t
     }),
     (a, o) => {
@@ -6043,23 +6043,23 @@ function br(t, e) {
     }
   );
 }
-Ye(br);
+Ue(br);
 function wr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#1F1F1F" }, t), { children: /* @__PURE__ */ n("path", { d: "M35.688 43.012c0 2.425.361 2.785 3.912 3.056V48H24.401v-1.932c3.555-.27 3.912-.63 3.912-3.056V20.944c0-2.379-.36-2.785-3.912-3.056V16H39.6v1.888c-3.55.27-3.912.675-3.912 3.056v22.068h.001z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#1F1F1F" }, t), { children: /* @__PURE__ */ n("path", { d: "M35.688 43.012c0 2.425.361 2.785 3.912 3.056V48H24.401v-1.932c3.555-.27 3.912-.63 3.912-3.056V20.944c0-2.379-.36-2.785-3.912-3.056V16H39.6v1.888c-3.55.27-3.912.675-3.912 3.056v22.068h.001z" }) }));
 }
 function Cr(t, { title: e, description: r }) {
-  return ae(t, "instapaper.url"), "http://www.instapaper.com/hello2" + J({
+  return ie(t, "instapaper.url"), "http://www.instapaper.com/hello2" + ee({
     url: t,
     title: e,
     description: r
   });
 }
-const W0 = X(
+const W0 = q(
   (t, e) => {
-    var r = t, { description: a, title: o } = r, i = q(r, ["description", "title"]);
+    var r = t, { description: a, title: o } = r, i = J(r, ["description", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, i), {
+      se,
+      L(C({}, i), {
         forwardedRef: e,
         networkName: "instapaper",
         networkLink: Cr,
@@ -6076,20 +6076,20 @@ const W0 = X(
 );
 W0.displayName = "InstapaperShareButton";
 function kr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#06C755" }, t), { children: /* @__PURE__ */ n("path", { d: "M52.62 30.138c0 3.693-1.432 7.019-4.42 10.296h.001c-4.326 4.979-14 11.044-16.201 11.972-2.2.927-1.876-.591-1.786-1.112l.294-1.765c.069-.527.142-1.343-.066-1.865-.232-.574-1.146-.872-1.817-1.016-9.909-1.31-17.245-8.238-17.245-16.51 0-9.226 9.251-16.733 20.62-16.733 11.37 0 20.62 7.507 20.62 16.733zM27.81 25.68h-1.446a.402.402 0 0 0-.402.401v8.985c0 .221.18.4.402.4h1.446a.401.401 0 0 0 .402-.4v-8.985a.402.402 0 0 0-.402-.401zm9.956 0H36.32a.402.402 0 0 0-.402.401v5.338L31.8 25.858a.39.39 0 0 0-.031-.04l-.002-.003-.024-.025-.008-.007a.313.313 0 0 0-.032-.026.255.255 0 0 1-.021-.014l-.012-.007-.021-.012-.013-.006-.023-.01-.013-.005-.024-.008-.014-.003-.023-.005-.017-.002-.021-.003-.021-.002h-1.46a.402.402 0 0 0-.402.401v8.985c0 .221.18.4.402.4h1.446a.401.401 0 0 0 .402-.4v-5.337l4.123 5.568c.028.04.063.072.101.099l.004.003a.236.236 0 0 0 .025.015l.012.006.019.01a.154.154 0 0 1 .019.008l.012.004.028.01.005.001a.442.442 0 0 0 .104.013h1.446a.4.4 0 0 0 .401-.4v-8.985a.402.402 0 0 0-.401-.401zm-13.442 7.537h-3.93v-7.136a.401.401 0 0 0-.401-.401h-1.447a.4.4 0 0 0-.401.401v8.984a.392.392 0 0 0 .123.29c.072.068.17.111.278.111h5.778a.4.4 0 0 0 .401-.401v-1.447a.401.401 0 0 0-.401-.401zm21.429-5.287c.222 0 .401-.18.401-.402v-1.446a.401.401 0 0 0-.401-.402h-5.778a.398.398 0 0 0-.279.113l-.005.004-.006.008a.397.397 0 0 0-.111.276v8.984c0 .108.043.206.112.278l.005.006a.401.401 0 0 0 .284.117h5.778a.4.4 0 0 0 .401-.401v-1.447a.401.401 0 0 0-.401-.401h-3.93v-1.519h3.93c.222 0 .401-.18.401-.402V29.85a.401.401 0 0 0-.401-.402h-3.93V27.93h3.93z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#06C755" }, t), { children: /* @__PURE__ */ n("path", { d: "M52.62 30.138c0 3.693-1.432 7.019-4.42 10.296h.001c-4.326 4.979-14 11.044-16.201 11.972-2.2.927-1.876-.591-1.786-1.112l.294-1.765c.069-.527.142-1.343-.066-1.865-.232-.574-1.146-.872-1.817-1.016-9.909-1.31-17.245-8.238-17.245-16.51 0-9.226 9.251-16.733 20.62-16.733 11.37 0 20.62 7.507 20.62 16.733zM27.81 25.68h-1.446a.402.402 0 0 0-.402.401v8.985c0 .221.18.4.402.4h1.446a.401.401 0 0 0 .402-.4v-8.985a.402.402 0 0 0-.402-.401zm9.956 0H36.32a.402.402 0 0 0-.402.401v5.338L31.8 25.858a.39.39 0 0 0-.031-.04l-.002-.003-.024-.025-.008-.007a.313.313 0 0 0-.032-.026.255.255 0 0 1-.021-.014l-.012-.007-.021-.012-.013-.006-.023-.01-.013-.005-.024-.008-.014-.003-.023-.005-.017-.002-.021-.003-.021-.002h-1.46a.402.402 0 0 0-.402.401v8.985c0 .221.18.4.402.4h1.446a.401.401 0 0 0 .402-.4v-5.337l4.123 5.568c.028.04.063.072.101.099l.004.003a.236.236 0 0 0 .025.015l.012.006.019.01a.154.154 0 0 1 .019.008l.012.004.028.01.005.001a.442.442 0 0 0 .104.013h1.446a.4.4 0 0 0 .401-.4v-8.985a.402.402 0 0 0-.401-.401zm-13.442 7.537h-3.93v-7.136a.401.401 0 0 0-.401-.401h-1.447a.4.4 0 0 0-.401.401v8.984a.392.392 0 0 0 .123.29c.072.068.17.111.278.111h5.778a.4.4 0 0 0 .401-.401v-1.447a.401.401 0 0 0-.401-.401zm21.429-5.287c.222 0 .401-.18.401-.402v-1.446a.401.401 0 0 0-.401-.402h-5.778a.398.398 0 0 0-.279.113l-.005.004-.006.008a.397.397 0 0 0-.111.276v8.984c0 .108.043.206.112.278l.005.006a.401.401 0 0 0 .284.117h5.778a.4.4 0 0 0 .401-.401v-1.447a.401.401 0 0 0-.401-.401h-3.93v-1.519h3.93c.222 0 .401-.18.401-.402V29.85a.401.401 0 0 0-.401-.402h-3.93V27.93h3.93z" }) }));
 }
 function vr(t, { title: e }) {
-  return ae(t, "line.url"), "https://social-plugins.line.me/lineit/share" + J({
+  return ie(t, "line.url"), "https://social-plugins.line.me/lineit/share" + ee({
     url: t,
     text: e
   });
 }
-const j0 = X(
+const j0 = q(
   (t, e) => {
-    var r = t, { title: a } = r, o = q(r, ["title"]);
+    var r = t, { title: a } = r, o = J(r, ["title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, o), {
+      se,
+      L(C({}, o), {
         forwardedRef: e,
         networkName: "line",
         networkLink: vr,
@@ -6102,17 +6102,17 @@ const j0 = X(
 );
 j0.displayName = "LineShareButton";
 function Fr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#0077B5" }, t), { children: /* @__PURE__ */ n("path", { d: "M20.4,44h5.4V26.6h-5.4V44z M23.1,18c-1.7,0-3.1,1.4-3.1,3.1c0,1.7,1.4,3.1,3.1,3.1 c1.7,0,3.1-1.4,3.1-3.1C26.2,19.4,24.8,18,23.1,18z M39.5,26.2c-2.6,0-4.4,1.4-5.1,2.8h-0.1v-2.4h-5.2V44h5.4v-8.6 c0-2.3,0.4-4.5,3.2-4.5c2.8,0,2.8,2.6,2.8,4.6V44H46v-9.5C46,29.8,45,26.2,39.5,26.2z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#0077B5" }, t), { children: /* @__PURE__ */ n("path", { d: "M20.4,44h5.4V26.6h-5.4V44z M23.1,18c-1.7,0-3.1,1.4-3.1,3.1c0,1.7,1.4,3.1,3.1,3.1 c1.7,0,3.1-1.4,3.1-3.1C26.2,19.4,24.8,18,23.1,18z M39.5,26.2c-2.6,0-4.4,1.4-5.1,2.8h-0.1v-2.4h-5.2V44h5.4v-8.6 c0-2.3,0.4-4.5,3.2-4.5c2.8,0,2.8,2.6,2.8,4.6V44H46v-9.5C46,29.8,45,26.2,39.5,26.2z" }) }));
 }
 function Br(t, { title: e, summary: r, source: a }) {
-  return ae(t, "linkedin.url"), "https://linkedin.com/shareArticle" + J({ url: t, mini: "true", title: e, summary: r, source: a });
+  return ie(t, "linkedin.url"), "https://linkedin.com/shareArticle" + ee({ url: t, mini: "true", title: e, summary: r, source: a });
 }
-const $0 = X(
+const $0 = q(
   (t, e) => {
-    var r = t, { source: a, summary: o, title: i } = r, l = q(r, ["source", "summary", "title"]);
+    var r = t, { source: a, summary: o, title: i } = r, d = J(r, ["source", "summary", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, l), {
+      se,
+      L(C({}, d), {
         forwardedRef: e,
         networkName: "linkedin",
         networkLink: Br,
@@ -6125,20 +6125,20 @@ const $0 = X(
 );
 $0.displayName = "LinkedinShareButton";
 function Sr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#00B0EA" }, t), { children: /* @__PURE__ */ n("path", { d: "M18.3407821,28.1764706 L21.9441341,31.789916 L33.0055865,42.882353 C33.0055865,42.882353 33.0893855,42.9663866 33.0893855,42.9663866 L46.6648046,47 C46.6648046,47 46.6648046,47 46.7486034,47 C46.8324022,47 46.8324022,47 46.9162012,46.9159664 C47,46.8319327 47,46.8319327 47,46.7478991 L42.9776536,33.1344537 C42.9776536,33.1344537 42.9776536,33.1344537 42.8938548,33.0504202 L31.1620111,21.3697479 L31.1620111,21.3697479 L28.1452514,18.2605042 C27.3072626,17.4201681 26.5530726,17 25.7150838,17 C24.2905028,17 23.0335195,18.3445378 21.5251397,19.8571429 C21.273743,20.1092437 20.9385475,20.4453781 20.6871508,20.697479 C20.3519553,21.0336134 20.1005586,21.2857143 19.849162,21.5378151 C18.3407821,22.9663866 17.0837989,24.2268908 17,25.7394958 C17.0837989,26.4957983 17.5027933,27.3361345 18.3407821,28.1764706 Z M39.9012319,39.6134454 C39.7336341,39.4453781 39.4822374,37.6806724 40.2364275,36.8403362 C40.9906174,36.0840337 41.6610084,36 42.1638017,36 C42.3313995,36 42.4989973,36 42.5827961,36 L44.8453659,43.5630253 L43.5883828,44.8235295 L36.0464833,42.5546218 C35.9626843,42.2184874 35.8788855,41.2100841 36.8844722,40.2016807 C37.2196676,39.8655463 37.8900587,39.6134454 38.5604498,39.6134454 C39.147042,39.6134454 39.5660364,39.7815126 39.5660364,39.7815126 C39.6498353,39.8655463 39.8174331,39.8655463 39.8174331,39.7815126 C39.9850307,39.7815126 39.9850307,39.697479 39.9012319,39.6134454 Z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#00B0EA" }, t), { children: /* @__PURE__ */ n("path", { d: "M18.3407821,28.1764706 L21.9441341,31.789916 L33.0055865,42.882353 C33.0055865,42.882353 33.0893855,42.9663866 33.0893855,42.9663866 L46.6648046,47 C46.6648046,47 46.6648046,47 46.7486034,47 C46.8324022,47 46.8324022,47 46.9162012,46.9159664 C47,46.8319327 47,46.8319327 47,46.7478991 L42.9776536,33.1344537 C42.9776536,33.1344537 42.9776536,33.1344537 42.8938548,33.0504202 L31.1620111,21.3697479 L31.1620111,21.3697479 L28.1452514,18.2605042 C27.3072626,17.4201681 26.5530726,17 25.7150838,17 C24.2905028,17 23.0335195,18.3445378 21.5251397,19.8571429 C21.273743,20.1092437 20.9385475,20.4453781 20.6871508,20.697479 C20.3519553,21.0336134 20.1005586,21.2857143 19.849162,21.5378151 C18.3407821,22.9663866 17.0837989,24.2268908 17,25.7394958 C17.0837989,26.4957983 17.5027933,27.3361345 18.3407821,28.1764706 Z M39.9012319,39.6134454 C39.7336341,39.4453781 39.4822374,37.6806724 40.2364275,36.8403362 C40.9906174,36.0840337 41.6610084,36 42.1638017,36 C42.3313995,36 42.4989973,36 42.5827961,36 L44.8453659,43.5630253 L43.5883828,44.8235295 L36.0464833,42.5546218 C35.9626843,42.2184874 35.8788855,41.2100841 36.8844722,40.2016807 C37.2196676,39.8655463 37.8900587,39.6134454 38.5604498,39.6134454 C39.147042,39.6134454 39.5660364,39.7815126 39.5660364,39.7815126 C39.6498353,39.8655463 39.8174331,39.8655463 39.8174331,39.7815126 C39.9850307,39.7815126 39.9850307,39.697479 39.9012319,39.6134454 Z" }) }));
 }
 function Lr(t, { title: e, description: r }) {
-  return ae(t, "livejournal.url"), "https://www.livejournal.com/update.bml" + J({
+  return ie(t, "livejournal.url"), "https://www.livejournal.com/update.bml" + ee({
     subject: e,
     event: r
   });
 }
-const O0 = X(
+const O0 = q(
   (t, e) => {
-    var r = t, { description: a, title: o } = r, i = q(r, ["description", "title"]);
+    var r = t, { description: a, title: o } = r, i = J(r, ["description", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, i), {
+      se,
+      L(C({}, i), {
         forwardedRef: e,
         networkName: "livejournal",
         networkLink: Lr,
@@ -6154,22 +6154,22 @@ const O0 = X(
 );
 O0.displayName = "LivejournalShareButton";
 function Ar(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#005FF9" }, t), { children: /* @__PURE__ */ n("path", { d: "M39.7107745,17 C41.6619755,17 43.3204965,18.732852 43.3204965,21.0072202 C43.3204965,23.2815885 41.7595357,25.0144404 39.7107745,25.0144404 C37.7595732,25.0144404 36.1010522,23.2815885 36.1010522,21.0072202 C36.1010522,18.732852 37.7595732,17 39.7107745,17 Z M24.3938451,17 C26.3450463,17 28.0035672,18.732852 28.0035672,21.0072202 C28.0035672,23.2815885 26.4426063,25.0144404 24.3938451,25.0144404 C22.4426439,25.0144404 20.7841229,23.2815885 20.7841229,21.0072202 C20.7841229,18.732852 22.4426439,17 24.3938451,17 Z M51.9057817,43.4259928 C51.7106617,44.0758123 51.4179815,44.6173285 50.9301812,44.9422383 C50.637501,45.1588448 50.2472607,45.267148 49.8570205,45.267148 C49.07654,45.267148 48.3936197,44.833935 48.0033795,44.0758123 L46.2472985,40.7184115 L45.759498,41.2599278 C42.5400162,44.9422383 37.466893,47 32.0035297,47 C26.5401664,47 21.5646034,44.9422383 18.2475614,41.2599278 L17.7597611,40.7184115 L16.00368,44.0758123 C15.6134398,44.833935 14.9305194,45.267148 14.1500389,45.267148 C13.7597986,45.267148 13.3695584,45.1588448 13.0768782,44.9422383 C12.0037176,44.2924187 11.7110374,42.7761733 12.2963978,41.5848375 L16.7841605,33.0288807 C17.1744007,32.270758 17.8573211,31.8375453 18.6378016,31.8375453 C19.0280418,31.8375453 19.4182821,31.9458485 19.7109623,32.1624548 C20.7841229,32.8122743 21.0768031,34.3285197 20.4914427,35.5198555 L20.1012025,36.2779783 L20.2963226,36.602888 C22.4426439,39.9602888 27.0279667,42.234657 31.9059697,42.234657 C36.7839727,42.234657 41.3692955,40.068592 43.5156167,36.602888 L43.7107367,36.2779783 L43.3204965,35.6281587 C43.0278165,35.0866425 42.9302562,34.436823 43.1253765,33.7870035 C43.3204965,33.137184 43.6131767,32.5956678 44.100977,32.270758 C44.3936572,32.0541515 44.7838975,31.9458485 45.1741377,31.9458485 C45.9546182,31.9458485 46.6375385,32.3790613 47.0277787,33.137184 L51.5155415,41.6931408 C52.003342,42.234657 52.100902,42.8844765 51.9057817,43.4259928 Z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#005FF9" }, t), { children: /* @__PURE__ */ n("path", { d: "M39.7107745,17 C41.6619755,17 43.3204965,18.732852 43.3204965,21.0072202 C43.3204965,23.2815885 41.7595357,25.0144404 39.7107745,25.0144404 C37.7595732,25.0144404 36.1010522,23.2815885 36.1010522,21.0072202 C36.1010522,18.732852 37.7595732,17 39.7107745,17 Z M24.3938451,17 C26.3450463,17 28.0035672,18.732852 28.0035672,21.0072202 C28.0035672,23.2815885 26.4426063,25.0144404 24.3938451,25.0144404 C22.4426439,25.0144404 20.7841229,23.2815885 20.7841229,21.0072202 C20.7841229,18.732852 22.4426439,17 24.3938451,17 Z M51.9057817,43.4259928 C51.7106617,44.0758123 51.4179815,44.6173285 50.9301812,44.9422383 C50.637501,45.1588448 50.2472607,45.267148 49.8570205,45.267148 C49.07654,45.267148 48.3936197,44.833935 48.0033795,44.0758123 L46.2472985,40.7184115 L45.759498,41.2599278 C42.5400162,44.9422383 37.466893,47 32.0035297,47 C26.5401664,47 21.5646034,44.9422383 18.2475614,41.2599278 L17.7597611,40.7184115 L16.00368,44.0758123 C15.6134398,44.833935 14.9305194,45.267148 14.1500389,45.267148 C13.7597986,45.267148 13.3695584,45.1588448 13.0768782,44.9422383 C12.0037176,44.2924187 11.7110374,42.7761733 12.2963978,41.5848375 L16.7841605,33.0288807 C17.1744007,32.270758 17.8573211,31.8375453 18.6378016,31.8375453 C19.0280418,31.8375453 19.4182821,31.9458485 19.7109623,32.1624548 C20.7841229,32.8122743 21.0768031,34.3285197 20.4914427,35.5198555 L20.1012025,36.2779783 L20.2963226,36.602888 C22.4426439,39.9602888 27.0279667,42.234657 31.9059697,42.234657 C36.7839727,42.234657 41.3692955,40.068592 43.5156167,36.602888 L43.7107367,36.2779783 L43.3204965,35.6281587 C43.0278165,35.0866425 42.9302562,34.436823 43.1253765,33.7870035 C43.3204965,33.137184 43.6131767,32.5956678 44.100977,32.270758 C44.3936572,32.0541515 44.7838975,31.9458485 45.1741377,31.9458485 C45.9546182,31.9458485 46.6375385,32.3790613 47.0277787,33.137184 L51.5155415,41.6931408 C52.003342,42.234657 52.100902,42.8844765 51.9057817,43.4259928 Z" }) }));
 }
 function zr(t, { title: e, description: r, imageUrl: a }) {
-  return ae(t, "mailru.url"), "https://connect.mail.ru/share" + J({
+  return ie(t, "mailru.url"), "https://connect.mail.ru/share" + ee({
     url: t,
     title: e,
     description: r,
     image_url: a
   });
 }
-const H0 = X(
+const H0 = q(
   (t, e) => {
-    var r = t, { description: a, imageUrl: o, title: i } = r, l = q(r, ["description", "imageUrl", "title"]);
+    var r = t, { description: a, imageUrl: o, title: i } = r, d = J(r, ["description", "imageUrl", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, l), {
+      se,
+      L(C({}, d), {
         forwardedRef: e,
         networkName: "mailru",
         networkLink: zr,
@@ -6186,22 +6186,22 @@ const H0 = X(
 );
 H0.displayName = "MailruShareButton";
 function _r(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#FF7700" }, t), { children: /* @__PURE__ */ n("path", { d: "M39,30c-1,0-3,2-7,2s-6-2-7-2c-1.1,0-2,0.9-2,2c0,1,0.6,1.5,1,1.7c1.2,0.7,5,2.3,5,2.3l-4.3,5.4   c0,0-0.8,0.9-0.8,1.6c0,1.1,0.9,2,2,2c1,0,1.5-0.7,1.5-0.7S32,39,32,39c0,0,4.5,5.3,4.5,5.3S37,45,38,45c1.1,0,2-0.9,2-2   c0-0.6-0.8-1.6-0.8-1.6L35,36c0,0,3.8-1.6,5-2.3c0.4-0.3,1-0.7,1-1.7C41,30.9,40.1,30,39,30z M32,15c-3.9,0-7,3.1-7,7s3.1,7,7,7c3.9,0,7-3.1,7-7S35.9,15,32,15z M32,25.5   c-1.9,0-3.5-1.6-3.5-3.5c0-1.9,1.6-3.5,3.5-3.5c1.9,0,3.5,1.6,3.5,3.5C35.5,23.9,33.9,22.5,35,22.5z " }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#FF7700" }, t), { children: /* @__PURE__ */ n("path", { d: "M39,30c-1,0-3,2-7,2s-6-2-7-2c-1.1,0-2,0.9-2,2c0,1,0.6,1.5,1,1.7c1.2,0.7,5,2.3,5,2.3l-4.3,5.4   c0,0-0.8,0.9-0.8,1.6c0,1.1,0.9,2,2,2c1,0,1.5-0.7,1.5-0.7S32,39,32,39c0,0,4.5,5.3,4.5,5.3S37,45,38,45c1.1,0,2-0.9,2-2   c0-0.6-0.8-1.6-0.8-1.6L35,36c0,0,3.8-1.6,5-2.3c0.4-0.3,1-0.7,1-1.7C41,30.9,40.1,30,39,30z M32,15c-3.9,0-7,3.1-7,7s3.1,7,7,7c3.9,0,7-3.1,7-7S35.9,15,32,15z M32,25.5   c-1.9,0-3.5-1.6-3.5-3.5c0-1.9,1.6-3.5,3.5-3.5c1.9,0,3.5,1.6,3.5,3.5C35.5,23.9,33.9,22.5,35,22.5z " }) }));
 }
 function Rr(t, { title: e, description: r, image: a }) {
-  return ae(t, "ok.url"), "https://connect.ok.ru/offer" + J({
+  return ie(t, "ok.url"), "https://connect.ok.ru/offer" + ee({
     url: t,
     title: e,
     description: r,
     imageUrl: a
   });
 }
-const N0 = X(
+const N0 = q(
   (t, e) => {
-    var r = t, { description: a, image: o, title: i } = r, l = q(r, ["description", "image", "title"]);
+    var r = t, { description: a, image: o, title: i } = r, d = J(r, ["description", "image", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, l), {
+      se,
+      L(C({}, d), {
         forwardedRef: e,
         networkName: "ok",
         networkLink: Rr,
@@ -6221,9 +6221,9 @@ N0.displayName = "OKShareButton";
 function Tr(t, e) {
   window.OK || (window.OK = {
     Share: {
-      count: function(i, l) {
+      count: function(i, d) {
         var u, c;
-        (c = (u = window.OK.callbacks)[i]) == null || c.call(u, l);
+        (c = (u = window.OK.callbacks)[i]) == null || c.call(u, d);
       }
     },
     callbacks: []
@@ -6231,35 +6231,35 @@ function Tr(t, e) {
   const r = "https://connect.ok.ru/dk", a = window.OK.callbacks.length;
   return window.ODKL = {
     updateCount(o, i) {
-      var l, u;
+      var d, u;
       const c = o === "" ? 0 : parseInt(o.replace("react-share-", ""), 10);
-      (u = (l = window.OK.callbacks)[c]) == null || u.call(l, i === "" ? void 0 : parseInt(i, 10));
+      (u = (d = window.OK.callbacks)[c]) == null || u.call(d, i === "" ? void 0 : parseInt(i, 10));
     }
-  }, window.OK.callbacks.push(e), Ge(
-    r + J({
+  }, window.OK.callbacks.push(e), Ye(
+    r + ee({
       "st.cmd": "extLike",
       uid: `react-share-${a}`,
       ref: t
     })
   );
 }
-Ye(Tr);
+Ue(Tr);
 function Mr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#E60023" }, t), { children: /* @__PURE__ */ n("path", { d: "M32,16c-8.8,0-16,7.2-16,16c0,6.6,3.9,12.2,9.6,14.7c0-1.1,0-2.5,0.3-3.7 c0.3-1.3,2.1-8.7,2.1-8.7s-0.5-1-0.5-2.5c0-2.4,1.4-4.1,3.1-4.1c1.5,0,2.2,1.1,2.2,2.4c0,1.5-0.9,3.7-1.4,5.7 c-0.4,1.7,0.9,3.1,2.5,3.1c3,0,5.1-3.9,5.1-8.5c0-3.5-2.4-6.1-6.7-6.1c-4.9,0-7.9,3.6-7.9,7.7c0,1.4,0.4,2.4,1.1,3.1 c0.3,0.3,0.3,0.5,0.2,0.9c-0.1,0.3-0.3,1-0.3,1.3c-0.1,0.4-0.4,0.6-0.8,0.4c-2.2-0.9-3.3-3.4-3.3-6.1c0-4.5,3.8-10,11.4-10 c6.1,0,10.1,4.4,10.1,9.2c0,6.3-3.5,11-8.6,11c-1.7,0-3.4-0.9-3.9-2c0,0-0.9,3.7-1.1,4.4c-0.3,1.2-1,2.5-1.6,3.4 c1.4,0.4,3,0.7,4.5,0.7c8.8,0,16-7.2,16-16C48,23.2,40.8,16,32,16z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#E60023" }, t), { children: /* @__PURE__ */ n("path", { d: "M32,16c-8.8,0-16,7.2-16,16c0,6.6,3.9,12.2,9.6,14.7c0-1.1,0-2.5,0.3-3.7 c0.3-1.3,2.1-8.7,2.1-8.7s-0.5-1-0.5-2.5c0-2.4,1.4-4.1,3.1-4.1c1.5,0,2.2,1.1,2.2,2.4c0,1.5-0.9,3.7-1.4,5.7 c-0.4,1.7,0.9,3.1,2.5,3.1c3,0,5.1-3.9,5.1-8.5c0-3.5-2.4-6.1-6.7-6.1c-4.9,0-7.9,3.6-7.9,7.7c0,1.4,0.4,2.4,1.1,3.1 c0.3,0.3,0.3,0.5,0.2,0.9c-0.1,0.3-0.3,1-0.3,1.3c-0.1,0.4-0.4,0.6-0.8,0.4c-2.2-0.9-3.3-3.4-3.3-6.1c0-4.5,3.8-10,11.4-10 c6.1,0,10.1,4.4,10.1,9.2c0,6.3-3.5,11-8.6,11c-1.7,0-3.4-0.9-3.9-2c0,0-0.9,3.7-1.1,4.4c-0.3,1.2-1,2.5-1.6,3.4 c1.4,0.4,3,0.7,4.5,0.7c8.8,0,16-7.2,16-16C48,23.2,40.8,16,32,16z" }) }));
 }
 function Ir(t, { media: e, description: r, pinId: a }) {
-  return a ? `https://pinterest.com/pin/${a}/repin/x/` : (ae(t, "pinterest.url"), ae(e, "pinterest.media"), "https://pinterest.com/pin/create/button/" + J({
+  return a ? `https://pinterest.com/pin/${a}/repin/x/` : (ie(t, "pinterest.url"), ie(e, "pinterest.media"), "https://pinterest.com/pin/create/button/" + ee({
     url: t,
     media: e,
     description: r
   }));
 }
-const V0 = X(
+const V0 = q(
   (t, e) => {
-    var r = t, { description: a, media: o, pinId: i } = r, l = q(r, ["description", "media", "pinId"]);
+    var r = t, { description: a, media: o, pinId: i } = r, d = J(r, ["description", "media", "pinId"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, l), {
+      se,
+      L(C({}, d), {
         forwardedRef: e,
         networkName: "pinterest",
         networkLink: Ir,
@@ -6276,8 +6276,8 @@ const V0 = X(
 );
 V0.displayName = "PinterestShareButton";
 function Pr(t, e) {
-  Ge(
-    "https://api.pinterest.com/v1/urls/count.json" + J({
+  Ye(
+    "https://api.pinterest.com/v1/urls/count.json" + ee({
       url: t
     }),
     (a, o) => {
@@ -6285,22 +6285,22 @@ function Pr(t, e) {
     }
   );
 }
-Ye(Pr);
+Ue(Pr);
 function Er(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#EF3F56" }, t), { children: /* @__PURE__ */ n("path", { d: "M41.084 29.065l-7.528 7.882a2.104 2.104 0 0 1-1.521.666 2.106 2.106 0 0 1-1.522-.666l-7.528-7.882c-.876-.914-.902-2.43-.065-3.384.84-.955 2.228-.987 3.1-.072l6.015 6.286 6.022-6.286c.88-.918 2.263-.883 3.102.071.841.938.82 2.465-.06 3.383l-.015.002zm6.777-10.976C47.463 16.84 46.361 16 45.14 16H18.905c-1.2 0-2.289.82-2.716 2.044-.125.363-.189.743-.189 1.125v10.539l.112 2.096c.464 4.766 2.73 8.933 6.243 11.838.06.053.125.102.19.153l.04.033c1.882 1.499 3.986 2.514 6.259 3.014a14.662 14.662 0 0 0 6.13.052c.118-.042.235-.065.353-.087.03 0 .065-.022.098-.042a15.395 15.395 0 0 0 6.011-2.945l.039-.045.18-.153c3.502-2.902 5.765-7.072 6.248-11.852L48 29.674v-10.52c0-.366-.041-.728-.161-1.08l.022.015z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#EF3F56" }, t), { children: /* @__PURE__ */ n("path", { d: "M41.084 29.065l-7.528 7.882a2.104 2.104 0 0 1-1.521.666 2.106 2.106 0 0 1-1.522-.666l-7.528-7.882c-.876-.914-.902-2.43-.065-3.384.84-.955 2.228-.987 3.1-.072l6.015 6.286 6.022-6.286c.88-.918 2.263-.883 3.102.071.841.938.82 2.465-.06 3.383l-.015.002zm6.777-10.976C47.463 16.84 46.361 16 45.14 16H18.905c-1.2 0-2.289.82-2.716 2.044-.125.363-.189.743-.189 1.125v10.539l.112 2.096c.464 4.766 2.73 8.933 6.243 11.838.06.053.125.102.19.153l.04.033c1.882 1.499 3.986 2.514 6.259 3.014a14.662 14.662 0 0 0 6.13.052c.118-.042.235-.065.353-.087.03 0 .065-.022.098-.042a15.395 15.395 0 0 0 6.011-2.945l.039-.045.18-.153c3.502-2.902 5.765-7.072 6.248-11.852L48 29.674v-10.52c0-.366-.041-.728-.161-1.08l.022.015z" }) }));
 }
 function Dr(t, { title: e }) {
-  return ae(t, "pocket.url"), "https://getpocket.com/save" + J({
+  return ie(t, "pocket.url"), "https://getpocket.com/save" + ee({
     url: t,
     title: e
   });
 }
-const Z0 = X(
+const Z0 = q(
   (t, e) => {
-    var r = t, { title: a } = r, o = q(r, ["title"]);
+    var r = t, { title: a } = r, o = J(r, ["title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, o), {
+      se,
+      L(C({}, o), {
         forwardedRef: e,
         networkName: "pocket",
         networkLink: Dr,
@@ -6313,20 +6313,20 @@ const Z0 = X(
 );
 Z0.displayName = "PocketShareButton";
 function Kr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#FF4500" }, t), { children: /* @__PURE__ */ n("path", { d: "M 53.34375 32 C 53.277344 30.160156 52.136719 28.53125 50.429688 27.839844 C 48.722656 27.148438 46.769531 27.523438 45.441406 28.800781 C 41.800781 26.324219 37.519531 24.957031 33.121094 24.863281 L 35.199219 14.878906 L 42.046875 16.320312 C 42.214844 17.882812 43.496094 19.09375 45.066406 19.171875 C 46.636719 19.253906 48.03125 18.183594 48.359375 16.644531 C 48.6875 15.105469 47.847656 13.558594 46.382812 12.992188 C 44.914062 12.425781 43.253906 13.007812 42.464844 14.367188 L 34.625 12.800781 C 34.363281 12.742188 34.09375 12.792969 33.871094 12.9375 C 33.648438 13.082031 33.492188 13.308594 33.441406 13.566406 L 31.070312 24.671875 C 26.617188 24.738281 22.277344 26.105469 18.59375 28.609375 C 17.242188 27.339844 15.273438 26.988281 13.570312 27.707031 C 11.863281 28.429688 10.746094 30.089844 10.71875 31.941406 C 10.691406 33.789062 11.757812 35.484375 13.441406 36.257812 C 13.402344 36.726562 13.402344 37.195312 13.441406 37.664062 C 13.441406 44.832031 21.792969 50.65625 32.097656 50.65625 C 42.398438 50.65625 50.753906 44.832031 50.753906 37.664062 C 50.789062 37.195312 50.789062 36.726562 50.753906 36.257812 C 52.363281 35.453125 53.371094 33.800781 53.34375 32 Z M 21.34375 35.199219 C 21.34375 33.433594 22.777344 32 24.542969 32 C 26.3125 32 27.742188 33.433594 27.742188 35.199219 C 27.742188 36.96875 26.3125 38.398438 24.542969 38.398438 C 22.777344 38.398438 21.34375 36.96875 21.34375 35.199219 Z M 39.9375 44 C 37.664062 45.710938 34.871094 46.582031 32.03125 46.464844 C 29.191406 46.582031 26.398438 45.710938 24.128906 44 C 23.847656 43.65625 23.871094 43.15625 24.183594 42.839844 C 24.5 42.527344 25 42.503906 25.34375 42.785156 C 27.269531 44.195312 29.617188 44.90625 32 44.800781 C 34.386719 44.929688 36.746094 44.242188 38.6875 42.847656 C 39.042969 42.503906 39.605469 42.511719 39.953125 42.863281 C 40.296875 43.21875 40.289062 43.785156 39.9375 44.128906 Z M 39.359375 38.527344 C 37.59375 38.527344 36.160156 37.09375 36.160156 35.328125 C 36.160156 33.5625 37.59375 32.128906 39.359375 32.128906 C 41.128906 32.128906 42.558594 33.5625 42.558594 35.328125 C 42.59375 36.203125 42.269531 37.054688 41.65625 37.6875 C 41.046875 38.316406 40.203125 38.664062 39.328125 38.65625 Z M 39.359375 38.527344" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#FF4500" }, t), { children: /* @__PURE__ */ n("path", { d: "M 53.34375 32 C 53.277344 30.160156 52.136719 28.53125 50.429688 27.839844 C 48.722656 27.148438 46.769531 27.523438 45.441406 28.800781 C 41.800781 26.324219 37.519531 24.957031 33.121094 24.863281 L 35.199219 14.878906 L 42.046875 16.320312 C 42.214844 17.882812 43.496094 19.09375 45.066406 19.171875 C 46.636719 19.253906 48.03125 18.183594 48.359375 16.644531 C 48.6875 15.105469 47.847656 13.558594 46.382812 12.992188 C 44.914062 12.425781 43.253906 13.007812 42.464844 14.367188 L 34.625 12.800781 C 34.363281 12.742188 34.09375 12.792969 33.871094 12.9375 C 33.648438 13.082031 33.492188 13.308594 33.441406 13.566406 L 31.070312 24.671875 C 26.617188 24.738281 22.277344 26.105469 18.59375 28.609375 C 17.242188 27.339844 15.273438 26.988281 13.570312 27.707031 C 11.863281 28.429688 10.746094 30.089844 10.71875 31.941406 C 10.691406 33.789062 11.757812 35.484375 13.441406 36.257812 C 13.402344 36.726562 13.402344 37.195312 13.441406 37.664062 C 13.441406 44.832031 21.792969 50.65625 32.097656 50.65625 C 42.398438 50.65625 50.753906 44.832031 50.753906 37.664062 C 50.789062 37.195312 50.789062 36.726562 50.753906 36.257812 C 52.363281 35.453125 53.371094 33.800781 53.34375 32 Z M 21.34375 35.199219 C 21.34375 33.433594 22.777344 32 24.542969 32 C 26.3125 32 27.742188 33.433594 27.742188 35.199219 C 27.742188 36.96875 26.3125 38.398438 24.542969 38.398438 C 22.777344 38.398438 21.34375 36.96875 21.34375 35.199219 Z M 39.9375 44 C 37.664062 45.710938 34.871094 46.582031 32.03125 46.464844 C 29.191406 46.582031 26.398438 45.710938 24.128906 44 C 23.847656 43.65625 23.871094 43.15625 24.183594 42.839844 C 24.5 42.527344 25 42.503906 25.34375 42.785156 C 27.269531 44.195312 29.617188 44.90625 32 44.800781 C 34.386719 44.929688 36.746094 44.242188 38.6875 42.847656 C 39.042969 42.503906 39.605469 42.511719 39.953125 42.863281 C 40.296875 43.21875 40.289062 43.785156 39.9375 44.128906 Z M 39.359375 38.527344 C 37.59375 38.527344 36.160156 37.09375 36.160156 35.328125 C 36.160156 33.5625 37.59375 32.128906 39.359375 32.128906 C 41.128906 32.128906 42.558594 33.5625 42.558594 35.328125 C 42.59375 36.203125 42.269531 37.054688 41.65625 37.6875 C 41.046875 38.316406 40.203125 38.664062 39.328125 38.65625 Z M 39.359375 38.527344" }) }));
 }
 function Qr(t, { title: e }) {
-  return ae(t, "reddit.url"), "https://www.reddit.com/submit" + J({
+  return ie(t, "reddit.url"), "https://www.reddit.com/submit" + ee({
     url: t,
     title: e
   });
 }
-const G0 = X(
+const G0 = q(
   (t, e) => {
-    var r = t, { title: a } = r, o = q(r, ["title"]);
+    var r = t, { title: a } = r, o = J(r, ["title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, o), {
+      se,
+      L(C({}, o), {
         forwardedRef: e,
         networkName: "reddit",
         networkLink: Qr,
@@ -6340,17 +6340,17 @@ const G0 = X(
 );
 G0.displayName = "RedditShareButton";
 function Wr(t, { title: e }) {
-  return ae(t, "gab.url"), "https://gab.com/compose" + J({
+  return ie(t, "gab.url"), "https://gab.com/compose" + ee({
     url: t,
     text: e
   });
 }
-const Y0 = X(
+const Y0 = q(
   (t, e) => {
-    var r = t, { title: a } = r, o = q(r, ["title"]);
+    var r = t, { title: a } = r, o = J(r, ["title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, o), {
+      se,
+      L(C({}, o), {
         forwardedRef: e,
         networkName: "gab",
         networkLink: Wr,
@@ -6364,32 +6364,32 @@ const Y0 = X(
 );
 Y0.displayName = "GabShareButton";
 function jr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#00d178" }, t), { children: /* @__PURE__ */ n("path", { d: "m17.0506,23.97457l5.18518,0l0,14.23933c0,6.82699 -3.72695,10.09328 -9.33471,10.09328c-2.55969,0 -4.82842,-0.87286 -6.22084,-2.0713l2.07477,-3.88283c1.19844,0.81051 2.33108,1.29543 3.85511,1.29543c2.75366,0 4.44049,-1.97432 4.44049,-4.82149l0,-0.87286c-1.16728,1.39242 -2.81947,2.0713 -4.63446,2.0713c-4.44048,0 -7.81068,-3.68885 -7.81068,-8.28521c0,-4.59289 3.37019,-8.28174 7.81068,-8.28174c1.81499,0 3.46718,0.67888 4.63446,2.0713l0,-1.55521zm-3.62997,11.39217c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm25.7077,4.13913l-5.18518,0l0,-1.29197c-1.00448,1.13264 -2.3969,1.81152 -4.21188,1.81152c-3.62997,0 -5.63893,-2.52504 -5.63893,-5.4034c0,-4.27076 5.251,-5.85715 9.78846,-4.49937c-0.09698,-1.39241 -0.9733,-2.39343 -2.78829,-2.39343c-1.26426,0 -2.72248,0.48492 -3.62997,1.00102l-1.5552,-3.72003c1.19844,-0.77587 3.40136,-1.55174 5.96452,-1.55174c3.78931,0 7.25648,2.13365 7.25648,7.95962l0,8.08777zm-5.18518,-6.14809c-2.42806,-0.77587 -4.66563,-0.3533 -4.66563,1.36124c0,1.00101 0.84168,1.6799 1.84616,1.6799c1.20191,0 2.56315,-0.96984 2.81947,-3.04115zm13.00626,-17.66495l0,9.83695c1.16727,-1.39242 2.81946,-2.0713 4.63445,-2.0713c4.44048,0 7.81068,3.68885 7.81068,8.28174c0,4.59636 -3.37019,8.28521 -7.81068,8.28521c-1.81499,0 -3.46718,-0.67888 -4.63445,-2.0713l0,1.55174l-5.18519,0l0,-23.81304l5.18519,0zm3.62997,19.67391c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm0,0" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#00d178" }, t), { children: /* @__PURE__ */ n("path", { d: "m17.0506,23.97457l5.18518,0l0,14.23933c0,6.82699 -3.72695,10.09328 -9.33471,10.09328c-2.55969,0 -4.82842,-0.87286 -6.22084,-2.0713l2.07477,-3.88283c1.19844,0.81051 2.33108,1.29543 3.85511,1.29543c2.75366,0 4.44049,-1.97432 4.44049,-4.82149l0,-0.87286c-1.16728,1.39242 -2.81947,2.0713 -4.63446,2.0713c-4.44048,0 -7.81068,-3.68885 -7.81068,-8.28521c0,-4.59289 3.37019,-8.28174 7.81068,-8.28174c1.81499,0 3.46718,0.67888 4.63446,2.0713l0,-1.55521zm-3.62997,11.39217c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm25.7077,4.13913l-5.18518,0l0,-1.29197c-1.00448,1.13264 -2.3969,1.81152 -4.21188,1.81152c-3.62997,0 -5.63893,-2.52504 -5.63893,-5.4034c0,-4.27076 5.251,-5.85715 9.78846,-4.49937c-0.09698,-1.39241 -0.9733,-2.39343 -2.78829,-2.39343c-1.26426,0 -2.72248,0.48492 -3.62997,1.00102l-1.5552,-3.72003c1.19844,-0.77587 3.40136,-1.55174 5.96452,-1.55174c3.78931,0 7.25648,2.13365 7.25648,7.95962l0,8.08777zm-5.18518,-6.14809c-2.42806,-0.77587 -4.66563,-0.3533 -4.66563,1.36124c0,1.00101 0.84168,1.6799 1.84616,1.6799c1.20191,0 2.56315,-0.96984 2.81947,-3.04115zm13.00626,-17.66495l0,9.83695c1.16727,-1.39242 2.81946,-2.0713 4.63445,-2.0713c4.44048,0 7.81068,3.68885 7.81068,8.28174c0,4.59636 -3.37019,8.28521 -7.81068,8.28521c-1.81499,0 -3.46718,-0.67888 -4.63445,-2.0713l0,1.55174l-5.18519,0l0,-23.81304l5.18519,0zm3.62997,19.67391c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm0,0" }) }));
 }
 function $r(t, e) {
   const r = `https://www.reddit.com/api/info.json?limit=1&url=${t}`;
-  Ge(r, { param: "jsonp" }, (a, o) => {
+  Ye(r, { param: "jsonp" }, (a, o) => {
     e(
       !a && o && o.data && o.data.children.length > 0 && o.data.children[0].data.score ? o.data.children[0].data.score : void 0
     );
   });
 }
-Ye($r);
+Ue($r);
 function Or(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#26A5E4" }, t), { children: /* @__PURE__ */ n("path", { d: "m45.90873,15.44335c-0.6901,-0.0281 -1.37668,0.14048 -1.96142,0.41265c-0.84989,0.32661 -8.63939,3.33986 -16.5237,6.39174c-3.9685,1.53296 -7.93349,3.06593 -10.98537,4.24067c-3.05012,1.1765 -5.34694,2.05098 -5.4681,2.09312c-0.80775,0.28096 -1.89996,0.63566 -2.82712,1.72788c-0.23354,0.27218 -0.46884,0.62161 -0.58825,1.10275c-0.11941,0.48114 -0.06673,1.09222 0.16682,1.5716c0.46533,0.96052 1.25376,1.35737 2.18443,1.71383c3.09051,0.99037 6.28638,1.93508 8.93263,2.8236c0.97632,3.44171 1.91401,6.89571 2.84116,10.34268c0.30554,0.69185 0.97105,0.94823 1.65764,0.95525l-0.00351,0.03512c0,0 0.53908,0.05268 1.06412,-0.07375c0.52679,-0.12292 1.18879,-0.42846 1.79109,-0.99212c0.662,-0.62161 2.45836,-2.38812 3.47683,-3.38552l7.6736,5.66477l0.06146,0.03512c0,0 0.84989,0.59703 2.09312,0.68132c0.62161,0.04214 1.4399,-0.07726 2.14229,-0.59176c0.70766,-0.51626 1.1765,-1.34683 1.396,-2.29506c0.65673,-2.86224 5.00979,-23.57745 5.75257,-27.00686l-0.02107,0.08077c0.51977,-1.93157 0.32837,-3.70159 -0.87096,-4.74991c-0.60054,-0.52152 -1.2924,-0.7498 -1.98425,-0.77965l0,0.00176zm-0.2072,3.29069c0.04741,0.0439 0.0439,0.0439 0.00351,0.04741c-0.01229,-0.00351 0.14048,0.2072 -0.15804,1.32576l-0.01229,0.04214l-0.00878,0.03863c-0.75858,3.50668 -5.15554,24.40802 -5.74203,26.96472c-0.08077,0.34417 -0.11414,0.31959 -0.09482,0.29852c-0.1756,-0.02634 -0.50045,-0.16506 -0.52679,-0.1756l-13.13468,-9.70175c4.4988,-4.33199 9.09945,-8.25307 13.744,-12.43229c0.8218,-0.41265 0.68483,-1.68573 -0.29852,-1.70681c-1.04305,0.24584 -1.92279,0.99564 -2.8798,1.47502c-5.49971,3.2626 -11.11882,6.13186 -16.55882,9.49279c-2.792,-0.97105 -5.57873,-1.77704 -8.15298,-2.57601c2.2336,-0.89555 4.00889,-1.55579 5.75608,-2.23009c3.05188,-1.1765 7.01687,-2.7042 10.98537,-4.24067c7.94051,-3.06944 15.92667,-6.16346 16.62028,-6.43037l0.05619,-0.02283l0.05268,-0.02283c0.19316,-0.0878 0.30378,-0.09658 0.35471,-0.10009c0,0 -0.01756,-0.05795 -0.00351,-0.04566l-0.00176,0zm-20.91715,22.0638l2.16687,1.60145c-0.93418,0.91311 -1.81743,1.77353 -2.45485,2.38812l0.28798,-3.98957" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#26A5E4" }, t), { children: /* @__PURE__ */ n("path", { d: "m45.90873,15.44335c-0.6901,-0.0281 -1.37668,0.14048 -1.96142,0.41265c-0.84989,0.32661 -8.63939,3.33986 -16.5237,6.39174c-3.9685,1.53296 -7.93349,3.06593 -10.98537,4.24067c-3.05012,1.1765 -5.34694,2.05098 -5.4681,2.09312c-0.80775,0.28096 -1.89996,0.63566 -2.82712,1.72788c-0.23354,0.27218 -0.46884,0.62161 -0.58825,1.10275c-0.11941,0.48114 -0.06673,1.09222 0.16682,1.5716c0.46533,0.96052 1.25376,1.35737 2.18443,1.71383c3.09051,0.99037 6.28638,1.93508 8.93263,2.8236c0.97632,3.44171 1.91401,6.89571 2.84116,10.34268c0.30554,0.69185 0.97105,0.94823 1.65764,0.95525l-0.00351,0.03512c0,0 0.53908,0.05268 1.06412,-0.07375c0.52679,-0.12292 1.18879,-0.42846 1.79109,-0.99212c0.662,-0.62161 2.45836,-2.38812 3.47683,-3.38552l7.6736,5.66477l0.06146,0.03512c0,0 0.84989,0.59703 2.09312,0.68132c0.62161,0.04214 1.4399,-0.07726 2.14229,-0.59176c0.70766,-0.51626 1.1765,-1.34683 1.396,-2.29506c0.65673,-2.86224 5.00979,-23.57745 5.75257,-27.00686l-0.02107,0.08077c0.51977,-1.93157 0.32837,-3.70159 -0.87096,-4.74991c-0.60054,-0.52152 -1.2924,-0.7498 -1.98425,-0.77965l0,0.00176zm-0.2072,3.29069c0.04741,0.0439 0.0439,0.0439 0.00351,0.04741c-0.01229,-0.00351 0.14048,0.2072 -0.15804,1.32576l-0.01229,0.04214l-0.00878,0.03863c-0.75858,3.50668 -5.15554,24.40802 -5.74203,26.96472c-0.08077,0.34417 -0.11414,0.31959 -0.09482,0.29852c-0.1756,-0.02634 -0.50045,-0.16506 -0.52679,-0.1756l-13.13468,-9.70175c4.4988,-4.33199 9.09945,-8.25307 13.744,-12.43229c0.8218,-0.41265 0.68483,-1.68573 -0.29852,-1.70681c-1.04305,0.24584 -1.92279,0.99564 -2.8798,1.47502c-5.49971,3.2626 -11.11882,6.13186 -16.55882,9.49279c-2.792,-0.97105 -5.57873,-1.77704 -8.15298,-2.57601c2.2336,-0.89555 4.00889,-1.55579 5.75608,-2.23009c3.05188,-1.1765 7.01687,-2.7042 10.98537,-4.24067c7.94051,-3.06944 15.92667,-6.16346 16.62028,-6.43037l0.05619,-0.02283l0.05268,-0.02283c0.19316,-0.0878 0.30378,-0.09658 0.35471,-0.10009c0,0 -0.01756,-0.05795 -0.00351,-0.04566l-0.00176,0zm-20.91715,22.0638l2.16687,1.60145c-0.93418,0.91311 -1.81743,1.77353 -2.45485,2.38812l0.28798,-3.98957" }) }));
 }
 function Hr(t, { title: e }) {
-  return ae(t, "telegram.url"), "https://telegram.me/share/url" + J({
+  return ie(t, "telegram.url"), "https://telegram.me/share/url" + ee({
     url: t,
     text: e
   });
 }
-const U0 = X(
+const U0 = q(
   (t, e) => {
-    var r = t, { title: a } = r, o = q(r, ["title"]);
+    var r = t, { title: a } = r, o = J(r, ["title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, o), {
+      se,
+      L(C({}, o), {
         forwardedRef: e,
         networkName: "telegram",
         networkLink: Hr,
@@ -6402,20 +6402,20 @@ const U0 = X(
 );
 U0.displayName = "TelegramShareButton";
 function Nr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#000000" }, t), { children: /* @__PURE__ */ n("path", { d: "M41.4569 31.0027C41.2867 30.9181 41.1138 30.8366 40.9386 30.7586C40.6336 24.9274 37.5624 21.5891 32.4055 21.5549C32.3821 21.5548 32.3589 21.5548 32.3355 21.5548C29.251 21.5548 26.6857 22.9207 25.1067 25.4063L27.9429 27.4247C29.1224 25.5681 30.9736 25.1723 32.3369 25.1723C32.3526 25.1723 32.3684 25.1723 32.384 25.1724C34.082 25.1837 35.3633 25.6958 36.1926 26.6947C36.7961 27.4218 37.1997 28.4267 37.3996 29.6949C35.8941 29.4294 34.266 29.3478 32.5255 29.4513C27.6225 29.7443 24.4705 32.711 24.6822 36.8332C24.7896 38.9242 25.7937 40.7231 27.5094 41.8982C28.96 42.8916 30.8282 43.3774 32.7699 43.2674C35.3341 43.1216 37.3456 42.1066 38.749 40.2507C39.8148 38.8413 40.4889 37.0149 40.7865 34.7136C42.0085 35.4787 42.9142 36.4855 43.4144 37.6959C44.2649 39.7534 44.3145 43.1344 41.6553 45.8908C39.3255 48.3055 36.525 49.3501 32.2926 49.3824C27.5977 49.3463 24.0471 47.7842 21.7385 44.7396C19.5768 41.8886 18.4595 37.7706 18.4179 32.5C18.4595 27.2293 19.5768 23.1113 21.7385 20.2604C24.0471 17.2157 27.5977 15.6537 32.2925 15.6175C37.0215 15.654 40.634 17.2235 43.0309 20.2829C44.2062 21.7831 45.0923 23.6698 45.6764 25.8696L49 24.9496C48.2919 22.2419 47.1778 19.9087 45.6616 17.9736C42.5888 14.0514 38.0947 12.0417 32.3041 12H32.2809C26.5022 12.0415 22.0584 14.0589 19.073 17.9961C16.4165 21.4997 15.0462 26.3747 15.0001 32.4856L15 32.5L15.0001 32.5144C15.0462 38.6252 16.4165 43.5004 19.073 47.004C22.0584 50.941 26.5022 52.9586 32.2809 53H32.3041C37.4418 52.9631 41.0632 51.5676 44.0465 48.4753C47.9496 44.4297 47.8321 39.3587 46.5457 36.2457C45.6227 34.0134 43.8631 32.2002 41.4569 31.0027ZM32.5863 39.6551C30.4374 39.7807 28.205 38.78 28.0949 36.6367C28.0133 35.0476 29.185 33.2743 32.7182 33.0631C33.1228 33.0389 33.5199 33.027 33.9099 33.027C35.1933 33.027 36.3939 33.1564 37.4854 33.4039C37.0783 38.6788 34.6902 39.5353 32.5863 39.6551Z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#000000" }, t), { children: /* @__PURE__ */ n("path", { d: "M41.4569 31.0027C41.2867 30.9181 41.1138 30.8366 40.9386 30.7586C40.6336 24.9274 37.5624 21.5891 32.4055 21.5549C32.3821 21.5548 32.3589 21.5548 32.3355 21.5548C29.251 21.5548 26.6857 22.9207 25.1067 25.4063L27.9429 27.4247C29.1224 25.5681 30.9736 25.1723 32.3369 25.1723C32.3526 25.1723 32.3684 25.1723 32.384 25.1724C34.082 25.1837 35.3633 25.6958 36.1926 26.6947C36.7961 27.4218 37.1997 28.4267 37.3996 29.6949C35.8941 29.4294 34.266 29.3478 32.5255 29.4513C27.6225 29.7443 24.4705 32.711 24.6822 36.8332C24.7896 38.9242 25.7937 40.7231 27.5094 41.8982C28.96 42.8916 30.8282 43.3774 32.7699 43.2674C35.3341 43.1216 37.3456 42.1066 38.749 40.2507C39.8148 38.8413 40.4889 37.0149 40.7865 34.7136C42.0085 35.4787 42.9142 36.4855 43.4144 37.6959C44.2649 39.7534 44.3145 43.1344 41.6553 45.8908C39.3255 48.3055 36.525 49.3501 32.2926 49.3824C27.5977 49.3463 24.0471 47.7842 21.7385 44.7396C19.5768 41.8886 18.4595 37.7706 18.4179 32.5C18.4595 27.2293 19.5768 23.1113 21.7385 20.2604C24.0471 17.2157 27.5977 15.6537 32.2925 15.6175C37.0215 15.654 40.634 17.2235 43.0309 20.2829C44.2062 21.7831 45.0923 23.6698 45.6764 25.8696L49 24.9496C48.2919 22.2419 47.1778 19.9087 45.6616 17.9736C42.5888 14.0514 38.0947 12.0417 32.3041 12H32.2809C26.5022 12.0415 22.0584 14.0589 19.073 17.9961C16.4165 21.4997 15.0462 26.3747 15.0001 32.4856L15 32.5L15.0001 32.5144C15.0462 38.6252 16.4165 43.5004 19.073 47.004C22.0584 50.941 26.5022 52.9586 32.2809 53H32.3041C37.4418 52.9631 41.0632 51.5676 44.0465 48.4753C47.9496 44.4297 47.8321 39.3587 46.5457 36.2457C45.6227 34.0134 43.8631 32.2002 41.4569 31.0027ZM32.5863 39.6551C30.4374 39.7807 28.205 38.78 28.0949 36.6367C28.0133 35.0476 29.185 33.2743 32.7182 33.0631C33.1228 33.0389 33.5199 33.027 33.9099 33.027C35.1933 33.027 36.3939 33.1564 37.4854 33.4039C37.0783 38.6788 34.6902 39.5353 32.5863 39.6551Z" }) }));
 }
 function Vr(t, { title: e }) {
-  return ae(t, "threads.url"), "https://threads.net/intent/post" + J({
+  return ie(t, "threads.url"), "https://threads.net/intent/post" + ee({
     url: t,
     text: e
   });
 }
-const X0 = X(
+const X0 = q(
   (t, e) => {
-    var r = t, { hashtags: a, related: o, title: i, via: l } = r, u = q(r, ["hashtags", "related", "title", "via"]);
+    var r = t, { hashtags: a, related: o, title: i, via: d } = r, u = J(r, ["hashtags", "related", "title", "via"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, u), {
+      se,
+      L(C({}, u), {
         forwardedRef: e,
         networkName: "threads",
         networkLink: Vr,
@@ -6428,7 +6428,7 @@ const X0 = X(
 );
 X0.displayName = "ThreadsShareButton";
 function Zr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#36465D" }, t), { children: /* @__PURE__ */ n("path", { d: "M39.2,41c-0.6,0.3-1.6,0.5-2.4,0.5c-2.4,0.1-2.9-1.7-2.9-3v-9.3h6v-4.5h-6V17c0,0-4.3,0-4.4,0 c-0.1,0-0.2,0.1-0.2,0.2c-0.3,2.3-1.4,6.4-5.9,8.1v3.9h3V39c0,3.4,2.5,8.1,9,8c2.2,0,4.7-1,5.2-1.8L39.2,41z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#36465D" }, t), { children: /* @__PURE__ */ n("path", { d: "M39.2,41c-0.6,0.3-1.6,0.5-2.4,0.5c-2.4,0.1-2.9-1.7-2.9-3v-9.3h6v-4.5h-6V17c0,0-4.3,0-4.4,0 c-0.1,0-0.2,0.1-0.2,0.2c-0.3,2.3-1.4,6.4-5.9,8.1v3.9h3V39c0,3.4,2.5,8.1,9,8c2.2,0,4.7-1,5.2-1.8L39.2,41z" }) }));
 }
 function Gr(t, {
   title: e,
@@ -6436,7 +6436,7 @@ function Gr(t, {
   tags: a,
   posttype: o
 }) {
-  return ae(t, "tumblr.url"), "https://www.tumblr.com/widgets/share/tool" + J({
+  return ie(t, "tumblr.url"), "https://www.tumblr.com/widgets/share/tool" + ee({
     canonicalUrl: t,
     title: e,
     caption: r,
@@ -6444,17 +6444,17 @@ function Gr(t, {
     posttype: o
   });
 }
-const q0 = X(
+const q0 = q(
   (t, e) => {
-    var r = t, { caption: a, posttype: o, tags: i, title: l } = r, u = q(r, ["caption", "posttype", "tags", "title"]);
+    var r = t, { caption: a, posttype: o, tags: i, title: d } = r, u = J(r, ["caption", "posttype", "tags", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, u), {
+      se,
+      L(C({}, u), {
         forwardedRef: e,
         networkName: "tumblr",
         networkLink: Gr,
         opts: {
-          title: l,
+          title: d,
           tags: (i || []).join(","),
           caption: a,
           posttype: o || "link"
@@ -6467,8 +6467,8 @@ const q0 = X(
 );
 q0.displayName = "TumblrShareButton";
 function Yr(t, e) {
-  return Ge(
-    "https://api.tumblr.com/v2/share/stats" + J({
+  return Ye(
+    "https://api.tumblr.com/v2/share/stats" + ee({
       url: t
     }),
     (a, o) => {
@@ -6476,14 +6476,14 @@ function Yr(t, e) {
     }
   );
 }
-Ye(Yr);
+Ue(Yr);
 function Ur(t, {
   title: e,
   via: r,
   hashtags: a = [],
   related: o = []
 }) {
-  return ae(t, "x.url"), ae(Array.isArray(a), "x.hashtags is not an array"), ae(Array.isArray(o), "x.related is not an array"), "https://twitter.com/intent/tweet" + J({
+  return ie(t, "x.url"), ie(Array.isArray(a), "x.hashtags is not an array"), ie(Array.isArray(o), "x.related is not an array"), "https://twitter.com/intent/tweet" + ee({
     url: t,
     text: e,
     via: r,
@@ -6491,19 +6491,19 @@ function Ur(t, {
     related: o.length > 0 ? o.join(",") : void 0
   });
 }
-const J0 = X(
+const J0 = q(
   (t, e) => {
-    var r = t, { hashtags: a, related: o, title: i, via: l } = r, u = q(r, ["hashtags", "related", "title", "via"]);
+    var r = t, { hashtags: a, related: o, title: i, via: d } = r, u = J(r, ["hashtags", "related", "title", "via"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, u), {
+      se,
+      L(C({}, u), {
         forwardedRef: e,
         networkName: "twitter",
         networkLink: Ur,
         opts: {
           hashtags: a,
           title: i,
-          via: l,
+          via: d,
           related: o
         },
         windowHeight: 400,
@@ -6513,22 +6513,22 @@ const J0 = X(
   }
 );
 J0.displayName = "XShareButton";
-const e1 = X((t, e) => /* @__PURE__ */ n(J0, L(v({}, t), { ref: e })));
+const e1 = q((t, e) => /* @__PURE__ */ n(J0, L(C({}, t), { ref: e })));
 e1.displayName = "TwitterShareButton";
 function Xr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#7360F2" }, t), { children: /* @__PURE__ */ n("path", { d: "m31.0,12.3c9.0,0.2 16.4,6.2 18.0,15.2c0.2,1.5 0.3,3.0 0.4,4.6a1.0,1.0 0 0 1 -0.8,1.2l-0.1,0a1.1,1.1 0 0 1 -1.0,-1.2l0,0c-0.0,-1.2 -0.1,-2.5 -0.3,-3.8a16.1,16.1 0 0 0 -13.0,-13.5c-1.0,-0.1 -2.0,-0.2 -3.0,-0.3c-0.6,-0.0 -1.4,-0.1 -1.6,-0.8a1.1,1.1 0 0 1 0.9,-1.2l0.6,0l0.0,-0.0zm10.6,39.2a19.9,19.9 0 0 1 -2.1,-0.6c-6.9,-2.9 -13.2,-6.6 -18.3,-12.2a47.5,47.5 0 0 1 -7.0,-10.7c-0.8,-1.8 -1.6,-3.7 -2.4,-5.6c-0.6,-1.7 0.3,-3.4 1.4,-4.7a11.3,11.3 0 0 1 3.7,-2.8a2.4,2.4 0 0 1 3.0,0.7a39.0,39.0 0 0 1 4.7,6.5a3.1,3.1 0 0 1 -0.8,4.2c-0.3,0.2 -0.6,0.5 -1.0,0.8a3.3,3.3 0 0 0 -0.7,0.7a2.1,2.1 0 0 0 -0.1,1.9c1.7,4.9 4.7,8.7 9.7,10.8a5.0,5.0 0 0 0 2.5,0.6c1.5,-0.1 2.0,-1.8 3.1,-2.7a2.9,2.9 0 0 1 3.5,-0.1c1.1,0.7 2.2,1.4 3.3,2.2a37.8,37.8 0 0 1 3.1,2.4a2.4,2.4 0 0 1 0.7,3.0a10.4,10.4 0 0 1 -4.4,4.8a10.8,10.8 0 0 1 -1.9,0.6c-0.7,-0.2 0.6,-0.2 0,0l0.0,0l0,-0.0zm3.1,-21.4a4.2,4.2 0 0 1 -0.0,0.6a1.0,1.0 0 0 1 -1.9,0.1a2.7,2.7 0 0 1 -0.1,-0.8a10.9,10.9 0 0 0 -1.4,-5.5a10.2,10.2 0 0 0 -4.2,-4.0a12.3,12.3 0 0 0 -3.4,-1.0c-0.5,-0.0 -1.0,-0.1 -1.5,-0.2a0.9,0.9 0 0 1 -0.9,-1.0l0,-0.1a0.9,0.9 0 0 1 0.9,-0.9l0.1,0a14.1,14.1 0 0 1 5.9,1.5a11.9,11.9 0 0 1 6.5,9.3c0,0.1 0.0,0.3 0.0,0.5c0,0.4 0.0,0.9 0.0,1.5l0,0l0.0,0.0zm-5.6,-0.2a1.1,1.1 0 0 1 -1.2,-0.9l0,-0.1a11.3,11.3 0 0 0 -0.2,-1.4a4.0,4.0 0 0 0 -1.5,-2.3a3.9,3.9 0 0 0 -1.2,-0.5c-0.5,-0.1 -1.1,-0.1 -1.6,-0.2a1.0,1.0 0 0 1 -0.8,-1.1l0,0l0,0a1.0,1.0 0 0 1 1.1,-0.8c3.4,0.2 6.0,2.0 6.3,6.2a2.8,2.8 0 0 1 0,0.8a0.8,0.8 0 0 1 -0.8,0.7l0,0l0.0,-0.0z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#7360F2" }, t), { children: /* @__PURE__ */ n("path", { d: "m31.0,12.3c9.0,0.2 16.4,6.2 18.0,15.2c0.2,1.5 0.3,3.0 0.4,4.6a1.0,1.0 0 0 1 -0.8,1.2l-0.1,0a1.1,1.1 0 0 1 -1.0,-1.2l0,0c-0.0,-1.2 -0.1,-2.5 -0.3,-3.8a16.1,16.1 0 0 0 -13.0,-13.5c-1.0,-0.1 -2.0,-0.2 -3.0,-0.3c-0.6,-0.0 -1.4,-0.1 -1.6,-0.8a1.1,1.1 0 0 1 0.9,-1.2l0.6,0l0.0,-0.0zm10.6,39.2a19.9,19.9 0 0 1 -2.1,-0.6c-6.9,-2.9 -13.2,-6.6 -18.3,-12.2a47.5,47.5 0 0 1 -7.0,-10.7c-0.8,-1.8 -1.6,-3.7 -2.4,-5.6c-0.6,-1.7 0.3,-3.4 1.4,-4.7a11.3,11.3 0 0 1 3.7,-2.8a2.4,2.4 0 0 1 3.0,0.7a39.0,39.0 0 0 1 4.7,6.5a3.1,3.1 0 0 1 -0.8,4.2c-0.3,0.2 -0.6,0.5 -1.0,0.8a3.3,3.3 0 0 0 -0.7,0.7a2.1,2.1 0 0 0 -0.1,1.9c1.7,4.9 4.7,8.7 9.7,10.8a5.0,5.0 0 0 0 2.5,0.6c1.5,-0.1 2.0,-1.8 3.1,-2.7a2.9,2.9 0 0 1 3.5,-0.1c1.1,0.7 2.2,1.4 3.3,2.2a37.8,37.8 0 0 1 3.1,2.4a2.4,2.4 0 0 1 0.7,3.0a10.4,10.4 0 0 1 -4.4,4.8a10.8,10.8 0 0 1 -1.9,0.6c-0.7,-0.2 0.6,-0.2 0,0l0.0,0l0,-0.0zm3.1,-21.4a4.2,4.2 0 0 1 -0.0,0.6a1.0,1.0 0 0 1 -1.9,0.1a2.7,2.7 0 0 1 -0.1,-0.8a10.9,10.9 0 0 0 -1.4,-5.5a10.2,10.2 0 0 0 -4.2,-4.0a12.3,12.3 0 0 0 -3.4,-1.0c-0.5,-0.0 -1.0,-0.1 -1.5,-0.2a0.9,0.9 0 0 1 -0.9,-1.0l0,-0.1a0.9,0.9 0 0 1 0.9,-0.9l0.1,0a14.1,14.1 0 0 1 5.9,1.5a11.9,11.9 0 0 1 6.5,9.3c0,0.1 0.0,0.3 0.0,0.5c0,0.4 0.0,0.9 0.0,1.5l0,0l0.0,0.0zm-5.6,-0.2a1.1,1.1 0 0 1 -1.2,-0.9l0,-0.1a11.3,11.3 0 0 0 -0.2,-1.4a4.0,4.0 0 0 0 -1.5,-2.3a3.9,3.9 0 0 0 -1.2,-0.5c-0.5,-0.1 -1.1,-0.1 -1.6,-0.2a1.0,1.0 0 0 1 -0.8,-1.1l0,0l0,0a1.0,1.0 0 0 1 1.1,-0.8c3.4,0.2 6.0,2.0 6.3,6.2a2.8,2.8 0 0 1 0,0.8a0.8,0.8 0 0 1 -0.8,0.7l0,0l0.0,-0.0z" }) }));
 }
 function qr(t, { title: e, separator: r }) {
-  return ae(t, "viber.url"), "viber://forward" + J({
+  return ie(t, "viber.url"), "viber://forward" + ee({
     text: e ? e + r + t : t
   });
 }
-const t1 = X(
+const t1 = q(
   (t, e) => {
-    var r = t, { separator: a, title: o } = r, i = q(r, ["separator", "title"]);
+    var r = t, { separator: a, title: o } = r, i = J(r, ["separator", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, i), {
+      se,
+      L(C({}, i), {
         forwardedRef: e,
         networkName: "viber",
         networkLink: qr,
@@ -6544,10 +6544,10 @@ const t1 = X(
 );
 t1.displayName = "ViberShareButton";
 function Jr(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#0077FF" }, t), { children: /* @__PURE__ */ n("path", { d: "M44.94,44.84h-0.2c-2.17-.36-3.66-1.92-4.92-3.37C39.1,40.66,38,38.81,36.7,39c-1.85.3-.93,3.52-1.71,4.9-0.62,1.11-3.29.91-5.12,0.71-5.79-.62-8.75-3.77-11.35-7.14A64.13,64.13,0,0,1,11.6,26a10.59,10.59,0,0,1-1.51-4.49C11,20.7,12.56,21,14.11,21c1.31,0,3.36-.29,4.32.2C19,21.46,19.57,23,20,24a37.18,37.18,0,0,0,3.31,5.82c0.56,0.81,1.41,2.35,2.41,2.14s1.06-2.63,1.1-4.18c0-1.77,0-4-.5-4.9S25,22,24.15,21.47c0.73-1.49,2.72-1.63,5.12-1.63,2,0,4.84-.23,5.62,1.12s0.25,3.85.2,5.71c-0.06,2.09-.41,4.25,1,5.21,1.09-.12,1.68-1.2,2.31-2A28,28,0,0,0,41.72,24c0.44-1,.91-2.65,1.71-3,1.21-.47,3.15-0.1,4.92-0.1,1.46,0,4.05-.41,4.52.61,0.39,0.85-.75,3-1.1,3.57a61.88,61.88,0,0,1-4.12,5.61c-0.58.78-1.78,2-1.71,3.27,0.05,0.94,1,1.67,1.71,2.35a33.12,33.12,0,0,1,3.92,4.18c0.47,0.62,1.5,2,1.4,2.76C52.66,45.81,46.88,44.24,44.94,44.84Z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#0077FF" }, t), { children: /* @__PURE__ */ n("path", { d: "M44.94,44.84h-0.2c-2.17-.36-3.66-1.92-4.92-3.37C39.1,40.66,38,38.81,36.7,39c-1.85.3-.93,3.52-1.71,4.9-0.62,1.11-3.29.91-5.12,0.71-5.79-.62-8.75-3.77-11.35-7.14A64.13,64.13,0,0,1,11.6,26a10.59,10.59,0,0,1-1.51-4.49C11,20.7,12.56,21,14.11,21c1.31,0,3.36-.29,4.32.2C19,21.46,19.57,23,20,24a37.18,37.18,0,0,0,3.31,5.82c0.56,0.81,1.41,2.35,2.41,2.14s1.06-2.63,1.1-4.18c0-1.77,0-4-.5-4.9S25,22,24.15,21.47c0.73-1.49,2.72-1.63,5.12-1.63,2,0,4.84-.23,5.62,1.12s0.25,3.85.2,5.71c-0.06,2.09-.41,4.25,1,5.21,1.09-.12,1.68-1.2,2.31-2A28,28,0,0,0,41.72,24c0.44-1,.91-2.65,1.71-3,1.21-.47,3.15-0.1,4.92-0.1,1.46,0,4.05-.41,4.52.61,0.39,0.85-.75,3-1.1,3.57a61.88,61.88,0,0,1-4.12,5.61c-0.58.78-1.78,2-1.71,3.27,0.05,0.94,1,1.67,1.71,2.35a33.12,33.12,0,0,1,3.92,4.18c0.47,0.62,1.5,2,1.4,2.76C52.66,45.81,46.88,44.24,44.94,44.84Z" }) }));
 }
 function en(t, { title: e, image: r, noParse: a, noVkLinks: o }) {
-  return ae(t, "vk.url"), "https://vk.com/share.php" + J({
+  return ie(t, "vk.url"), "https://vk.com/share.php" + ee({
     url: t,
     title: e,
     image: r,
@@ -6555,17 +6555,17 @@ function en(t, { title: e, image: r, noParse: a, noVkLinks: o }) {
     no_vk_links: o ? 1 : 0
   });
 }
-const r1 = X(
+const r1 = q(
   (t, e) => {
-    var r = t, { image: a, noParse: o, noVkLinks: i, title: l } = r, u = q(r, ["image", "noParse", "noVkLinks", "title"]);
+    var r = t, { image: a, noParse: o, noVkLinks: i, title: d } = r, u = J(r, ["image", "noParse", "noVkLinks", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, u), {
+      se,
+      L(C({}, u), {
         forwardedRef: e,
         networkName: "vk",
         networkLink: en,
         opts: {
-          title: l,
+          title: d,
           image: a,
           noParse: o,
           noVkLinks: i
@@ -6580,36 +6580,36 @@ r1.displayName = "VKShareButton";
 function tn(t, e) {
   window.VK || (window.VK = {}), window.VK.Share = {
     count: (o, i) => {
-      var l, u;
-      return (u = (l = window.VK.callbacks) == null ? void 0 : l[o]) == null ? void 0 : u.call(l, i);
+      var d, u;
+      return (u = (d = window.VK.callbacks) == null ? void 0 : d[o]) == null ? void 0 : u.call(d, i);
     }
   }, window.VK.callbacks = [];
   const r = "https://vk.com/share.php", a = window.VK.callbacks.length;
-  return window.VK.callbacks.push(e), Ge(
-    r + J({
+  return window.VK.callbacks.push(e), Ye(
+    r + ee({
       act: "count",
       index: a,
       url: t
     })
   );
 }
-Ye(tn);
+Ue(tn);
 function rn(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#E6162D" }, t), { children: /* @__PURE__ */ n("path", { d: "M40.9756152,15.0217119 C40.5000732,15.0546301 39.9999314,15.1204666 39.5325878,15.2192213 C38.6634928,15.4085016 38.0977589,16.2643757 38.2863368,17.1284787 C38.4667163,18.0008129 39.3194143,18.5686519 40.1885094,18.3793715 C42.8613908,17.8115326 45.7720411,18.6427174 47.7316073,20.8153207 C49.6911735,22.996153 50.2077122,25.975254 49.3714112,28.5840234 C49.1008441,29.4316684 49.5763861,30.3533789 50.4208857,30.6249537 C51.2653852,30.8965286 52.1754769,30.4192153 52.4542425,29.5715703 C53.6349013,25.9011885 52.9133876,21.7699494 50.1585171,18.7085538 C48.0923641,16.4042776 45.2063093,15.1533848 42.3530505,15.0217119 C41.8775084,14.9970227 41.4511594,14.9887937 40.9756152,15.0217119 Z M27.9227762,19.8277737 C24.9957268,20.140498 20.863421,22.4365431 17.2312548,26.0822378 C13.2711279,30.0571148 11,34.2871065 11,37.9328012 C11,44.9032373 19.8713401,49.125 28.5786978,49.125 C39.9917329,49.125 47.600423,42.4261409 47.600423,37.1427636 C47.600423,33.9496952 44.9603397,32.1638816 42.549827,31.4149913 C41.9594976,31.2339421 41.5167516,31.1434164 41.8283133,30.3616079 C42.5006339,28.66632 42.6236176,27.1932286 41.8939054,26.1480742 C40.5328692,24.1894405 36.7203236,24.2881952 32.448635,26.0822378 C32.448635,26.0822378 31.1203949,26.6912261 31.4647526,25.6213825 C32.1206742,23.4981576 32.0304845,21.712342 31.0056075,20.6836478 C30.2840938,19.9512176 29.2510184,19.6878718 27.9227762,19.8277737 Z M42.0906819,20.6836478 C41.6233383,20.6589586 41.1723917,20.716566 40.7132466,20.8153207 C39.9671353,20.9716828 39.4997917,21.7781784 39.6637721,22.5270687 C39.8277525,23.275959 40.5574647,23.7450433 41.303576,23.5804521 C42.1972686,23.3911718 43.2057485,23.6380596 43.8616701,24.3704897 C44.5175916,25.1029198 44.6733735,26.0657797 44.3864073,26.9381118 C44.1486363,27.6705419 44.5093932,28.4770397 45.2391054,28.7156963 C45.9688176,28.9461239 46.780521,28.5922524 47.0100936,27.8598223 C47.584026,26.0740087 47.2396661,24.0248493 45.8950269,22.5270687 C44.886547,21.4078489 43.4845162,20.7494842 42.0906819,20.6836478 Z M29.496988,29.9665891 C35.3100922,30.1723275 39.9917329,33.0691319 40.3852858,37.0769272 C40.8362324,41.6607904 35.5970585,45.9319315 28.6442899,46.6232144 C21.6915214,47.3144973 15.6488446,44.154347 15.197898,39.5787128 C14.7469514,34.9948495 20.059916,30.7237084 27.004486,30.0324256 C27.8735831,29.950131 28.6688875,29.9336709 29.496988,29.9665891 Z M25.5614586,34.3776322 C23.183744,34.5916017 20.9372116,35.9577073 19.9205332,37.9328012 C18.5348994,40.6238672 19.9041362,43.6029661 23.0689567,44.582284 C26.340366,45.5945202 30.1857056,44.0638213 31.5303448,41.1587879 C32.8503864,38.3195909 31.1613894,35.3734082 27.9227762,34.5751416 C27.1438688,34.3776322 26.356763,34.3035667 25.5614586,34.3776322 Z M24.052839,38.7228388 C24.3316067,38.7310678 24.5857748,38.8215935 24.8399449,38.9203482 C25.8648218,39.3400561 26.1845841,40.4428158 25.5614586,41.4221338 C24.9219361,42.3932227 23.5690963,42.8623069 22.5442194,42.4096807 C21.5357395,41.9652856 21.2487754,40.8542948 21.8882979,39.9078951 C22.3638421,39.2001542 23.2247386,38.7146097 24.052839,38.7228388 Z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#E6162D" }, t), { children: /* @__PURE__ */ n("path", { d: "M40.9756152,15.0217119 C40.5000732,15.0546301 39.9999314,15.1204666 39.5325878,15.2192213 C38.6634928,15.4085016 38.0977589,16.2643757 38.2863368,17.1284787 C38.4667163,18.0008129 39.3194143,18.5686519 40.1885094,18.3793715 C42.8613908,17.8115326 45.7720411,18.6427174 47.7316073,20.8153207 C49.6911735,22.996153 50.2077122,25.975254 49.3714112,28.5840234 C49.1008441,29.4316684 49.5763861,30.3533789 50.4208857,30.6249537 C51.2653852,30.8965286 52.1754769,30.4192153 52.4542425,29.5715703 C53.6349013,25.9011885 52.9133876,21.7699494 50.1585171,18.7085538 C48.0923641,16.4042776 45.2063093,15.1533848 42.3530505,15.0217119 C41.8775084,14.9970227 41.4511594,14.9887937 40.9756152,15.0217119 Z M27.9227762,19.8277737 C24.9957268,20.140498 20.863421,22.4365431 17.2312548,26.0822378 C13.2711279,30.0571148 11,34.2871065 11,37.9328012 C11,44.9032373 19.8713401,49.125 28.5786978,49.125 C39.9917329,49.125 47.600423,42.4261409 47.600423,37.1427636 C47.600423,33.9496952 44.9603397,32.1638816 42.549827,31.4149913 C41.9594976,31.2339421 41.5167516,31.1434164 41.8283133,30.3616079 C42.5006339,28.66632 42.6236176,27.1932286 41.8939054,26.1480742 C40.5328692,24.1894405 36.7203236,24.2881952 32.448635,26.0822378 C32.448635,26.0822378 31.1203949,26.6912261 31.4647526,25.6213825 C32.1206742,23.4981576 32.0304845,21.712342 31.0056075,20.6836478 C30.2840938,19.9512176 29.2510184,19.6878718 27.9227762,19.8277737 Z M42.0906819,20.6836478 C41.6233383,20.6589586 41.1723917,20.716566 40.7132466,20.8153207 C39.9671353,20.9716828 39.4997917,21.7781784 39.6637721,22.5270687 C39.8277525,23.275959 40.5574647,23.7450433 41.303576,23.5804521 C42.1972686,23.3911718 43.2057485,23.6380596 43.8616701,24.3704897 C44.5175916,25.1029198 44.6733735,26.0657797 44.3864073,26.9381118 C44.1486363,27.6705419 44.5093932,28.4770397 45.2391054,28.7156963 C45.9688176,28.9461239 46.780521,28.5922524 47.0100936,27.8598223 C47.584026,26.0740087 47.2396661,24.0248493 45.8950269,22.5270687 C44.886547,21.4078489 43.4845162,20.7494842 42.0906819,20.6836478 Z M29.496988,29.9665891 C35.3100922,30.1723275 39.9917329,33.0691319 40.3852858,37.0769272 C40.8362324,41.6607904 35.5970585,45.9319315 28.6442899,46.6232144 C21.6915214,47.3144973 15.6488446,44.154347 15.197898,39.5787128 C14.7469514,34.9948495 20.059916,30.7237084 27.004486,30.0324256 C27.8735831,29.950131 28.6688875,29.9336709 29.496988,29.9665891 Z M25.5614586,34.3776322 C23.183744,34.5916017 20.9372116,35.9577073 19.9205332,37.9328012 C18.5348994,40.6238672 19.9041362,43.6029661 23.0689567,44.582284 C26.340366,45.5945202 30.1857056,44.0638213 31.5303448,41.1587879 C32.8503864,38.3195909 31.1613894,35.3734082 27.9227762,34.5751416 C27.1438688,34.3776322 26.356763,34.3035667 25.5614586,34.3776322 Z M24.052839,38.7228388 C24.3316067,38.7310678 24.5857748,38.8215935 24.8399449,38.9203482 C25.8648218,39.3400561 26.1845841,40.4428158 25.5614586,41.4221338 C24.9219361,42.3932227 23.5690963,42.8623069 22.5442194,42.4096807 C21.5357395,41.9652856 21.2487754,40.8542948 21.8882979,39.9078951 C22.3638421,39.2001542 23.2247386,38.7146097 24.052839,38.7228388 Z" }) }));
 }
 function nn(t, { title: e, image: r }) {
-  return ae(t, "weibo.url"), "http://service.weibo.com/share/share.php" + J({
+  return ie(t, "weibo.url"), "http://service.weibo.com/share/share.php" + ee({
     url: t,
     title: e,
     pic: r
   });
 }
-const n1 = X(
+const n1 = q(
   (t, e) => {
-    var r = t, { image: a, title: o } = r, i = q(r, ["image", "title"]);
+    var r = t, { image: a, title: o } = r, i = J(r, ["image", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, i), {
+      se,
+      L(C({}, i), {
         forwardedRef: e,
         networkName: "weibo",
         networkLink: nn,
@@ -6626,19 +6626,19 @@ const n1 = X(
 );
 n1.displayName = "WeiboShareButton";
 function an(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#25D366" }, t), { children: /* @__PURE__ */ n("path", { d: "m42.32286,33.93287c-0.5178,-0.2589 -3.04726,-1.49644 -3.52105,-1.66732c-0.4712,-0.17346 -0.81554,-0.2589 -1.15987,0.2589c-0.34175,0.51004 -1.33075,1.66474 -1.63108,2.00648c-0.30032,0.33658 -0.60064,0.36247 -1.11327,0.12945c-0.5178,-0.2589 -2.17994,-0.80259 -4.14759,-2.56312c-1.53269,-1.37217 -2.56312,-3.05503 -2.86603,-3.57283c-0.30033,-0.5178 -0.03366,-0.80259 0.22524,-1.06149c0.23301,-0.23301 0.5178,-0.59547 0.7767,-0.90616c0.25372,-0.31068 0.33657,-0.5178 0.51262,-0.85437c0.17088,-0.36246 0.08544,-0.64725 -0.04402,-0.90615c-0.12945,-0.2589 -1.15987,-2.79613 -1.58964,-3.80584c-0.41424,-1.00971 -0.84142,-0.88027 -1.15987,-0.88027c-0.29773,-0.02588 -0.64208,-0.02588 -0.98382,-0.02588c-0.34693,0 -0.90616,0.12945 -1.37736,0.62136c-0.4712,0.5178 -1.80194,1.76053 -1.80194,4.27186c0,2.51134 1.84596,4.945 2.10227,5.30747c0.2589,0.33657 3.63497,5.51458 8.80262,7.74113c1.23237,0.5178 2.1903,0.82848 2.94111,1.08738c1.23237,0.38836 2.35599,0.33657 3.24402,0.20712c0.99159,-0.15534 3.04985,-1.24272 3.47963,-2.45956c0.44013,-1.21683 0.44013,-2.22654 0.31068,-2.45955c-0.12945,-0.23301 -0.46601,-0.36247 -0.98382,-0.59548m-9.40068,12.84407l-0.02589,0c-3.05503,0 -6.08417,-0.82849 -8.72495,-2.38189l-0.62136,-0.37023l-6.47252,1.68286l1.73463,-6.29129l-0.41424,-0.64725c-1.70875,-2.71846 -2.6149,-5.85116 -2.6149,-9.07706c0,-9.39809 7.68934,-17.06155 17.15993,-17.06155c4.58253,0 8.88029,1.78642 12.11655,5.02268c3.23625,3.21036 5.02267,7.50812 5.02267,12.06476c-0.0078,9.3981 -7.69712,17.06155 -17.14699,17.06155m14.58906,-31.58846c-3.93529,-3.80584 -9.1133,-5.95471 -14.62789,-5.95471c-11.36055,0 -20.60848,9.2065 -20.61625,20.52564c0,3.61684 0.94757,7.14565 2.75211,10.26282l-2.92557,10.63564l10.93337,-2.85309c3.0136,1.63108 6.4052,2.4958 9.85634,2.49839l0.01037,0c11.36574,0 20.61884,-9.2091 20.62403,-20.53082c0,-5.48093 -2.14111,-10.64081 -6.03239,-14.51915" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#25D366" }, t), { children: /* @__PURE__ */ n("path", { d: "m42.32286,33.93287c-0.5178,-0.2589 -3.04726,-1.49644 -3.52105,-1.66732c-0.4712,-0.17346 -0.81554,-0.2589 -1.15987,0.2589c-0.34175,0.51004 -1.33075,1.66474 -1.63108,2.00648c-0.30032,0.33658 -0.60064,0.36247 -1.11327,0.12945c-0.5178,-0.2589 -2.17994,-0.80259 -4.14759,-2.56312c-1.53269,-1.37217 -2.56312,-3.05503 -2.86603,-3.57283c-0.30033,-0.5178 -0.03366,-0.80259 0.22524,-1.06149c0.23301,-0.23301 0.5178,-0.59547 0.7767,-0.90616c0.25372,-0.31068 0.33657,-0.5178 0.51262,-0.85437c0.17088,-0.36246 0.08544,-0.64725 -0.04402,-0.90615c-0.12945,-0.2589 -1.15987,-2.79613 -1.58964,-3.80584c-0.41424,-1.00971 -0.84142,-0.88027 -1.15987,-0.88027c-0.29773,-0.02588 -0.64208,-0.02588 -0.98382,-0.02588c-0.34693,0 -0.90616,0.12945 -1.37736,0.62136c-0.4712,0.5178 -1.80194,1.76053 -1.80194,4.27186c0,2.51134 1.84596,4.945 2.10227,5.30747c0.2589,0.33657 3.63497,5.51458 8.80262,7.74113c1.23237,0.5178 2.1903,0.82848 2.94111,1.08738c1.23237,0.38836 2.35599,0.33657 3.24402,0.20712c0.99159,-0.15534 3.04985,-1.24272 3.47963,-2.45956c0.44013,-1.21683 0.44013,-2.22654 0.31068,-2.45955c-0.12945,-0.23301 -0.46601,-0.36247 -0.98382,-0.59548m-9.40068,12.84407l-0.02589,0c-3.05503,0 -6.08417,-0.82849 -8.72495,-2.38189l-0.62136,-0.37023l-6.47252,1.68286l1.73463,-6.29129l-0.41424,-0.64725c-1.70875,-2.71846 -2.6149,-5.85116 -2.6149,-9.07706c0,-9.39809 7.68934,-17.06155 17.15993,-17.06155c4.58253,0 8.88029,1.78642 12.11655,5.02268c3.23625,3.21036 5.02267,7.50812 5.02267,12.06476c-0.0078,9.3981 -7.69712,17.06155 -17.14699,17.06155m14.58906,-31.58846c-3.93529,-3.80584 -9.1133,-5.95471 -14.62789,-5.95471c-11.36055,0 -20.60848,9.2065 -20.61625,20.52564c0,3.61684 0.94757,7.14565 2.75211,10.26282l-2.92557,10.63564l10.93337,-2.85309c3.0136,1.63108 6.4052,2.4958 9.85634,2.49839l0.01037,0c11.36574,0 20.61884,-9.2091 20.62403,-20.53082c0,-5.48093 -2.14111,-10.64081 -6.03239,-14.51915" }) }));
 }
 function on(t, { title: e, separator: r }) {
-  return ae(t, "whatsapp.url"), "https://api.whatsapp.com/send" + J({
+  return ie(t, "whatsapp.url"), "https://api.whatsapp.com/send" + ee({
     text: e ? e + r + t : t
   });
 }
-const a1 = X(
+const a1 = q(
   (t, e) => {
-    var r = t, { separator: a, title: o } = r, i = q(r, ["separator", "title"]);
+    var r = t, { separator: a, title: o } = r, i = J(r, ["separator", "title"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, i), {
+      se,
+      L(C({}, i), {
         forwardedRef: e,
         networkName: "whatsapp",
         networkLink: on,
@@ -6654,21 +6654,21 @@ const a1 = X(
 );
 a1.displayName = "WhatsappShareButton";
 function sn(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#4526CE" }, t), { children: /* @__PURE__ */ n("path", { d: "M34.019,10.292c0.21,0.017,0.423,0.034,0.636,0.049 c3.657,0.262,6.976,1.464,9.929,3.635c3.331,2.448,5.635,5.65,6.914,9.584c0.699,2.152,0.983,4.365,0.885,6.623 c-0.136,3.171-1.008,6.13-2.619,8.867c-0.442,0.75-0.908,1.492-1.495,2.141c-0.588,0.651-1.29,1.141-2.146,1.383 c-1.496,0.426-3.247-0.283-3.961-1.642c-0.26-0.494-0.442-1.028-0.654-1.548c-1.156-2.838-2.311-5.679-3.465-8.519 c-0.017-0.042-0.037-0.082-0.065-0.145c-0.101,0.245-0.192,0.472-0.284,0.698c-1.237,3.051-2.475,6.103-3.711,9.155 c-0.466,1.153-1.351,1.815-2.538,2.045c-1.391,0.267-2.577-0.154-3.496-1.247c-0.174-0.209-0.31-0.464-0.415-0.717 c-2.128-5.22-4.248-10.442-6.37-15.665c-0.012-0.029-0.021-0.059-0.036-0.104c0.054-0.003,0.103-0.006,0.15-0.006 c1.498-0.001,2.997,0,4.495-0.004c0.12-0.001,0.176,0.03,0.222,0.146c1.557,3.846,3.117,7.691,4.679,11.536 c0.018,0.046,0.039,0.091,0.067,0.159c0.273-0.673,0.536-1.32,0.797-1.968c1.064-2.627,2.137-5.25,3.19-7.883 c0.482-1.208,1.376-1.917,2.621-2.135c1.454-0.255,2.644,0.257,3.522,1.449c0.133,0.18,0.229,0.393,0.313,0.603 c1.425,3.495,2.848,6.991,4.269,10.488c0.02,0.047,0.04,0.093,0.073,0.172c0.196-0.327,0.385-0.625,0.559-0.935 c0.783-1.397,1.323-2.886,1.614-4.461c0.242-1.312,0.304-2.634,0.187-3.962c-0.242-2.721-1.16-5.192-2.792-7.38 c-2.193-2.939-5.086-4.824-8.673-5.625c-1.553-0.346-3.124-0.405-4.705-0.257c-3.162,0.298-6.036,1.366-8.585,3.258 c-3.414,2.534-5.638,5.871-6.623,10.016c-0.417,1.76-0.546,3.547-0.384,5.348c0.417,4.601,2.359,8.444,5.804,11.517 c2.325,2.073,5.037,3.393,8.094,3.989c1.617,0.317,3.247,0.395,4.889,0.242c1-0.094,1.982-0.268,2.952-0.529 c0.04-0.01,0.081-0.018,0.128-0.028c0,1.526,0,3.047,0,4.586c-0.402,0.074-0.805,0.154-1.21,0.221 c-0.861,0.14-1.728,0.231-2.601,0.258c-0.035,0.002-0.071,0.013-0.108,0.021c-0.493,0-0.983,0-1.476,0 c-0.049-0.007-0.1-0.018-0.149-0.022c-0.315-0.019-0.629-0.033-0.945-0.058c-1.362-0.105-2.702-0.346-4.017-0.716 c-3.254-0.914-6.145-2.495-8.66-4.752c-2.195-1.971-3.926-4.29-5.176-6.963c-1.152-2.466-1.822-5.057-1.993-7.774 c-0.014-0.226-0.033-0.451-0.05-0.676c0-0.502,0-1.003,0-1.504c0.008-0.049,0.02-0.099,0.022-0.148 c0.036-1.025,0.152-2.043,0.338-3.052c0.481-2.616,1.409-5.066,2.8-7.331c2.226-3.625,5.25-6.386,9.074-8.254 c2.536-1.24,5.217-1.947,8.037-2.126c0.23-0.015,0.461-0.034,0.691-0.051C33.052,10.292,33.535,10.292,34.019,10.292z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#4526CE" }, t), { children: /* @__PURE__ */ n("path", { d: "M34.019,10.292c0.21,0.017,0.423,0.034,0.636,0.049 c3.657,0.262,6.976,1.464,9.929,3.635c3.331,2.448,5.635,5.65,6.914,9.584c0.699,2.152,0.983,4.365,0.885,6.623 c-0.136,3.171-1.008,6.13-2.619,8.867c-0.442,0.75-0.908,1.492-1.495,2.141c-0.588,0.651-1.29,1.141-2.146,1.383 c-1.496,0.426-3.247-0.283-3.961-1.642c-0.26-0.494-0.442-1.028-0.654-1.548c-1.156-2.838-2.311-5.679-3.465-8.519 c-0.017-0.042-0.037-0.082-0.065-0.145c-0.101,0.245-0.192,0.472-0.284,0.698c-1.237,3.051-2.475,6.103-3.711,9.155 c-0.466,1.153-1.351,1.815-2.538,2.045c-1.391,0.267-2.577-0.154-3.496-1.247c-0.174-0.209-0.31-0.464-0.415-0.717 c-2.128-5.22-4.248-10.442-6.37-15.665c-0.012-0.029-0.021-0.059-0.036-0.104c0.054-0.003,0.103-0.006,0.15-0.006 c1.498-0.001,2.997,0,4.495-0.004c0.12-0.001,0.176,0.03,0.222,0.146c1.557,3.846,3.117,7.691,4.679,11.536 c0.018,0.046,0.039,0.091,0.067,0.159c0.273-0.673,0.536-1.32,0.797-1.968c1.064-2.627,2.137-5.25,3.19-7.883 c0.482-1.208,1.376-1.917,2.621-2.135c1.454-0.255,2.644,0.257,3.522,1.449c0.133,0.18,0.229,0.393,0.313,0.603 c1.425,3.495,2.848,6.991,4.269,10.488c0.02,0.047,0.04,0.093,0.073,0.172c0.196-0.327,0.385-0.625,0.559-0.935 c0.783-1.397,1.323-2.886,1.614-4.461c0.242-1.312,0.304-2.634,0.187-3.962c-0.242-2.721-1.16-5.192-2.792-7.38 c-2.193-2.939-5.086-4.824-8.673-5.625c-1.553-0.346-3.124-0.405-4.705-0.257c-3.162,0.298-6.036,1.366-8.585,3.258 c-3.414,2.534-5.638,5.871-6.623,10.016c-0.417,1.76-0.546,3.547-0.384,5.348c0.417,4.601,2.359,8.444,5.804,11.517 c2.325,2.073,5.037,3.393,8.094,3.989c1.617,0.317,3.247,0.395,4.889,0.242c1-0.094,1.982-0.268,2.952-0.529 c0.04-0.01,0.081-0.018,0.128-0.028c0,1.526,0,3.047,0,4.586c-0.402,0.074-0.805,0.154-1.21,0.221 c-0.861,0.14-1.728,0.231-2.601,0.258c-0.035,0.002-0.071,0.013-0.108,0.021c-0.493,0-0.983,0-1.476,0 c-0.049-0.007-0.1-0.018-0.149-0.022c-0.315-0.019-0.629-0.033-0.945-0.058c-1.362-0.105-2.702-0.346-4.017-0.716 c-3.254-0.914-6.145-2.495-8.66-4.752c-2.195-1.971-3.926-4.29-5.176-6.963c-1.152-2.466-1.822-5.057-1.993-7.774 c-0.014-0.226-0.033-0.451-0.05-0.676c0-0.502,0-1.003,0-1.504c0.008-0.049,0.02-0.099,0.022-0.148 c0.036-1.025,0.152-2.043,0.338-3.052c0.481-2.616,1.409-5.066,2.8-7.331c2.226-3.625,5.25-6.386,9.074-8.254 c2.536-1.24,5.217-1.947,8.037-2.126c0.23-0.015,0.461-0.034,0.691-0.051C33.052,10.292,33.535,10.292,34.019,10.292z" }) }));
 }
 function cn(t, { quote: e, hashtag: r }) {
-  return ae(t, "workplace.url"), "https://work.facebook.com/sharer.php" + J({
+  return ie(t, "workplace.url"), "https://work.facebook.com/sharer.php" + ee({
     u: t,
     quote: e,
     hashtag: r
   });
 }
-const o1 = X(
+const o1 = q(
   (t, e) => {
-    var r = t, { hashtag: a, quote: o } = r, i = q(r, ["hashtag", "quote"]);
+    var r = t, { hashtag: a, quote: o } = r, i = J(r, ["hashtag", "quote"]);
     return /* @__PURE__ */ n(
-      ie,
-      L(v({}, i), {
+      se,
+      L(C({}, i), {
         forwardedRef: e,
         networkName: "workplace",
         networkLink: cn,
@@ -6684,7 +6684,7 @@ const o1 = X(
 );
 o1.displayName = "WorkplaceShareButton";
 function ln(t) {
-  return /* @__PURE__ */ n(ce, L(v({ color: "#000000" }, t), { children: /* @__PURE__ */ n("path", { d: "M 41.116 18.375 h 4.962 l -10.8405 12.39 l 12.753 16.86 H 38.005 l -7.821 -10.2255 L 21.235 47.625 H 16.27 l 11.595 -13.2525 L 15.631 18.375 H 25.87 l 7.0695 9.3465 z m -1.7415 26.28 h 2.7495 L 24.376 21.189 H 21.4255 z" }) }));
+  return /* @__PURE__ */ n(le, L(C({ color: "#000000" }, t), { children: /* @__PURE__ */ n("path", { d: "M 41.116 18.375 h 4.962 l -10.8405 12.39 l 12.753 16.86 H 38.005 l -7.821 -10.2255 L 21.235 47.625 H 16.27 l 11.595 -13.2525 L 15.631 18.375 H 25.87 l 7.0695 9.3465 z m -1.7415 26.28 h 2.7495 L 24.376 21.189 H 21.4255 z" }) }));
 }
 const dn = "Modern Flash", pn = "Interactive vector graphics, physics, and retro audio built with Modern Flash.", un = "/modern-flash-og.png", e0 = "https://modern-flash.pro", mn = (t) => typeof window > "u" ? () => {
 } : (window.addEventListener("popstate", t), () => window.removeEventListener("popstate", t)), fn = () => typeof window < "u" ? window.location.href : e0, hn = () => e0, i1 = [
@@ -6847,10 +6847,10 @@ function wn({
   title: a = dn,
   description: o = pn,
   image: i,
-  theme: l = "default"
+  theme: d = "default"
 }) {
-  var k;
-  const s = l === "budbuddies" ? {
+  var I;
+  const s = d === "budbuddies" ? {
     backdrop: "rgba(17, 6, 23, 0.82)",
     panelBg: "linear-gradient(160deg, #2D1538 0%, #1B0B24 100%)",
     panelBorder: "1px solid rgba(138, 106, 173, 0.35)",
@@ -6875,7 +6875,7 @@ function wn({
     copiedBadgeText: "#FFCB07",
     copiedBadgeBg: "rgba(255, 203, 7, 0.16)",
     copiedBadgeBorder: "rgba(255, 203, 7, 0.45)"
-  } : l === "light" ? {
+  } : d === "light" ? {
     backdrop: "rgba(15, 23, 42, 0.42)",
     panelBg: "linear-gradient(160deg, #FFFFFF 0%, #F4F6F9 100%)",
     panelBorder: "1px solid rgba(15, 23, 42, 0.12)",
@@ -6900,7 +6900,7 @@ function wn({
     copiedBadgeText: "#065F46",
     copiedBadgeBg: "rgba(16, 185, 129, 0.12)",
     copiedBadgeBorder: "rgba(16, 185, 129, 0.35)"
-  } : l === "solvx" ? {
+  } : d === "solvx" ? {
     backdrop: "rgba(6, 10, 20, 0.84)",
     panelBg: "linear-gradient(160deg, #0F172A 0%, #060A14 100%)",
     panelBorder: "1px solid rgba(56, 189, 248, 0.28)",
@@ -6950,54 +6950,54 @@ function wn({
     copiedBadgeText: "#5eead4",
     copiedBadgeBg: "rgba(21, 134, 143, 0.25)",
     copiedBadgeBorder: "rgba(21, 134, 143, 0.45)"
-  }, [d, m] = M(!1), [w, x] = M(!1), S = z(null), C = m1(mn, fn, hn), R = r || C || e0, D = typeof document < "u" && ((k = document.querySelector('meta[property="og:image"]')) == null ? void 0 : k.getAttribute("content")) || void 0, y = i || D || un, Z = xn(y, R), G = (() => {
+  }, [l, m] = P(!1), [b, x] = P(!1), S = z(null), v = m1(mn, fn, hn), T = r || v || e0, D = typeof document < "u" && ((I = document.querySelector('meta[property="og:image"]')) == null ? void 0 : I.getAttribute("content")) || void 0, y = i || D || un, H = xn(y, T), te = (() => {
     try {
-      return new URL(R).hostname.replace(/^www\./, "");
+      return new URL(T).hostname.replace(/^www\./, "");
     } catch {
       return "modern-flash.pro";
     }
   })();
-  if (U(() => {
+  if (X(() => {
     if (!t) return;
-    const P = (W) => {
-      W.key === "Escape" && (W.stopPropagation(), e());
+    const W = (U) => {
+      U.key === "Escape" && (U.stopPropagation(), e());
     };
-    return window.addEventListener("keydown", P, !0), () => {
-      window.removeEventListener("keydown", P, !0);
+    return window.addEventListener("keydown", W, !0), () => {
+      window.removeEventListener("keydown", W, !0);
     };
-  }, [t, e]), U(() => () => {
+  }, [t, e]), X(() => () => {
     S.current !== null && window.clearTimeout(S.current);
   }, []), !t || typeof document > "u")
     return null;
-  const T = async () => {
+  const M = async () => {
     try {
-      await bn(R), m(!0), S.current !== null && window.clearTimeout(S.current), S.current = window.setTimeout(() => {
+      await bn(T), m(!0), S.current !== null && window.clearTimeout(S.current), S.current = window.setTimeout(() => {
         m(!1);
       }, 2e3);
     } catch {
     }
-  }, V = ({ name: P, Button: W, Icon: K, getProps: Y }) => {
-    const ee = Y(R, a, o, Z);
+  }, Y = ({ name: W, Button: U, Icon: $, getProps: k }) => {
+    const K = k(T, a, o, H);
     return /* @__PURE__ */ n(
-      W,
+      U,
       {
-        ...ee,
+        ...K,
         className: "pd-share-network-btn",
         onClick: () => e(),
         children: /* @__PURE__ */ h(
           "div",
           {
-            title: `Share to ${P}`,
-            "aria-label": `Share to ${P}`,
+            title: `Share to ${W}`,
+            "aria-label": `Share to ${W}`,
             className: "pd-share-network-row",
             children: [
-              /* @__PURE__ */ n(K, { size: 20, round: !0, style: { flexShrink: 0 } }),
-              /* @__PURE__ */ n("span", { style: { fontSize: "13px", fontWeight: 700 }, children: P })
+              /* @__PURE__ */ n($, { size: 20, round: !0, style: { flexShrink: 0 } }),
+              /* @__PURE__ */ n("span", { style: { fontSize: "13px", fontWeight: 700 }, children: W })
             ]
           }
         )
       },
-      P
+      W
     );
   };
   return j1(
@@ -7008,8 +7008,8 @@ function wn({
         "aria-modal": "true",
         "aria-label": "Share options",
         className: "pd-share-backdrop",
-        onClick: (P) => {
-          P.target === P.currentTarget && e();
+        onClick: (W) => {
+          W.target === W.currentTarget && e();
         },
         children: [
           /* @__PURE__ */ n("style", { children: `
@@ -7291,7 +7291,7 @@ function wn({
                                   color: s.mutedText,
                                   display: "block"
                                 },
-                                children: G
+                                children: te
                               }
                             ),
                             /* @__PURE__ */ n("p", { style: { margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: s.headingText }, children: a }),
@@ -7306,7 +7306,7 @@ function wn({
                   "button",
                   {
                     type: "button",
-                    onClick: T,
+                    onClick: M,
                     className: "pd-share-copy-btn",
                     children: [
                       /* @__PURE__ */ n(
@@ -7320,10 +7320,10 @@ function wn({
                             alignItems: "center",
                             justifyContent: "center",
                             flexShrink: 0,
-                            background: d ? s.copiedIconBg : s.copyIconBg,
+                            background: l ? s.copiedIconBg : s.copyIconBg,
                             color: "#ffffff"
                           },
-                          children: d ? /* @__PURE__ */ n("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ n("polyline", { points: "20 6 9 17 4 12" }) }) : /* @__PURE__ */ h("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
+                          children: l ? /* @__PURE__ */ n("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ n("polyline", { points: "20 6 9 17 4 12" }) }) : /* @__PURE__ */ h("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
                             /* @__PURE__ */ n("rect", { x: "9", y: "9", width: "13", height: "13", rx: "2", ry: "2" }),
                             /* @__PURE__ */ n("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" })
                           ] })
@@ -7331,8 +7331,8 @@ function wn({
                       ),
                       /* @__PURE__ */ h("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }, children: [
                         /* @__PURE__ */ h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }, children: [
-                          /* @__PURE__ */ n("span", { style: { fontSize: "13px", fontWeight: 700, color: s.headingText }, children: d ? "Link Copied!" : "Copy Link" }),
-                          d && /* @__PURE__ */ n(
+                          /* @__PURE__ */ n("span", { style: { fontSize: "13px", fontWeight: 700, color: s.headingText }, children: l ? "Link Copied!" : "Copy Link" }),
+                          l && /* @__PURE__ */ n(
                             "span",
                             {
                               style: {
@@ -7359,7 +7359,7 @@ function wn({
                               whiteSpace: "nowrap",
                               marginTop: "2px"
                             },
-                            children: R
+                            children: T
                           }
                         )
                       ] })
@@ -7368,16 +7368,16 @@ function wn({
                 )
               ] }),
               /* @__PURE__ */ h("div", { className: "pd-share-col-right", style: { display: "flex", flexDirection: "column", gap: "8px" }, children: [
-                gn.map(V),
+                gn.map(Y),
                 /* @__PURE__ */ h(
                   "button",
                   {
                     type: "button",
-                    onClick: () => x((P) => !P),
-                    "aria-expanded": w,
+                    onClick: () => x((W) => !W),
+                    "aria-expanded": b,
                     className: "pd-share-more-btn",
                     children: [
-                      /* @__PURE__ */ n("span", { children: w ? "Fewer platforms" : "More platforms" }),
+                      /* @__PURE__ */ n("span", { children: b ? "Fewer platforms" : "More platforms" }),
                       /* @__PURE__ */ n(
                         "svg",
                         {
@@ -7391,7 +7391,7 @@ function wn({
                           strokeLinejoin: "round",
                           "aria-hidden": "true",
                           style: {
-                            transform: w ? "rotate(180deg)" : "rotate(0deg)",
+                            transform: b ? "rotate(180deg)" : "rotate(0deg)",
                             transition: "transform 0.2s ease"
                           },
                           children: /* @__PURE__ */ n("polyline", { points: "6 9 12 15 18 9" })
@@ -7400,7 +7400,7 @@ function wn({
                     ]
                   }
                 ),
-                w && /* @__PURE__ */ n("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: yn.map(V) })
+                b && /* @__PURE__ */ n("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: yn.map(Y) })
               ] })
             ] })
           ] })
@@ -7438,60 +7438,60 @@ const C0 = {
   md: { dimension: "44px", iconSize: 19 },
   lg: { dimension: "50px", iconSize: 22 },
   fat: { dimension: "56px", iconSize: 24 }
-}, kn = X(function({
+}, kn = q(function({
   size: e = "md",
   onClick: r,
   ariaLabel: a = "Share",
   disabled: o = !1,
   className: i,
-  style: l,
+  style: d,
   soundEnabled: u = !0,
   url: c,
   title: p,
   description: s,
-  image: d,
+  image: l,
   tone: m = "light",
-  dialogTheme: w = "default"
+  dialogTheme: b = "default"
 }, x) {
-  const [S, C] = M(!1), [R, D] = M(!1), [y, Z] = M(!1), [G, T] = M(!1), V = C0[e] ?? C0.md, k = S || R, P = m === "dark" ? "#0F172A" : "#FFFFFF", W = m === "dark" ? "#0F172A" : "#FFFFFF", K = {
+  const [S, v] = P(!1), [T, D] = P(!1), [y, H] = P(!1), [te, M] = P(!1), Y = C0[e] ?? C0.md, I = S || T, W = m === "dark" ? "#0F172A" : "#FFFFFF", U = m === "dark" ? "#0F172A" : "#FFFFFF", $ = {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    width: V.dimension,
-    height: V.dimension,
-    minWidth: V.dimension,
-    minHeight: V.dimension,
+    width: Y.dimension,
+    height: Y.dimension,
+    minWidth: Y.dimension,
+    minHeight: Y.dimension,
     padding: 0,
     borderRadius: "9999px",
-    border: k ? m === "dark" ? "1px solid rgba(15, 23, 42, 0.14)" : "1px solid rgba(255, 255, 255, 0.18)" : "1px solid transparent",
-    backgroundColor: k ? m === "dark" ? "#FFFFFF" : "#000000" : "transparent",
-    color: k ? m === "dark" ? "#0F172A" : "#FFFFFF" : P,
-    boxShadow: k ? m === "dark" ? "0 8px 20px rgba(15, 23, 42, 0.12)" : "0 4px 16px rgba(0, 0, 0, 0.45)" : "none",
-    transform: R ? "scale(0.97)" : k ? "scale(1.02)" : "scale(1)",
+    border: I ? m === "dark" ? "1px solid rgba(15, 23, 42, 0.14)" : "1px solid rgba(255, 255, 255, 0.18)" : "1px solid transparent",
+    backgroundColor: I ? m === "dark" ? "#FFFFFF" : "#000000" : "transparent",
+    color: I ? m === "dark" ? "#0F172A" : "#FFFFFF" : W,
+    boxShadow: I ? m === "dark" ? "0 8px 20px rgba(15, 23, 42, 0.12)" : "0 4px 16px rgba(0, 0, 0, 0.45)" : "none",
+    transform: T ? "scale(0.97)" : I ? "scale(1.02)" : "scale(1)",
     transition: "background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease",
     cursor: o ? "not-allowed" : "pointer",
     opacity: o ? 0.4 : 1,
-    outline: y ? `2px solid ${W}` : "none",
+    outline: y ? `2px solid ${U}` : "none",
     outlineOffset: "2px",
     userSelect: "none",
     WebkitTapHighlightColor: "transparent",
     boxSizing: "border-box",
     flexShrink: 0,
-    ...l
-  }, Y = () => {
-    if (!o && (C(!0), u))
+    ...d
+  }, k = () => {
+    if (!o && (v(!0), u))
       try {
-        le("ui/hover-02", { volume: 0.16 });
+        de("ui/hover-02", { volume: 0.16 });
       } catch {
       }
-  }, ee = (E) => {
+  }, K = (R) => {
     if (!o) {
       if (u)
         try {
-          le("ui/click-01", { volume: 0.35 });
+          de("ui/click-01", { volume: 0.35 });
         } catch {
         }
-      r ? r(E) : T(!0);
+      r ? r(R) : M(!0);
     }
   };
   return /* @__PURE__ */ h(nt, { children: [
@@ -7504,31 +7504,31 @@ const C0 = {
         title: a,
         disabled: o,
         className: `flash-share-btn ${i ?? ""}`.trim(),
-        style: K,
-        onClick: o ? void 0 : ee,
-        onMouseEnter: Y,
+        style: $,
+        onClick: o ? void 0 : K,
+        onMouseEnter: k,
         onMouseLeave: () => {
-          C(!1), D(!1);
+          v(!1), D(!1);
         },
         onMouseDown: () => !o && D(!0),
         onMouseUp: () => !o && D(!1),
-        onFocus: () => Z(!0),
+        onFocus: () => H(!0),
         onBlur: () => {
-          Z(!1), D(!1);
+          H(!1), D(!1);
         },
-        children: /* @__PURE__ */ n(Cn, { size: V.iconSize })
+        children: /* @__PURE__ */ n(Cn, { size: Y.iconSize })
       }
     ),
     !r && /* @__PURE__ */ n(
       wn,
       {
-        isOpen: G,
-        onClose: () => T(!1),
+        isOpen: te,
+        onClose: () => M(!1),
         url: c,
         title: p,
         description: s,
-        image: d,
-        theme: w
+        image: l,
+        theme: b
       }
     )
   ] });
@@ -7553,40 +7553,40 @@ const C0 = {
   "left",
   "bottom",
   "back"
-], tt = 320, Bn = 58, _t = X(
+], rt = 320, Bn = 58, _t = q(
   function({
     size: e = 320,
     width: r = "100%",
     height: a = "100%",
     className: o,
     style: i,
-    color: l = "#FFFFFF",
+    color: d = "#FFFFFF",
     pipColor: u,
     strokeColor: c,
     cornerRadius: p = 12,
     faces: s,
-    initialRotation: d,
+    initialRotation: l,
     rotation: m,
-    focalLength: w = Zt.focalLength,
+    focalLength: b = Zt.focalLength,
     cameraDistance: x = Zt.distance,
     autoSpin: S = !0,
-    autoSpinSpeed: C,
-    interactive: R = !0,
+    autoSpinSpeed: v,
+    interactive: T = !0,
     showControls: D = !0,
     shareRightOffset: y,
-    onRollComplete: Z,
-    onFaceChange: G,
-    onHomeFocusChange: T,
-    onPlay: V,
-    onComplete: k
-  }, P) {
-    const [W, K] = M("poker"), [Y, ee] = M(S), [E, re] = M(!1), [oe, se] = M(!1), [pe, H] = M("settings"), [ze, je] = M(!1), [at, Ke] = M(0), [xe, Ue] = M(D ? "splash" : "showcase"), ot = `pokerDiceFloorShadow-${B0().replace(/:/g, "")}`, $e = z(null), O = z(null), ge = z(null), be = z(null), _e = z(null), Be = rt(() => ({ ...W === "poker" ? vn : Fn, ...s }), [W, s]), me = z({
-      rx: (d == null ? void 0 : d.rx) ?? -24,
-      ry: (d == null ? void 0 : d.ry) ?? 34,
-      rz: (d == null ? void 0 : d.rz) ?? 0,
+    onRollComplete: H,
+    onFaceChange: te,
+    onHomeFocusChange: M,
+    onPlay: Y,
+    onComplete: I
+  }, W) {
+    const [U, $] = P("poker"), [k, K] = P(S), [R, N] = P(!1), [re, ae] = P(!1), [ce, Z] = P("settings"), [ze, je] = P(!1), [at, Ke] = P(0), [xe, Xe] = P(D ? "splash" : "showcase"), ot = `pokerDiceFloorShadow-${B0().replace(/:/g, "")}`, $e = z(null), V = z(null), ge = z(null), be = z(null), _e = z(null), Be = Ze(() => ({ ...U === "poker" ? vn : Fn, ...s }), [U, s]), me = z({
+      rx: (l == null ? void 0 : l.rx) ?? -24,
+      ry: (l == null ? void 0 : l.ry) ?? 34,
+      rz: (l == null ? void 0 : l.rz) ?? 0,
       liftY: 0,
       scale: 1
-    }), [we, Me] = M(() => ({
+    }), [we, Me] = P(() => ({
       ...me.current
     })), Ce = z(null), fe = z({
       active: !1,
@@ -7595,16 +7595,16 @@ const C0 = {
       lastY: 0
     }), Ie = z(
       Kt(me.current)
-    ), ue = ne(() => {
+    ), ue = oe(() => {
       const f = { ...me.current };
       Me(f);
       const g = Kt(f);
-      g !== Ie.current && (Ie.current = g, G == null || G(g));
-    }, [G]), de = ne(() => {
+      g !== Ie.current && (Ie.current = g, te == null || te(g));
+    }, [te]), pe = oe(() => {
       Ce.current && (Ce.current.kill(), Ce.current = null);
-    }, []), ye = ne(
+    }, []), ye = oe(
       (f, g = 0.75) => {
-        de(), ee(!1);
+        pe(), K(!1);
         const A = me.current;
         Ce.current = j.to(A, {
           rx: f.rx ?? A.rx,
@@ -7617,31 +7617,31 @@ const C0 = {
           onUpdate: ue
         });
       },
-      [de, ue]
-    ), Se = ne(
+      [pe, ue]
+    ), Se = oe(
       (f, g = 90, A = 0.55) => {
-        de(), ee(!1);
-        const _ = me.current, $ = f === "x" ? "rx" : f === "y" ? "ry" : "rz";
+        pe(), K(!1);
+        const _ = me.current, O = f === "x" ? "rx" : f === "y" ? "ry" : "rz";
         Ce.current = j.to(_, {
-          [$]: _[$] + g,
+          [O]: _[O] + g,
           duration: A,
           ease: "power2.inOut",
           onUpdate: ue
         });
       },
-      [de, ue]
-    ), Re = ne(
+      [pe, ue]
+    ), Re = oe(
       (f, g) => {
         var t0, r0, n0;
-        de(), ee(!1);
-        const A = (g == null ? void 0 : g.duration) ?? 1.15, _ = (g == null ? void 0 : g.spins) ?? 2, $ = o0[f], te = me.current, ke = Math.round(te.rx / 360), xt = Math.round(te.ry / 360), bt = Math.round(te.rz / 360), wt = ((t0 = g == null ? void 0 : g.tilt) == null ? void 0 : t0.rx) ?? 0, Mt = ((r0 = g == null ? void 0 : g.tilt) == null ? void 0 : r0.ry) ?? 0, Ct = ((n0 = g == null ? void 0 : g.tilt) == null ? void 0 : n0.rz) ?? 0, It = (ke + _) * 360 + $.rx + wt, s1 = (xt + _) * 360 + $.ry + Mt, c1 = (bt + (_ > 0 ? 1 : 0)) * 360 + $.rz + Ct, Pt = j.timeline({
+        pe(), K(!1);
+        const A = (g == null ? void 0 : g.duration) ?? 1.15, _ = (g == null ? void 0 : g.spins) ?? 2, O = o0[f], ne = me.current, ke = Math.round(ne.rx / 360), xt = Math.round(ne.ry / 360), bt = Math.round(ne.rz / 360), wt = ((t0 = g == null ? void 0 : g.tilt) == null ? void 0 : t0.rx) ?? 0, Mt = ((r0 = g == null ? void 0 : g.tilt) == null ? void 0 : r0.ry) ?? 0, Ct = ((n0 = g == null ? void 0 : g.tilt) == null ? void 0 : n0.rz) ?? 0, It = (ke + _) * 360 + O.rx + wt, s1 = (xt + _) * 360 + O.ry + Mt, c1 = (bt + (_ > 0 ? 1 : 0)) * 360 + O.rz + Ct, Pt = j.timeline({
           onUpdate: ue,
           onComplete: () => {
-            Z == null || Z(f, Be[f]);
+            H == null || H(f, Be[f]);
           }
         });
         Pt.to(
-          te,
+          ne,
           {
             rx: It,
             ry: s1,
@@ -7651,7 +7651,7 @@ const C0 = {
           },
           0
         ), Pt.to(
-          te,
+          ne,
           {
             liftY: -36,
             scale: 1.08,
@@ -7660,7 +7660,7 @@ const C0 = {
           },
           0
         ).to(
-          te,
+          ne,
           {
             liftY: 0,
             scale: 1,
@@ -7670,20 +7670,20 @@ const C0 = {
           A * 0.42
         ), Ce.current = Pt;
       },
-      [Be, Z, de, ue]
-    ), Te = ne(
+      [Be, H, pe, ue]
+    ), Te = oe(
       (f) => {
         const g = Ot[Math.floor(Math.random() * Ot.length)];
         return Re(g, f), g;
       },
       [Re]
-    ), Qe = ne(() => {
-      ze ? Ue("playing") : k == null || k();
-    }, [ze, k]), Xe = ne(() => {
-      je(!1), Ue("splash");
+    ), Qe = oe(() => {
+      ze ? Xe("playing") : I == null || I();
+    }, [ze, I]), qe = oe(() => {
+      je(!1), Xe("splash");
     }, []);
     u1(
-      P,
+      W,
       () => ({
         spinTo: ye,
         spinAxis: Se,
@@ -7694,42 +7694,42 @@ const C0 = {
           ry: me.current.ry,
           rz: me.current.rz
         }),
-        stop: de
+        stop: pe
       }),
-      [Te, Re, Se, ye, de]
-    ), U(() => {
+      [Te, Re, Se, ye, pe]
+    ), X(() => {
       m && ye(m, 0.4);
     }, [m == null ? void 0 : m.rx, m == null ? void 0 : m.ry, m == null ? void 0 : m.rz, ye]);
-    const Pe = (C == null ? void 0 : C.rx) ?? 32, We = (C == null ? void 0 : C.ry) ?? 48, qe = (C == null ? void 0 : C.rz) ?? 18;
-    U(() => {
-      if (!Y)
+    const Pe = (v == null ? void 0 : v.rx) ?? 32, We = (v == null ? void 0 : v.ry) ?? 48, Je = (v == null ? void 0 : v.rz) ?? 18;
+    X(() => {
+      if (!k)
         return;
-      de();
+      pe();
       const f = (g, A) => {
         const _ = Math.min(A, 50) / 1e3;
-        me.current.rx += Pe * _, me.current.ry += We * _, me.current.rz += qe * _, ue();
+        me.current.rx += Pe * _, me.current.ry += We * _, me.current.rz += Je * _, ue();
       };
       return j.ticker.add(f), () => {
         j.ticker.remove(f);
       };
-    }, [Y, Pe, We, qe, de, ue]), U(() => () => {
-      de();
-    }, [de]), U(() => {
+    }, [k, Pe, We, Je, pe, ue]), X(() => () => {
+      pe();
+    }, [pe]), X(() => {
       ge.current && j.to(ge.current, {
-        rotation: E ? 45 : 0,
-        scale: E ? 1.08 : 1,
+        rotation: R ? 45 : 0,
+        scale: R ? 1.08 : 1,
         duration: 0.28,
         ease: "back.out(1.7)"
-      }), E && $e.current && j.fromTo(
+      }), R && $e.current && j.fromTo(
         $e.current,
         { xPercent: -50, opacity: 0, y: 12, scale: 0.94 },
         { xPercent: -50, opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" }
       );
-    }, [E]), U(() => {
-      xe === "showcase" && (T == null || T(pe === "home"), O.current && (pe === "settings" ? Lt(O.current) : oe || gt(O.current)));
-    }, [pe, T, xe, oe]), U(() => () => {
-      T == null || T(!1);
-    }, [T]), U(() => {
+    }, [R]), X(() => {
+      xe === "showcase" && (M == null || M(ce === "home"), V.current && (ce === "settings" ? Lt(V.current) : re || gt(V.current)));
+    }, [ce, M, xe, re]), X(() => () => {
+      M == null || M(!1);
+    }, [M]), X(() => {
       if (!D || xe !== "showcase")
         return;
       const f = (g) => {
@@ -7737,48 +7737,48 @@ const C0 = {
           case "ArrowLeft":
           case "ArrowUp":
           case "Backspace": {
-            if (g.preventDefault(), E) {
-              re(!1), H("settings");
+            if (g.preventDefault(), R) {
+              N(!1), Z("settings");
               return;
             }
-            if (g.key === "Backspace" && pe === "home") {
-              k == null || k();
+            if (g.key === "Backspace" && ce === "home") {
+              I == null || I();
               return;
             }
-            H((A) => A === "settings" ? "home" : "settings");
+            Z((A) => A === "settings" ? "home" : "settings");
             break;
           }
           case "ArrowRight":
           case "ArrowDown": {
-            g.preventDefault(), E && re(!1), H((A) => A === "home" ? "settings" : "home");
+            g.preventDefault(), R && N(!1), Z((A) => A === "home" ? "settings" : "home");
             break;
           }
           case "Enter":
           case " ": {
-            g.preventDefault(), pe === "settings" ? re((A) => !A) : pe === "home" && (re(!1), k == null || k());
+            g.preventDefault(), ce === "settings" ? N((A) => !A) : ce === "home" && (N(!1), I == null || I());
             break;
           }
           case "Escape": {
-            g.preventDefault(), E ? re(!1) : k == null || k();
+            g.preventDefault(), R ? N(!1) : I == null || I();
             break;
           }
         }
       };
       return window.addEventListener("keydown", f), () => window.removeEventListener("keydown", f);
-    }, [E, pe, k, D, xe]), U(() => {
-      if (!E)
+    }, [R, ce, I, D, xe]), X(() => {
+      if (!R)
         return;
       const f = (g) => {
-        var _, $;
+        var _, O;
         const A = g.target;
-        A && !((_ = $e.current) != null && _.contains(A)) && !(($ = O.current) != null && $.contains(A)) && re(!1);
+        A && !((_ = $e.current) != null && _.contains(A)) && !((O = V.current) != null && O.contains(A)) && N(!1);
       };
       return window.addEventListener("pointerdown", f), () => {
         window.removeEventListener("pointerdown", f);
       };
-    }, [E]);
-    const Je = (f) => {
-      R && (de(), ee(!1), f.currentTarget.setPointerCapture(f.pointerId), fe.current = {
+    }, [R]);
+    const et = (f) => {
+      T && (pe(), K(!1), f.currentTarget.setPointerCapture(f.pointerId), fe.current = {
         active: !0,
         pointerId: f.pointerId,
         lastX: f.clientX,
@@ -7791,39 +7791,39 @@ const C0 = {
       fe.current.lastX = f.clientX, fe.current.lastY = f.clientY, f.shiftKey ? me.current.rz += g * 0.7 : (me.current.ry -= g * 0.65, me.current.rx += A * 0.65), ue();
     }, Oe = (f) => {
       fe.current.active && fe.current.pointerId === f.pointerId && (fe.current.active = !1, f.currentTarget.hasPointerCapture(f.pointerId) && f.currentTarget.releasePointerCapture(f.pointerId));
-    }, Le = Math.max(0, Math.min(0.28, p / 12 * 0.14)), et = rt(
+    }, Le = Math.max(0, Math.min(0.28, p / 12 * 0.14)), tt = Ze(
       () => C1({
         halfSize: Bn * we.scale,
         rotation: we,
         camera: {
-          focalLength: w,
+          focalLength: b,
           distance: x,
-          cx: tt / 2,
-          cy: tt / 2 - 12
+          cx: rt / 2,
+          cy: rt / 2 - 12
         },
         offset: { x: 0, y: we.liftY, z: 0 },
         cornerRatio: Le
       }),
-      [x, Le, w, we]
-    ), st = rt(
-      () => w1(et, Le),
-      [et, Le]
-    ), Ee = rt(
+      [x, Le, b, we]
+    ), st = Ze(
+      () => w1(tt, Le),
+      [tt, Le]
+    ), Ee = Ze(
       () => Kt(we),
       [we]
-    ), F = Math.max(0.65, 1 + we.liftY / 110), b = Math.max(0.18, 0.36 + we.liftY / 160), B = (f) => `${(Math.round(f) % 360 + 360) % 360}°`, N = (f) => ({
+    ), F = Math.max(0.65, 1 + we.liftY / 110), w = Math.max(0.18, 0.36 + we.liftY / 160), B = (f) => `${(Math.round(f) % 360 + 360) % 360}°`, G = (f) => ({
       minHeight: "36px",
       padding: "6px 8px",
-      borderRadius: I.radii.pill,
-      border: f ? `1px solid ${I.palette.primary}` : "1px solid rgba(255, 255, 255, 0.16)",
-      background: f ? I.palette.primary : I.palette.surfaceFrosted,
-      color: f ? I.palette.textPrimary : "#FFFFFF",
+      borderRadius: E.radii.pill,
+      border: f ? `1px solid ${E.palette.primary}` : "1px solid rgba(255, 255, 255, 0.16)",
+      background: f ? E.palette.primary : E.palette.surfaceFrosted,
+      color: f ? E.palette.textPrimary : "#FFFFFF",
       fontSize: "13px",
-      fontWeight: I.typography.weights.bold,
-      fontFamily: I.typography.fontFamily,
+      fontWeight: E.typography.weights.bold,
+      fontFamily: E.typography.fontFamily,
       letterSpacing: "-0.01em",
       cursor: "pointer",
-      boxShadow: f ? I.shadows.insetBevel : "none"
+      boxShadow: f ? E.shadows.insetBevel : "none"
     });
     return /* @__PURE__ */ h(
       "div",
@@ -7874,18 +7874,18 @@ const C0 = {
               isResume: ze,
               onBack: Qe,
               onStart: () => {
-                je(!0), Ke((f) => f + 1), Ue("playing"), V == null || V();
+                je(!0), Ke((f) => f + 1), Xe("playing"), Y == null || Y();
               },
-              onHomeFocusChange: T,
-              onExit: k
+              onHomeFocusChange: M,
+              onExit: I
             }
           ) : xe === "playing" ? /* @__PURE__ */ n(
             W1,
             {
-              onExitToSplash: Xe,
-              onShowRules: Xe,
-              onHomeFocusChange: T,
-              onExit: k
+              onExitToSplash: qe,
+              onShowRules: qe,
+              onHomeFocusChange: M,
+              onExit: I
             },
             `poker-dice-game-${at}`
           ) : /* @__PURE__ */ h(nt, { children: [
@@ -7908,12 +7908,12 @@ const C0 = {
                   {
                     width: e,
                     height: e,
-                    viewBox: `0 0 ${tt} ${tt}`,
+                    viewBox: `0 0 ${rt} ${rt}`,
                     role: "img",
                     "aria-label": `3D die showing ${String(
                       typeof Be[Ee] == "object" ? Be[Ee].label ?? Ee : Be[Ee]
                     )}`,
-                    onPointerDown: Je,
+                    onPointerDown: et,
                     onPointerMove: it,
                     onPointerUp: Oe,
                     onPointerCancel: Oe,
@@ -7921,29 +7921,29 @@ const C0 = {
                       maxWidth: "100%",
                       maxHeight: "100%",
                       touchAction: "none",
-                      cursor: R ? "grab" : "default",
+                      cursor: T ? "grab" : "default",
                       overflow: "visible",
                       position: "relative",
                       zIndex: 1
                     },
                     children: [
                       /* @__PURE__ */ n("defs", { children: /* @__PURE__ */ h("radialGradient", { id: ot, cx: "50%", cy: "50%", r: "50%", children: [
-                        /* @__PURE__ */ n("stop", { offset: "0%", stopColor: "#0F172A", stopOpacity: b }),
-                        /* @__PURE__ */ n("stop", { offset: "65%", stopColor: "#0F172A", stopOpacity: b * 0.4 }),
+                        /* @__PURE__ */ n("stop", { offset: "0%", stopColor: "#0F172A", stopOpacity: w }),
+                        /* @__PURE__ */ n("stop", { offset: "65%", stopColor: "#0F172A", stopOpacity: w * 0.4 }),
                         /* @__PURE__ */ n("stop", { offset: "100%", stopColor: "#0F172A", stopOpacity: "0" })
                       ] }) }),
                       /* @__PURE__ */ n(
                         "ellipse",
                         {
-                          cx: tt / 2,
-                          cy: tt - 40,
+                          cx: rt / 2,
+                          cy: rt - 40,
                           rx: 86 * F,
                           ry: 20 * F,
                           fill: `url(#${ot})`
                         }
                       ),
                       st.length > 0 && /* @__PURE__ */ n("g", { children: st.map((f) => {
-                        const g = Be[f.primaryFaceId], A = typeof g == "object" && g.background ? g.background : l, _ = c0(
+                        const g = Be[f.primaryFaceId], A = typeof g == "object" && g.background ? g.background : d, _ = c0(
                           A,
                           Math.max(0.38, f.lightIntensity * 0.92)
                         );
@@ -7959,8 +7959,8 @@ const C0 = {
                           f.key
                         );
                       }) }),
-                      /* @__PURE__ */ n("g", { children: et.map((f) => {
-                        const g = Be[f.id], A = typeof g == "object" && g.background ? g.background : l, _ = c0(A, f.lightIntensity);
+                      /* @__PURE__ */ n("g", { children: tt.map((f) => {
+                        const g = Be[f.id], A = typeof g == "object" && g.background ? g.background : d, _ = c0(A, f.lightIntensity);
                         return /* @__PURE__ */ h("g", { children: [
                           /* @__PURE__ */ n(
                             "path",
@@ -7989,7 +7989,7 @@ const C0 = {
               }
             ),
             D && /* @__PURE__ */ h(nt, { children: [
-              E && /* @__PURE__ */ h(
+              R && /* @__PURE__ */ h(
                 "div",
                 {
                   ref: $e,
@@ -8001,18 +8001,18 @@ const C0 = {
                     bottom: "108px",
                     zIndex: 25,
                     width: "min(360px, calc(100vw - 32px))",
-                    padding: I.spacing.md,
-                    borderRadius: I.radii.lg,
+                    padding: E.spacing.md,
+                    borderRadius: E.radii.lg,
                     border: "1px solid rgba(255, 255, 255, 0.16)",
                     background: "#213fd4",
                     backdropFilter: "blur(24px)",
                     WebkitBackdropFilter: "blur(24px)",
-                    boxShadow: I.shadows.elevated,
+                    boxShadow: E.shadows.elevated,
                     display: "flex",
                     flexDirection: "column",
                     gap: "12px",
                     color: "#FFFFFF",
-                    fontFamily: I.typography.fontFamily
+                    fontFamily: E.typography.fontFamily
                   },
                   children: [
                     /* @__PURE__ */ h(
@@ -8038,7 +8038,7 @@ const C0 = {
                                 "path",
                                 {
                                   d: a0,
-                                  fill: I.palette.primary,
+                                  fill: E.palette.primary,
                                   fillRule: "nonzero"
                                 }
                               )
@@ -8048,17 +8048,17 @@ const C0 = {
                             "button",
                             {
                               type: "button",
-                              onClick: () => re(!1),
+                              onClick: () => N(!1),
                               "aria-label": "Close 3D Dice Controls",
                               style: {
                                 width: "32px",
                                 height: "32px",
-                                borderRadius: I.radii.pill,
+                                borderRadius: E.radii.pill,
                                 border: "1px solid rgba(255, 255, 255, 0.18)",
-                                background: I.palette.surfaceFrosted,
+                                background: E.palette.surfaceFrosted,
                                 color: "#FFFFFF",
                                 fontSize: "16px",
-                                fontWeight: I.typography.weights.semibold,
+                                fontWeight: E.typography.weights.semibold,
                                 lineHeight: 1,
                                 cursor: "pointer",
                                 display: "flex",
@@ -8122,10 +8122,10 @@ const C0 = {
                           /* @__PURE__ */ n(
                             Fe,
                             {
-                              variant: Y ? "primary" : "secondary",
+                              variant: k ? "primary" : "secondary",
                               size: "sm",
-                              label: Y ? "Stop Spin" : "Auto Spin",
-                              onClick: () => ee((f) => !f)
+                              label: k ? "Stop Spin" : "Auto Spin",
+                              onClick: () => K((f) => !f)
                             }
                           ),
                           !s && /* @__PURE__ */ n(
@@ -8133,8 +8133,8 @@ const C0 = {
                             {
                               variant: "secondary",
                               size: "sm",
-                              label: W === "poker" ? "Pips (1-6)" : "Poker (A-9)",
-                              onClick: () => K((f) => f === "poker" ? "pips" : "poker")
+                              label: U === "poker" ? "Pips (1-6)" : "Poker (A-9)",
+                              onClick: () => $((f) => f === "poker" ? "pips" : "poker")
                             }
                           )
                         ]
@@ -8156,7 +8156,7 @@ const C0 = {
                               type: "button",
                               onClick: () => ye(o0[f], 0.65),
                               "aria-label": `Show ${f} face (${A})`,
-                              style: N(_),
+                              style: G(_),
                               children: A
                             },
                             f
@@ -8169,7 +8169,7 @@ const C0 = {
                       {
                         style: {
                           fontSize: "11px",
-                          fontFamily: I.typography.monoFontFamily,
+                          fontFamily: E.typography.monoFontFamily,
                           color: "rgba(255, 255, 255, 0.65)",
                           letterSpacing: "0.02em",
                           textAlign: "center"
@@ -8206,33 +8206,33 @@ const C0 = {
                   children: /* @__PURE__ */ n(
                     "button",
                     {
-                      ref: O,
+                      ref: V,
                       type: "button",
                       onClick: () => {
-                        H("settings"), re((f) => !f);
+                        Z("settings"), N((f) => !f);
                       },
                       onMouseEnter: () => {
-                        se(!0), H("settings"), O.current && Lt(O.current);
+                        ae(!0), Z("settings"), V.current && Lt(V.current);
                       },
                       onMouseLeave: () => {
-                        se(!1), O.current && pe !== "settings" && gt(O.current);
+                        ae(!1), V.current && ce !== "settings" && gt(V.current);
                       },
                       onPointerDown: () => {
-                        O.current && Vt(O.current);
+                        V.current && Vt(V.current);
                       },
                       onPointerUp: () => {
-                        O.current && gt(O.current);
+                        V.current && gt(V.current);
                       },
-                      "aria-label": E ? "Hide 3D Dice Controls" : "Show 3D Dice Controls",
-                      "aria-expanded": E,
+                      "aria-label": R ? "Hide 3D Dice Controls" : "Show 3D Dice Controls",
+                      "aria-expanded": R,
                       "aria-haspopup": "dialog",
                       style: {
                         width: "48px",
                         height: "48px",
                         padding: "9px",
-                        borderRadius: I.radii.pill,
-                        border: E || oe || pe === "settings" ? "1.5px solid rgba(255, 255, 255, 0.7)" : "1.5px solid rgba(255, 255, 255, 0.28)",
-                        background: E || oe || pe === "settings" ? "rgba(255, 255, 255, 0.08)" : "transparent",
+                        borderRadius: E.radii.pill,
+                        border: R || re || ce === "settings" ? "1.5px solid rgba(255, 255, 255, 0.7)" : "1.5px solid rgba(255, 255, 255, 0.28)",
+                        background: R || re || ce === "settings" ? "rgba(255, 255, 255, 0.08)" : "transparent",
                         boxShadow: "none",
                         display: "flex",
                         alignItems: "center",
@@ -8254,7 +8254,7 @@ const C0 = {
                             "path",
                             {
                               d: a0,
-                              fill: E || oe || pe === "settings" ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.65)",
+                              fill: R || re || ce === "settings" ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.65)",
                               fillRule: "nonzero"
                             }
                           )
@@ -8289,23 +8289,35 @@ const C0 = {
   loop: e = !0,
   speed: r = 1,
   scrollTargetId: a = "agentic-engineering",
-  onComplete: o,
-  onExplore: i,
-  onExit: l
+  blogPosts: o,
+  onComplete: i,
+  onExplore: d,
+  onExit: u
 }) => {
-  const u = z(null), c = z(null), p = z(null), s = z(null), d = z(null), m = z(null), [w, x] = M(!1), [S, C] = M("idle"), [R, D] = M(!1), y = typeof window < "u" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname.endsWith(".local")) ? "http://localhost:3830/poker-dice" : "https://modern-flash.pro/poker-dice";
-  U(() => {
-    var K;
-    const k = u.current;
+  const c = z(null), p = z(null), s = z(null), l = z(null), m = z(null), b = z(null), [x, S] = P(!1), [v, T] = P(null), [D, y] = P("idle"), [H, te] = P(!1), M = Ze(() => {
+    let k = o;
+    if (typeof k == "string")
+      try {
+        k = JSON.parse(k);
+      } catch {
+        return [];
+      }
+    return Array.isArray(k) ? k.filter(
+      (K) => !!K && typeof K == "object" && typeof K.title == "string" && typeof K.slug == "string"
+    ).slice(0, 4) : [];
+  }, [o]), Y = typeof window < "u" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname.endsWith(".local")) ? "http://localhost:3830/poker-dice" : "https://modern-flash.pro/poker-dice";
+  X(() => {
+    var N;
+    const k = c.current;
     if (!k) return;
-    if (typeof window < "u" && ((K = window.matchMedia) == null ? void 0 : K.call(window, "(prefers-reduced-motion: reduce)").matches)) {
-      o == null || o();
+    if (typeof window < "u" && ((N = window.matchMedia) == null ? void 0 : N.call(window, "(prefers-reduced-motion: reduce)").matches)) {
+      i == null || i();
       return;
     }
-    const W = pt.context(() => {
-      const Y = k.querySelector("[data-hero-explore]"), ee = k.querySelector("[data-hero-chevron]");
-      if (Y ? pt.fromTo(
-        Y,
+    const R = pt.context(() => {
+      const re = k.querySelector("[data-hero-explore]"), ae = k.querySelector("[data-hero-chevron]");
+      if (re ? pt.fromTo(
+        re,
         { opacity: 0, y: 12 },
         {
           opacity: 1,
@@ -8313,33 +8325,33 @@ const C0 = {
           duration: 0.4,
           ease: "power2.out",
           onComplete: () => {
-            o == null || o();
+            i == null || i();
           }
         }
-      ) : o == null || o(), ee) {
-        const E = pt.timeline({
+      ) : i == null || i(), ae) {
+        const ce = pt.timeline({
           repeat: e ? -1 : 0,
           paused: !t
         });
-        E.timeScale(r > 0 ? r : 1), E.to(ee, {
+        ce.timeScale(r > 0 ? r : 1), ce.to(ae, {
           y: 5,
           duration: 0.9,
           yoyo: !0,
           repeat: 1,
           ease: "sine.inOut"
-        }), m.current = E;
+        }), b.current = ce;
       }
-    }, u);
+    }, c);
     return () => {
-      W.revert();
+      R.revert();
     };
-  }, [t, e, r, o]), U(() => {
-    var P, W, K;
+  }, [t, e, r, i]), X(() => {
+    var K, R, N;
     const k = r > 0 ? r : 1;
-    (P = m.current) == null || P.timeScale(k), t ? (W = m.current) == null || W.play() : (K = m.current) == null || K.pause();
+    (K = b.current) == null || K.timeScale(k), t ? (R = b.current) == null || R.play() : (N = b.current) == null || N.pause();
   }, [t, r]);
-  const Z = ne(() => {
-    if (i == null || i(), typeof document < "u" && a) {
+  const I = oe(() => {
+    if (d == null || d(), typeof document < "u" && a) {
       const k = document.getElementById(a);
       if (k) {
         k.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -8350,25 +8362,25 @@ const C0 = {
       top: Math.max(320, window.innerHeight - 64),
       behavior: "smooth"
     });
-  }, [i, a]), G = ne(() => {
+  }, [d, a]), W = oe(() => {
     var k;
-    R || (C("idle"), (k = c.current) == null || k.roll());
-  }, [R]), T = ne(() => {
-    C("prompt");
-  }, []), V = ne(() => {
-    var W;
-    if (R) return;
-    if (D(!0), typeof window < "u" && ((W = window.matchMedia) == null ? void 0 : W.call(window, "(prefers-reduced-motion: reduce)").matches)) {
-      l == null || l();
+    D !== "idle" || H || (k = p.current) == null || k.roll();
+  }, [D, H]), U = oe(() => {
+    y("menu");
+  }, []), $ = oe(() => {
+    var R;
+    if (H) return;
+    if (te(!0), typeof window < "u" && ((R = window.matchMedia) == null ? void 0 : R.call(window, "(prefers-reduced-motion: reduce)").matches)) {
+      u == null || u();
       return;
     }
-    const P = pt.timeline({
+    const K = pt.timeline({
       onComplete: () => {
-        l == null || l();
+        u == null || u();
       }
     });
-    s.current && P.to(
-      s.current,
+    l.current && K.to(
+      l.current,
       {
         opacity: 0,
         scale: 0.84,
@@ -8377,8 +8389,8 @@ const C0 = {
         ease: "power2.in"
       },
       0
-    ), d.current && P.to(
-      d.current,
+    ), m.current && K.to(
+      m.current,
       {
         opacity: 0,
         y: 16,
@@ -8386,8 +8398,8 @@ const C0 = {
         ease: "power2.in"
       },
       0
-    ), p.current && P.to(
-      p.current,
+    ), s.current && K.to(
+      s.current,
       {
         scale: 0.03,
         y: -140,
@@ -8397,18 +8409,18 @@ const C0 = {
       },
       0.08
     );
-  }, [R, l]);
-  return /* @__PURE__ */ h("div", { ref: u, style: Sn, children: [
+  }, [H, u]);
+  return /* @__PURE__ */ h("div", { ref: c, style: Sn, children: [
     /* @__PURE__ */ n(
       "div",
       {
-        ref: p,
+        ref: s,
         role: "button",
         tabIndex: 0,
         "aria-label": "Roll dice",
-        onPointerDown: G,
+        onPointerDown: W,
         onKeyDown: (k) => {
-          (k.key === "Enter" || k.key === " ") && (k.preventDefault(), G());
+          (k.key === "Enter" || k.key === " ") && (k.preventDefault(), W());
         },
         style: {
           display: "flex",
@@ -8423,12 +8435,12 @@ const C0 = {
         children: /* @__PURE__ */ n(
           _t,
           {
-            ref: c,
+            ref: p,
             showControls: !1,
             interactive: !1,
             autoSpin: t,
             size: 384,
-            onRollComplete: T,
+            onRollComplete: U,
             style: {
               maxWidth: "82vw",
               maxHeight: "44vh"
@@ -8437,149 +8449,201 @@ const C0 = {
         )
       }
     ),
-    S === "prompt" ? /* @__PURE__ */ h(
+    D === "menu" ? /* @__PURE__ */ n(
       "div",
       {
-        role: "dialog",
-        "aria-label": "Play Poker Dice?",
-        style: {
-          position: "relative",
-          zIndex: 2,
-          marginTop: "-2.75rem",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "1rem",
-          padding: "1.25rem 1.6rem",
-          borderRadius: "14px",
-          backgroundColor: "rgba(11, 17, 32, 0.92)",
-          border: "1px solid rgba(199, 209, 255, 0.25)",
-          boxShadow: "0 18px 48px rgba(0, 0, 0, 0.45)",
-          backdropFilter: "blur(10px)",
-          color: "#ffffff",
-          textAlign: "center",
-          flexShrink: 0
+        role: "presentation",
+        onKeyDown: (k) => {
+          k.key === "Escape" && y("idle");
         },
-        children: [
-          /* @__PURE__ */ n(
-            qt,
-            {
-              width: "min(320px, 72vw)",
-              interactiveDice: !1,
-              decorative: !0
-            }
-          ),
-          /* @__PURE__ */ h("div", { style: { display: "flex", gap: "0.75rem" }, children: [
-            /* @__PURE__ */ n(
-              "a",
-              {
-                href: y,
-                target: "_self",
-                onClick: () => C("idle"),
-                style: {
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: "0.55rem 1.35rem",
-                  borderRadius: "8px",
-                  backgroundColor: "var(--mpw-color-blueberry-1, #3858e9)",
-                  color: "var(--mpw-color-white, #ffffff)",
-                  fontWeight: 600,
-                  fontSize: "0.9rem",
-                  textDecoration: "none",
-                  cursor: "pointer"
-                },
-                children: "Play?"
-              }
-            ),
-            /* @__PURE__ */ n(
-              "button",
-              {
-                type: "button",
-                onClick: () => C("exit-menu"),
-                style: {
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: "0.55rem 1.35rem",
-                  borderRadius: "8px",
-                  backgroundColor: "rgba(255, 255, 255, 0.1)",
-                  border: "1px solid rgba(255, 255, 255, 0.22)",
-                  color: "#ffffff",
-                  fontWeight: 600,
-                  fontSize: "0.9rem",
-                  cursor: "pointer"
-                },
-                children: "No"
-              }
-            )
-          ] })
-        ]
-      }
-    ) : null,
-    S === "exit-menu" ? /* @__PURE__ */ n(
-      "div",
-      {
-        ref: s,
-        role: "menu",
-        "aria-label": "Menu",
         style: {
-          position: "relative",
+          position: "absolute",
+          inset: 0,
           zIndex: 2,
-          marginTop: "-2.75rem",
           display: "flex",
-          flexDirection: "column",
-          minWidth: "180px",
-          padding: "0.5rem",
-          borderRadius: "12px",
-          backgroundColor: "rgba(11, 17, 32, 0.94)",
-          border: "1px solid rgba(199, 209, 255, 0.25)",
-          boxShadow: "0 18px 48px rgba(0, 0, 0, 0.45)",
-          backdropFilter: "blur(10px)",
-          flexShrink: 0
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "1.5rem 1rem 4.75rem",
+          backgroundColor: "rgba(11, 17, 32, 0.55)",
+          backdropFilter: "blur(6px)"
         },
         children: /* @__PURE__ */ h(
-          "button",
+          "div",
           {
-            type: "button",
-            role: "menuitem",
-            onClick: V,
+            ref: l,
+            role: "menu",
+            "aria-label": "PokerDice Menu",
             style: {
-              display: "inline-flex",
+              display: "flex",
+              flexDirection: "column",
               alignItems: "center",
-              gap: "0.6rem",
-              width: "100%",
-              padding: "0.65rem 0.9rem",
-              borderRadius: "8px",
-              border: "none",
-              backgroundColor: "transparent",
+              gap: "0.75rem",
+              width: "min(360px, 88vw)",
+              maxHeight: "100%",
+              overflowY: "auto",
+              padding: "1.1rem 1.25rem",
+              borderRadius: "16px",
+              backgroundColor: "rgba(11, 17, 32, 0.94)",
+              border: "1px solid rgba(199, 209, 255, 0.25)",
+              boxShadow: "0 18px 48px rgba(0, 0, 0, 0.55)",
+              backdropFilter: "blur(12px)",
               color: "#ffffff",
-              fontWeight: 600,
-              fontSize: "0.92rem",
-              cursor: "pointer",
-              textAlign: "left"
+              textAlign: "center",
+              boxSizing: "border-box"
             },
             children: [
-              /* @__PURE__ */ h(
-                "svg",
+              /* @__PURE__ */ n(
+                "a",
                 {
-                  width: "16",
-                  height: "16",
-                  viewBox: "0 0 24 24",
-                  fill: "none",
-                  stroke: "currentColor",
-                  strokeWidth: "2.2",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round",
-                  "aria-hidden": "true",
-                  children: [
-                    /* @__PURE__ */ n("path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" }),
-                    /* @__PURE__ */ n("polyline", { points: "16 17 21 12 16 7" }),
-                    /* @__PURE__ */ n("line", { x1: "21", y1: "12", x2: "9", y2: "12" })
-                  ]
+                  href: Y,
+                  target: "_self",
+                  role: "menuitem",
+                  "aria-label": "Play PokerDice",
+                  onClick: () => y("idle"),
+                  style: {
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "0.25rem",
+                    borderRadius: "12px",
+                    cursor: "pointer",
+                    textDecoration: "none"
+                  },
+                  children: /* @__PURE__ */ n(
+                    qt,
+                    {
+                      width: "min(220px, 62vw)",
+                      interactiveDice: !1,
+                      decorative: !0
+                    }
+                  )
                 }
               ),
-              /* @__PURE__ */ n("span", { children: "Skip Intro" })
+              M.length > 0 ? /* @__PURE__ */ n(
+                "ul",
+                {
+                  role: "none",
+                  "aria-label": "Latest blog posts",
+                  style: {
+                    listStyle: "none",
+                    margin: 0,
+                    padding: 0,
+                    width: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.45rem"
+                  },
+                  children: M.map((k, K) => /* @__PURE__ */ n("li", { role: "none", style: { width: "100%" }, children: /* @__PURE__ */ h(
+                    "button",
+                    {
+                      type: "button",
+                      role: "menuitem",
+                      onMouseEnter: () => T(K),
+                      onMouseLeave: () => T(null),
+                      onClick: () => {
+                        y("idle"), typeof window < "u" && window.location.assign(k.slug);
+                      },
+                      style: {
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "0.6rem",
+                        width: "100%",
+                        padding: "0.55rem 0.85rem",
+                        borderRadius: "10px",
+                        backgroundColor: v === K ? "rgba(255, 255, 255, 0.16)" : "rgba(255, 255, 255, 0.07)",
+                        border: "1px solid rgba(255, 255, 255, 0.18)",
+                        color: "#ffffff",
+                        fontWeight: 500,
+                        fontSize: "0.85rem",
+                        lineHeight: 1.3,
+                        textAlign: "left",
+                        cursor: "pointer",
+                        boxSizing: "border-box",
+                        transition: "background-color 0.15s ease"
+                      },
+                      children: [
+                        /* @__PURE__ */ n(
+                          "span",
+                          {
+                            style: {
+                              flex: 1,
+                              minWidth: 0,
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              whiteSpace: "nowrap"
+                            },
+                            title: k.title,
+                            children: k.title
+                          }
+                        ),
+                        /* @__PURE__ */ n(
+                          "svg",
+                          {
+                            width: "14",
+                            height: "14",
+                            viewBox: "0 0 24 24",
+                            fill: "none",
+                            stroke: "currentColor",
+                            strokeWidth: "2.2",
+                            strokeLinecap: "round",
+                            strokeLinejoin: "round",
+                            "aria-hidden": "true",
+                            style: { flexShrink: 0, opacity: 0.75 },
+                            children: /* @__PURE__ */ n("polyline", { points: "9 18 15 12 9 6" })
+                          }
+                        )
+                      ]
+                    }
+                  ) }, k.slug))
+                }
+              ) : null,
+              /* @__PURE__ */ h(
+                "button",
+                {
+                  type: "button",
+                  role: "menuitem",
+                  onClick: $,
+                  style: {
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.6rem",
+                    width: "100%",
+                    padding: "0.7rem 1.25rem",
+                    borderRadius: "10px",
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    border: "1px solid rgba(255, 255, 255, 0.22)",
+                    color: "#ffffff",
+                    fontWeight: 600,
+                    fontSize: "0.95rem",
+                    cursor: "pointer",
+                    boxSizing: "border-box"
+                  },
+                  children: [
+                    /* @__PURE__ */ h(
+                      "svg",
+                      {
+                        width: "16",
+                        height: "16",
+                        viewBox: "0 0 24 24",
+                        fill: "none",
+                        stroke: "currentColor",
+                        strokeWidth: "2.2",
+                        strokeLinecap: "round",
+                        strokeLinejoin: "round",
+                        "aria-hidden": "true",
+                        children: [
+                          /* @__PURE__ */ n("path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" }),
+                          /* @__PURE__ */ n("polyline", { points: "16 17 21 12 16 7" }),
+                          /* @__PURE__ */ n("line", { x1: "21", y1: "12", x2: "9", y2: "12" })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ n("span", { children: "Skip intro" })
+                  ]
+                }
+              )
             ]
           }
         )
@@ -8588,12 +8652,12 @@ const C0 = {
     /* @__PURE__ */ n(
       "button",
       {
-        ref: d,
+        ref: m,
         type: "button",
         "data-hero-explore": !0,
-        onClick: Z,
-        onMouseEnter: () => x(!0),
-        onMouseLeave: () => x(!1),
+        onClick: I,
+        onMouseEnter: () => S(!0),
+        onMouseLeave: () => S(!1),
         "aria-label": "Scroll to Agentic Engineering section",
         title: "Scroll to explore",
         style: {
@@ -8610,9 +8674,9 @@ const C0 = {
           padding: 0,
           borderRadius: "999px",
           border: "1px solid rgba(255, 255, 255, 0.22)",
-          backgroundColor: w ? "var(--mpw-color-deep-blueberry, #213fd4)" : "var(--mpw-color-blueberry-1, #3858e9)",
+          backgroundColor: x ? "var(--mpw-color-deep-blueberry, #213fd4)" : "var(--mpw-color-blueberry-1, #3858e9)",
           color: "var(--mpw-color-white, #ffffff)",
-          boxShadow: w ? "0 10px 24px rgba(33, 63, 212, 0.45)" : "0 6px 18px rgba(56, 88, 233, 0.35)",
+          boxShadow: x ? "0 10px 24px rgba(33, 63, 212, 0.45)" : "0 6px 18px rgba(56, 88, 233, 0.35)",
           cursor: "pointer",
           transition: "background-color 0.2s ease, box-shadow 0.2s ease"
         },

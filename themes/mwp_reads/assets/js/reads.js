@@ -1673,27 +1673,57 @@
 
     var accountLabel = accountBtn ? accountBtn.querySelector('[data-mts-account-label]') : null;
     var titleEl = dialog.querySelector('[data-mts-dialog-title]');
+    var copyEl = dialog.querySelector('[data-mts-dialog-copy]');
     var closeBtn = dialog.querySelector('[data-mts-signin-close]');
     var signedOutView = dialog.querySelector('[data-mts-signed-out-view]');
     var signedInView = dialog.querySelector('[data-mts-signed-in-view]');
     var userEmailEl = dialog.querySelector('[data-mts-user-email]');
     var emailForm = dialog.querySelector('[data-mts-email-form]');
+    var passwordInput = emailForm ? emailForm.querySelector('input[name="password"]') : null;
     var emailSubmit = dialog.querySelector('[data-mts-email-submit]');
     var errorEl = dialog.querySelector('[data-mts-signin-error]');
     var googleBtn = dialog.querySelector('[data-mts-google-btn]');
-    var signupLink = dialog.querySelector('[data-mts-signup-link]');
+    var modePrompt = dialog.querySelector('[data-mts-mode-prompt]');
+    var modeToggle = dialog.querySelector('[data-mts-mode-toggle]');
     var portalBtn = dialog.querySelector('[data-mts-portal-btn]');
     var signoutBtn = dialog.querySelector('[data-mts-signout-btn]');
 
-    function openDialog() {
-      if (signupLink) {
-        var base = signupLink.getAttribute('href').split('?')[0];
-        signupLink.setAttribute('href', base + '?redirect=' + encodeURIComponent(window.location.href));
+    var authMode = 'signin';
+    var postAuthRedirect = null;
+
+    function setAuthMode(nextMode) {
+      authMode = nextMode === 'signup' ? 'signup' : 'signin';
+      if (titleEl && (!window.mtsAccount || !window.mtsAccount.getState().user)) {
+        titleEl.textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
+      }
+      if (copyEl) {
+        copyEl.textContent =
+          authMode === 'signup'
+            ? 'Create one Modern account for Modern Publishing and all Modern sites.'
+            : 'Sign in with your Modern account to read purchased books or submit a manuscript.';
+      }
+      if (emailSubmit) {
+        emailSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in with email';
+      }
+      if (passwordInput) {
+        passwordInput.setAttribute('autocomplete', authMode === 'signup' ? 'new-password' : 'current-password');
+      }
+      if (modePrompt) {
+        modePrompt.textContent = authMode === 'signup' ? 'Already have an account?' : 'New to Modern Publishing?';
+      }
+      if (modeToggle) {
+        modeToggle.textContent = authMode === 'signup' ? 'Sign in' : 'Create an account';
       }
       if (errorEl) {
         errorEl.hidden = true;
         errorEl.textContent = '';
       }
+    }
+
+    function openDialog(opts) {
+      opts = opts || {};
+      postAuthRedirect = opts.redirect || null;
+      setAuthMode(opts.mode || 'signin');
       if (typeof dialog.showModal === 'function') {
         if (!dialog.open) dialog.showModal();
       } else {
@@ -1702,6 +1732,7 @@
     }
 
     function closeDialog() {
+      postAuthRedirect = null;
       if (typeof dialog.close === 'function') {
         if (dialog.open) dialog.close();
       } else {
@@ -1709,15 +1740,31 @@
       }
     }
 
+    function finishAuth() {
+      var target = postAuthRedirect;
+      closeDialog();
+      if (target) {
+        window.location.href = target;
+      }
+    }
+
     if (accountBtn) {
-      accountBtn.addEventListener('click', openDialog);
+      accountBtn.addEventListener('click', function () {
+        openDialog({ mode: 'signin' });
+      });
+    }
+
+    if (modeToggle) {
+      modeToggle.addEventListener('click', function () {
+        setAuthMode(authMode === 'signup' ? 'signin' : 'signup');
+      });
     }
 
     document.addEventListener('click', function (e) {
       var trigger = e.target && e.target.closest ? e.target.closest('[data-mts-signin-open]') : null;
       if (trigger) {
         e.preventDefault();
-        openDialog();
+        openDialog({ mode: 'signin' });
       }
     });
 
@@ -1734,7 +1781,7 @@
     if (emailForm) {
       emailForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!window.mtsAccount || !window.mtsAccount.signInWithEmail) {
+        if (!window.mtsAccount) {
           return;
         }
         var emailVal = emailForm.email ? emailForm.email.value.trim() : '';
@@ -1743,25 +1790,28 @@
           errorEl.hidden = true;
           errorEl.textContent = '';
         }
+        var isSignup = authMode === 'signup';
         if (emailSubmit) {
           emailSubmit.disabled = true;
-          emailSubmit.textContent = 'Signing in\u2026';
+          emailSubmit.textContent = isSignup ? 'Creating account\u2026' : 'Signing in\u2026';
         }
-        window.mtsAccount
-          .signInWithEmail(emailVal, passVal)
+        var action = isSignup && window.mtsAccount.signUpWithEmail
+          ? window.mtsAccount.signUpWithEmail(emailVal, passVal)
+          : window.mtsAccount.signInWithEmail(emailVal, passVal);
+        action
           .then(function () {
-            closeDialog();
+            finishAuth();
           })
           .catch(function (err) {
             if (errorEl) {
-              errorEl.textContent = err && err.message ? err.message : 'Unable to sign in.';
+              errorEl.textContent = err && err.message ? err.message : (isSignup ? 'Unable to create account.' : 'Unable to sign in.');
               errorEl.hidden = false;
             }
           })
           .finally(function () {
             if (emailSubmit) {
               emailSubmit.disabled = false;
-              emailSubmit.textContent = 'Sign in with email';
+              emailSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in with email';
             }
           });
       });
@@ -1773,7 +1823,7 @@
         window.mtsAccount
           .signIn()
           .then(function () {
-            closeDialog();
+            finishAuth();
           })
           .catch(function (err) {
             if (errorEl) {
@@ -1800,6 +1850,52 @@
       });
     }
 
+    var addBookWrap = document.querySelector('[data-add-book]');
+    var addBookToggle = addBookWrap ? addBookWrap.querySelector('[data-add-book-toggle]') : null;
+    var addBookMenu = addBookWrap ? addBookWrap.querySelector('[data-add-book-menu]') : null;
+    var addBookUpload = addBookWrap ? addBookWrap.querySelector('[data-add-book-upload]') : null;
+    var addBookSignup = addBookWrap ? addBookWrap.querySelector('[data-add-book-signup]') : null;
+    var addBookAccount = addBookWrap ? addBookWrap.querySelector('[data-add-book-account]') : null;
+
+    function closeAddBookMenu() {
+      if (!addBookMenu || !addBookToggle) return;
+      addBookMenu.hidden = true;
+      addBookToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (addBookToggle && addBookMenu) {
+      addBookToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var nextOpen = addBookMenu.hidden;
+        addBookMenu.hidden = !nextOpen;
+        addBookToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!addBookMenu.hidden && addBookWrap && !addBookWrap.contains(e.target)) {
+          closeAddBookMenu();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !addBookMenu.hidden) {
+          closeAddBookMenu();
+          addBookToggle.focus();
+        }
+      });
+    }
+
+    if (addBookSignup) {
+      addBookSignup.addEventListener('click', function () {
+        closeAddBookMenu();
+        openDialog({ mode: 'signup', redirect: '/submit/' });
+      });
+    }
+
+    if (addBookAccount) {
+      addBookAccount.addEventListener('click', closeAddBookMenu);
+    }
+
     function syncAccountUi(state) {
       var user = state && state.user ? state.user : null;
       if (accountLabel) {
@@ -1809,11 +1905,14 @@
         accountBtn.setAttribute('aria-label', user ? 'Account: ' + (user.email || '') : 'Sign in');
       }
       if (titleEl) {
-        titleEl.textContent = user ? 'Account' : 'Sign in';
+        titleEl.textContent = user ? 'Account' : (authMode === 'signup' ? 'Create account' : 'Sign in');
       }
       if (signedOutView) signedOutView.hidden = Boolean(user);
       if (signedInView) signedInView.hidden = !user;
       if (userEmailEl) userEmailEl.textContent = user && user.email ? user.email : '';
+      if (addBookUpload) addBookUpload.hidden = !user;
+      if (addBookSignup) addBookSignup.hidden = Boolean(user);
+      if (addBookAccount) addBookAccount.hidden = !user;
     }
 
     if (window.mtsAccount && window.mtsAccount.onChange) {

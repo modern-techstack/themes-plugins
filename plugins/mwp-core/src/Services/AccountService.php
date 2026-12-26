@@ -68,6 +68,7 @@ final class AccountService {
 			'property'        => $property,
 			'projectId'       => 'goldlabel-pr0',
 			'authDomain'      => 'goldlabel-pr0.firebaseapp.com',
+			'storageBucket'   => 'goldlabel-pr0.firebasestorage.app',
 			'apiKey'          => $api_key,
 			'checkoutUrl'     => (string) \apply_filters( 'mwp_checkout_url', self::DEFAULT_CHECKOUT_URL ),
 			'checkoutPageUrl' => (string) \apply_filters( 'mwp_checkout_page_url', $techstack_base . '/checkout' ),

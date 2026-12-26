@@ -1303,19 +1303,20 @@ add_action('wp_footer', static function (): void {
         </div>
 
         <div data-mts-signed-out-view>
-          <p class="reads-signin-dialog__copy">Sign in with your Modern account to read purchased books.</p>
+          <p class="reads-signin-dialog__copy" data-mts-dialog-copy>Sign in with your Modern account to read purchased books or submit a manuscript.</p>
           <form class="reads-signin-form" data-mts-email-form>
             <label class="reads-signin-form__label" for="mts-signin-email">Email</label>
             <input id="mts-signin-email" class="reads-signin-form__input" type="email" name="email" required autocomplete="email" />
             <label class="reads-signin-form__label" for="mts-signin-password">Password</label>
-            <input id="mts-signin-password" class="reads-signin-form__input" type="password" name="password" required autocomplete="current-password" />
+            <input id="mts-signin-password" class="reads-signin-form__input" type="password" name="password" required minlength="6" autocomplete="current-password" />
             <p class="reads-signin-form__error" data-mts-signin-error hidden></p>
             <button type="submit" class="reads-btn reads-btn--primary" style="width:100%;justify-content:center;" data-mts-email-submit>Sign in with email</button>
           </form>
           <div class="reads-signin-dialog__divider"><span>or</span></div>
           <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-google-btn>Continue with Google</button>
           <p class="reads-signin-dialog__foot">
-            New reader? <a href="<?php echo esc_url($techstack_base . '/login?redirect='); ?>" data-mts-signup-link>Create an account</a>
+            <span data-mts-mode-prompt>New to Modern Publishing?</span>
+            <button type="button" class="reads-signin-mode-btn" data-mts-mode-toggle>Create an account</button>
           </p>
         </div>
 
@@ -1620,7 +1621,7 @@ function mwp_reads_book_currency(int $book_id): string {
 
 function mwp_reads_format_price(float $price, string $currency = 'GBP'): string {
     if ($price <= 0) {
-        return 'Free';
+        return 'Read';
     }
     $symbols = [
         'GBP' => '£',
@@ -1857,6 +1858,8 @@ add_shortcode('mwp_reads_footer', static function (): string {
         <div>
           <h2 class="reads-footer__heading">Community</h2>
           <ul class="reads-footer__links">
+            <li><a href="/how-it-works/">How It Works</a></li>
+            <li><a href="/submit/">Submit a Book</a></li>
             <li><a href="/authors/">Authors</a></li>
             <li><a href="/readers/">Readers</a></li>
           </ul>
@@ -1879,4 +1882,60 @@ add_shortcode('mwp_reads_footer', static function (): string {
     <?php
     $html = mwp_reads_clean_html((string) ob_get_clean());
     return (string) preg_replace('/>\s+</u', '><', $html);
+});
+
+add_filter('mwp_share_should_auto_inject', '__return_false');
+
+add_filter('mwp_featured_image_fallback_enabled', static function (bool $enabled): bool {
+    if (is_page(['submit', 'how-it-works'])) {
+        return false;
+    }
+    return $enabled;
+});
+
+add_shortcode('mwp_reads_submit_manuscript', static function (): string {
+    $js_rel  = 'assets/js/submit-manuscript.js';
+    $js_path = get_theme_file_path($js_rel);
+    $js_ver  = file_exists($js_path) ? (string) filemtime($js_path) : '1.0.0';
+
+    wp_enqueue_script(
+        'mwp-reads-submit-manuscript',
+        get_theme_file_uri($js_rel),
+        ['mwp-mts-account'],
+        $js_ver,
+        true
+    );
+
+    ob_start();
+    ?>
+    <style>
+      .mwp-submit-gate,.mwp-submit-form,.mwp-submissions-history{margin-top:1.5rem}
+      .mwp-submit-field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+      .mwp-submit-field label{font-weight:600;font-size:.9375rem}
+      .mwp-submit-optional,.mwp-submit-muted{color:var(--wp--preset--color--muted,#64748b);font-weight:400}
+      .mwp-submit-field input,.mwp-submit-field textarea{width:100%;padding:.65rem .8rem;border:1px solid #cbd5e1;border-radius:6px;font:inherit;background:#fff;color:#0f172a;box-sizing:border-box}
+      .mwp-submit-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+      .mwp-submit-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.75rem}
+      .mwp-submit-btn{background:#0f172a;color:#fff;border:0;border-radius:6px;padding:.7rem 1.25rem;font:inherit;font-weight:600;cursor:pointer}
+      .mwp-submit-btn:disabled{opacity:.6;cursor:not-allowed}
+      .mwp-submit-link{font-weight:600;text-decoration:underline}
+      .mwp-submit-progress{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:.75rem 0}
+      .mwp-submit-progress__bar{height:100%;background:#3858e9;transition:width .15s ease}
+      .mwp-submit-feedback{margin:.5rem 0;font-size:.9375rem}
+      .mwp-submit-feedback.is-error{color:#b91c1c}
+      .mwp-submit-feedback.is-success{color:#15803d}
+      .mwp-submissions-history{padding-top:1.5rem;border-top:1px solid #e2e8f0}
+      .mwp-submission-list{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.75rem}
+      .mwp-submission-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:8px;flex-wrap:wrap}
+      .mwp-submission-item__main{display:flex;flex-direction:column;gap:.2rem}
+      .mwp-submission-item__meta{font-size:.8125rem;color:#64748b}
+      .mwp-submission-status{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.25rem .6rem;border-radius:999px;background:#f1f5f9;color:#334155}
+      .mwp-submission-status--agreed,.mwp-submission-status--published{background:#dcfce7;color:#166534}
+      .mwp-submission-status--declined{background:#fee2e2;color:#991b1b}
+    </style>
+    <div id="mwp-submit-manuscript">
+      <p class="mwp-submit-muted">Loading submission portal...</p>
+    </div>
+    <?php
+    return (string) ob_get_clean();
 });

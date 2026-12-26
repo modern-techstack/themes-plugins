@@ -172,6 +172,92 @@
   border-color: #0F172A;
 }
 
+.reads-add-book {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.reads-add-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 0.85rem;
+  margin-left: 0.25rem;
+  border: 1px solid #0F172A;
+  border-radius: 999px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.reads-add-book-btn:hover {
+  background-color: #1E293B;
+}
+
+.reads-add-book-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  min-width: 200px;
+  padding: 0.35rem;
+  background: #FFFFFF;
+  border: 1px solid #D8D5CC;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.reads-add-book-menu[hidden] {
+  display: none;
+}
+
+.reads-add-book-menu__item {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #0F172A;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.reads-add-book-menu__item:hover,
+.reads-add-book-menu__item:focus-visible {
+  background: #F4F1EA;
+}
+
+.reads-add-book-menu__item[hidden] {
+  display: none;
+}
+
+.reads-signin-mode-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #3858E9;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .reads-signin-dialog {
   width: min(420px, calc(100vw - 2rem));
   margin: auto;

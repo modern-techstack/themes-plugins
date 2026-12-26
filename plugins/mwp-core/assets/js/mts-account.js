@@ -186,6 +186,7 @@
             apiKey: cfg.apiKey,
             authDomain: cfg.authDomain || 'goldlabel-pr0.firebaseapp.com',
             projectId: cfg.projectId || 'goldlabel-pr0',
+            storageBucket: cfg.storageBucket || 'goldlabel-pr0.firebasestorage.app',
           });
         }
         firebaseAuth = window.firebase.auth();
@@ -276,6 +277,20 @@
     });
   }
 
+  function signUpWithEmail(email, password) {
+    return ensureAuth().then(function (auth) {
+      if (!auth) {
+        return Promise.reject(new Error('Firebase Auth is not configured.'));
+      }
+      return auth.createUserWithEmailAndPassword(email, password).then(function (cred) {
+        if (cred && cred.user && typeof cred.user.sendEmailVerification === 'function') {
+          cred.user.sendEmailVerification().catch(function () {});
+        }
+        return cred;
+      });
+    });
+  }
+
   function signOut() {
     if (!firebaseAuth) return Promise.resolve();
     return firebaseAuth.signOut();
@@ -360,6 +375,7 @@
     getIdToken: getIdToken,
     signIn: signIn,
     signInWithEmail: signInWithEmail,
+    signUpWithEmail: signUpWithEmail,
     signOut: signOut,
     buyProduct: buyProduct,
     openBillingPortal: openBillingPortal,

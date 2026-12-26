@@ -11,9 +11,17 @@
         <svg class="reads-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
       </a>
       <!-- /wp:html --><!-- wp:shortcode -->[mwp_reads_share_icon_btn]<!-- /wp:shortcode --><!-- wp:html -->
-      <button type="button" class="reads-account-btn" data-mts-account-btn aria-haspopup="dialog" aria-label="Sign in">
-        <span data-mts-account-label>Sign in</span>
-      </button>
+      <div class="reads-add-book" data-add-book>
+        <button type="button" class="reads-add-book-btn" data-add-book-toggle aria-expanded="false" aria-haspopup="menu">
+          Add Book <span class="reads-add-book-btn__caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="reads-add-book-menu" data-add-book-menu role="menu" hidden>
+          <a class="reads-add-book-menu__item" role="menuitem" href="/how-it-works/">How it works</a>
+          <a class="reads-add-book-menu__item" role="menuitem" href="/submit/" data-add-book-upload hidden>Upload manuscript</a>
+          <button type="button" class="reads-add-book-menu__item reads-add-book-menu__btn" role="menuitem" data-add-book-signup>Sign up / Sign in</button>
+          <button type="button" class="reads-add-book-menu__item reads-add-book-menu__btn" role="menuitem" data-mts-account-btn data-add-book-account hidden>Account</button>
+        </div>
+      </div>
     </div>
 
     <!-- Disabled: mwp_reads_user_pill -->

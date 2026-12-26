@@ -72,7 +72,7 @@ function mwp_reads_extract_xhtml_section(ZipArchive $zip, string $entry_path, st
         return ['title' => $title, 'html' => ''];
     }
 
-    foreach (['script', 'style', 'img', 'svg', 'figure'] as $tag_name) {
+    foreach (['script', 'style', 'svg'] as $tag_name) {
         $remove = [];
         foreach ($body->getElementsByTagName($tag_name) as $node) {
             $remove[] = $node;
@@ -80,6 +80,33 @@ function mwp_reads_extract_xhtml_section(ZipArchive $zip, string $entry_path, st
         foreach ($remove as $node) {
             $node->parentNode?->removeChild($node);
         }
+    }
+
+    $entry_dir = dirname($entry_path);
+    if ('.' === $entry_dir) {
+        $entry_dir = '';
+    }
+    foreach ($body->getElementsByTagName('img') as $img_node) {
+        if (!$img_node instanceof DOMElement) {
+            continue;
+        }
+        $src = trim((string) $img_node->getAttribute('src'));
+        if ('' === $src || 0 === strpos($src, 'data:') || preg_match('/^https?:\/\//i', $src)) {
+            continue;
+        }
+        $img_zip_path = mwp_reads_resolve_zip_path($entry_dir, $src);
+        $img_bytes    = $zip->getFromName($img_zip_path);
+        if (false === $img_bytes) {
+            continue;
+        }
+        $ext  = strtolower(pathinfo($img_zip_path, PATHINFO_EXTENSION));
+        $mime = match ($ext) {
+            'png'  => 'image/png',
+            'gif'  => 'image/gif',
+            'webp' => 'image/webp',
+            default => 'image/jpeg',
+        };
+        $img_node->setAttribute('src', 'data:' . $mime . ';base64,' . base64_encode($img_bytes));
     }
 
     $html = '';
@@ -306,11 +333,13 @@ add_action('rest_api_init', static function (): void {
             $epub_id   = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);
             $epub_path = $epub_id > 0 ? (string) get_attached_file($epub_id) : '';
             $mtime     = ('' !== $epub_path && file_exists($epub_path)) ? (int) filemtime($epub_path) : 0;
-            $cache_key = sprintf('mwp_reads_epub_v2_%d_%d', $book_id, $mtime);
+            $cache_key = sprintf('mwp_reads_epub_v3_%d_%d', $book_id, $mtime);
 
             $cached = get_transient($cache_key);
             if (is_array($cached) && !empty($cached['sections'])) {
-                return rest_ensure_response($cached);
+                $response = rest_ensure_response($cached);
+                $response->header('X-Payload-Size', (string) strlen((string) wp_json_encode($cached)));
+                return $response;
             }
 
             $source   = 'epub';
@@ -334,7 +363,9 @@ add_action('rest_api_init', static function (): void {
 
             set_transient($cache_key, $payload, HOUR_IN_SECONDS);
 
-            return rest_ensure_response($payload);
+            $response = rest_ensure_response($payload);
+            $response->header('X-Payload-Size', (string) strlen((string) wp_json_encode($payload)));
+            return $response;
         },
     ]);
 });

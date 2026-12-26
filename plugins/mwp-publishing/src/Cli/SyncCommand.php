@@ -392,19 +392,27 @@ final class SyncCommand {
 			? (int) \get_post_thumbnail_id( $post_id )
 			: (int) \get_post_meta( $post_id, $meta_key, true );
 
+		$source_sha1 = (string) sha1_file( $image_path );
 		if ( $existing_id > 0 ) {
 			$attached = (string) \get_attached_file( $existing_id );
-			if ( '' !== $attached ) {
+			if ( '' !== $attached && file_exists( $attached ) ) {
 				$attached_base = basename( $attached );
 				$attached_stem = pathinfo( $attached_base, PATHINFO_FILENAME );
+				$stored_sha1   = (string) \get_post_meta( $existing_id, '_mwp_source_sha1', true );
+				$existing_sha1 = '' !== $stored_sha1 ? $stored_sha1 : (string) sha1_file( $attached );
 				if (
-					$attached_base === $target_name
-					|| $attached_stem === $target_stem
-					|| $attached_stem === $target_stem . '-scaled'
+					(
+						$attached_base === $target_name
+						|| $attached_stem === $target_stem
+						|| $attached_stem === $target_stem . '-scaled'
+					)
+					&& '' !== $source_sha1
+					&& $existing_sha1 === $source_sha1
 				) {
 					return;
 				}
 			}
+			\wp_delete_attachment( $existing_id, true );
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local CLI file read.
@@ -869,12 +877,21 @@ final class SyncCommand {
 			return '';
 		}
 
+		$is_poster = (bool) preg_match( '/\bposter$/i', trim( $alt ) );
+		$img_style = $is_poster ? ' style="max-width:50%;width:100%;height:auto;"' : '';
+		$block_attrs = $is_poster
+			? sprintf( '{"id":%d,"sizeSlug":"large","linkDestination":"none","align":"center"}', $attach_id )
+			: sprintf( '{"id":%d,"sizeSlug":"large","linkDestination":"none"}', $attach_id );
+		$fig_class = $is_poster ? 'wp-block-image aligncenter size-large' : 'wp-block-image size-large';
+
 		return sprintf(
-			"<!-- wp:image {\"id\":%d,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"%s\" alt=\"%s\" class=\"wp-image-%d\"/></figure>\n<!-- /wp:image -->",
-			$attach_id,
+			"<!-- wp:image %s -->\n<figure class=\"%s\"><img src=\"%s\" alt=\"%s\" class=\"wp-image-%d\"%s/></figure>\n<!-- /wp:image -->",
+			$block_attrs,
+			$fig_class,
 			\esc_url( $url ),
 			\esc_attr( $alt ),
-			$attach_id
+			$attach_id,
+			$img_style
 		);
 	}
 
@@ -891,7 +908,7 @@ final class SyncCommand {
 		$escaped = (string) preg_replace( '/`([^`]+)`/', '<code>$1</code>', $escaped );
 		$escaped = (string) preg_replace_callback(
 			'/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/',
-			static fn( array $m ): string => sprintf( '<a href="%s">%s</a>', \esc_url( $m[2] ), $m[1] ),
+			static fn( array $m ): string => sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', \esc_url( $m[2] ), $m[1] ),
 			$escaped
 		);
 		return $escaped;

@@ -1549,7 +1549,7 @@ add_action('rest_api_init', static function (): void {
             }
             $message = mb_substr(sanitize_textarea_field((string) ($request->get_param('message') ?? '')), 0, 5000);
 
-            $recipient = (string) apply_filters('mpw_wordpress_contact_recipient', 'goldlabel.apps@gmail.com');
+            $recipient = (string) apply_filters('mpw_wordpress_contact_recipient', 'support@modern-techstack.pro');
             $subject   = __('[Modern WordPress] Managed Modernisation Enquiry', 'mpw_wordpress');
 
             $lines = [
@@ -1576,7 +1576,7 @@ add_action('rest_api_init', static function (): void {
             if (!$sent) {
                 return new \WP_Error(
                     'mail_failed',
-                    __('Unable to send your message right now. Please email goldlabel.apps@gmail.com directly.', 'mpw_wordpress'),
+                    __('Unable to send your message right now. Please email support@modern-techstack.pro directly.', 'mpw_wordpress'),
                     ['status' => 500]
                 );
             }
@@ -2128,7 +2128,7 @@ add_action('wp_footer', static function (): void {
                         form.reset();
                     }
                 } catch (err) {
-                    showStatus('Network error. Please email goldlabel.apps@gmail.com directly.', 'error');
+                    showStatus('Network error. Please email support@modern-techstack.pro directly.', 'error');
                 } finally {
                     submitBtn.disabled = false;
                     submitLabel.textContent = defaultLabel;

@@ -76,9 +76,9 @@ ZERO TRUST CREDENTIAL GUARD: AUTOMATED POST-IMPORT PIPELINE
 
 | Environment | Public URL | Username | Email | Credential Location |
 | :--- | :--- | :--- | :--- | :--- |
-| **Modern WordPress** | `https://modern-wordpress.pro` | `mw_admin` | `goldlabel.apps@gmail.com` | `/etc/modern-wordpress/credentials.env` |
-| **Government** | `https://ed-tech.co` | `gov_admin` | `goldlabel.apps@gmail.com` | `/etc/modern-wordpress/credentials.env` |
-| **Not Here To Fuck Spiders** | `https://notheretofuckspiders.art` | `nhtfs_admin` | `goldlabel.apps@gmail.com` | `/etc/modern-wordpress/credentials.env` |
+| **Modern WordPress** | `https://modern-wordpress.pro` | `mw_admin` | `support@modern-techstack.pro` | `/etc/modern-wordpress/credentials.env` |
+| **Government** | `https://ed-tech.co` | `gov_admin` | `support@modern-techstack.pro` | `/etc/modern-wordpress/credentials.env` |
+| **Not Here To Fuck Spiders** | `https://notheretofuckspiders.art` | `nhtfs_admin` | `support@modern-techstack.pro` | `/etc/modern-wordpress/credentials.env` |
 | **WP-Lab Portal** | *Decommissioned* (redirects to Modern WordPress) | N/A | N/A | Host database archived |
 | **EPUB Reader** | *Decommissioned* (redirects to Modern WordPress) | N/A | N/A | Host database archived |
 

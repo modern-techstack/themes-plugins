@@ -24,7 +24,6 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
           <h1 class="reads-book-hero__title" style="margin:0;font-size:1.625rem;">Upload</h1>
           <a class="reads-btn reads-btn--secondary" href="/submissions/">Submissions</a>
         </div>
-        <p class="mwp-submit-muted" style="margin-top:0.25rem;line-height:1.55;">Upload your manuscript to Modern Publishing. Every submission goes into our review queue for an actual human being to check, read, and discuss with you directly.</p>
         <?php echo do_shortcode('[mwp_reads_submit_manuscript]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
       </section>
     </div>

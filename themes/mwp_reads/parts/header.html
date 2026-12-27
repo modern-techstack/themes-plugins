@@ -13,16 +13,18 @@
       <!-- /wp:html --><!-- wp:shortcode -->[mwp_reads_share_icon_btn]<!-- /wp:shortcode --><!-- wp:html -->
       <div class="reads-add-book" data-add-book>
         <button type="button" class="reads-add-book-btn" data-add-book-toggle aria-expanded="false" aria-haspopup="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <img class="reads-add-book-avatar" data-add-book-avatar alt="" referrerpolicy="no-referrer" hidden />
+          <svg data-add-book-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span data-add-book-label>Account</span> <span class="reads-add-book-btn__caret" data-add-book-caret aria-hidden="true" hidden>&#9662;</span>
         </button>
         <div class="reads-add-book-menu" data-add-book-menu role="menu" hidden>
+          <div class="reads-add-book-menu__meta" data-add-book-user hidden></div>
+          <div class="reads-add-book-menu__divider" data-add-book-user-divider role="separator" hidden></div>
           <a class="reads-add-book-menu__item" role="menuitem" href="/account/">Account</a>
           <a class="reads-add-book-menu__item" role="menuitem" href="/upload/" data-add-book-upload>Upload</a>
           <a class="reads-add-book-menu__item" role="menuitem" href="/submissions/">Submissions</a>
           <a class="reads-add-book-menu__item" role="menuitem" href="/how-it-works/">How it works</a>
           <div class="reads-add-book-menu__divider" role="separator"></div>
-          <div class="reads-add-book-menu__meta" data-add-book-user hidden></div>
           <button type="button" class="reads-add-book-menu__item reads-add-book-menu__btn" role="menuitem" data-add-book-signin>Sign in</button>
           <button type="button" class="reads-add-book-menu__item reads-add-book-menu__btn" role="menuitem" data-add-book-signup>Create account</button>
           <button type="button" class="reads-add-book-menu__item reads-add-book-menu__btn" role="menuitem" data-add-book-signout hidden>Sign out</button>

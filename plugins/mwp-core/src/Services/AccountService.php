@@ -23,6 +23,7 @@ final class AccountService {
 	private const DEFAULT_CHECKOUT_URL     = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/createCheckoutSession';
 	private const DEFAULT_PORTAL_URL       = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/createBillingPortalSession';
 	private const DEFAULT_ENTITLEMENTS_URL = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/getEntitlements';
+	private const DEFAULT_PROVISION_URL    = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/provisionUserAccount';
 	private const DEFAULT_ACCOUNT_URL      = 'https://modern-techstack.pro/account';
 	private const DEFAULT_LOGIN_URL        = 'https://modern-techstack.pro/login';
 
@@ -74,6 +75,7 @@ final class AccountService {
 			'checkoutPageUrl' => (string) \apply_filters( 'mwp_checkout_page_url', $techstack_base . '/checkout' ),
 			'portalUrl'       => (string) \apply_filters( 'mwp_portal_url', self::DEFAULT_PORTAL_URL ),
 			'entitlementsUrl' => (string) \apply_filters( 'mwp_entitlements_url', self::DEFAULT_ENTITLEMENTS_URL ),
+			'provisionUrl'    => (string) \apply_filters( 'mwp_provision_url', self::DEFAULT_PROVISION_URL ),
 			'accountUrl'      => (string) \apply_filters( 'mwp_account_url', $techstack_base . '/account' ),
 			'loginUrl'        => (string) \apply_filters( 'mwp_login_url', $techstack_base . '/login' ),
 		);

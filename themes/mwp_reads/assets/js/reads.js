@@ -1953,14 +1953,54 @@
 
     var addBookWrap = document.querySelector('[data-add-book]');
     var addBookToggle = addBookWrap ? addBookWrap.querySelector('[data-add-book-toggle]') : null;
+    var addBookAvatar = addBookToggle ? addBookToggle.querySelector('[data-add-book-avatar]') : null;
+    var addBookIcon = addBookToggle ? addBookToggle.querySelector('[data-add-book-icon]') : null;
     var addBookLabel = addBookToggle ? addBookToggle.querySelector('[data-add-book-label]') : null;
     var addBookCaret = addBookToggle ? addBookToggle.querySelector('[data-add-book-caret]') : null;
     var addBookMenu = addBookWrap ? addBookWrap.querySelector('[data-add-book-menu]') : null;
     var addBookUser = addBookWrap ? addBookWrap.querySelector('[data-add-book-user]') : null;
+    var addBookUserDivider = addBookWrap ? addBookWrap.querySelector('[data-add-book-user-divider]') : null;
     var addBookSignin = addBookWrap ? addBookWrap.querySelector('[data-add-book-signin]') : null;
     var addBookSignup = addBookWrap ? addBookWrap.querySelector('[data-add-book-signup]') : null;
     var addBookSignout = addBookWrap ? addBookWrap.querySelector('[data-add-book-signout]') : null;
     var currentUser = (window.mtsAccount && window.mtsAccount.getState && window.mtsAccount.getState().user) || null;
+
+    function isValidAvatarUrl(raw) {
+      if (typeof raw !== 'string') return false;
+      var trimmed = raw.trim();
+      return /^https?:\/\//i.test(trimmed) || trimmed.charAt(0) === '/';
+    }
+
+    function setAvatarMode(hasAvatar) {
+      if (!addBookToggle) return;
+      if (hasAvatar) {
+        addBookToggle.classList.add('reads-add-book-btn--avatar');
+        if (addBookAvatar) addBookAvatar.hidden = false;
+        if (addBookIcon) addBookIcon.hidden = true;
+        if (addBookLabel) addBookLabel.hidden = true;
+        if (addBookCaret) addBookCaret.hidden = true;
+      } else {
+        addBookToggle.classList.remove('reads-add-book-btn--avatar');
+        if (addBookAvatar) {
+          addBookAvatar.hidden = true;
+          addBookAvatar.removeAttribute('src');
+        }
+        if (addBookIcon) addBookIcon.hidden = false;
+        if (addBookLabel) addBookLabel.hidden = false;
+        if (addBookCaret) addBookCaret.hidden = !currentUser;
+      }
+    }
+
+    if (addBookAvatar) {
+      addBookAvatar.addEventListener('load', function () {
+        if (currentUser && addBookAvatar.getAttribute('src')) {
+          setAvatarMode(true);
+        }
+      });
+      addBookAvatar.addEventListener('error', function () {
+        setAvatarMode(false);
+      });
+    }
 
     function getVisibleMenuItems() {
       if (!addBookMenu) return [];
@@ -2080,22 +2120,57 @@
       if (signedOutView) signedOutView.hidden = Boolean(user);
       if (signedInView) signedInView.hidden = !user;
       if (userEmailEl) userEmailEl.textContent = user && user.email ? user.email : '';
+      var displayName = user && user.displayName ? user.displayName.trim() : '';
+      var email = user && user.email ? user.email.trim() : '';
+      var avatarUrl = user && isValidAvatarUrl(user.photoURL) ? user.photoURL.trim() : '';
+
       if (addBookLabel) {
-        var displayLabel = user ? ((user.displayName && user.displayName.trim()) || user.email || 'Account') : 'Account';
-        addBookLabel.textContent = displayLabel;
+        addBookLabel.textContent = user ? (displayName || email || 'Account') : 'Account';
       }
       if (addBookCaret) {
         addBookCaret.hidden = !user;
       }
       if (addBookToggle) {
         addBookToggle.setAttribute('aria-haspopup', user ? 'menu' : 'false');
+        addBookToggle.setAttribute('aria-label', user ? (displayName || email || 'Account') : 'Account');
+      }
+      if (user && avatarUrl && addBookAvatar) {
+        if (addBookAvatar.getAttribute('src') !== avatarUrl) {
+          setAvatarMode(false);
+          addBookAvatar.setAttribute('src', avatarUrl);
+          if (addBookAvatar.complete && addBookAvatar.naturalWidth > 0) {
+            setAvatarMode(true);
+          }
+        } else if (addBookAvatar.complete && addBookAvatar.naturalWidth > 0) {
+          setAvatarMode(true);
+        }
+      } else {
+        setAvatarMode(false);
       }
       if (!user) {
         closeAddBookMenu();
       }
       if (addBookUser) {
-        addBookUser.textContent = user && user.email ? user.email : '';
-        addBookUser.hidden = !(user && user.email);
+        addBookUser.innerHTML = '';
+        if (user && (displayName || email)) {
+          if (displayName) {
+            var nameEl = document.createElement('div');
+            nameEl.className = 'reads-add-book-menu__name';
+            nameEl.textContent = displayName;
+            addBookUser.appendChild(nameEl);
+          }
+          if (email && email !== displayName) {
+            var emailEl = document.createElement('div');
+            emailEl.className = 'reads-add-book-menu__email';
+            emailEl.textContent = email;
+            addBookUser.appendChild(emailEl);
+          }
+          addBookUser.hidden = false;
+          if (addBookUserDivider) addBookUserDivider.hidden = false;
+        } else {
+          addBookUser.hidden = true;
+          if (addBookUserDivider) addBookUserDivider.hidden = true;
+        }
       }
       if (addBookSignin) addBookSignin.hidden = Boolean(user);
       if (addBookSignup) addBookSignup.hidden = Boolean(user);

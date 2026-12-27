@@ -6,6 +6,8 @@
   var firebaseAuth = null;
   var initPromise = null;
   var pendingCustomToken = null;
+  var provisionedUid = null;
+  var DEFAULT_PROVISION_URL = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/provisionUserAccount';
 
   function consumeUrlHandoffToken() {
     if (!window.location || !window.location.hash) return null;
@@ -201,6 +203,7 @@
           firebaseAuth.onAuthStateChanged(function (user) {
             state.user = user;
             if (!user) {
+              provisionedUid = null;
               state.role = 'customer';
               state.entitlements = {};
               state.hasBillingProfile = false;
@@ -208,10 +211,14 @@
               notify();
               return;
             }
-            refreshEntitlements().finally(function () {
-              state.loading = false;
-              notify();
-            });
+            ensureProvisioned(user)
+              .then(function () {
+                return refreshEntitlements();
+              })
+              .finally(function () {
+                state.loading = false;
+                notify();
+              });
           });
           return firebaseAuth;
         });
@@ -230,6 +237,57 @@
       return Promise.resolve(null);
     }
     return firebaseAuth.currentUser.getIdToken();
+  }
+
+  function provisionAccount(user) {
+    if (!user || typeof user.getIdToken !== 'function') {
+      return Promise.resolve(null);
+    }
+    var provisionUrl = cfg.provisionUrl || DEFAULT_PROVISION_URL;
+    provisionedUid = user.uid;
+    return user
+      .getIdToken()
+      .then(function (token) {
+        if (!token) return null;
+        return fetch(provisionUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + token,
+          },
+        });
+      })
+      .then(function (res) {
+        if (!res || !res.ok) return null;
+        return user.getIdToken(true);
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
+  function ensureProvisioned(user) {
+    if (!user || typeof user.getIdTokenResult !== 'function') {
+      return Promise.resolve(null);
+    }
+    return user
+      .getIdTokenResult()
+      .then(function (tokenResult) {
+        var claims = (tokenResult && tokenResult.claims) || {};
+        var hasGithub = Array.isArray(user.providerData) && user.providerData.some(function (p) {
+          return p && p.providerId === 'github.com';
+        });
+        var role = claims.role;
+        var needsProvisioning =
+          !role || (hasGithub && role !== 'coder' && role !== 'viewer' && role !== 'admin' && role !== 'superadmin');
+        if (needsProvisioning && provisionedUid !== user.uid) {
+          return provisionAccount(user);
+        }
+        return null;
+      })
+      .catch(function () {
+        return null;
+      });
   }
 
   function refreshEntitlements() {
@@ -263,13 +321,23 @@
         return null;
       }
       var provider = createProvider();
-      return auth.signInWithPopup(provider).catch(function (err) {
-        var code = err && err.code ? String(err.code) : '';
-        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-          return auth.signInWithRedirect(provider);
-        }
-        throw err;
-      });
+      return auth
+        .signInWithPopup(provider)
+        .then(function (cred) {
+          if (cred && cred.user) {
+            return provisionAccount(cred.user).then(function () {
+              return cred;
+            });
+          }
+          return cred;
+        })
+        .catch(function (err) {
+          var code = err && err.code ? String(err.code) : '';
+          if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+            return auth.signInWithRedirect(provider);
+          }
+          throw err;
+        });
     });
   }
 
@@ -304,6 +372,11 @@
       return auth.createUserWithEmailAndPassword(email, password).then(function (cred) {
         if (cred && cred.user && typeof cred.user.sendEmailVerification === 'function') {
           cred.user.sendEmailVerification().catch(function () {});
+        }
+        if (cred && cred.user) {
+          return provisionAccount(cred.user).then(function () {
+            return cred;
+          });
         }
         return cred;
       });

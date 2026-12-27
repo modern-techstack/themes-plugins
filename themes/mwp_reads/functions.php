@@ -2033,6 +2033,36 @@ add_shortcode('mwp_reads_submit_manuscript', static function (): string {
       .mwp-submissions-history{padding-top:1.5rem;border-top:1px solid #e2e8f0}
       .mwp-submission-list{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.75rem}
       .mwp-submission-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:8px;flex-wrap:wrap}
+      .mwp-pub-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:.25rem}
+      .mwp-pub-card{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:.9rem 1rem;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+      .mwp-pub-card:hover{border-color:#94a3b8}
+      .mwp-pub-card.is-selected{border-color:#3858e9;background:#f8faff;box-shadow:0 0 0 3px rgba(56,88,233,.1)}
+      .mwp-pub-card input[type="radio"]{position:absolute;opacity:0;pointer-events:none}
+      .mwp-pub-card__title{font-weight:700;font-size:.9375rem;color:#0f172a;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+      .mwp-pub-card__tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.15rem .45rem;border-radius:999px;background:#eff2ff;color:#3858e9}
+      .mwp-pub-card__desc{font-size:.8125rem;line-height:1.45;color:#475569;margin:0}
+      .mwp-pub-subpanel{margin-top:.75rem;padding:1rem;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;display:grid;gap:.85rem}
+      .mwp-pub-subpanel[hidden]{display:none}
+      .mwp-pub-price-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+      .mwp-pub-price-wrap{position:relative;display:inline-flex;align-items:center;width:140px}
+      .mwp-pub-price-prefix{position:absolute;left:.75rem;font-weight:600;color:#475569;pointer-events:none}
+      .mwp-pub-price-wrap input{padding-left:1.65rem!important;font-weight:600}
+      .mwp-pub-royalty{font-size:.875rem;color:#334155;line-height:1.4}
+      .mwp-pub-pro-check{display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;font-size:.875rem;line-height:1.45;color:#1e293b}
+      .mwp-pub-pro-check input[type="checkbox"]{width:auto;margin:.2rem 0 0;flex-shrink:0;cursor:pointer}
+      .mwp-submission-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+      .mwp-submission-delete-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;background:#fff;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+      .mwp-submission-delete-btn:hover{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+      .mwp-submission-delete-btn:focus-visible{outline:2px solid #b91c1c;outline-offset:2px}
+      .mwp-submission-delete-btn:disabled{opacity:.55;cursor:not-allowed}
+      .mwp-confirm-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+      .mwp-confirm-dialog{width:100%;max-width:440px;background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 20px 45px rgba(15,23,42,.22);border:1px solid #e2e8f0}
+      .mwp-confirm-dialog h2{margin:0 0 .5rem;font-size:1.125rem;color:#0f172a}
+      .mwp-confirm-dialog p{margin:0 0 1.25rem;font-size:.9375rem;line-height:1.55;color:#475569}
+      .mwp-confirm-dialog__actions{display:flex;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}
+      .mwp-confirm-cancel{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:6px;padding:.55rem 1rem;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+      .mwp-confirm-danger{display:inline-flex;align-items:center;gap:.45rem;background:#b91c1c;color:#fff;border:0;border-radius:6px;padding:.55rem 1rem;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+      .mwp-confirm-danger:disabled{opacity:.6;cursor:not-allowed}
       .mwp-submission-item__main{display:flex;flex-direction:column;gap:.2rem}
       .mwp-submission-item__meta{font-size:.8125rem;color:#64748b}
       .mwp-submission-status{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.25rem .6rem;border-radius:999px;background:#f1f5f9;color:#334155}

@@ -9,6 +9,9 @@
 
   var MAX_BYTES = 50 * 1024 * 1024;
   var ALLOWED_EXTS = ['pdf', 'epub', 'docx', 'md', 'markdown', 'txt'];
+  var MIN_PAID_PRICE_GBP = 2.99;
+  var ROYALTY_RATE_PCT = 70;
+  var PRO_ATTRIBUTION_PCT = 50;
   var STATUS_LABELS = {
     queued: 'Queued for human review',
     in_review: 'In review',
@@ -17,6 +20,21 @@
     published: 'Published',
     declined: 'Declined',
   };
+
+  function formatPublishingSummary(data) {
+    var model = data.publishingModel || '';
+    if (model === 'free') return 'Free to read';
+    if (model === 'paid') {
+      var price = typeof data.priceCents === 'number' ? (data.priceCents / 100).toFixed(2) : '2.99';
+      var rate = typeof data.royaltyRatePct === 'number' ? data.royaltyRatePct : ROYALTY_RATE_PCT;
+      var proNote = data.includeInPro ? ' + Pro Membership' : '';
+      return '£' + price + ' (' + rate + '% royalty)' + proNote;
+    }
+    if (model === 'pro') {
+      return 'Pro Membership (50/50 attributed sign-ups)';
+    }
+    return '';
+  }
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -49,6 +67,7 @@
       loadScript('https://www.gstatic.com/firebasejs/11.4.0/firebase-auth-compat.js'),
       loadScript('https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js'),
       loadScript('https://www.gstatic.com/firebasejs/11.4.0/firebase-storage-compat.js'),
+      loadScript('https://www.gstatic.com/firebasejs/11.4.0/firebase-functions-compat.js'),
     ]).then(function () {
       if (!window.firebase) throw new Error('Firebase SDK failed to load.');
       if (!window.firebase.apps.length) {
@@ -104,6 +123,15 @@
     '<line x1="12" y1="16" x2="12.01" y2="16"/>' +
     '</svg>';
 
+  var TRASH_SVG =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<polyline points="3 6 5 6 21 6"/>' +
+    '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+    '<path d="M10 11v6"/>' +
+    '<path d="M14 11v6"/>' +
+    '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>' +
+    '</svg>';
+
   function redirectToSignIn() {
     var target = window.location.pathname + window.location.search + window.location.hash;
     var signInUrl = '/sign-in/?redirect=' + encodeURIComponent(target || '/upload/');
@@ -115,7 +143,56 @@
     window.location.replace(signInUrl);
   }
 
-  function renderSubmissionsList(container, docs) {
+  function openDeleteConfirm(title, onConfirm) {
+    var existing = document.getElementById('mwp-delete-confirm-backdrop');
+    if (existing) existing.remove();
+
+    var backdrop = document.createElement('div');
+    backdrop.id = 'mwp-delete-confirm-backdrop';
+    backdrop.className = 'mwp-confirm-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'mwp-confirm-title');
+    backdrop.innerHTML =
+      '<div class="mwp-confirm-dialog">' +
+      '<h2 id="mwp-confirm-title">Delete &ldquo;' +
+      escapeHtml(title || 'Untitled manuscript') +
+      '&rdquo;?</h2>' +
+      '<p><strong>All data relating to this book will be removed</strong>, including the manuscript file you uploaded and everything tied to it. This cannot be undone.</p>' +
+      '<div class="mwp-confirm-dialog__actions">' +
+      '<button type="button" id="mwp-confirm-cancel" class="mwp-confirm-cancel">Cancel</button>' +
+      '<button type="button" id="mwp-confirm-delete" class="mwp-confirm-danger">' +
+      TRASH_SVG +
+      '<span>Delete permanently</span></button>' +
+      '</div>' +
+      '</div>';
+
+    document.body.appendChild(backdrop);
+
+    var cancelBtn = document.getElementById('mwp-confirm-cancel');
+    var deleteBtn = document.getElementById('mwp-confirm-delete');
+
+    function close() {
+      backdrop.remove();
+    }
+
+    cancelBtn.addEventListener('click', close);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) close();
+    });
+    deleteBtn.addEventListener('click', function () {
+      cancelBtn.disabled = true;
+      deleteBtn.disabled = true;
+      deleteBtn.textContent = 'Deleting\u2026';
+      onConfirm(close, function () {
+        cancelBtn.disabled = false;
+        deleteBtn.disabled = false;
+        deleteBtn.textContent = 'Delete permanently';
+      });
+    });
+  }
+
+  function renderSubmissionsList(container, docs, onDelete) {
     if (!docs.length) {
       container.innerHTML =
         '<p class="mwp-submit-muted">No manuscripts submitted yet.</p>';
@@ -134,6 +211,15 @@
                 year: 'numeric',
               })
             : 'Just now';
+        var modelSummary = formatPublishingSummary(data);
+        var metaParts = [
+          escapeHtml(String(data.format || '').toUpperCase()),
+          escapeHtml(formatBytes(data.fileSizeBytes)),
+          escapeHtml(created),
+        ];
+        if (modelSummary) {
+          metaParts.push(escapeHtml(modelSummary));
+        }
         return (
           '<li class="mwp-submission-item">' +
           '<div class="mwp-submission-item__main">' +
@@ -141,24 +227,43 @@
           escapeHtml(data.title || 'Untitled manuscript') +
           '</strong>' +
           '<span class="mwp-submission-item__meta">' +
-          escapeHtml(String(data.format || '').toUpperCase()) +
-          ' · ' +
-          escapeHtml(formatBytes(data.fileSizeBytes)) +
-          ' · ' +
-          escapeHtml(created) +
+          metaParts.join(' · ') +
           '</span>' +
           '</div>' +
+          '<div class="mwp-submission-actions">' +
           '<span class="mwp-submission-status mwp-submission-status--' +
           escapeHtml(data.status || 'queued') +
           '">' +
           escapeHtml(status) +
           '</span>' +
+          (typeof onDelete === 'function'
+            ? '<button type="button" class="mwp-submission-delete-btn" data-delete-id="' +
+              escapeHtml(doc.id) +
+              '" data-delete-title="' +
+              escapeHtml(data.title || 'Untitled manuscript') +
+              '" aria-label="Delete ' +
+              escapeHtml(data.title || 'Untitled manuscript') +
+              '" title="Delete submission">' +
+              TRASH_SVG +
+              '</button>'
+            : '') +
+          '</div>' +
           '</li>'
         );
       })
       .join('');
 
     container.innerHTML = '<ul class="mwp-submission-list">' + rows + '</ul>';
+
+    if (typeof onDelete === 'function') {
+      container.querySelectorAll('[data-delete-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-delete-id');
+          var title = btn.getAttribute('data-delete-title') || 'Untitled manuscript';
+          if (id) onDelete(id, title);
+        });
+      });
+    }
   }
 
   function renderSignedIn(firebase, user) {
@@ -167,6 +272,43 @@
 
     root.innerHTML =
       '<form id="mwp-submit-form" class="mwp-submit-form" novalidate>' +
+      '<div class="mwp-submit-field">' +
+      '<label>How would you like to publish?</label>' +
+      '<div id="mwp-pub-models" class="mwp-pub-models" role="radiogroup" aria-label="Publishing model">' +
+      '<label class="mwp-pub-card is-selected" data-model="free">' +
+      '<input type="radio" name="publishingModel" value="free" checked />' +
+      '<span class="mwp-pub-card__title">Free book <span class="mwp-pub-card__tag">£0</span></span>' +
+      '<p class="mwp-pub-card__desc">Publish for free. Anyone can read it at no cost.</p>' +
+      '</label>' +
+      '<label class="mwp-pub-card" data-model="paid">' +
+      '<input type="radio" name="publishingModel" value="paid" />' +
+      '<span class="mwp-pub-card__title">Sell your book <span class="mwp-pub-card__tag">70% royalty</span></span>' +
+      '<p class="mwp-pub-card__desc">Set your own price (min £2.99 for Stripe). Earn 70% royalty on every sale.</p>' +
+      '</label>' +
+      '<label class="mwp-pub-card" data-model="pro">' +
+      '<input type="radio" name="publishingModel" value="pro" />' +
+      '<span class="mwp-pub-card__title">Pro Membership <span class="mwp-pub-card__tag">50/50 split</span></span>' +
+      '<p class="mwp-pub-card__desc">Included in Modern Pro for maximum exposure. Earn 50% on Pro sign-ups attributed to your book.</p>' +
+      '</label>' +
+      '</div>' +
+      '<div id="mwp-pub-paid-panel" class="mwp-pub-subpanel" hidden>' +
+      '<div class="mwp-pub-price-row">' +
+      '<label for="mwp-sub-price" style="margin:0;">Sale price (GBP, min £2.99)</label>' +
+      '<div class="mwp-pub-price-wrap">' +
+      '<span class="mwp-pub-price-prefix">£</span>' +
+      '<input id="mwp-sub-price" name="priceGbp" type="number" min="2.99" max="10000" step="0.01" value="4.99" />' +
+      '</div>' +
+      '<span id="mwp-pub-royalty-calc" class="mwp-pub-royalty">At £4.99, you earn <strong>£3.49</strong> per sale (70% royalty).</span>' +
+      '</div>' +
+      '<label class="mwp-pub-pro-check">' +
+      '<input id="mwp-sub-include-pro" name="includeInPro" type="checkbox" />' +
+      '<span><strong>Also include in Pro Membership</strong> — Pro members can read your book as part of their membership (no per-copy royalty, maximum exposure). If a reader signs up to Pro specifically for your book, you receive a 50% share of that membership sale.</span>' +
+      '</label>' +
+      '</div>' +
+      '<div id="mwp-pub-pro-panel" class="mwp-pub-subpanel" hidden>' +
+      '<p class="mwp-pub-royalty" style="margin:0;">Pro members can read your book at no extra cost. There is no per-copy royalty, but your book gains full Pro catalogue exposure, and when a reader joins Pro specifically to read your book, we split the membership sale <strong>50/50</strong>.</p>' +
+      '</div>' +
+      '</div>' +
       '<div class="mwp-submit-field">' +
       '<label for="mwp-sub-file">Manuscript file</label>' +
       '<div id="mwp-sub-dropzone" class="mwp-submit-upload">' +
@@ -231,6 +373,47 @@
     var dropzone = document.getElementById('mwp-sub-dropzone');
     var fileNameEl = document.getElementById('mwp-sub-file-name');
     var fileMetaEl = document.getElementById('mwp-sub-file-meta');
+    var modelCards = form.querySelectorAll('.mwp-pub-card');
+    var paidPanel = document.getElementById('mwp-pub-paid-panel');
+    var proPanel = document.getElementById('mwp-pub-pro-panel');
+    var priceInput = document.getElementById('mwp-sub-price');
+    var royaltyCalc = document.getElementById('mwp-pub-royalty-calc');
+    var includeProInput = document.getElementById('mwp-sub-include-pro');
+
+    function getSelectedModel() {
+      var checked = form.querySelector('input[name="publishingModel"]:checked');
+      return checked ? checked.value : 'free';
+    }
+
+    function updatePublishingUi() {
+      var model = getSelectedModel();
+      modelCards.forEach(function (card) {
+        card.classList.toggle('is-selected', card.dataset.model === model);
+      });
+      if (paidPanel) paidPanel.hidden = model !== 'paid';
+      if (proPanel) proPanel.hidden = model !== 'pro';
+    }
+
+    function updateRoyaltyPreview() {
+      if (!priceInput || !royaltyCalc) return;
+      var val = parseFloat(priceInput.value);
+      if (!isFinite(val) || val < MIN_PAID_PRICE_GBP) {
+        royaltyCalc.innerHTML = 'Minimum price is <strong>£2.99</strong> for Stripe processing.';
+        return;
+      }
+      var royalty = (val * (ROYALTY_RATE_PCT / 100)).toFixed(2);
+      royaltyCalc.innerHTML =
+        'At £' + val.toFixed(2) + ', you earn <strong>£' + royalty + '</strong> per sale (' + ROYALTY_RATE_PCT + '% royalty).';
+    }
+
+    form.querySelectorAll('input[name="publishingModel"]').forEach(function (radio) {
+      radio.addEventListener('change', updatePublishingUi);
+    });
+    if (priceInput) {
+      priceInput.addEventListener('input', updateRoyaltyPreview);
+    }
+    updatePublishingUi();
+    updateRoyaltyPreview();
 
     function updateSelectedFile(chosen) {
       if (!chosen) {
@@ -351,6 +534,23 @@
       var authorEmail = form.authorEmail.value.trim();
       var pitch = form.pitch.value.trim();
       var file = form.file.files && form.file.files[0];
+      var publishingModel = getSelectedModel();
+      var priceCents = 0;
+      var includeInPro = publishingModel === 'pro';
+      var royaltyRatePct = 0;
+      var proAttributionSharePct = publishingModel === 'pro' ? PRO_ATTRIBUTION_PCT : 0;
+
+      if (publishingModel === 'paid') {
+        var parsedPrice = parseFloat(priceInput ? priceInput.value : '0');
+        if (!isFinite(parsedPrice) || parsedPrice < MIN_PAID_PRICE_GBP) {
+          showErrorFeedback('Paid books require a minimum price of £2.99 for Stripe processing.');
+          return;
+        }
+        priceCents = Math.round(parsedPrice * 100);
+        royaltyRatePct = ROYALTY_RATE_PCT;
+        includeInPro = Boolean(includeProInput && includeProInput.checked);
+        proAttributionSharePct = includeInPro ? PRO_ATTRIBUTION_PCT : 0;
+      }
 
       if (!title || !authorName || !authorEmail || !file) {
         showErrorFeedback('Please complete all required fields and choose a manuscript file.');
@@ -408,6 +608,12 @@
             fileName: safeName,
             storagePath: storagePath,
             fileSizeBytes: file.size,
+            publishingModel: publishingModel,
+            priceCents: priceCents,
+            currency: 'gbp',
+            includeInPro: includeInPro,
+            royaltyRatePct: royaltyRatePct,
+            proAttributionSharePct: proAttributionSharePct,
             status: 'queued',
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -451,10 +657,54 @@
 
     submissionsRoot.innerHTML =
       bannerHtml +
+      '<div id="mwp-sub-delete-feedback" class="mwp-submit-banner" role="status" aria-live="polite" hidden></div>' +
       '<div id="mwp-sub-list"><p class="mwp-submit-muted">Loading your submissions\u2026</p></div>';
 
     var listEl = document.getElementById('mwp-sub-list');
+    var deleteFeedback = document.getElementById('mwp-sub-delete-feedback');
     var db = firebase.firestore();
+    var deleteCallable = firebase.functions().httpsCallable('deleteManuscriptSubmission');
+
+    function handleDeleteSubmission(submissionId, title) {
+      openDeleteConfirm(title, function (closeModal, resetButtons) {
+        deleteCallable({ submissionId: submissionId })
+          .then(function () {
+            closeModal();
+            if (deleteFeedback) {
+              deleteFeedback.hidden = false;
+              deleteFeedback.className = 'mwp-submit-banner mwp-submit-banner--success';
+              deleteFeedback.innerHTML =
+                '<div class="mwp-submit-banner__icon">' +
+                CHECK_CIRCLE_SVG +
+                '</div>' +
+                '<div class="mwp-submit-banner__body">' +
+                '<strong>Submission deleted</strong>' +
+                '<p>All data relating to &ldquo;' +
+                escapeHtml(title) +
+                '&rdquo; has been removed.</p>' +
+                '</div>';
+            }
+          })
+          .catch(function (err) {
+            closeModal();
+            resetButtons();
+            if (deleteFeedback) {
+              deleteFeedback.hidden = false;
+              deleteFeedback.className = 'mwp-submit-banner mwp-submit-banner--error';
+              deleteFeedback.innerHTML =
+                '<div class="mwp-submit-banner__icon">' +
+                ALERT_CIRCLE_SVG +
+                '</div>' +
+                '<div class="mwp-submit-banner__body">' +
+                '<strong>Could not delete submission</strong>' +
+                '<p>' +
+                escapeHtml(err && err.message ? err.message : 'Please try again.') +
+                '</p>' +
+                '</div>';
+            }
+          });
+      });
+    }
 
     db.collection('manuscript_submissions')
       .where('uid', '==', user.uid)
@@ -467,7 +717,7 @@
             var bMs = bTs && typeof bTs.toMillis === 'function' ? bTs.toMillis() : Number.MAX_SAFE_INTEGER;
             return bMs - aMs;
           });
-          renderSubmissionsList(listEl, docs);
+          renderSubmissionsList(listEl, docs, handleDeleteSubmission);
         },
         function (err) {
           if (window.console && console.error) {
@@ -553,9 +803,15 @@
 
         accountRoot.innerHTML =
           avatarHtml +
+          '<details class="mwp-account-accordion">' +
+          '<summary class="mwp-account-accordion__summary">' +
+          '<span>Account details</span>' +
+          '<svg class="mwp-account-accordion__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+          '</summary>' +
           '<dl class="mwp-account-details">' +
           rowsHtml +
           '</dl>' +
+          '</details>' +
           '<div class="mwp-account-actions">' +
           '<button type="button" class="reads-btn reads-btn--ghost" id="mwp-account-signout-btn">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +

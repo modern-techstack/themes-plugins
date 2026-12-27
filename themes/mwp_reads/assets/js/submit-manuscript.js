@@ -132,15 +132,12 @@
     '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>' +
     '</svg>';
 
-  function redirectToSignIn() {
-    var target = window.location.pathname + window.location.search + window.location.hash;
-    var signInUrl = '/sign-in/?redirect=' + encodeURIComponent(target || '/upload/');
+  function renderSignedOutGate() {
     activeRoot.innerHTML =
       '<div class="mwp-submit-gate">' +
-      '<p class="mwp-submit-muted">Redirecting to sign in\u2026</p>' +
-      '<p><a class="reads-btn reads-btn--primary" href="' + escapeHtml(signInUrl) + '">Sign in to continue</a></p>' +
+      '<p class="mwp-submit-muted">Sign in with your Modern account to continue.</p>' +
+      '<p><button type="button" class="reads-btn reads-btn--primary" data-mts-signin-open>Sign in</button></p>' +
       '</div>';
-    window.location.replace(signInUrl);
   }
 
   function openDeleteConfirm(title, onConfirm) {
@@ -841,7 +838,7 @@
     .then(function (firebase) {
       firebase.auth().onAuthStateChanged(function (user) {
         if (!user) {
-          redirectToSignIn();
+          renderSignedOutGate();
           return;
         }
         if (root) {

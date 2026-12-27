@@ -2022,7 +2022,7 @@
       addBookToggle.addEventListener('click', function (e) {
         e.stopPropagation();
         if (!currentUser) {
-          window.location.href = '/sign-in/?redirect=' + encodeURIComponent(window.location.href);
+          openDialog({ mode: 'signin' });
           return;
         }
         var nextOpen = addBookMenu.hidden;

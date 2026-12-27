@@ -1574,11 +1574,14 @@ add_filter('get_the_archive_title_prefix', static function (string $prefix): str
     return $prefix;
 });
 
-add_filter('document_title_parts', static function (array $parts): array {
+add_action('template_redirect', static function (): void {
     if ('1' === (string) get_query_var('mwp_signin')) {
-        $parts['title'] = 'Sign in';
-        return $parts;
+        wp_safe_redirect(home_url('/account/'), 301);
+        exit;
     }
+});
+
+add_filter('document_title_parts', static function (array $parts): array {
     if ('1' === (string) get_query_var('mwp_submissions')) {
         $parts['title'] = 'Submissions';
         return $parts;
@@ -1604,12 +1607,6 @@ add_filter('document_title_parts', static function (array $parts): array {
 });
 
 add_filter('template_include', static function (string $template): string {
-    if ('1' === (string) get_query_var('mwp_signin')) {
-        $custom = get_theme_file_path('templates/sign-in.php');
-        if (file_exists($custom)) {
-            return $custom;
-        }
-    }
     if ('1' === (string) get_query_var('mwp_submissions')) {
         $custom = get_theme_file_path('templates/submissions.php');
         if (file_exists($custom)) {

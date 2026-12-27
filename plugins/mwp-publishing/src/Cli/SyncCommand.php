@@ -689,6 +689,7 @@ final class SyncCommand {
 	 * @return string
 	 */
 	private static function markdown_to_gutenberg_blocks( string $markdown, string $book_dir = '', int $book_id = 0 ): string {
+		$markdown     = preg_replace( '/\A---\r?\n.*?\r?\n---\r?\n?/s', '', $markdown ) ?? $markdown;
 		$lines        = preg_split( '/\r\n|\r|\n/', $markdown ) ?: array();
 		$blocks       = array();
 		$para_lines   = array();

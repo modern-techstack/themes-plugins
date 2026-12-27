@@ -181,24 +181,27 @@
 .reads-add-book-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   min-height: 36px;
-  padding: 0 0.85rem;
+  padding: 0 0.9rem;
   margin-left: 0.25rem;
-  border: 1px solid #0F172A;
-  border-radius: 999px;
-  background-color: #0F172A;
-  color: #FFFFFF;
+  border: 1px solid #3858E9;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #3858E9;
   font-size: 0.8125rem;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .reads-add-book-btn:hover {
-  background-color: #1E293B;
+  background-color: #EEF2FD;
+  color: #213FD4;
+  border-color: #213FD4;
 }
 
 .reads-add-book-menu {
@@ -241,10 +244,27 @@
 .reads-add-book-menu__item:hover,
 .reads-add-book-menu__item:focus-visible {
   background: #F4F1EA;
+  outline: none;
 }
 
-.reads-add-book-menu__item[hidden] {
+.reads-add-book-menu__item[hidden],
+.reads-add-book-menu__meta[hidden] {
   display: none;
+}
+
+.reads-add-book-menu__divider {
+  height: 1px;
+  margin: 0.25rem 0.4rem;
+  background: #E8E5DC;
+}
+
+.reads-add-book-menu__meta {
+  padding: 0.35rem 0.75rem 0.2rem;
+  font-size: 0.75rem;
+  color: #64748B;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .reads-signin-mode-btn {
@@ -334,6 +354,235 @@
   font-size: 0.9375rem;
   font-family: inherit;
   margin-bottom: 0.35rem;
+}
+
+.reads-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.reads-password-wrap .reads-signin-form__input {
+  margin-bottom: 0;
+  padding-right: 2.5rem;
+}
+
+.reads-password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: #64748B;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.reads-password-toggle:hover,
+.reads-password-toggle:focus-visible {
+  color: #0F172A;
+}
+
+.mwp-submit-muted {
+  color: var(--wp--preset--color--muted, #64748B);
+  font-weight: 400;
+}
+
+.mwp-submit-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.mwp-submit-banner[hidden] {
+  display: none;
+}
+
+.mwp-submit-banner__icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.mwp-submit-banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.mwp-submit-banner__body p {
+  margin: 0;
+}
+
+.mwp-submit-banner--success {
+  background: #F0FDF4;
+  border-color: #86EFAC;
+  color: #14532D;
+}
+
+.mwp-submit-banner--success .mwp-submit-banner__icon {
+  color: #16A34A;
+}
+
+.mwp-submit-banner--error {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #7F1D1D;
+}
+
+.mwp-submit-banner--error .mwp-submit-banner__icon {
+  color: #DC2626;
+}
+
+.mwp-submit-banner--info {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E3A8A;
+}
+
+.mwp-submission-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mwp-submission-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.mwp-submission-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mwp-submission-item__meta {
+  font-size: 0.8125rem;
+  color: #64748B;
+}
+
+.mwp-submission-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.mwp-submission-status--agreed,
+.mwp-submission-status--published {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.mwp-submission-status--declined {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.mwp-account-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.mwp-account-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid #E2E8F0;
+  flex-shrink: 0;
+}
+
+.mwp-account-profile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.mwp-account-profile__meta strong {
+  font-size: 1rem;
+  color: #0F172A;
+}
+
+.mwp-account-profile__meta span {
+  font-size: 0.875rem;
+  color: #64748B;
+  word-break: break-word;
+}
+
+.mwp-account-details {
+  margin: 1rem 0 0;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mwp-account-details__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #E2E8F0;
+  align-items: baseline;
+}
+
+.mwp-account-details__row:last-child {
+  border-bottom: 0;
+}
+
+.mwp-account-details__row dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+}
+
+.mwp-account-details__row dd {
+  font-size: 0.9375rem;
+  color: #0F172A;
+  margin: 0;
+  word-break: break-word;
+}
+
+.mwp-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 560px) {
+  .mwp-account-details__row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }
 
 .reads-signin-form__error {

@@ -256,14 +256,13 @@
     });
   }
 
-  function signIn() {
+  function signInWithProvider(createProvider) {
     return ensureAuth().then(function (auth) {
       if (!auth) {
         window.location.href = (cfg.loginUrl || 'https://modern-techstack.pro/login') + '?redirect=' + encodeURIComponent(window.location.href);
         return null;
       }
-      var provider = new window.firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
+      var provider = createProvider();
       return auth.signInWithPopup(provider).catch(function (err) {
         var code = err && err.code ? String(err.code) : '';
         if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
@@ -271,6 +270,20 @@
         }
         throw err;
       });
+    });
+  }
+
+  function signIn() {
+    return signInWithProvider(function () {
+      var provider = new window.firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      return provider;
+    });
+  }
+
+  function signInWithGithub() {
+    return signInWithProvider(function () {
+      return new window.firebase.auth.GithubAuthProvider();
     });
   }
 
@@ -380,6 +393,7 @@
     hasEntitlement: hasEntitlement,
     getIdToken: getIdToken,
     signIn: signIn,
+    signInWithGithub: signInWithGithub,
     signInWithEmail: signInWithEmail,
     signUpWithEmail: signUpWithEmail,
     signOut: signOut,

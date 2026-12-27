@@ -1665,45 +1665,76 @@
   }
 
   function initAccountModal() {
+    var pageContainer = document.querySelector('[data-mts-signin-page]');
     var dialog = document.querySelector('[data-mts-signin-dialog]');
-    var accountBtn = document.querySelector('[data-mts-account-btn]');
-    if (!dialog) {
+    var authRoot = pageContainer || dialog;
+    if (!authRoot) {
       return;
     }
+    var isDialog = Boolean(dialog && authRoot === dialog);
 
+    var accountBtn = document.querySelector('[data-mts-account-btn]');
     var accountLabel = accountBtn ? accountBtn.querySelector('[data-mts-account-label]') : null;
-    var titleEl = dialog.querySelector('[data-mts-dialog-title]');
-    var copyEl = dialog.querySelector('[data-mts-dialog-copy]');
-    var closeBtn = dialog.querySelector('[data-mts-signin-close]');
-    var signedOutView = dialog.querySelector('[data-mts-signed-out-view]');
-    var signedInView = dialog.querySelector('[data-mts-signed-in-view]');
-    var userEmailEl = dialog.querySelector('[data-mts-user-email]');
-    var emailForm = dialog.querySelector('[data-mts-email-form]');
+    var titleEl = authRoot.querySelector('[data-mts-dialog-title]');
+    var copyEl = authRoot.querySelector('[data-mts-dialog-copy]');
+    var closeBtn = authRoot.querySelector('[data-mts-signin-close]');
+    var signedOutView = authRoot.querySelector('[data-mts-signed-out-view]');
+    var signedInView = authRoot.querySelector('[data-mts-signed-in-view]');
+    var userEmailEl = authRoot.querySelector('[data-mts-user-email]');
+    var emailForm = authRoot.querySelector('[data-mts-email-form]');
     var passwordInput = emailForm ? emailForm.querySelector('input[name="password"]') : null;
-    var emailSubmit = dialog.querySelector('[data-mts-email-submit]');
-    var errorEl = dialog.querySelector('[data-mts-signin-error]');
-    var googleBtn = dialog.querySelector('[data-mts-google-btn]');
-    var modePrompt = dialog.querySelector('[data-mts-mode-prompt]');
-    var modeToggle = dialog.querySelector('[data-mts-mode-toggle]');
-    var portalBtn = dialog.querySelector('[data-mts-portal-btn]');
-    var signoutBtn = dialog.querySelector('[data-mts-signout-btn]');
+    var passwordToggle = emailForm ? emailForm.querySelector('[data-mts-password-toggle]') : null;
+    var emailSubmit = authRoot.querySelector('[data-mts-email-submit]');
+    var errorEl = authRoot.querySelector('[data-mts-signin-error]');
+    var googleBtn = authRoot.querySelector('[data-mts-google-btn]');
+    var githubBtn = authRoot.querySelector('[data-mts-github-btn]');
+    var modePrompt = authRoot.querySelector('[data-mts-mode-prompt]');
+    var modeToggle = authRoot.querySelector('[data-mts-mode-toggle]');
+    var portalBtn = authRoot.querySelector('[data-mts-portal-btn]');
+    var signoutBtn = authRoot.querySelector('[data-mts-signout-btn]');
 
     var authMode = 'signin';
     var postAuthRedirect = null;
 
+    var EYE_OPEN_SVG =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var EYE_OFF_SVG =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+    function resetPasswordVisibility() {
+      if (!passwordInput) return;
+      passwordInput.type = 'password';
+      if (passwordToggle) {
+        passwordToggle.setAttribute('aria-pressed', 'false');
+        passwordToggle.setAttribute('aria-label', 'Show password');
+        passwordToggle.innerHTML = EYE_OPEN_SVG;
+      }
+    }
+
+    if (passwordToggle && passwordInput) {
+      passwordToggle.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        passwordToggle.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+        passwordToggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        passwordToggle.innerHTML = isHidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      });
+    }
+
     function setAuthMode(nextMode) {
       authMode = nextMode === 'signup' ? 'signup' : 'signin';
+      resetPasswordVisibility();
       if (titleEl && (!window.mtsAccount || !window.mtsAccount.getState().user)) {
         titleEl.textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
       }
       if (copyEl) {
         copyEl.textContent =
           authMode === 'signup'
-            ? 'Create one Modern account for Modern Publishing and all Modern sites.'
+            ? 'One account for all Modern sites.'
             : 'Sign in with your Modern account to read purchased books or submit a manuscript.';
       }
       if (emailSubmit) {
-        emailSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in with email';
+        emailSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
       }
       if (passwordInput) {
         passwordInput.setAttribute('autocomplete', authMode === 'signup' ? 'new-password' : 'current-password');
@@ -1724,6 +1755,7 @@
       opts = opts || {};
       postAuthRedirect = opts.redirect || null;
       setAuthMode(opts.mode || 'signin');
+      if (!isDialog) return;
       if (typeof dialog.showModal === 'function') {
         if (!dialog.open) dialog.showModal();
       } else {
@@ -1733,6 +1765,7 @@
 
     function closeDialog() {
       postAuthRedirect = null;
+      if (!isDialog) return;
       if (typeof dialog.close === 'function') {
         if (dialog.open) dialog.close();
       } else {
@@ -1740,8 +1773,38 @@
       }
     }
 
+    function resolveSafeRedirect(candidate) {
+      if (!candidate || typeof candidate !== 'string') return null;
+      var trimmed = candidate.trim();
+      if (!trimmed || /[\u0000-\u001F\u007F\\]/.test(trimmed)) return null;
+      if (trimmed.indexOf('//') === 0) return null;
+      try {
+        var parsed = new URL(trimmed, window.location.origin);
+        if (
+          parsed.origin !== window.location.origin ||
+          parsed.protocol !== window.location.protocol ||
+          /^\/sign-in(?:\/|$)/.test(parsed.pathname)
+        ) {
+          return null;
+        }
+        return parsed.pathname + parsed.search + parsed.hash;
+      } catch (e) {}
+      return null;
+    }
+
+    if (!isDialog) {
+      var initialParams = new URLSearchParams(window.location.search);
+      if (initialParams.get('mode') === 'signup') {
+        setAuthMode('signup');
+      }
+    }
+
     function finishAuth() {
       var target = postAuthRedirect;
+      if (!target && !isDialog) {
+        var params = new URLSearchParams(window.location.search);
+        target = resolveSafeRedirect(params.get('redirect')) || '/';
+      }
       closeDialog();
       if (target) {
         window.location.href = target;
@@ -1779,11 +1842,13 @@
       closeBtn.addEventListener('click', closeDialog);
     }
 
-    dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) {
-        closeDialog();
-      }
-    });
+    if (isDialog) {
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) {
+          closeDialog();
+        }
+      });
+    }
 
     if (emailForm) {
       emailForm.addEventListener('submit', function (e) {
@@ -1818,28 +1883,57 @@
           .finally(function () {
             if (emailSubmit) {
               emailSubmit.disabled = false;
-              emailSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in with email';
+              emailSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
             }
           });
       });
     }
 
-    if (googleBtn) {
-      googleBtn.addEventListener('click', function () {
-        if (!window.mtsAccount) return;
-        window.mtsAccount
-          .signIn()
+    function bindProviderButton(btn, invokeFn, fallbackMsg) {
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        if (!window.mtsAccount || btn.disabled) return;
+        var fn = invokeFn();
+        if (typeof fn !== 'function') return;
+        if (errorEl) {
+          errorEl.hidden = true;
+          errorEl.textContent = '';
+        }
+        if (googleBtn) googleBtn.disabled = true;
+        if (githubBtn) githubBtn.disabled = true;
+        if (emailSubmit) emailSubmit.disabled = true;
+        fn()
           .then(function () {
             finishAuth();
           })
           .catch(function (err) {
             if (errorEl) {
-              errorEl.textContent = err && err.message ? err.message : 'Google sign-in failed.';
+              errorEl.textContent = err && err.message ? err.message : fallbackMsg;
               errorEl.hidden = false;
             }
+          })
+          .finally(function () {
+            if (googleBtn) googleBtn.disabled = false;
+            if (githubBtn) githubBtn.disabled = false;
+            if (emailSubmit) emailSubmit.disabled = false;
           });
       });
     }
+
+    bindProviderButton(
+      googleBtn,
+      function () {
+        return window.mtsAccount && window.mtsAccount.signIn;
+      },
+      'Google sign-in failed.'
+    );
+    bindProviderButton(
+      githubBtn,
+      function () {
+        return window.mtsAccount && window.mtsAccount.signInWithGithub;
+      },
+      'GitHub sign-in failed.'
+    );
 
     if (portalBtn) {
       portalBtn.addEventListener('click', function () {
@@ -1859,10 +1953,24 @@
 
     var addBookWrap = document.querySelector('[data-add-book]');
     var addBookToggle = addBookWrap ? addBookWrap.querySelector('[data-add-book-toggle]') : null;
+    var addBookLabel = addBookToggle ? addBookToggle.querySelector('[data-add-book-label]') : null;
+    var addBookCaret = addBookToggle ? addBookToggle.querySelector('[data-add-book-caret]') : null;
     var addBookMenu = addBookWrap ? addBookWrap.querySelector('[data-add-book-menu]') : null;
-    var addBookUpload = addBookWrap ? addBookWrap.querySelector('[data-add-book-upload]') : null;
+    var addBookUser = addBookWrap ? addBookWrap.querySelector('[data-add-book-user]') : null;
+    var addBookSignin = addBookWrap ? addBookWrap.querySelector('[data-add-book-signin]') : null;
     var addBookSignup = addBookWrap ? addBookWrap.querySelector('[data-add-book-signup]') : null;
-    var addBookAccount = addBookWrap ? addBookWrap.querySelector('[data-add-book-account]') : null;
+    var addBookSignout = addBookWrap ? addBookWrap.querySelector('[data-add-book-signout]') : null;
+    var currentUser = (window.mtsAccount && window.mtsAccount.getState && window.mtsAccount.getState().user) || null;
+
+    function getVisibleMenuItems() {
+      if (!addBookMenu) return [];
+      var all = addBookMenu.querySelectorAll('[role="menuitem"]');
+      var visible = [];
+      for (var i = 0; i < all.length; i += 1) {
+        if (!all[i].hidden) visible.push(all[i]);
+      }
+      return visible;
+    }
 
     function closeAddBookMenu() {
       if (!addBookMenu || !addBookToggle) return;
@@ -1873,9 +1981,51 @@
     if (addBookToggle && addBookMenu) {
       addBookToggle.addEventListener('click', function (e) {
         e.stopPropagation();
+        if (!currentUser) {
+          window.location.href = '/sign-in/?redirect=' + encodeURIComponent(window.location.href);
+          return;
+        }
         var nextOpen = addBookMenu.hidden;
         addBookMenu.hidden = !nextOpen;
         addBookToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+
+      addBookToggle.addEventListener('keydown', function (e) {
+        if (!currentUser) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          addBookMenu.hidden = false;
+          addBookToggle.setAttribute('aria-expanded', 'true');
+          var items = getVisibleMenuItems();
+          if (items.length > 0) {
+            items[e.key === 'ArrowUp' ? items.length - 1 : 0].focus();
+          }
+        }
+      });
+
+      addBookMenu.addEventListener('keydown', function (e) {
+        var items = getVisibleMenuItems();
+        if (!items.length) return;
+        var idx = items.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          items[(idx + 1) % items.length].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          items[(idx - 1 + items.length) % items.length].focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          items[0].focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          items[items.length - 1].focus();
+        }
+      });
+
+      addBookMenu.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a[role="menuitem"]')) {
+          closeAddBookMenu();
+        }
       });
 
       document.addEventListener('click', function (e) {
@@ -1892,19 +2042,32 @@
       });
     }
 
-    if (addBookSignup) {
-      addBookSignup.addEventListener('click', function () {
+    if (addBookSignin) {
+      addBookSignin.addEventListener('click', function () {
         closeAddBookMenu();
-        openDialog({ mode: 'signup', redirect: '/submit-book/' });
+        openDialog({ mode: 'signin', redirect: '/upload/' });
       });
     }
 
-    if (addBookAccount) {
-      addBookAccount.addEventListener('click', closeAddBookMenu);
+    if (addBookSignup) {
+      addBookSignup.addEventListener('click', function () {
+        closeAddBookMenu();
+        openDialog({ mode: 'signup', redirect: '/upload/' });
+      });
+    }
+
+    if (addBookSignout) {
+      addBookSignout.addEventListener('click', function () {
+        closeAddBookMenu();
+        if (window.mtsAccount && window.mtsAccount.signOut) {
+          window.mtsAccount.signOut();
+        }
+      });
     }
 
     function syncAccountUi(state) {
       var user = state && state.user ? state.user : null;
+      currentUser = user;
       if (accountLabel) {
         accountLabel.textContent = user ? (user.email || 'Account') : 'Sign in';
       }
@@ -1917,9 +2080,26 @@
       if (signedOutView) signedOutView.hidden = Boolean(user);
       if (signedInView) signedInView.hidden = !user;
       if (userEmailEl) userEmailEl.textContent = user && user.email ? user.email : '';
-      if (addBookUpload) addBookUpload.hidden = !user;
+      if (addBookLabel) {
+        var displayLabel = user ? ((user.displayName && user.displayName.trim()) || user.email || 'Account') : 'Account';
+        addBookLabel.textContent = displayLabel;
+      }
+      if (addBookCaret) {
+        addBookCaret.hidden = !user;
+      }
+      if (addBookToggle) {
+        addBookToggle.setAttribute('aria-haspopup', user ? 'menu' : 'false');
+      }
+      if (!user) {
+        closeAddBookMenu();
+      }
+      if (addBookUser) {
+        addBookUser.textContent = user && user.email ? user.email : '';
+        addBookUser.hidden = !(user && user.email);
+      }
+      if (addBookSignin) addBookSignin.hidden = Boolean(user);
       if (addBookSignup) addBookSignup.hidden = Boolean(user);
-      if (addBookAccount) addBookAccount.hidden = !user;
+      if (addBookSignout) addBookSignout.hidden = !user;
     }
 
     if (window.mtsAccount && window.mtsAccount.onChange) {

@@ -4013,8 +4013,33 @@ function aEe({
   image: r,
   theme: s = "default"
 }) {
-  var R;
-  const d = s === "budbuddies" ? {
+  var L;
+  const h = s === "trinitron" ? {
+    backdrop: "rgba(5, 8, 12, 0.78)",
+    panelBg: "linear-gradient(175deg, #1d222b 0%, #12151b 100%)",
+    panelBorder: "1px solid rgba(148, 163, 184, 0.28)",
+    headerBg: "#090d12",
+    divider: "rgba(148, 163, 184, 0.16)",
+    surfaceBg: "#090d12",
+    surfaceHoverBg: "#151b24",
+    surfaceBorder: "#2b323d",
+    accent: "#4ade80",
+    accentBorder: "rgba(74, 222, 128, 0.55)",
+    figureBg: "#090d12",
+    previewBg: "radial-gradient(ellipse at 50% 45%, #1d222b 0%, #090d12 100%)",
+    previewBadgeBg: "rgba(9, 13, 18, 0.92)",
+    previewBadgeBorder: "#2b323d",
+    previewBadgeText: "#4ade80",
+    figcaptionBg: "#090d12",
+    headingText: "#4ade80",
+    mutedText: "#94a3b8",
+    bodyText: "#cbd5e1",
+    copyIconBg: "#151b24",
+    copiedIconBg: "#166534",
+    copiedBadgeText: "#86efac",
+    copiedBadgeBg: "rgba(74, 222, 128, 0.16)",
+    copiedBadgeBorder: "rgba(74, 222, 128, 0.45)"
+  } : s === "budbuddies" ? {
     backdrop: "rgba(17, 6, 23, 0.82)",
     panelBg: "linear-gradient(160deg, #2D1538 0%, #1B0B24 100%)",
     panelBorder: "1px solid rgba(138, 106, 173, 0.35)",
@@ -4114,54 +4139,54 @@ function aEe({
     copiedBadgeText: "#5eead4",
     copiedBadgeBg: "rgba(21, 134, 143, 0.25)",
     copiedBadgeBorder: "rgba(21, 134, 143, 0.45)"
-  }, [h, p] = ms(!1), [g, m] = ms(!1), b = Yi(null), y = E1e(eEe, tEe, nEe), A = n || y || f5, x = typeof document < "u" && ((R = document.querySelector('meta[property="og:image"]')) == null ? void 0 : R.getAttribute("content")) || void 0, E = r || x || Qve, v = rEe(E, A), w = (() => {
+  }, [p, g] = ms(!1), [m, b] = ms(!1), y = Yi(null), A = E1e(eEe, tEe, nEe), x = n || A || f5, E = typeof document < "u" && ((L = document.querySelector('meta[property="og:image"]')) == null ? void 0 : L.getAttribute("content")) || void 0, v = r || E || Qve, w = rEe(v, x), C = (() => {
     try {
-      return new URL(A).hostname.replace(/^www\./, "");
+      return new URL(x).hostname.replace(/^www\./, "");
     } catch {
       return "modern-flash.pro";
     }
   })();
   if (br(() => {
     if (!e) return;
-    const L = (M) => {
-      M.key === "Escape" && (M.stopPropagation(), t());
+    const M = (I) => {
+      I.key === "Escape" && (I.stopPropagation(), t());
     };
-    return window.addEventListener("keydown", L, !0), () => {
-      window.removeEventListener("keydown", L, !0);
+    return window.addEventListener("keydown", M, !0), () => {
+      window.removeEventListener("keydown", M, !0);
     };
   }, [e, t]), br(() => () => {
-    b.current !== null && window.clearTimeout(b.current);
+    y.current !== null && window.clearTimeout(y.current);
   }, []), !e || typeof document > "u")
     return null;
-  const C = async () => {
+  const P = async () => {
     try {
-      await sEe(A), p(!0), b.current !== null && window.clearTimeout(b.current), b.current = window.setTimeout(() => {
-        p(!1);
+      await sEe(x), g(!0), y.current !== null && window.clearTimeout(y.current), y.current = window.setTimeout(() => {
+        g(!1);
       }, 2e3);
     } catch {
     }
-  }, P = ({ name: L, Button: M, Icon: I, getProps: O }) => {
-    const _ = O(A, i, o, v);
+  }, R = ({ name: M, Button: I, Icon: O, getProps: _ }) => {
+    const D = _(x, i, o, w);
     return /* @__PURE__ */ Ee(
-      M,
+      I,
       {
-        ..._,
+        ...D,
         className: "pd-share-network-btn",
         onClick: () => t(),
         children: /* @__PURE__ */ dn(
           "div",
           {
-            title: `Share to ${L}`,
-            "aria-label": `Share to ${L}`,
+            title: `Share to ${M}`,
+            "aria-label": `Share to ${M}`,
             className: "pd-share-network-row",
             children: [
-              /* @__PURE__ */ Ee(I, { size: 20, round: !0, style: { flexShrink: 0 } }),
-              /* @__PURE__ */ Ee("span", { style: { fontSize: "13px", fontWeight: 700 }, children: L })
+              /* @__PURE__ */ Ee(O, { size: 20, round: !0, style: { flexShrink: 0 } }),
+              /* @__PURE__ */ Ee("span", { style: { fontSize: "13px", fontWeight: 700 }, children: M })
             ]
           }
         )
       },
-      L
+      M
     );
   };
   return P1e(
@@ -4172,8 +4197,8 @@ function aEe({
         "aria-modal": "true",
         "aria-label": "Share options",
         className: "pd-share-backdrop",
-        onClick: (L) => {
-          L.target === L.currentTarget && t();
+        onClick: (M) => {
+          M.target === M.currentTarget && t();
         },
         children: [
           /* @__PURE__ */ Ee("style", { children: `
@@ -4181,7 +4206,7 @@ function aEe({
           position: fixed;
           inset: 0;
           z-index: 9999;
-          background: ${d.backdrop};
+          background: ${h.backdrop};
           backdrop-filter: blur(6px);
           display: flex;
           align-items: center;
@@ -4193,9 +4218,9 @@ function aEe({
           width: 100%;
           max-width: 720px;
           max-height: min(88dvh, 720px);
-          background: ${d.panelBg};
-          color: ${d.headingText};
-          border: ${d.panelBorder};
+          background: ${h.panelBg};
+          color: ${h.headingText};
+          border: ${h.panelBorder};
           border-radius: 20px;
           box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
           display: flex;
@@ -4217,16 +4242,16 @@ function aEe({
           }
           .pd-share-col-right {
             padding-left: 20px;
-            border-left: 1px solid ${d.divider};
+            border-left: 1px solid ${h.divider};
           }
         }
         .pd-share-close-btn {
           min-width: 44px;
           min-height: 44px;
           border-radius: 12px;
-          border: 1px solid ${d.surfaceBorder};
-          background: ${d.surfaceBg};
-          color: ${d.bodyText};
+          border: 1px solid ${h.surfaceBorder};
+          background: ${h.surfaceBg};
+          color: ${h.bodyText};
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -4234,15 +4259,15 @@ function aEe({
           transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-close-btn:hover {
-          background: ${d.surfaceHoverBg};
-          border-color: ${d.accentBorder};
-          color: ${d.headingText};
+          background: ${h.surfaceHoverBg};
+          border-color: ${h.accentBorder};
+          color: ${h.headingText};
         }
         .pd-share-close-btn:focus-visible,
         .pd-share-copy-btn:focus-visible,
         .pd-share-more-btn:focus-visible,
         .pd-share-network-btn:focus-visible {
-          outline: 2px solid ${d.accent};
+          outline: 2px solid ${h.accent};
           outline-offset: 2px;
         }
         .pd-share-copy-btn {
@@ -4253,16 +4278,16 @@ function aEe({
           min-height: 44px;
           padding: 8px 10px;
           border-radius: 12px;
-          border: 1px solid ${d.surfaceBorder};
-          background: ${d.surfaceBg};
+          border: 1px solid ${h.surfaceBorder};
+          background: ${h.surfaceBg};
           color: inherit;
           text-align: left;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-copy-btn:hover {
-          background: ${d.surfaceHoverBg};
-          border-color: ${d.accentBorder};
+          background: ${h.surfaceHoverBg};
+          border-color: ${h.accentBorder};
         }
         .pd-share-network-btn {
           display: flex !important;
@@ -4281,15 +4306,15 @@ function aEe({
           min-height: 44px;
           padding: 8px 14px;
           border-radius: 12px;
-          background: ${d.surfaceBg};
-          border: 1px solid ${d.surfaceBorder};
-          color: ${d.headingText};
+          background: ${h.surfaceBg};
+          border: 1px solid ${h.surfaceBorder};
+          color: ${h.headingText};
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-network-row:hover {
-          background: ${d.surfaceHoverBg};
-          border-color: ${d.accentBorder};
+          background: ${h.surfaceHoverBg};
+          border-color: ${h.accentBorder};
         }
         .pd-share-more-btn {
           display: flex;
@@ -4299,18 +4324,18 @@ function aEe({
           min-height: 44px;
           padding: 10px 14px;
           border-radius: 12px;
-          border: 1px solid ${d.surfaceBorder};
-          background: ${d.surfaceBg};
-          color: ${d.bodyText};
+          border: 1px solid ${h.surfaceBorder};
+          background: ${h.surfaceBg};
+          color: ${h.bodyText};
           font-size: 13px;
           font-weight: 700;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-more-btn:hover {
-          background: ${d.surfaceHoverBg};
-          border-color: ${d.accentBorder};
-          color: ${d.headingText};
+          background: ${h.surfaceHoverBg};
+          border-color: ${h.accentBorder};
+          color: ${h.headingText};
         }
       ` }),
           /* @__PURE__ */ dn("div", { className: "pd-share-panel", children: [
@@ -4322,8 +4347,8 @@ function aEe({
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "14px 20px",
-                  borderBottom: `1px solid ${d.divider}`,
-                  background: d.headerBg
+                  borderBottom: `1px solid ${h.divider}`,
+                  background: h.headerBg
                 },
                 children: [
                   /* @__PURE__ */ dn("div", { style: { display: "flex", alignItems: "center", gap: "10px" }, children: [
@@ -4331,7 +4356,7 @@ function aEe({
                       "div",
                       {
                         style: {
-                          color: d.headingText,
+                          color: h.headingText,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -4346,7 +4371,7 @@ function aEe({
                         ] })
                       }
                     ),
-                    /* @__PURE__ */ Ee("h2", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: d.headingText }, children: "Share" })
+                    /* @__PURE__ */ Ee("h2", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: h.headingText }, children: "Share" })
                   ] }),
                   /* @__PURE__ */ Ee(
                     "button",
@@ -4373,8 +4398,8 @@ function aEe({
                       margin: 0,
                       borderRadius: "14px",
                       overflow: "hidden",
-                      border: `1px solid ${d.surfaceBorder}`,
-                      background: d.figureBg,
+                      border: `1px solid ${h.surfaceBorder}`,
+                      background: h.figureBg,
                       display: "flex",
                       flexDirection: "column"
                     },
@@ -4387,13 +4412,13 @@ function aEe({
                             width: "100%",
                             aspectRatio: "1.91 / 1",
                             overflow: "hidden",
-                            background: d.previewBg
+                            background: h.previewBg
                           },
                           children: [
                             /* @__PURE__ */ Ee(
                               "img",
                               {
-                                src: E,
+                                src: v,
                                 alt: i,
                                 style: {
                                   width: "100%",
@@ -4415,13 +4440,13 @@ function aEe({
                                   gap: "4px",
                                   padding: "3px 8px",
                                   borderRadius: "999px",
-                                  background: d.previewBadgeBg,
-                                  color: d.previewBadgeText,
+                                  background: h.previewBadgeBg,
+                                  color: h.previewBadgeText,
                                   fontSize: "10px",
                                   fontWeight: 700,
                                   letterSpacing: "0.06em",
                                   textTransform: "uppercase",
-                                  border: `1px solid ${d.previewBadgeBorder}`
+                                  border: `1px solid ${h.previewBadgeBorder}`
                                 },
                                 children: [
                                   /* @__PURE__ */ dn("svg", { width: "12", height: "12", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
@@ -4440,8 +4465,8 @@ function aEe({
                         {
                           style: {
                             padding: "12px 14px",
-                            borderTop: `1px solid ${d.divider}`,
-                            background: d.figcaptionBg
+                            borderTop: `1px solid ${h.divider}`,
+                            background: h.figcaptionBg
                           },
                           children: [
                             /* @__PURE__ */ Ee(
@@ -4452,14 +4477,14 @@ function aEe({
                                   fontWeight: 700,
                                   textTransform: "uppercase",
                                   letterSpacing: "0.06em",
-                                  color: d.mutedText,
+                                  color: h.mutedText,
                                   display: "block"
                                 },
-                                children: w
+                                children: C
                               }
                             ),
-                            /* @__PURE__ */ Ee("p", { style: { margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: d.headingText }, children: i }),
-                            o && /* @__PURE__ */ Ee("p", { style: { margin: "4px 0 0", fontSize: "11px", color: d.bodyText, lineHeight: 1.4 }, children: o })
+                            /* @__PURE__ */ Ee("p", { style: { margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: h.headingText }, children: i }),
+                            o && /* @__PURE__ */ Ee("p", { style: { margin: "4px 0 0", fontSize: "11px", color: h.bodyText, lineHeight: 1.4 }, children: o })
                           ]
                         }
                       )
@@ -4470,7 +4495,7 @@ function aEe({
                   "button",
                   {
                     type: "button",
-                    onClick: C,
+                    onClick: P,
                     className: "pd-share-copy-btn",
                     children: [
                       /* @__PURE__ */ Ee(
@@ -4484,10 +4509,10 @@ function aEe({
                             alignItems: "center",
                             justifyContent: "center",
                             flexShrink: 0,
-                            background: h ? d.copiedIconBg : d.copyIconBg,
+                            background: p ? h.copiedIconBg : h.copyIconBg,
                             color: "#ffffff"
                           },
-                          children: h ? /* @__PURE__ */ Ee("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ Ee("polyline", { points: "20 6 9 17 4 12" }) }) : /* @__PURE__ */ dn("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
+                          children: p ? /* @__PURE__ */ Ee("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ Ee("polyline", { points: "20 6 9 17 4 12" }) }) : /* @__PURE__ */ dn("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
                             /* @__PURE__ */ Ee("rect", { x: "9", y: "9", width: "13", height: "13", rx: "2", ry: "2" }),
                             /* @__PURE__ */ Ee("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" })
                           ] })
@@ -4495,18 +4520,18 @@ function aEe({
                       ),
                       /* @__PURE__ */ dn("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }, children: [
                         /* @__PURE__ */ dn("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }, children: [
-                          /* @__PURE__ */ Ee("span", { style: { fontSize: "13px", fontWeight: 700, color: d.headingText }, children: h ? "Link Copied!" : "Copy Link" }),
-                          h && /* @__PURE__ */ Ee(
+                          /* @__PURE__ */ Ee("span", { style: { fontSize: "13px", fontWeight: 700, color: h.headingText }, children: p ? "Link Copied!" : "Copy Link" }),
+                          p && /* @__PURE__ */ Ee(
                             "span",
                             {
                               style: {
                                 fontSize: "10px",
                                 fontWeight: 800,
-                                color: d.copiedBadgeText,
-                                background: d.copiedBadgeBg,
+                                color: h.copiedBadgeText,
+                                background: h.copiedBadgeBg,
                                 padding: "2px 6px",
                                 borderRadius: "6px",
-                                border: `1px solid ${d.copiedBadgeBorder}`
+                                border: `1px solid ${h.copiedBadgeBorder}`
                               },
                               children: "Copied"
                             }
@@ -4517,13 +4542,13 @@ function aEe({
                           {
                             style: {
                               fontSize: "11px",
-                              color: d.mutedText,
+                              color: h.mutedText,
                               overflow: "hidden",
                               textOverflow: "ellipsis",
                               whiteSpace: "nowrap",
                               marginTop: "2px"
                             },
-                            children: A
+                            children: x
                           }
                         )
                       ] })
@@ -4532,16 +4557,16 @@ function aEe({
                 )
               ] }),
               /* @__PURE__ */ dn("div", { className: "pd-share-col-right", style: { display: "flex", flexDirection: "column", gap: "8px" }, children: [
-                iEe.map(P),
+                iEe.map(R),
                 /* @__PURE__ */ dn(
                   "button",
                   {
                     type: "button",
-                    onClick: () => m((L) => !L),
-                    "aria-expanded": g,
+                    onClick: () => b((M) => !M),
+                    "aria-expanded": m,
                     className: "pd-share-more-btn",
                     children: [
-                      /* @__PURE__ */ Ee("span", { children: g ? "Fewer platforms" : "More platforms" }),
+                      /* @__PURE__ */ Ee("span", { children: m ? "Fewer platforms" : "More platforms" }),
                       /* @__PURE__ */ Ee(
                         "svg",
                         {
@@ -4555,7 +4580,7 @@ function aEe({
                           strokeLinejoin: "round",
                           "aria-hidden": "true",
                           style: {
-                            transform: g ? "rotate(180deg)" : "rotate(0deg)",
+                            transform: m ? "rotate(180deg)" : "rotate(0deg)",
                             transition: "transform 0.2s ease"
                           },
                           children: /* @__PURE__ */ Ee("polyline", { points: "6 9 12 15 18 9" })
@@ -4564,7 +4589,7 @@ function aEe({
                     ]
                   }
                 ),
-                g && /* @__PURE__ */ Ee("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: oEe.map(P) })
+                m && /* @__PURE__ */ Ee("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: oEe.map(R) })
               ] })
             ] })
           ] })

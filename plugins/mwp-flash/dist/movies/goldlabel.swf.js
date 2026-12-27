@@ -1,6 +1,6 @@
 var E1 = Object.defineProperty;
-var k1 = (t, e, n) => e in t ? E1(t, e, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[e] = n;
-var je = (t, e, n) => k1(t, typeof e != "symbol" ? e + "" : e, n);
+var g1 = (t, e, n) => e in t ? E1(t, e, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[e] = n;
+var je = (t, e, n) => g1(t, typeof e != "symbol" ? e + "" : e, n);
 const B0 = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!B0)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
@@ -12,7 +12,7 @@ D.Profiler;
 D.PureComponent;
 D.StrictMode;
 D.Suspense;
-const g1 = D.cloneElement;
+const k1 = D.cloneElement;
 D.createContext;
 D.createElement;
 D.createRef;
@@ -121,7 +121,7 @@ function w1(t, e = !1) {
   if (!t) return null;
   if (C.killTweensOf(t), Ye())
     return C.set(t, { scaleX: 1, scaleY: 1, y: 0 }), null;
-  const { activate: n, hover: o } = j0, r = e ? o.targetScaleX : 1, a = e ? o.targetScaleY : 1, l = e ? o.targetY : 0, d = C.timeline();
+  const { activate: n, hover: o } = j0, r = e ? o.targetScaleX : 1, s = e ? o.targetScaleY : 1, l = e ? o.targetY : 0, d = C.timeline();
   return d.to(t, {
     scaleX: n.squashScaleX,
     scaleY: n.squashScaleY,
@@ -131,7 +131,7 @@ function w1(t, e = !1) {
     transformOrigin: "center center"
   }).to(t, {
     scaleX: r,
-    scaleY: a,
+    scaleY: s,
     y: l,
     duration: n.reboundDuration,
     ease: n.ease,
@@ -159,10 +159,10 @@ function T1({
   mode: n = "light",
   className: o,
   style: r,
-  ariaLabel: a = "The Womblator",
+  ariaLabel: s = "The Womblator",
   decorative: l = !1
 }) {
-  const d = T0().replace(/:/g, ""), c = `${d}-word`, m = `${d}-wood`, s = `${d}-pill`, p = `${d}-pill-border`, h = `${d}-the-pill`, M = `${d}-scanlines`, y = `${d}-crt-clip`, E = `${d}-nose-clip`, x = n === "dark";
+  const d = T0().replace(/:/g, ""), c = `${d}-word`, m = `${d}-wood`, p = `${d}-pill`, a = `${d}-pill-border`, h = `${d}-the-pill`, M = `${d}-scanlines`, f = `${d}-crt-clip`, g = `${d}-nose-clip`, x = n === "dark";
   return /* @__PURE__ */ i(
     "div",
     {
@@ -177,7 +177,7 @@ function T1({
         ...r
       },
       role: l ? void 0 : "img",
-      "aria-label": l ? void 0 : a,
+      "aria-label": l ? void 0 : s,
       "aria-hidden": l ? !0 : void 0,
       children: /* @__PURE__ */ u(
         "svg",
@@ -199,12 +199,12 @@ function T1({
                 /* @__PURE__ */ i("stop", { offset: "55%", stopColor: "#5c371d" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#3d2210" })
               ] }),
-              /* @__PURE__ */ u("linearGradient", { id: s, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: p, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                 /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#1e4d3b" }),
                 /* @__PURE__ */ i("stop", { offset: "55%", stopColor: "#133528" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#0b2219" })
               ] }),
-              /* @__PURE__ */ u("linearGradient", { id: p, x1: "0%", y1: "0%", x2: "100%", y2: "0%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: a, x1: "0%", y1: "0%", x2: "100%", y2: "0%", children: [
                 /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#f59e0b", stopOpacity: "0.9" }),
                 /* @__PURE__ */ i("stop", { offset: "50%", stopColor: "#fde68a", stopOpacity: "0.95" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#d97706", stopOpacity: "0.9" })
@@ -213,8 +213,8 @@ function T1({
                 /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#c94132" }),
                 /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#852016" })
               ] }),
-              /* @__PURE__ */ i("clipPath", { id: y, children: /* @__PURE__ */ i("rect", { x: "10", y: "26", width: "40", height: "36", rx: "4.5" }) }),
-              /* @__PURE__ */ i("clipPath", { id: E, children: /* @__PURE__ */ i("ellipse", { cx: "52.5", cy: "46.2", rx: "6.5", ry: "4.4" }) }),
+              /* @__PURE__ */ i("clipPath", { id: f, children: /* @__PURE__ */ i("rect", { x: "10", y: "26", width: "40", height: "36", rx: "4.5" }) }),
+              /* @__PURE__ */ i("clipPath", { id: g, children: /* @__PURE__ */ i("ellipse", { cx: "52.5", cy: "46.2", rx: "6.5", ry: "4.4" }) }),
               /* @__PURE__ */ i("pattern", { id: M, width: "4", height: "3", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ i("rect", { x: "0", y: "0", width: "4", height: "1.2", fill: "#000000", fillOpacity: "0.38" }) })
             ] }),
             /* @__PURE__ */ u("g", { transform: "translate(0, 1) scale(1.2)", children: [
@@ -269,7 +269,7 @@ function T1({
                   strokeWidth: "2"
                 }
               ),
-              /* @__PURE__ */ u("g", { clipPath: `url(#${y})`, children: [
+              /* @__PURE__ */ u("g", { clipPath: `url(#${f})`, children: [
                 /* @__PURE__ */ i(
                   "image",
                   {
@@ -306,7 +306,7 @@ function T1({
                   fillOpacity: "0.35"
                 }
               ),
-              /* @__PURE__ */ i("g", { clipPath: `url(#${E})`, children: /* @__PURE__ */ i(
+              /* @__PURE__ */ i("g", { clipPath: `url(#${g})`, children: /* @__PURE__ */ i(
                 "image",
                 {
                   href: c2,
@@ -340,8 +340,8 @@ function T1({
                   width: "376",
                   height: "58",
                   rx: "14",
-                  fill: `url(#${s})`,
-                  stroke: `url(#${p})`,
+                  fill: `url(#${p})`,
+                  stroke: `url(#${a})`,
                   strokeWidth: "2"
                 }
               ),
@@ -405,7 +405,7 @@ function T1({
                   height: "22",
                   rx: "7",
                   fill: `url(#${h})`,
-                  stroke: `url(#${p})`,
+                  stroke: `url(#${a})`,
                   strokeWidth: "1.6"
                 }
               ),
@@ -491,30 +491,30 @@ const j1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYzLjI0L
   size: n = "fat",
   label: o,
   children: r,
-  onClick: a,
+  onClick: s,
   className: l,
   style: d,
   disabled: c = !1,
   ariaLabel: m,
-  leadingIcon: s,
-  trailingIcon: p,
+  leadingIcon: p,
+  trailingIcon: a,
   selected: h = !1,
   onMouseEnter: M,
-  onMouseLeave: y
-}, E) {
-  const [x, w] = P(!1), [Z, g] = P(!1), [V, $] = P(!1), F = S(null), v = S(h), Y = me(
-    (L) => {
-      F.current = L, typeof E == "function" ? E(L) : E && (E.current = L);
+  onMouseLeave: f
+}, g) {
+  const [x, L] = P(!1), [w, k] = P(!1), [V, $] = P(!1), F = S(null), W = S(h), j = me(
+    (Z) => {
+      F.current = Z, typeof g == "function" ? g(Z) : g && (g.current = Z);
     },
-    [E]
+    [g]
   );
   X(() => {
-    const L = v.current;
-    v.current = h, !(c || !F.current) && (h && !L ? e0(F.current) : !h && L && !x && Be(F.current));
+    const Z = W.current;
+    W.current = h, !(c || !F.current) && (h && !Z ? e0(F.current) : !h && Z && !x && Be(F.current));
   }, [h, c, x]), X(() => () => {
     F.current && C.killTweensOf(F.current);
   }, []);
-  const b = {
+  const v = {
     sm: {
       minHeight: "36px",
       padding: "8px 18px",
@@ -547,29 +547,29 @@ const j1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYzLjI0L
       letterSpacing: "-0.024em",
       gap: "12px"
     }
-  }, K = b[n] ?? b.fat, { palette: U, shadows: ee } = B, ie = h || x || Z;
-  let I = U.primary, G = U.secondary, W = "1px solid rgba(255, 255, 255, 0.16)", N = `0 3px 12px ${U.primaryGlow}, ${ee.insetBevel}`;
-  e === "primary" ? c ? (I = "rgba(56, 88, 233, 0.3)", G = "rgba(255, 255, 255, 0.5)", W = "1px solid rgba(255, 255, 255, 0.08)", N = "none") : ie ? (I = U.secondary, G = U.textPrimary, N = `${ee.glow}, ${ee.insetBevel}`) : I = `linear-gradient(180deg, ${U.primaryHover} 0%, ${U.primary} 100%)` : e === "secondary" ? (G = U.textPrimary, I = ie ? U.secondaryHover : U.secondary, W = `1px solid ${U.borderLight}`, N = ie ? ee.glow : ee.subtle) : e === "frosted" ? (I = ie ? "rgba(255, 255, 255, 0.24)" : U.surfaceFrosted, W = `1px solid ${U.border}`, N = ee.elevated) : e === "outline" && (I = ie ? U.secondary : "transparent", G = ie ? U.textPrimary : U.secondary, W = `2px solid ${U.primary}`, N = "none"), V && !c && (N = `${N ? `${N}, ` : ""}0 0 0 4px ${B.palette.focusRing}`);
+  }, G = v[n] ?? v.fat, { palette: U, shadows: ee } = B, ie = h || x || w;
+  let I = U.primary, Q = U.secondary, K = "1px solid rgba(255, 255, 255, 0.16)", N = `0 3px 12px ${U.primaryGlow}, ${ee.insetBevel}`;
+  e === "primary" ? c ? (I = "rgba(56, 88, 233, 0.3)", Q = "rgba(255, 255, 255, 0.5)", K = "1px solid rgba(255, 255, 255, 0.08)", N = "none") : ie ? (I = U.secondary, Q = U.textPrimary, N = `${ee.glow}, ${ee.insetBevel}`) : I = `linear-gradient(180deg, ${U.primaryHover} 0%, ${U.primary} 100%)` : e === "secondary" ? (Q = U.textPrimary, I = ie ? U.secondaryHover : U.secondary, K = `1px solid ${U.borderLight}`, N = ie ? ee.glow : ee.subtle) : e === "frosted" ? (I = ie ? "rgba(255, 255, 255, 0.24)" : U.surfaceFrosted, K = `1px solid ${U.border}`, N = ee.elevated) : e === "outline" && (I = ie ? U.secondary : "transparent", Q = ie ? U.textPrimary : U.secondary, K = `2px solid ${U.primary}`, N = "none"), V && !c && (N = `${N ? `${N}, ` : ""}0 0 0 4px ${B.palette.focusRing}`);
   const O = {
     position: "relative",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    minHeight: K.minHeight,
-    padding: K.padding,
+    minHeight: G.minHeight,
+    padding: G.padding,
     borderRadius: B.radii.pill,
     fontFamily: B.typography.headlineFontFamily,
-    fontSize: K.fontSize,
-    fontWeight: K.fontWeight,
-    letterSpacing: K.letterSpacing,
+    fontSize: G.fontSize,
+    fontWeight: G.fontWeight,
+    letterSpacing: G.letterSpacing,
     lineHeight: 1.2,
-    color: c && e !== "primary" ? "rgba(0, 0, 0, 0.35)" : G,
+    color: c && e !== "primary" ? "rgba(0, 0, 0, 0.35)" : Q,
     background: I,
-    border: W,
+    border: K,
     boxShadow: N,
     transformOrigin: "center center",
     willChange: "transform",
-    gap: K.gap,
+    gap: G.gap,
     cursor: c ? "not-allowed" : "pointer",
     outline: "none",
     userSelect: "none",
@@ -586,39 +586,39 @@ const j1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYzLjI0L
   return /* @__PURE__ */ u(
     "button",
     {
-      ref: Y,
+      ref: j,
       type: "button",
       className: `modern-flash-theme-apple-button ${l ?? ""}`.trim(),
       style: O,
       onClick: () => {
-        c || (w1(F.current, x || h), a == null || a());
+        c || (w1(F.current, x || h), s == null || s());
       },
-      onMouseEnter: (L) => {
-        c || (w(!0), e0(F.current)), M == null || M(L);
+      onMouseEnter: (Z) => {
+        c || (L(!0), e0(F.current)), M == null || M(Z);
       },
-      onMouseLeave: (L) => {
-        w(!1), g(!1), !c && !h && Be(F.current), y == null || y(L);
+      onMouseLeave: (Z) => {
+        L(!1), k(!1), !c && !h && Be(F.current), f == null || f(Z);
       },
       onMouseDown: () => {
-        c || (g(!0), l0(F.current));
+        c || (k(!0), l0(F.current));
       },
       onMouseUp: () => {
-        c || g(!1);
+        c || k(!1);
       },
-      onKeyDown: (L) => {
-        !c && (L.key === "Enter" || L.key === " ") && (g(!0), l0(F.current));
+      onKeyDown: (Z) => {
+        !c && (Z.key === "Enter" || Z.key === " ") && (k(!0), l0(F.current));
       },
-      onKeyUp: (L) => {
-        !c && (L.key === "Enter" || L.key === " ") && g(!1);
+      onKeyUp: (Z) => {
+        !c && (Z.key === "Enter" || Z.key === " ") && k(!1);
       },
-      onFocus: (L) => $(!0),
+      onFocus: (Z) => $(!0),
       onBlur: () => $(!1),
       disabled: c,
       role: h !== void 0 ? "menuitem" : void 0,
       "aria-selected": h,
       "aria-label": m ?? (typeof o == "string" ? o : void 0),
       children: [
-        s && /* @__PURE__ */ i("span", { style: { display: "inline-flex", alignItems: "center" }, children: s }),
+        p && /* @__PURE__ */ i("span", { style: { display: "inline-flex", alignItems: "center" }, children: p }),
         /* @__PURE__ */ i(
           "span",
           {
@@ -631,7 +631,7 @@ const j1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYzLjI0L
             children: o ?? r
           }
         ),
-        p && /* @__PURE__ */ i("span", { style: { display: "inline-flex", alignItems: "center" }, children: p })
+        a && /* @__PURE__ */ i("span", { style: { display: "inline-flex", alignItems: "center" }, children: a })
       ]
     }
   );
@@ -712,8 +712,8 @@ function G1(t) {
   return e === 0 ? { x: 0, y: 0, z: -1 } : { x: t.x / e, y: t.y / e, z: t.z / e };
 }
 function f0(t, e) {
-  const n = e.rx * z0, o = e.ry * z0, r = e.rz * z0, a = Math.cos(n), l = Math.sin(n), d = Math.cos(o), c = Math.sin(o), m = Math.cos(r), s = Math.sin(r), p = t.y * a - t.z * l, h = t.y * l + t.z * a, M = t.x, y = M * d + h * c, E = -M * c + h * d, x = p, w = y * m - x * s, Z = y * s + x * m;
-  return { x: w, y: Z, z: E };
+  const n = e.rx * z0, o = e.ry * z0, r = e.rz * z0, s = Math.cos(n), l = Math.sin(n), d = Math.cos(o), c = Math.sin(o), m = Math.cos(r), p = Math.sin(r), a = t.y * s - t.z * l, h = t.y * l + t.z * s, M = t.x, f = M * d + h * c, g = -M * c + h * d, x = a, L = f * m - x * p, w = f * p + x * m;
+  return { x: L, y: w, z: g };
 }
 function Xe(t, e) {
   const n = Math.max(1, e.distance + t.z), o = e.focalLength / n;
@@ -731,21 +731,21 @@ function L0(t, e, n) {
 function z1(t, e = 0.14) {
   const n = Math.max(0, Math.min(0.35, e));
   if (n === 0) {
-    const [a, l, d, c] = t;
-    return `M${a.x.toFixed(2)},${a.y.toFixed(2)} L${l.x.toFixed(2)},${l.y.toFixed(2)} L${d.x.toFixed(2)},${d.y.toFixed(2)} L${c.x.toFixed(2)},${c.y.toFixed(2)} Z`;
+    const [s, l, d, c] = t;
+    return `M${s.x.toFixed(2)},${s.y.toFixed(2)} L${l.x.toFixed(2)},${l.y.toFixed(2)} L${d.x.toFixed(2)},${d.y.toFixed(2)} L${c.x.toFixed(2)},${c.y.toFixed(2)} Z`;
   }
-  const o = t.map((a, l) => {
+  const o = t.map((s, l) => {
     const d = t[(l + 3) % 4], c = t[(l + 1) % 4];
     return {
-      curr: a,
-      inPt: L0(a, d, n),
-      outPt: L0(a, c, n)
+      curr: s,
+      inPt: L0(s, d, n),
+      outPt: L0(s, c, n)
     };
   }), r = [
     `M${o[0].outPt.x.toFixed(2)},${o[0].outPt.y.toFixed(2)}`
   ];
-  for (let a = 1; a <= 4; a++) {
-    const l = o[a % 4];
+  for (let s = 1; s <= 4; s++) {
+    const l = o[s % 4];
     r.push(`L${l.inPt.x.toFixed(2)},${l.inPt.y.toFixed(2)}`), r.push(
       `Q${l.curr.x.toFixed(2)},${l.curr.y.toFixed(2)} ${l.outPt.x.toFixed(2)},${l.outPt.y.toFixed(2)}`
     );
@@ -761,30 +761,30 @@ function F1(t, e = 0.14) {
   if (n === 0 || t.length < 2)
     return [];
   const o = /* @__PURE__ */ new Map();
-  for (const a of t)
+  for (const s of t)
     for (let l = 0; l < 4; l++) {
-      const d = a.corners[l], c = a.corners[(l + 3) % 4], m = a.corners[(l + 1) % 4], s = `${Math.round(d.x * 10)},${Math.round(d.y * 10)}`, p = {
-        face: a,
+      const d = s.corners[l], c = s.corners[(l + 3) % 4], m = s.corners[(l + 1) % 4], p = `${Math.round(d.x * 10)},${Math.round(d.y * 10)}`, a = {
+        face: s,
         curr: d,
         inPt: L0(d, c, n),
         outPt: L0(d, m, n)
-      }, h = o.get(s);
-      h ? h.push(p) : o.set(s, [p]);
+      }, h = o.get(p);
+      h ? h.push(a) : o.set(p, [a]);
     }
   const r = [];
-  for (const [a, l] of o.entries())
+  for (const [s, l] of o.entries())
     if (l.length === 2) {
-      const [d, c] = l, m = [d.inPt, d.outPt], s = [c.inPt, c.outPt];
-      let p = 0, h = 0, M = 1 / 0;
-      for (let Z = 0; Z < 2; Z++)
-        for (let g = 0; g < 2; g++) {
-          const V = p2(m[Z], s[g]);
-          V < M && (M = V, p = Z, h = g);
+      const [d, c] = l, m = [d.inPt, d.outPt], p = [c.inPt, c.outPt];
+      let a = 0, h = 0, M = 1 / 0;
+      for (let w = 0; w < 2; w++)
+        for (let k = 0; k < 2; k++) {
+          const V = p2(m[w], p[k]);
+          V < M && (M = V, a = w, h = k);
         }
-      const y = m[p], E = m[1 - p], x = s[1 - h], w = d.curr;
+      const f = m[a], g = m[1 - a], x = p[1 - h], L = d.curr;
       r.push({
-        key: `bevel-2-${a}`,
-        path: `M${E.x.toFixed(2)},${E.y.toFixed(2)} Q${w.x.toFixed(2)},${w.y.toFixed(2)} ${x.x.toFixed(2)},${x.y.toFixed(2)} L${y.x.toFixed(2)},${y.y.toFixed(2)} Z`,
+        key: `bevel-2-${s}`,
+        path: `M${g.x.toFixed(2)},${g.y.toFixed(2)} Q${L.x.toFixed(2)},${L.y.toFixed(2)} ${x.x.toFixed(2)},${x.y.toFixed(2)} L${f.x.toFixed(2)},${f.y.toFixed(2)} Z`,
         lightIntensity: (d.face.lightIntensity + c.face.lightIntensity) / 2,
         primaryFaceId: c.face.id
       });
@@ -792,13 +792,13 @@ function F1(t, e = 0.14) {
       const d = [];
       for (const c of l)
         for (const m of [c.inPt, c.outPt])
-          d.some((s) => p2(s, m) < 1) || d.push(m);
+          d.some((p) => p2(p, m) < 1) || d.push(m);
       if (d.length >= 3) {
-        const [c, m, s] = d, p = l.reduce((h, M) => h + M.face.lightIntensity, 0) / l.length;
+        const [c, m, p] = d, a = l.reduce((h, M) => h + M.face.lightIntensity, 0) / l.length;
         r.push({
-          key: `bevel-3-${a}`,
-          path: `M${c.x.toFixed(2)},${c.y.toFixed(2)} L${m.x.toFixed(2)},${m.y.toFixed(2)} L${s.x.toFixed(2)},${s.y.toFixed(2)} Z`,
-          lightIntensity: p,
+          key: `bevel-3-${s}`,
+          path: `M${c.x.toFixed(2)},${c.y.toFixed(2)} L${m.x.toFixed(2)},${m.y.toFixed(2)} L${p.x.toFixed(2)},${p.y.toFixed(2)} Z`,
+          lightIntensity: a,
           primaryFaceId: l[l.length - 1].face.id
         });
       }
@@ -811,23 +811,23 @@ function A1({
   camera: n = V0,
   lightDir: o = Q1,
   offset: r = { x: 0, y: 0, z: 0 },
-  cornerRatio: a = 0.14
+  cornerRatio: s = 0.14
 }) {
   const l = { x: 0, y: 0, z: -n.distance }, d = [];
   for (const c of A2) {
-    const m = f0(c.normal, e), s = f0(c.u, e), p = f0(c.v, e), h = De(
+    const m = f0(c.normal, e), p = f0(c.u, e), a = f0(c.v, e), h = De(
       F0(f0(c.center, e), t),
       r
     ), M = p0(l, h);
     if (!(m2(m, M) > 0))
       continue;
-    const E = F0(s, t), x = F0(p, t), w = p0(p0(h, E), x), Z = p0(De(h, E), x), g = De(De(h, E), x), V = De(p0(h, E), x), $ = Xe(w, n), F = Xe(Z, n), v = Xe(g, n), Y = Xe(V, n), b = Xe(h, n), K = Xe(De(h, E), n), U = Xe(De(h, x), n), ee = (K.x - b.x) / 50, ie = (K.y - b.y) / 50, I = (U.x - b.x) / 50, G = (U.y - b.y) / 50, W = b.x - 50 * ee - 50 * I, N = b.y - 50 * ie - 50 * G, O = `matrix(${ee.toFixed(4)}, ${ie.toFixed(4)}, ${I.toFixed(4)}, ${G.toFixed(4)}, ${W.toFixed(2)}, ${N.toFixed(2)})`, L = `${$.x.toFixed(2)},${$.y.toFixed(2)} ${F.x.toFixed(2)},${F.y.toFixed(2)} ${v.x.toFixed(2)},${v.y.toFixed(2)} ${Y.x.toFixed(2)},${Y.y.toFixed(2)}`, Q = [$, F, v, Y], Me = z1(Q, a), ye = m2(m, o), Ie = Math.max(0.84, Math.min(1, 0.9 + ye * 0.14));
+    const g = F0(p, t), x = F0(a, t), L = p0(p0(h, g), x), w = p0(De(h, g), x), k = De(De(h, g), x), V = De(p0(h, g), x), $ = Xe(L, n), F = Xe(w, n), W = Xe(k, n), j = Xe(V, n), v = Xe(h, n), G = Xe(De(h, g), n), U = Xe(De(h, x), n), ee = (G.x - v.x) / 50, ie = (G.y - v.y) / 50, I = (U.x - v.x) / 50, Q = (U.y - v.y) / 50, K = v.x - 50 * ee - 50 * I, N = v.y - 50 * ie - 50 * Q, O = `matrix(${ee.toFixed(4)}, ${ie.toFixed(4)}, ${I.toFixed(4)}, ${Q.toFixed(4)}, ${K.toFixed(2)}, ${N.toFixed(2)})`, Z = `${$.x.toFixed(2)},${$.y.toFixed(2)} ${F.x.toFixed(2)},${F.y.toFixed(2)} ${W.x.toFixed(2)},${W.y.toFixed(2)} ${j.x.toFixed(2)},${j.y.toFixed(2)}`, Y = [$, F, W, j], Me = z1(Y, s), ye = m2(m, o), Ie = Math.max(0.84, Math.min(1, 0.9 + ye * 0.14));
     d.push({
       id: c.id,
-      corners: Q,
-      pointsString: L,
+      corners: Y,
+      pointsString: Z,
       roundedPath: Me,
-      center: b,
+      center: v,
       depth: h.z,
       normal: m,
       lightIntensity: Ie,
@@ -849,8 +849,8 @@ function h2(t, e) {
   const n = t.replace("#", "").trim(), o = n.length === 3 ? n.split("").map((c) => c + c).join("") : n;
   if (!/^[0-9a-fA-F]{6}$/.test(o))
     return t;
-  const r = (c) => Math.max(0, Math.min(255, Math.round(c))), a = r(parseInt(o.slice(0, 2), 16) * e), l = r(parseInt(o.slice(2, 4), 16) * e), d = r(parseInt(o.slice(4, 6), 16) * e);
-  return `rgb(${a}, ${l}, ${d})`;
+  const r = (c) => Math.max(0, Math.min(255, Math.round(c))), s = r(parseInt(o.slice(0, 2), 16) * e), l = r(parseInt(o.slice(2, 4), 16) * e), d = r(parseInt(o.slice(4, 6), 16) * e);
+  return `rgb(${s}, ${l}, ${d})`;
 }
 const Je = ({ card: t, ...e }, n) => /* @__PURE__ */ i("svg", { ...e, viewBox: "0 0 15 25", children: n });
 function u2(t) {
@@ -1018,12 +1018,12 @@ const P1 = {
     [28, 76],
     [72, 76]
   ]
-}, K1 = {
+}, v1 = {
   // Vector outlines extracted from Georgia Bold, normalised to the 100x100 face coordinate space
   K: "M77.05,73.00 L58.83,73.00 Q54.72,66.68 51.41,62.43 Q48.10,58.19 42.95,51.77 L41.26,51.77 L41.26,66.22 Q41.26,67.39 41.68,68.20 Q42.11,69.01 43.37,69.56 Q43.95,69.82 45.11,70.08 Q46.26,70.34 47.39,70.47 L47.39,73.00 L22.95,73.00 L22.95,70.47 Q23.82,70.41 25.43,70.28 Q27.03,70.15 27.68,69.89 Q28.85,69.43 29.30,68.62 Q29.76,67.81 29.76,66.58 L29.76,33.97 Q29.76,32.84 29.37,32.06 Q28.98,31.28 27.68,30.66 Q26.68,30.21 25.25,29.92 Q23.82,29.63 22.95,29.53 L22.95,27.00 L48.20,27.00 L48.20,29.53 Q47.20,29.63 45.79,29.80 Q44.38,29.98 43.37,30.31 Q42.11,30.73 41.68,31.64 Q41.26,32.54 41.26,33.65 L41.26,49.14 L42.63,49.14 Q45.15,46.84 48.53,43.60 Q51.90,40.36 53.74,38.28 Q56.34,35.40 57.55,33.71 Q58.77,32.02 58.77,30.79 Q58.77,30.24 57.60,29.95 Q56.43,29.66 54.04,29.53 L54.04,27.00 L74.04,27.00 L74.04,29.53 Q70.41,29.92 67.94,30.84 Q65.48,31.77 63.05,33.94 Q59.58,37.05 57.33,39.33 Q55.07,41.62 51.54,45.19 Q54.65,48.98 59.03,54.47 Q63.40,59.97 67.75,65.19 Q68.85,66.52 70.28,67.73 Q71.70,68.95 73.42,69.69 Q74.23,70.05 75.27,70.24 Q76.31,70.44 77.05,70.47 L77.05,73.00 Z",
   Q: "M67.52,32.12 Q70.93,35.23 72.92,39.64 Q74.91,44.05 74.91,49.69 Q74.91,57.70 70.91,63.76 Q66.91,69.82 59.58,72.48 Q59.68,76.34 61.91,79.16 Q64.15,81.98 67.20,81.98 Q69.08,81.98 70.49,81.75 Q71.90,81.53 73.03,81.23 L73.03,84.09 Q71.18,84.86 67.55,85.66 Q63.92,86.45 59.94,86.45 Q54.49,86.45 50.97,83.20 Q47.46,79.94 47.03,74.10 Q42.43,73.65 38.48,71.83 Q34.52,70.02 31.51,66.94 Q28.56,63.89 26.82,59.71 Q25.09,55.53 25.09,50.50 Q25.09,44.86 27.02,40.27 Q28.95,35.69 32.32,32.41 Q35.66,29.20 40.24,27.47 Q44.83,25.74 50.02,25.74 Q55.17,25.74 59.69,27.42 Q64.21,29.11 67.52,32.12 Z M59.19,65.03 Q60.65,62.08 61.30,58.35 Q61.95,54.62 61.95,49.92 Q61.95,45.93 61.38,42.16 Q60.81,38.38 59.45,35.43 Q58.06,32.48 55.75,30.70 Q53.45,28.91 50.02,28.91 Q44.15,28.91 41.10,34.47 Q38.05,40.03 38.05,50.18 Q38.05,54.49 38.72,58.32 Q39.38,62.14 40.81,64.99 Q42.27,67.88 44.51,69.48 Q46.74,71.09 50.02,71.09 Q53.23,71.09 55.53,69.47 Q57.83,67.85 59.19,65.03 Z",
   J: "M68.62,29.53 Q67.33,29.69 66.42,29.85 Q65.51,30.01 64.38,30.31 Q63.05,30.66 62.68,31.57 Q62.30,32.48 62.30,33.65 L62.30,59.00 Q62.30,62.50 60.89,65.41 Q59.48,68.33 57.02,70.31 Q54.52,72.25 51.44,73.24 Q48.36,74.23 44.86,74.23 Q38.80,74.23 35.09,71.31 Q31.38,68.40 31.38,63.31 Q31.38,60.29 33.08,58.32 Q34.78,56.34 37.76,56.34 Q40.58,56.34 42.25,57.99 Q43.92,59.64 43.92,62.08 Q43.92,64.15 42.48,65.92 Q41.04,67.68 39.19,69.17 L39.19,69.60 Q39.48,70.24 40.45,70.70 Q41.43,71.15 42.43,71.15 Q46.32,71.15 48.54,68.36 Q50.76,65.58 50.76,59.94 L50.76,33.97 Q50.76,32.80 50.41,32.02 Q50.05,31.25 48.69,30.66 Q47.71,30.24 46.34,29.95 Q44.96,29.66 44.05,29.53 L44.05,27.00 L68.62,27.00 L68.62,29.53 Z"
-}, v1 = {
+}, K1 = {
   A: { accent: "#111827", suit: "S" },
   K: { accent: "#D9252A", suit: "H" },
   Q: { accent: "#1A2E6C", suit: "D" },
@@ -1061,9 +1061,9 @@ function w0({
   x: n,
   y: o,
   size: r,
-  invert: a = !1
+  invert: s = !1
 }) {
-  const l = t === "S" !== a, d = n + r / 2, c = o + r / 2;
+  const l = t === "S" !== s, d = n + r / 2, c = o + r / 2;
   return /* @__PURE__ */ i("g", { transform: l ? `rotate(180 ${d} ${c})` : void 0, children: /* @__PURE__ */ i(
     H1,
     {
@@ -1131,35 +1131,35 @@ function N1({
     ] });
   }
   if (typeof e == "number") {
-    const d = P1[e], c = e === 1, m = o ?? (c ? "#DC2626" : "#0F172A"), s = c ? 13.5 : 8.5;
-    return /* @__PURE__ */ i("g", { children: d.map(([p, h], M) => /* @__PURE__ */ u("g", { children: [
-      /* @__PURE__ */ i("circle", { cx: p, cy: h, r: s, fill: m }),
+    const d = P1[e], c = e === 1, m = o ?? (c ? "#DC2626" : "#0F172A"), p = c ? 13.5 : 8.5;
+    return /* @__PURE__ */ i("g", { children: d.map(([a, h], M) => /* @__PURE__ */ u("g", { children: [
+      /* @__PURE__ */ i("circle", { cx: a, cy: h, r: p, fill: m }),
       /* @__PURE__ */ i(
         "circle",
         {
-          cx: p - s * 0.25,
-          cy: h - s * 0.25,
-          r: s * 0.26,
+          cx: a - p * 0.25,
+          cy: h - p * 0.25,
+          r: p * 0.26,
           fill: "#FFFFFF",
           fillOpacity: "0.28"
         }
       )
     ] }, M)) });
   }
-  const r = v1[e], a = o ?? r.accent, l = { rank: e, suit: r.suit, color: a };
+  const r = K1[e], s = o ?? r.accent, l = { rank: e, suit: r.suit, color: s };
   return /* @__PURE__ */ u("g", { children: [
     /* @__PURE__ */ i(u2, { card: l, x: 10.5, y: 10.5, width: 10.5, height: 16.5 }),
-    /* @__PURE__ */ i(w0, { suit: r.suit, color: a, x: 10.75, y: 28.5, size: 10 }),
+    /* @__PURE__ */ i(w0, { suit: r.suit, color: s, x: 10.75, y: 28.5, size: 10 }),
     /* @__PURE__ */ u("g", { transform: "rotate(180 50 50)", children: [
       /* @__PURE__ */ i(u2, { card: l, x: 10.5, y: 10.5, width: 10.5, height: 16.5 }),
-      /* @__PURE__ */ i(w0, { suit: r.suit, color: a, x: 10.75, y: 28.5, size: 10 })
+      /* @__PURE__ */ i(w0, { suit: r.suit, color: s, x: 10.75, y: 28.5, size: 10 })
     ] }),
-    e === "A" && /* @__PURE__ */ i(w0, { suit: r.suit, color: a, x: 24, y: 24, size: 52 }),
+    e === "A" && /* @__PURE__ */ i(w0, { suit: r.suit, color: s, x: 24, y: 24, size: 52 }),
     (e === "K" || e === "Q" || e === "J") && /* @__PURE__ */ i("g", { transform: "translate(50 50) scale(0.78) translate(-50 -50)", children: /* @__PURE__ */ i(
       "path",
       {
-        d: K1[e],
-        fill: a,
+        d: v1[e],
+        fill: s,
         fillRule: "nonzero"
       }
     ) }),
@@ -1167,7 +1167,7 @@ function N1({
       w0,
       {
         suit: r.suit,
-        color: a,
+        color: s,
         x: d.x,
         y: d.y,
         size: 12,
@@ -1184,11 +1184,11 @@ function t2({
   className: n,
   style: o,
   ariaLabel: r = "Poker Dice",
-  decorative: a = !1,
+  decorative: s = !1,
   interactiveDice: l = !0,
   showDice: d = !0
 }) {
-  const c = T0().replace(/:/g, ""), m = `${c}-gold`, s = `${c}-word-gold`, p = `${c}-crimson`, h = S(null), M = S(null), y = [
+  const c = T0().replace(/:/g, ""), m = `${c}-gold`, p = `${c}-word-gold`, a = `${c}-crimson`, h = S(null), M = S(null), f = [
     {
       key: "left",
       ref: h,
@@ -1219,9 +1219,9 @@ function t2({
         overflow: "visible",
         ...o
       },
-      role: a ? void 0 : "img",
-      "aria-label": a ? void 0 : r,
-      "aria-hidden": a ? !0 : void 0,
+      role: s ? void 0 : "img",
+      "aria-label": s ? void 0 : r,
+      "aria-hidden": s ? !0 : void 0,
       children: [
         /* @__PURE__ */ u(
           "svg",
@@ -1239,12 +1239,12 @@ function t2({
                   /* @__PURE__ */ i("stop", { offset: "60%", stopColor: "#B45309" }),
                   /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#FDE68A" })
                 ] }),
-                /* @__PURE__ */ u("linearGradient", { id: s, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+                /* @__PURE__ */ u("linearGradient", { id: p, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                   /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#FFFFFF" }),
                   /* @__PURE__ */ i("stop", { offset: "48%", stopColor: "#FEF08A" }),
                   /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#F59E0B" })
                 ] }),
-                /* @__PURE__ */ u("linearGradient", { id: p, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+                /* @__PURE__ */ u("linearGradient", { id: a, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                   /* @__PURE__ */ i("stop", { offset: "0%", stopColor: "#EF4444" }),
                   /* @__PURE__ */ i("stop", { offset: "55%", stopColor: "#DC2626" }),
                   /* @__PURE__ */ i("stop", { offset: "100%", stopColor: "#991B1B" })
@@ -1256,7 +1256,7 @@ function t2({
                   "path",
                   {
                     d: f2,
-                    fill: `url(#${s})`,
+                    fill: `url(#${p})`,
                     fillRule: "nonzero",
                     stroke: "#050811",
                     strokeWidth: "4.5",
@@ -1287,7 +1287,7 @@ function t2({
                     width: "212",
                     height: "40",
                     rx: "10",
-                    fill: `url(#${p})`,
+                    fill: `url(#${a})`,
                     stroke: `url(#${m})`,
                     strokeWidth: "1.8"
                   }
@@ -1300,7 +1300,7 @@ function t2({
             ]
           }
         ),
-        d && y.map((E) => {
+        d && f.map((g) => {
           const x = {
             position: "absolute",
             top: "50%",
@@ -1313,34 +1313,34 @@ function t2({
             background: "transparent",
             cursor: l ? "pointer" : "inherit",
             pointerEvents: l ? "auto" : "none",
-            ...E.positionStyle
-          }, w = /* @__PURE__ */ i("div", { style: { width: "100%", height: "100%", pointerEvents: "none" }, children: /* @__PURE__ */ i(
+            ...g.positionStyle
+          }, L = /* @__PURE__ */ i("div", { style: { width: "100%", height: "100%", pointerEvents: "none" }, children: /* @__PURE__ */ i(
             X0,
             {
-              ref: E.ref,
+              ref: g.ref,
               width: "100%",
               height: "100%",
               autoSpin: !0,
-              autoSpinSpeed: E.autoSpinSpeed,
+              autoSpinSpeed: g.autoSpinSpeed,
               interactive: !1,
               showControls: !1,
-              initialRotation: E.initialRotation
+              initialRotation: g.initialRotation
             }
           ) });
           return l ? /* @__PURE__ */ i(
             "button",
             {
               type: "button",
-              "aria-label": E.label,
+              "aria-label": g.label,
               onClick: () => {
-                var Z;
-                return (Z = E.ref.current) == null ? void 0 : Z.roll();
+                var w;
+                return (w = g.ref.current) == null ? void 0 : w.roll();
               },
               style: x,
-              children: w
+              children: L
             },
-            E.key
-          ) : /* @__PURE__ */ i("div", { style: x, "aria-hidden": "true", children: w }, E.key);
+            g.key
+          ) : /* @__PURE__ */ i("div", { style: x, "aria-hidden": "true", children: L }, g.key);
         })
       ]
     }
@@ -1363,14 +1363,14 @@ function B1({
   onExit: o,
   isResume: r = !1
 }) {
-  const a = S(null), l = S(null), d = S(null), c = S(!1);
+  const s = S(null), l = S(null), d = S(null), c = S(!1);
   X(() => {
-    const s = a.current;
-    if (!s)
+    const p = s.current;
+    if (!p)
       return;
-    const p = C.timeline();
-    return p.fromTo(
-      s,
+    const a = C.timeline();
+    return a.fromTo(
+      p,
       {
         scale: 0.97,
         opacity: 0
@@ -1382,7 +1382,7 @@ function B1({
         ease: "power2.out",
         clearProps: "transform,opacity"
       }
-    ), l.current && p.fromTo(
+    ), l.current && a.fromTo(
       l.current.children,
       { opacity: 0, y: 6 },
       {
@@ -1395,19 +1395,19 @@ function B1({
       },
       "-=0.12"
     ), () => {
-      p.kill();
+      a.kill();
     };
   }, []), X(() => {
-    var s;
-    n == null || n(!1), (s = d.current) == null || s.focus({ preventScroll: !0 });
+    var p;
+    n == null || n(!1), (p = d.current) == null || p.focus({ preventScroll: !0 });
   }, [n]);
-  const m = (s, p = "back") => {
+  const m = (p, a = "back") => {
     if (c.current)
       return;
     c.current = !0;
-    const h = a.current;
+    const h = s.current;
     if (!h) {
-      s();
+      p();
       return;
     }
     C.to(h, {
@@ -1415,25 +1415,25 @@ function B1({
       scale: 0.98,
       duration: 0.18,
       ease: "power2.out",
-      onComplete: s
+      onComplete: p
     });
   };
   return X(() => {
-    const s = (p) => {
-      switch (p.key) {
+    const p = (a) => {
+      switch (a.key) {
         case "Enter":
         case " ": {
-          p.preventDefault(), m(() => e == null ? void 0 : e(), "forward");
+          a.preventDefault(), m(() => e == null ? void 0 : e(), "forward");
           break;
         }
         case "Escape":
         case "Backspace": {
-          p.preventDefault(), t ? m(t, "back") : o && o();
+          a.preventDefault(), t ? m(t, "back") : o && o();
           break;
         }
       }
     };
-    return window.addEventListener("keydown", s), () => window.removeEventListener("keydown", s);
+    return window.addEventListener("keydown", p), () => window.removeEventListener("keydown", p);
   }, [t, o, e]), /* @__PURE__ */ i(
     "div",
     {
@@ -1450,7 +1450,7 @@ function B1({
       children: /* @__PURE__ */ i(
         "section",
         {
-          ref: a,
+          ref: s,
           "aria-label": "Poker Dice Rules",
           style: {
             width: "min(600px, 100%)",
@@ -1578,7 +1578,7 @@ function B1({
                             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                             gap: "6px 12px"
                           },
-                          children: O1.map(({ rank: s, example: p }, h) => /* @__PURE__ */ u(
+                          children: O1.map(({ rank: p, example: a }, h) => /* @__PURE__ */ u(
                             "div",
                             {
                               style: {
@@ -1592,7 +1592,7 @@ function B1({
                                 /* @__PURE__ */ u("span", { style: { color: "rgba(255, 255, 255, 0.9)", whiteSpace: "nowrap" }, children: [
                                   h + 1,
                                   ". ",
-                                  s
+                                  p
                                 ] }),
                                 /* @__PURE__ */ i(
                                   "span",
@@ -1603,12 +1603,12 @@ function B1({
                                       color: "rgba(255, 255, 255, 0.55)",
                                       whiteSpace: "nowrap"
                                     },
-                                    children: p
+                                    children: a
                                   }
                                 )
                               ]
                             },
-                            s
+                            p
                           ))
                         }
                       )
@@ -3895,22 +3895,22 @@ const H2 = {
 }, h0 = Object.fromEntries(
   H2.sounds.map((t) => [t.id, t])
 );
-let ge = null, E0 = null, y0 = !0;
+let ke = null, E0 = null, y0 = !0;
 function U1() {
   if (typeof window > "u") return null;
-  if (!ge) {
+  if (!ke) {
     const t = window.AudioContext || window.webkitAudioContext;
     if (t) {
-      ge = new t();
-      const e = ge.createDynamicsCompressor();
-      e.threshold.setValueAtTime(-10, ge.currentTime), e.knee.setValueAtTime(8, ge.currentTime), e.ratio.setValueAtTime(4, ge.currentTime), e.attack.setValueAtTime(3e-3, ge.currentTime), e.release.setValueAtTime(0.2, ge.currentTime), e.connect(ge.destination), E0 = ge.createGain(), E0.gain.setValueAtTime(y0 ? 0 : 0.8, ge.currentTime), E0.connect(e);
+      ke = new t();
+      const e = ke.createDynamicsCompressor();
+      e.threshold.setValueAtTime(-10, ke.currentTime), e.knee.setValueAtTime(8, ke.currentTime), e.ratio.setValueAtTime(4, ke.currentTime), e.attack.setValueAtTime(3e-3, ke.currentTime), e.release.setValueAtTime(0.2, ke.currentTime), e.connect(ke.destination), E0 = ke.createGain(), E0.gain.setValueAtTime(y0 ? 0 : 0.8, ke.currentTime), E0.connect(e);
     }
   }
-  return ge && ge.state === "suspended" && ge.resume().catch(() => {
-  }), ge;
+  return ke && ke.state === "suspended" && ke.resume().catch(() => {
+  }), ke;
 }
 function x2(t) {
-  return y0 = t, E0 && ge && E0.gain.setValueAtTime(y0 ? 0 : 0.8, ge.currentTime), y0 || U1(), y0;
+  return y0 = t, E0 && ke && E0.gain.setValueAtTime(y0 ? 0 : 0.8, ke.currentTime), y0 || U1(), y0;
 }
 const E2 = "modern_flash_sound_muted";
 class V1 {
@@ -3989,9 +3989,9 @@ class V1 {
       try {
         const r = this.getAudioContext();
         if (!r) return null;
-        const a = this.basePath ? `${this.basePath}${n.path}` : n.path, l = await fetch(a);
+        const s = this.basePath ? `${this.basePath}${n.path}` : n.path, l = await fetch(s);
         if (!l.ok)
-          throw new Error(`HTTP ${l.status} loading ${a}`);
+          throw new Error(`HTTP ${l.status} loading ${s}`);
         const d = await l.arrayBuffer(), c = await r.decodeAudioData(d);
         return this.bufferCache.set(n.path, c), c;
       } catch (r) {
@@ -4019,18 +4019,18 @@ class V1 {
     if (!o || this.isMuted()) return null;
     const r = await this.loadSound(e);
     if (!r) return null;
-    const a = h0[e], l = this.getCategoryGain(a.category);
+    const s = h0[e], l = this.getCategoryGain(s.category);
     if (!l) return null;
     const d = o.currentTime, c = o.createBufferSource();
     c.buffer = r, c.loop = n.loop ?? !1, n.playbackRate !== void 0 && c.playbackRate.setValueAtTime(n.playbackRate, d);
-    const m = o.createGain(), s = Math.max(0, Math.min(1, n.volume ?? 1));
-    m.gain.setValueAtTime(s, d);
-    let p;
-    n.pan !== void 0 && typeof o.createStereoPanner == "function" ? (p = o.createStereoPanner(), p.pan.setValueAtTime(Math.max(-1, Math.min(1, n.pan)), d), c.connect(m), m.connect(p), p.connect(l)) : (c.connect(m), m.connect(l));
+    const m = o.createGain(), p = Math.max(0, Math.min(1, n.volume ?? 1));
+    m.gain.setValueAtTime(p, d);
+    let a;
+    n.pan !== void 0 && typeof o.createStereoPanner == "function" ? (a = o.createStereoPanner(), a.pan.setValueAtTime(Math.max(-1, Math.min(1, n.pan)), d), c.connect(m), m.connect(a), a.connect(l)) : (c.connect(m), m.connect(l));
     const h = {
       source: c,
       gainNode: m,
-      pannerNode: p,
+      pannerNode: a,
       stop: () => {
         try {
           c.stop(), c.disconnect();
@@ -4105,7 +4105,7 @@ const D1 = new V1();
 function de(t, e) {
   return D1.play(t, e);
 }
-const k2 = [
+const g2 = [
   "#FCFF20",
   // Flash Gold
   "#22C55E",
@@ -4129,29 +4129,29 @@ const k2 = [
   return X(() => {
     if (!t) {
       r.current !== null && (cancelAnimationFrame(r.current), r.current = null);
-      const y = o.current;
-      if (y) {
-        const E = y.getContext("2d");
-        E && E.clearRect(0, 0, y.width, y.height);
+      const f = o.current;
+      if (f) {
+        const g = f.getContext("2d");
+        g && g.clearRect(0, 0, f.width, f.height);
       }
       return;
     }
-    const a = o.current;
-    if (!a) return;
-    const l = a.getContext("2d");
+    const s = o.current;
+    if (!s) return;
+    const l = s.getContext("2d");
     if (!l) return;
-    const d = window.devicePixelRatio || 1, c = a.getBoundingClientRect(), m = c.width || window.innerWidth, s = c.height || window.innerHeight;
-    a.width = m * d, a.height = s * d, l.scale(d, d);
-    const p = performance.now(), h = Array.from({ length: e }, () => {
-      const y = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, E = 6 + Math.random() * 14, x = Math.random(), w = x < 0.6 ? "rect" : x < 0.85 ? "ribbon" : "circle";
+    const d = window.devicePixelRatio || 1, c = s.getBoundingClientRect(), m = c.width || window.innerWidth, p = c.height || window.innerHeight;
+    s.width = m * d, s.height = p * d, l.scale(d, d);
+    const a = performance.now(), h = Array.from({ length: e }, () => {
+      const f = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, g = 6 + Math.random() * 14, x = Math.random(), L = x < 0.6 ? "rect" : x < 0.85 ? "ribbon" : "circle";
       return {
         x: m * 0.5 + (Math.random() - 0.5) * (m * 0.4),
-        y: s * 0.25 + (Math.random() - 0.5) * 60,
-        vx: (Math.random() - 0.5) * 12 + Math.cos(y) * E * 0.4,
-        vy: -Math.sin(y) * E,
-        w: w === "ribbon" ? 6 + Math.random() * 6 : 8 + Math.random() * 6,
-        h: w === "ribbon" ? 14 + Math.random() * 12 : 8 + Math.random() * 6,
-        colour: k2[Math.floor(Math.random() * k2.length)],
+        y: p * 0.25 + (Math.random() - 0.5) * 60,
+        vx: (Math.random() - 0.5) * 12 + Math.cos(f) * g * 0.4,
+        vy: -Math.sin(f) * g,
+        w: L === "ribbon" ? 6 + Math.random() * 6 : 8 + Math.random() * 6,
+        h: L === "ribbon" ? 14 + Math.random() * 12 : 8 + Math.random() * 6,
+        colour: g2[Math.floor(Math.random() * g2.length)],
         rotationX: Math.random() * Math.PI * 2,
         rotationY: Math.random() * Math.PI * 2,
         rotationZ: Math.random() * Math.PI * 2,
@@ -4159,21 +4159,21 @@ const k2 = [
         vRotY: (Math.random() - 0.5) * 0.2,
         vRotZ: (Math.random() - 0.5) * 0.1,
         opacity: 1,
-        shape: w
+        shape: L
       };
-    }), M = (y) => {
-      const E = y - p, x = Math.min(1, E / n);
-      l.clearRect(0, 0, m, s);
-      let w = 0;
-      for (let Z = 0; Z < h.length; Z += 1) {
-        const g = h[Z];
-        if (g.x += g.vx, g.y += g.vy, g.vy += 0.32, g.vx *= 0.985, g.vy *= 0.99, g.rotationX += g.vRotX, g.rotationY += g.vRotY, g.rotationZ += g.vRotZ, x > 0.65 && (g.opacity = Math.max(0, 1 - (x - 0.65) / 0.35)), g.y < s + 40 && g.opacity > 0.01) {
-          w += 1, l.save(), l.translate(g.x, g.y), l.rotate(g.rotationZ);
-          const V = Math.cos(g.rotationY), $ = Math.cos(g.rotationX);
-          l.scale(V, $), l.globalAlpha = g.opacity, l.fillStyle = g.colour, g.shape === "circle" ? (l.beginPath(), l.arc(0, 0, g.w * 0.5, 0, Math.PI * 2), l.fill()) : l.fillRect(-g.w * 0.5, -g.h * 0.5, g.w, g.h), l.restore();
+    }), M = (f) => {
+      const g = f - a, x = Math.min(1, g / n);
+      l.clearRect(0, 0, m, p);
+      let L = 0;
+      for (let w = 0; w < h.length; w += 1) {
+        const k = h[w];
+        if (k.x += k.vx, k.y += k.vy, k.vy += 0.32, k.vx *= 0.985, k.vy *= 0.99, k.rotationX += k.vRotX, k.rotationY += k.vRotY, k.rotationZ += k.vRotZ, x > 0.65 && (k.opacity = Math.max(0, 1 - (x - 0.65) / 0.35)), k.y < p + 40 && k.opacity > 0.01) {
+          L += 1, l.save(), l.translate(k.x, k.y), l.rotate(k.rotationZ);
+          const V = Math.cos(k.rotationY), $ = Math.cos(k.rotationX);
+          l.scale(V, $), l.globalAlpha = k.opacity, l.fillStyle = k.colour, k.shape === "circle" ? (l.beginPath(), l.arc(0, 0, k.w * 0.5, 0, Math.PI * 2), l.fill()) : l.fillRect(-k.w * 0.5, -k.h * 0.5, k.w, k.h), l.restore();
         }
       }
-      w > 0 && x < 1 ? r.current = requestAnimationFrame(M) : (l.clearRect(0, 0, m, s), r.current = null);
+      L > 0 && x < 1 ? r.current = requestAnimationFrame(M) : (l.clearRect(0, 0, m, p), r.current = null);
     };
     return r.current = requestAnimationFrame(M), () => {
       r.current !== null && (cancelAnimationFrame(r.current), r.current = null);
@@ -4199,7 +4199,7 @@ function q1({
   winner: n,
   p1Wins: o,
   p2Wins: r,
-  roundNumber: a,
+  roundNumber: s,
   onExit: l
 }) {
   const d = S(null), c = Math.max(-2, Math.min(2, t)), m = Math.round((c + 2) / 4 * 100);
@@ -4321,16 +4321,16 @@ function q1({
                     gridTemplateColumns: "repeat(4, 1fr)",
                     pointerEvents: "none"
                   },
-                  children: Array.from({ length: 3 }).map((s, p) => /* @__PURE__ */ i(
+                  children: Array.from({ length: 3 }).map((p, a) => /* @__PURE__ */ i(
                     "div",
                     {
                       style: {
-                        borderRight: p === 1 ? "2px solid #FFFFFF" : "1px solid rgba(0, 0, 0, 0.5)",
+                        borderRight: a === 1 ? "2px solid #FFFFFF" : "1px solid rgba(0, 0, 0, 0.5)",
                         height: "100%",
-                        opacity: p === 1 ? 0.9 : 0.45
+                        opacity: a === 1 ? 0.9 : 0.45
                       }
                     },
-                    p
+                    a
                   ))
                 }
               ),
@@ -4442,31 +4442,31 @@ function _1({
   onNextRound: n,
   onExit: o
 }) {
-  const r = S(null), a = S(null);
+  const r = S(null), s = S(null);
   X(() => {
-    if (!r.current || !a.current) return;
-    const p = C.context(() => {
+    if (!r.current || !s.current) return;
+    const a = C.context(() => {
       C.fromTo(
         r.current,
         { opacity: 0, scale: 0.8 },
         { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }
       ), t === "p1" ? C.fromTo(
-        a.current,
+        s.current,
         { scale: 0.2, rotation: -20 },
         { scale: 1, rotation: 0, duration: 0.5, ease: "elastic.out(1, 0.45)" }
       ) : t === "p2" ? C.fromTo(
-        a.current,
+        s.current,
         { scale: 0.4, y: -24 },
         { scale: 1, y: 0, duration: 0.45, ease: "bounce.out" }
       ) : C.fromTo(
-        a.current,
+        s.current,
         { scale: 0.5, rotation: 15 },
         { scale: 1, rotation: 0, duration: 0.4, ease: "power2.out" }
       );
     }, r);
-    return () => p.revert();
+    return () => a.revert();
   }, [t]);
-  const l = t === "p1", d = t === "p2", c = l ? "#FCFF20" : d ? "#EF4444" : "#94A3B8", m = l ? "rgba(252, 255, 32, 0.14)" : d ? "rgba(239, 68, 68, 0.16)" : "rgba(148, 163, 184, 0.14)", s = l ? "rgba(252, 255, 32, 0.6)" : d ? "rgba(239, 68, 68, 0.6)" : "rgba(148, 163, 184, 0.4)";
+  const l = t === "p1", d = t === "p2", c = l ? "#FCFF20" : d ? "#EF4444" : "#94A3B8", m = l ? "rgba(252, 255, 32, 0.14)" : d ? "rgba(239, 68, 68, 0.16)" : "rgba(148, 163, 184, 0.14)", p = l ? "rgba(252, 255, 32, 0.6)" : d ? "rgba(239, 68, 68, 0.6)" : "rgba(148, 163, 184, 0.4)";
   return /* @__PURE__ */ u(
     "div",
     {
@@ -4486,7 +4486,7 @@ function _1({
         padding: "20px 28px",
         borderRadius: B.radii.lg,
         background: "#213fd4",
-        border: `2px solid ${s}`,
+        border: `2px solid ${p}`,
         boxShadow: `0 0 32px ${m}, 0 20px 40px rgba(0, 0, 0, 0.85)`,
         backdropFilter: "blur(24px)",
         WebkitBackdropFilter: "blur(24px)",
@@ -4497,7 +4497,7 @@ function _1({
         /* @__PURE__ */ i(
           "svg",
           {
-            ref: a,
+            ref: s,
             viewBox: "0 0 120 120",
             width: "96",
             height: "96",
@@ -4665,13 +4665,13 @@ const _e = {
   back: "9"
 };
 function x0(t) {
-  var a, l, d;
+  var s, l, d;
   const e = /* @__PURE__ */ new Map();
   t.forEach((c, m) => {
-    const s = String(c), p = e.get(s);
-    p ? p.push(m) : e.set(s, [m]);
+    const p = String(c), a = e.get(p);
+    a ? a.push(m) : e.set(p, [m]);
   });
-  const n = Array.from(e.entries()).sort((c, m) => m[1].length !== c[1].length ? m[1].length - c[1].length : (_e[m[0]] ?? 0) - (_e[c[0]] ?? 0)), o = n.map(([, c]) => c.length), r = _e[((a = n[0]) == null ? void 0 : a[0]) ?? "9"] ?? 1;
+  const n = Array.from(e.entries()).sort((c, m) => m[1].length !== c[1].length ? m[1].length - c[1].length : (_e[m[0]] ?? 0) - (_e[c[0]] ?? 0)), o = n.map(([, c]) => c.length), r = _e[((s = n[0]) == null ? void 0 : s[0]) ?? "9"] ?? 1;
   if (o[0] === 5)
     return {
       rank: "five-of-a-kind",
@@ -4697,8 +4697,8 @@ function x0(t) {
       matchingIndices: [...n[0][1], ...n[1][1]]
     };
   if (n.length === 5) {
-    const c = n.map(([p]) => _e[p] ?? 0).sort((p, h) => h - p), m = c[0] === 6 && c[1] === 5 && c[2] === 4 && c[3] === 3 && c[4] === 2, s = c[0] === 5 && c[1] === 4 && c[2] === 3 && c[3] === 2 && c[4] === 1;
-    if (m || s)
+    const c = n.map(([a]) => _e[a] ?? 0).sort((a, h) => h - a), m = c[0] === 6 && c[1] === 5 && c[2] === 4 && c[3] === 3 && c[4] === 2, p = c[0] === 5 && c[1] === 4 && c[2] === 3 && c[3] === 2 && c[4] === 1;
+    if (m || p)
       return {
         rank: "straight",
         label: m ? "Ace-High Straight" : "King-High Straight",
@@ -4748,35 +4748,35 @@ function et(t) {
     return e.matchingIndices.forEach((m) => {
       n[m] = !0;
     }), n;
-  const o = t.map((m) => _e[String(m)] ?? 0), r = Array.from(new Set(o)).sort((m, s) => s - m), a = [6, 5, 4, 3].every((m) => r.includes(m)), l = [5, 4, 3, 2].every((m) => r.includes(m));
-  if (a || l) {
-    const m = a ? [6, 5, 4, 3] : [5, 4, 3, 2], s = /* @__PURE__ */ new Set();
-    return t.forEach((p, h) => {
-      const M = _e[String(p)] ?? 0;
-      m.includes(M) && !s.has(M) && (n[h] = !0, s.add(M));
+  const o = t.map((m) => _e[String(m)] ?? 0), r = Array.from(new Set(o)).sort((m, p) => p - m), s = [6, 5, 4, 3].every((m) => r.includes(m)), l = [5, 4, 3, 2].every((m) => r.includes(m));
+  if (s || l) {
+    const m = s ? [6, 5, 4, 3] : [5, 4, 3, 2], p = /* @__PURE__ */ new Set();
+    return t.forEach((a, h) => {
+      const M = _e[String(a)] ?? 0;
+      m.includes(M) && !p.has(M) && (n[h] = !0, p.add(M));
     }), n;
   }
   let d = 0, c = -1;
-  return t.forEach((m, s) => {
-    const p = _e[String(m)] ?? 0;
-    p > d && (d = p, c = s);
+  return t.forEach((m, p) => {
+    const a = _e[String(m)] ?? 0;
+    a > d && (d = a, c = p);
   }), d >= 5 && c >= 0 && (n[c] = !0), n;
 }
-const qe = 5, ve = 3, R0 = 2, tt = ["front", "right", "top", "left", "bottom"], it = ["top", "left", "front", "bottom", "right"];
+const qe = 5, Ke = 3, R0 = 2, tt = ["front", "right", "top", "left", "bottom"], it = ["top", "left", "front", "bottom", "right"];
 function nt({
   onShowRules: t,
   onExit: e,
   onExitToSplash: n,
   onHomeFocusChange: o
 }) {
-  const r = S(null), a = S([]), l = S([null, null, null, null, null]), d = S([null, null, null, null, null]), c = S([null, null, null, null, null]), m = S([null, null, null, null, null]), s = S(null), [p, h] = P("p1-ready"), [M, y] = P(1), [E, x] = P(0), [w, Z] = P(0), [g, V] = P(null), [$, F] = P(0), [v, Y] = P(!1), [b, K] = P(null), U = S($);
+  const r = S(null), s = S([]), l = S([null, null, null, null, null]), d = S([null, null, null, null, null]), c = S([null, null, null, null, null]), m = S([null, null, null, null, null]), p = S(null), [a, h] = P("p1-ready"), [M, f] = P(1), [g, x] = P(0), [L, w] = P(0), [k, V] = P(null), [$, F] = P(0), [W, j] = P(!1), [v, G] = P(null), U = S($);
   U.current = $;
-  const [ee, ie] = P(tt), [I, G] = P([!1, !1, !1, !1, !1]), [W, N] = P(0), [O, L] = P(!1), [Q, Me] = P(it), [ye, Ie] = P([!1, !1, !1, !1, !1]), [he, We] = P(0), [Ue, Fe] = P(!1), [q, ue] = P("roll"), [ke, Qe] = P(null), Le = S(null), xe = S(null), we = S(null), Ae = S(ee);
+  const [ee, ie] = P(tt), [I, Q] = P([!1, !1, !1, !1, !1]), [K, N] = P(0), [O, Z] = P(!1), [Y, Me] = P(it), [ye, Ie] = P([!1, !1, !1, !1, !1]), [he, We] = P(0), [Ue, Fe] = P(!1), [q, ue] = P("roll"), [ge, Qe] = P(null), Le = S(null), xe = S(null), we = S(null), Ae = S(ee);
   Ae.current = ee;
-  const Re = S(Q);
-  Re.current = Q;
-  const Ee = S(W);
-  Ee.current = W;
+  const Re = S(Y);
+  Re.current = Y;
+  const Ee = S(K);
+  Ee.current = K;
   const He = S(he);
   He.current = he;
   const fe = S(O);
@@ -4784,13 +4784,13 @@ function nt({
   const pe = S(Ue);
   pe.current = Ue;
   const Ce = me(() => {
-    a.current.forEach((T) => window.clearTimeout(T)), a.current = [];
+    s.current.forEach((b) => window.clearTimeout(b)), s.current = [];
   }, []);
   X(() => (o == null || o(!1), () => {
     Ce();
   }), [Ce, o]), X(() => {
-    if (s.current && (p === "p1-ready" || p === "p1-decision")) {
-      const T = C.to(s.current, {
+    if (p.current && (a === "p1-ready" || a === "p1-decision")) {
+      const b = C.to(p.current, {
         scale: 1.08,
         duration: 0.65,
         repeat: -1,
@@ -4798,71 +4798,71 @@ function nt({
         ease: "sine.inOut"
       });
       return () => {
-        T.kill(), s.current && C.set(s.current, { scale: 1 });
+        b.kill(), p.current && C.set(p.current, { scale: 1 });
       };
     }
-  }, [p]);
-  const be = c0(() => W === 0 ? null : x0(ee.map((T) => u0[T])), [ee, W]), Ge = c0(() => he === 0 ? null : x0(Q.map((T) => u0[T])), [Q, he]), ze = me(
-    (T, R, j, te) => {
+  }, [a]);
+  const be = c0(() => K === 0 ? null : x0(ee.map((b) => u0[b])), [ee, K]), Ge = c0(() => he === 0 ? null : x0(Y.map((b) => u0[b])), [Y, he]), ze = me(
+    (b, R, T, te) => {
       Ce(), de("ui/hover-01", { volume: 0.28 });
-      const f = T === "p1" ? [...Ae.current] : [...Re.current], k = T === "p1" ? l.current : d.current, A = [...f];
+      const y = b === "p1" ? [...Ae.current] : [...Re.current], E = b === "p1" ? l.current : d.current, A = [...y];
       let H = 0, _ = !1;
       for (let Se = 0; Se < qe; Se += 1) {
         if (R[Se])
           continue;
         _ = !0;
-        const k0 = Se * 40, g0 = 0.72 + Se % 3 * 0.08, C0 = k0 + g0 * 1e3;
+        const g0 = Se * 40, k0 = 0.72 + Se % 3 * 0.08, C0 = g0 + k0 * 1e3;
         C0 > H && (H = C0);
         const Y0 = window.setTimeout(() => {
-          const M0 = k[Se];
+          const M0 = E[Se];
           if (M0) {
             const Q0 = M0.roll({
-              duration: g0,
+              duration: k0,
               spins: 2,
               tilt: { rx: 0, ry: 0, rz: 0 }
             });
             A[Se] = Q0;
           }
-        }, k0);
-        a.current.push(Y0);
+        }, g0);
+        s.current.push(Y0);
       }
       if (!_) {
         te(A);
         return;
       }
       const ae = window.setTimeout(() => {
-        T === "p1" ? (Ee.current = j, ie([...A]), N(j)) : (He.current = j, Me([...A]), We(j)), te(A);
+        b === "p1" ? (Ee.current = T, ie([...A]), N(T)) : (He.current = T, Me([...A]), We(T)), te(A);
       }, H + 50);
-      a.current.push(ae);
+      s.current.push(ae);
     },
     [Ce]
   ), Ne = me(
-    (T, R) => {
-      const j = x0(T.map((H) => u0[H])), te = x0(R.map((H) => u0[H])), f = $1(j, te);
-      let k;
+    (b, R) => {
+      const T = x0(b.map((H) => u0[H])), te = x0(R.map((H) => u0[H])), y = $1(T, te);
+      let E;
       const A = U.current;
-      if (f > 0) {
-        k = "p1", x((_) => _ + 1);
+      if (y > 0) {
+        E = "p1", x((_) => _ + 1);
         const H = Math.min(R0, A + 1);
-        F(H), G((_) => {
+        F(H), Q((_) => {
           const ae = [..._];
-          return j.matchingIndices.forEach((Se) => {
+          return T.matchingIndices.forEach((Se) => {
             ae[Se] = !0;
           }), ae;
-        }), j.matchingIndices.forEach((_) => {
+        }), T.matchingIndices.forEach((_) => {
           const ae = c.current[_];
           ae && C.fromTo(
             ae,
             { scale: 0.94 },
             { scale: 1, duration: 0.35, ease: "back.out(2)", clearProps: "transform" }
           );
-        }), H >= R0 ? (Y(!0), K("p1"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
+        }), H >= R0 ? (j(!0), G("p1"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
           de("jingles/win", { volume: 0.5 }), de("arcade/kerching-01", { volume: 0.45 });
         }, 350)) : (de("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
           de("pickups/coin-01", { volume: 0.4 });
         }, 200));
-      } else if (f < 0) {
-        k = "p2", Z((_) => _ + 1);
+      } else if (y < 0) {
+        E = "p2", w((_) => _ + 1);
         const H = Math.max(-R0, A - 1);
         F(H), Ie((_) => {
           const ae = [..._];
@@ -4876,15 +4876,15 @@ function nt({
             { scale: 0.94 },
             { scale: 1, duration: 0.35, ease: "back.out(2)", clearProps: "transform" }
           );
-        }), H <= -R0 ? (Y(!0), K("p2"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
+        }), H <= -R0 ? (j(!0), G("p2"), de("explosions/arcade-01", { volume: 0.5 }), window.setTimeout(() => {
           de("jingles/gameover", { volume: 0.5 }), de("impact/hurt-01", { volume: 0.4 });
         }, 350)) : (de("impact/punch-01", { volume: 0.4 }), window.setTimeout(() => {
           de("ui/hover-01", { volume: 0.3 });
         }, 200));
       } else
-        k = "tie", de("ui/confirm-01", { volume: 0.4 }), G((H) => {
+        E = "tie", de("ui/confirm-01", { volume: 0.4 }), Q((H) => {
           const _ = [...H];
-          return j.matchingIndices.forEach((ae) => {
+          return T.matchingIndices.forEach((ae) => {
             _[ae] = !0;
           }), _;
         }), Ie((H) => {
@@ -4893,52 +4893,52 @@ function nt({
             _[ae] = !0;
           }), _;
         });
-      V(k), h("showdown");
+      V(E), h("showdown");
     },
     []
   ), n0 = me(() => {
-    const T = He.current, R = fe.current || Ee.current >= ve;
-    if (pe.current || T >= ve) {
+    const b = He.current, R = fe.current || Ee.current >= Ke;
+    if (pe.current || b >= Ke) {
       R ? Ne(Ae.current, Re.current) : h("p1-decision");
       return;
     }
     h("p2-thinking"), de("arcade/beep-01", { volume: 0.2 });
     const te = window.setTimeout(() => {
-      const f = Re.current.map((A) => u0[A]), k = et(f);
-      if (Ie(k), k.every(Boolean)) {
-        Fe(!0), pe.current = !0, de("ui/confirm-01", { volume: 0.3 }), fe.current || Ee.current >= ve ? Ne(Ae.current, Re.current) : h("p1-decision");
+      const y = Re.current.map((A) => u0[A]), E = et(y);
+      if (Ie(E), E.every(Boolean)) {
+        Fe(!0), pe.current = !0, de("ui/confirm-01", { volume: 0.3 }), fe.current || Ee.current >= Ke ? Ne(Ae.current, Re.current) : h("p1-decision");
         return;
       }
-      h("p2-rolling"), ze("p2", k, T + 1, (A) => {
-        const H = T + 1;
+      h("p2-rolling"), ze("p2", E, b + 1, (A) => {
+        const H = b + 1;
         He.current = H;
-        const _ = fe.current || Ee.current >= ve, ae = pe.current || H >= ve || k.every(Boolean);
+        const _ = fe.current || Ee.current >= Ke, ae = pe.current || H >= Ke || E.every(Boolean);
         _ && ae ? Ne(Ae.current, A) : _ ? n0() : h("p1-decision");
       });
     }, 650);
-    a.current.push(te);
+    s.current.push(te);
   }, [ze, Ne]), Pe = me(() => {
-    const T = fe.current || Ee.current >= ve, R = pe.current || He.current >= ve;
-    if (T && R) {
+    const b = fe.current || Ee.current >= Ke, R = pe.current || He.current >= Ke;
+    if (b && R) {
       Ne(Ae.current, Re.current);
       return;
     }
     n0();
   }, [Ne, n0]), Oe = me(() => {
-    Ce(), V(null), G([!1, !1, !1, !1, !1]), Ie([!1, !1, !1, !1, !1]), N(0), We(0), Ee.current = 0, He.current = 0, L(!1), Fe(!1), fe.current = !1, pe.current = !1, de("jingles/start", { volume: 0.45 });
-    const T = ["front", "back", "right", "left", "top", "bottom"], R = () => T[Math.floor(Math.random() * T.length)], j = Array.from({ length: qe }, () => R()), te = Array.from({ length: qe }, () => R());
-    ie(j), Me(te), Ae.current = j, Re.current = te, h("p1-ready");
+    Ce(), V(null), Q([!1, !1, !1, !1, !1]), Ie([!1, !1, !1, !1, !1]), N(0), We(0), Ee.current = 0, He.current = 0, Z(!1), Fe(!1), fe.current = !1, pe.current = !1, de("jingles/start", { volume: 0.45 });
+    const b = ["front", "back", "right", "left", "top", "bottom"], R = () => b[Math.floor(Math.random() * b.length)], T = Array.from({ length: qe }, () => R()), te = Array.from({ length: qe }, () => R());
+    ie(T), Me(te), Ae.current = T, Re.current = te, h("p1-ready");
   }, [Ce]), o0 = me(() => {
-    p === "p1-ready" && (h("p1-rolling"), ze("p1", [!1, !1, !1, !1, !1], 1, () => {
+    a === "p1-ready" && (h("p1-rolling"), ze("p1", [!1, !1, !1, !1, !1], 1, () => {
       h("p2-roll1");
-      const T = window.setTimeout(() => {
+      const b = window.setTimeout(() => {
         ze("p2", [!1, !1, !1, !1, !1], 1, () => {
           h("p1-decision");
         });
       }, 300);
-      a.current.push(T);
+      s.current.push(b);
     }));
-  }, [ze, p]);
+  }, [ze, a]);
   X(() => (Oe(), r.current && C.fromTo(
     r.current,
     { opacity: 0 },
@@ -4947,99 +4947,99 @@ function nt({
     Ce();
   }), [Ce, Oe]);
   const r0 = me(
-    (T) => {
-      p === "p1-decision" && G((R) => {
-        const j = [...R];
-        j[T] = !j[T];
-        const te = c.current[T];
+    (b) => {
+      a === "p1-decision" && Q((R) => {
+        const T = [...R];
+        T[b] = !T[b];
+        const te = c.current[b];
         return te && C.fromTo(
           te,
-          { scale: j[T] ? 0.94 : 1.05 },
+          { scale: T[b] ? 0.94 : 1.05 },
           { scale: 1, duration: 0.2, ease: "back.out(2)" }
-        ), de(j[T] ? "ui/toggle-on" : "ui/toggle-off", { volume: 0.22 }), j;
+        ), de(T[b] ? "ui/toggle-on" : "ui/toggle-off", { volume: 0.22 }), T;
       });
     },
-    [p]
+    [a]
   ), d0 = me(() => {
-    if (p !== "p1-decision") return;
+    if (a !== "p1-decision") return;
     if (I.every(Boolean)) {
-      L(!0), fe.current = !0, de("ui/confirm-01", { volume: 0.3 }), Pe();
+      Z(!0), fe.current = !0, de("ui/confirm-01", { volume: 0.3 }), Pe();
       return;
     }
-    const T = Ee.current;
-    if (T >= ve) {
-      L(!0), fe.current = !0, Pe();
+    const b = Ee.current;
+    if (b >= Ke) {
+      Z(!0), fe.current = !0, Pe();
       return;
     }
-    h("p1-rolling"), ze("p1", I, T + 1, () => {
+    h("p1-rolling"), ze("p1", I, b + 1, () => {
       Pe();
     });
-  }, [ze, I, Pe, p]), Ve = me(() => {
-    p === "p1-decision" && (L(!0), fe.current = !0, de("ui/confirm-01", { volume: 0.35 }), Pe());
-  }, [Pe, p]), Te = me(() => {
+  }, [ze, I, Pe, a]), Ve = me(() => {
+    a === "p1-decision" && (Z(!0), fe.current = !0, de("ui/confirm-01", { volume: 0.35 }), Pe());
+  }, [Pe, a]), Te = me(() => {
     Ce(), de("ui/confirm-01", { volume: 0.3 }), n ? n() : t ? t() : e && e();
   }, [Ce, e, n, t]);
   X(() => {
-    (p === "p1-ready" || p === "p1-decision") && (ue("roll"), Qe(null));
-  }, [p]), X(() => {
-    var T, R, j, te;
-    if (!(p !== "p1-ready" && p !== "p1-decision")) {
-      if (p === "p1-decision" && ke !== null) {
-        (T = c.current[ke]) == null || T.focus({ preventScroll: !0 });
+    (a === "p1-ready" || a === "p1-decision") && (ue("roll"), Qe(null));
+  }, [a]), X(() => {
+    var b, R, T, te;
+    if (!(a !== "p1-ready" && a !== "p1-decision")) {
+      if (a === "p1-decision" && ge !== null) {
+        (b = c.current[ge]) == null || b.focus({ preventScroll: !0 });
         return;
       }
-      q === "exit" ? (R = Le.current) == null || R.focus({ preventScroll: !0 }) : q === "stand" && p === "p1-decision" ? (j = xe.current) == null || j.focus({ preventScroll: !0 }) : (te = we.current) == null || te.focus({ preventScroll: !0 });
+      q === "exit" ? (R = Le.current) == null || R.focus({ preventScroll: !0 }) : q === "stand" && a === "p1-decision" ? (T = xe.current) == null || T.focus({ preventScroll: !0 }) : (te = we.current) == null || te.focus({ preventScroll: !0 });
     }
-  }, [q, ke, p]), X(() => {
-    const T = (R) => {
+  }, [q, ge, a]), X(() => {
+    const b = (R) => {
       if (R.key >= "1" && R.key <= "5") {
         R.preventDefault(), r0(Number(R.key) - 1);
         return;
       }
       switch (R.key) {
         case "ArrowUp":
-          p === "p1-ready" ? (R.preventDefault(), ue((j) => j === "roll" ? "exit" : "roll")) : p === "p1-decision" && (R.preventDefault(), Qe((j) => j === null ? qe - 1 : j > 0 ? j - 1 : null));
+          a === "p1-ready" ? (R.preventDefault(), ue((T) => T === "roll" ? "exit" : "roll")) : a === "p1-decision" && (R.preventDefault(), Qe((T) => T === null ? qe - 1 : T > 0 ? T - 1 : null));
           break;
         case "ArrowDown":
-          p === "p1-ready" ? (R.preventDefault(), ue((j) => j === "exit" ? "roll" : "exit")) : p === "p1-decision" && (R.preventDefault(), Qe((j) => j === null ? 0 : j < qe - 1 ? j + 1 : null));
+          a === "p1-ready" ? (R.preventDefault(), ue((T) => T === "exit" ? "roll" : "exit")) : a === "p1-decision" && (R.preventDefault(), Qe((T) => T === null ? 0 : T < qe - 1 ? T + 1 : null));
           break;
         case "ArrowLeft":
-          p === "p1-ready" ? (R.preventDefault(), ue((j) => j === "roll" ? "exit" : "roll")) : p === "p1-decision" && (R.preventDefault(), Qe(null), ue(
-            (j) => j === "roll" ? "stand" : j === "stand" ? "exit" : "roll"
+          a === "p1-ready" ? (R.preventDefault(), ue((T) => T === "roll" ? "exit" : "roll")) : a === "p1-decision" && (R.preventDefault(), Qe(null), ue(
+            (T) => T === "roll" ? "stand" : T === "stand" ? "exit" : "roll"
           ));
           break;
         case "ArrowRight":
-          p === "p1-ready" ? (R.preventDefault(), ue((j) => j === "exit" ? "roll" : "exit")) : p === "p1-decision" && (R.preventDefault(), Qe(null), ue(
-            (j) => j === "exit" ? "stand" : j === "stand" ? "roll" : "exit"
+          a === "p1-ready" ? (R.preventDefault(), ue((T) => T === "exit" ? "roll" : "exit")) : a === "p1-decision" && (R.preventDefault(), Qe(null), ue(
+            (T) => T === "exit" ? "stand" : T === "stand" ? "roll" : "exit"
           ));
           break;
         case " ":
         case "Enter":
-          R.preventDefault(), p === "p1-ready" ? q === "exit" ? Te() : o0() : p === "p1-decision" ? ke !== null ? r0(ke) : q === "exit" ? Te() : q === "stand" ? Ve() : d0() : p === "showdown" && (v ? (F(0), Y(!1), K(null), y(1)) : y((j) => j + 1), Oe());
+          R.preventDefault(), a === "p1-ready" ? q === "exit" ? Te() : o0() : a === "p1-decision" ? ge !== null ? r0(ge) : q === "exit" ? Te() : q === "stand" ? Ve() : d0() : a === "showdown" && (W ? (F(0), j(!1), G(null), f(1)) : f((T) => T + 1), Oe());
           break;
         case "s":
         case "S":
-          p === "p1-decision" && (R.preventDefault(), Ve());
+          a === "p1-decision" && (R.preventDefault(), Ve());
           break;
         case "Escape":
           R.preventDefault(), Te();
           break;
       }
     };
-    return window.addEventListener("keydown", T), () => window.removeEventListener("keydown", T);
+    return window.addEventListener("keydown", b), () => window.removeEventListener("keydown", b);
   }, [
     Te,
     o0,
     d0,
     Ve,
     r0,
-    v,
+    W,
     q,
-    ke,
-    p,
+    ge,
+    a,
     Oe
   ]);
-  const a0 = p === "p1-ready" || p === "p1-decision" || p === "p1-rolling", m0 = p === "p2-roll1" || p === "p2-thinking" || p === "p2-rolling", Ke = Math.max(0, ve - W);
+  const a0 = a === "p1-ready" || a === "p1-decision" || a === "p1-rolling", m0 = a === "p2-roll1" || a === "p2-thinking" || a === "p2-rolling", ve = Math.max(0, Ke - K);
   return /* @__PURE__ */ u(
     "div",
     {
@@ -5064,18 +5064,18 @@ function nt({
       },
       children: [
         /* @__PURE__ */ i(i2, {}),
-        p === "showdown" && g && /* @__PURE__ */ i(
+        a === "showdown" && k && /* @__PURE__ */ i(
           _1,
           {
-            outcome: g,
-            isKnockout: v,
+            outcome: k,
+            isKnockout: W,
             onExit: Te,
             onNextRound: () => {
-              v ? (F(0), Y(!1), K(null), y(1)) : y((T) => T + 1), Oe();
+              W ? (F(0), j(!1), G(null), f(1)) : f((b) => b + 1), Oe();
             }
           }
         ),
-        /* @__PURE__ */ i(X1, { active: p === "showdown" && (g === "p1" || b === "p1") }),
+        /* @__PURE__ */ i(X1, { active: a === "showdown" && (k === "p1" || v === "p1") }),
         /* @__PURE__ */ i(
           "header",
           {
@@ -5137,7 +5137,7 @@ function nt({
                     padding: "6px",
                     borderRadius: B.radii.lg,
                     background: a0 ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
-                    border: a0 ? `1.5px solid ${B.palette.primary}` : g === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
+                    border: a0 ? `1.5px solid ${B.palette.primary}` : k === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
                     WebkitBackdropFilter: "blur(10px)",
                     boxSizing: "border-box",
@@ -5169,18 +5169,18 @@ function nt({
                                 alignItems: "center",
                                 gap: "5px"
                               },
-                              children: [1, 2, 3].map((T) => /* @__PURE__ */ i(
+                              children: [1, 2, 3].map((b) => /* @__PURE__ */ i(
                                 "span",
                                 {
                                   style: {
                                     width: "7px",
                                     height: "7px",
                                     borderRadius: "50%",
-                                    background: T <= W ? B.palette.primary : "rgba(255, 255, 255, 0.18)",
-                                    boxShadow: T <= W ? "0 0 6px rgba(252, 255, 32, 0.5)" : "none"
+                                    background: b <= K ? B.palette.primary : "rgba(255, 255, 255, 0.18)",
+                                    boxShadow: b <= K ? "0 0 6px rgba(252, 255, 32, 0.5)" : "none"
                                   }
                                 },
-                                T
+                                b
                               ))
                             }
                           ),
@@ -5217,8 +5217,8 @@ function nt({
                           alignItems: "center",
                           gap: "4px"
                         },
-                        children: Array.from({ length: qe }).map((T, R) => {
-                          const j = I[R], te = p === "showdown" && (g === "p1" || g === "tie") && ((be == null ? void 0 : be.matchingIndices.includes(R)) ?? !1), f = j || te, k = p === "p1-decision", A = k && ke === R;
+                        children: Array.from({ length: qe }).map((b, R) => {
+                          const T = I[R], te = a === "showdown" && (k === "p1" || k === "tie") && ((be == null ? void 0 : be.matchingIndices.includes(R)) ?? !1), y = T || te, E = a === "p1-decision", A = E && ge === R;
                           return /* @__PURE__ */ i(
                             "button",
                             {
@@ -5226,12 +5226,12 @@ function nt({
                                 c.current[R] = H;
                               },
                               type: "button",
-                              disabled: !k,
+                              disabled: !E,
                               onClick: () => r0(R),
                               onFocus: () => {
-                                k && Qe(R);
+                                E && Qe(R);
                               },
-                              "aria-pressed": f,
+                              "aria-pressed": y,
                               style: {
                                 flex: 1,
                                 width: "100%",
@@ -5239,14 +5239,14 @@ function nt({
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                background: te ? "rgba(34, 197, 94, 0.28)" : f ? "rgba(252, 255, 32, 0.16)" : "rgba(0, 0, 0, 0.25)",
-                                border: te ? "2px solid #22C55E" : f ? `2px solid ${B.palette.primary}` : "1px solid rgba(255, 255, 255, 0.09)",
+                                background: te ? "rgba(34, 197, 94, 0.28)" : y ? "rgba(252, 255, 32, 0.16)" : "rgba(0, 0, 0, 0.25)",
+                                border: te ? "2px solid #22C55E" : y ? `2px solid ${B.palette.primary}` : "1px solid rgba(255, 255, 255, 0.09)",
                                 borderRadius: B.radii.md,
                                 padding: "2px",
-                                cursor: k ? "pointer" : "default",
+                                cursor: E ? "pointer" : "default",
                                 outline: A ? "2px solid #FFFFFF" : "none",
                                 outlineOffset: "2px",
-                                boxShadow: te ? "0 0 22px rgba(34, 197, 94, 0.65), inset 0 0 10px rgba(34, 197, 94, 0.35)" : f ? "0 0 16px rgba(252, 255, 32, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
+                                boxShadow: te ? "0 0 22px rgba(34, 197, 94, 0.65), inset 0 0 10px rgba(34, 197, 94, 0.35)" : y ? "0 0 16px rgba(252, 255, 32, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
                                 boxSizing: "border-box",
                                 transition: "border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease"
                               },
@@ -5306,7 +5306,7 @@ function nt({
                     padding: "6px",
                     borderRadius: B.radii.lg,
                     background: m0 ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
-                    border: m0 ? "1.5px solid #38BDF8" : g === "p2" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
+                    border: m0 ? "1.5px solid #38BDF8" : k === "p2" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
                     WebkitBackdropFilter: "blur(10px)",
                     boxSizing: "border-box",
@@ -5355,18 +5355,18 @@ function nt({
                                 alignItems: "center",
                                 gap: "5px"
                               },
-                              children: [1, 2, 3].map((T) => /* @__PURE__ */ i(
+                              children: [1, 2, 3].map((b) => /* @__PURE__ */ i(
                                 "span",
                                 {
                                   style: {
                                     width: "7px",
                                     height: "7px",
                                     borderRadius: "50%",
-                                    background: T <= he ? "#38BDF8" : "rgba(255, 255, 255, 0.18)",
-                                    boxShadow: T <= he ? "0 0 6px rgba(56, 189, 248, 0.5)" : "none"
+                                    background: b <= he ? "#38BDF8" : "rgba(255, 255, 255, 0.18)",
+                                    boxShadow: b <= he ? "0 0 6px rgba(56, 189, 248, 0.5)" : "none"
                                   }
                                 },
-                                T
+                                b
                               ))
                             }
                           )
@@ -5386,13 +5386,13 @@ function nt({
                           alignItems: "center",
                           gap: "4px"
                         },
-                        children: Array.from({ length: qe }).map((T, R) => {
-                          const j = ye[R], te = p === "showdown" && (g === "p2" || g === "tie") && ((Ge == null ? void 0 : Ge.matchingIndices.includes(R)) ?? !1), f = j || te;
+                        children: Array.from({ length: qe }).map((b, R) => {
+                          const T = ye[R], te = a === "showdown" && (k === "p2" || k === "tie") && ((Ge == null ? void 0 : Ge.matchingIndices.includes(R)) ?? !1), y = T || te;
                           return /* @__PURE__ */ i(
                             "div",
                             {
-                              ref: (k) => {
-                                m.current[R] = k;
+                              ref: (E) => {
+                                m.current[R] = E;
                               },
                               style: {
                                 flex: 1,
@@ -5401,11 +5401,11 @@ function nt({
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                background: te ? "rgba(56, 189, 248, 0.28)" : f ? "rgba(56, 189, 248, 0.16)" : "rgba(0, 0, 0, 0.25)",
-                                border: te || f ? "2px solid #38BDF8" : "1px solid rgba(255, 255, 255, 0.09)",
+                                background: te ? "rgba(56, 189, 248, 0.28)" : y ? "rgba(56, 189, 248, 0.16)" : "rgba(0, 0, 0, 0.25)",
+                                border: te || y ? "2px solid #38BDF8" : "1px solid rgba(255, 255, 255, 0.09)",
                                 borderRadius: B.radii.md,
                                 padding: "2px",
-                                boxShadow: te ? "0 0 22px rgba(56, 189, 248, 0.65), inset 0 0 10px rgba(56, 189, 248, 0.35)" : f ? "0 0 16px rgba(56, 189, 248, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
+                                boxShadow: te ? "0 0 22px rgba(56, 189, 248, 0.65), inset 0 0 10px rgba(56, 189, 248, 0.35)" : y ? "0 0 16px rgba(56, 189, 248, 0.35)" : "inset 0 2px 6px rgba(0, 0, 0, 0.45)",
                                 boxSizing: "border-box",
                                 transition: "border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease"
                               },
@@ -5424,8 +5424,8 @@ function nt({
                                   children: /* @__PURE__ */ i(
                                     X0,
                                     {
-                                      ref: (k) => {
-                                        d.current[R] = k;
+                                      ref: (E) => {
+                                        d.current[R] = E;
                                       },
                                       size: "100%",
                                       width: "100%",
@@ -5471,7 +5471,7 @@ function nt({
               zIndex: 2
             },
             children: [
-              p === "p1-ready" && /* @__PURE__ */ u($e, { children: [
+              a === "p1-ready" && /* @__PURE__ */ u($e, { children: [
                 /* @__PURE__ */ i(
                   Ze,
                   {
@@ -5494,7 +5494,7 @@ function nt({
                     }
                   }
                 ),
-                /* @__PURE__ */ i("div", { ref: s, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
+                /* @__PURE__ */ i("div", { ref: p, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
                   Ze,
                   {
                     ref: we,
@@ -5513,14 +5513,14 @@ function nt({
                   }
                 ) })
               ] }),
-              p === "p1-decision" && Ke > 0 && !O && /* @__PURE__ */ u($e, { children: [
+              a === "p1-decision" && ve > 0 && !O && /* @__PURE__ */ u($e, { children: [
                 /* @__PURE__ */ i(
                   Ze,
                   {
                     ref: Le,
                     variant: "outline",
                     size: "md",
-                    selected: ke === null && q === "exit",
+                    selected: ge === null && q === "exit",
                     label: "Exit",
                     onMouseEnter: () => {
                       Qe(null), ue("exit");
@@ -5533,7 +5533,7 @@ function nt({
                       boxShadow: "none",
                       minWidth: "90px",
                       fontWeight: 700,
-                      outline: ke === null && q === "exit" ? "2px solid #FFFFFF" : "none",
+                      outline: ge === null && q === "exit" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     }
                   }
@@ -5544,7 +5544,7 @@ function nt({
                     ref: xe,
                     variant: "outline",
                     size: "md",
-                    selected: ke === null && q === "stand",
+                    selected: ge === null && q === "stand",
                     label: "Stand",
                     onMouseEnter: () => {
                       Qe(null), ue("stand");
@@ -5555,20 +5555,20 @@ function nt({
                       color: "rgba(255, 255, 255, 0.85)",
                       boxShadow: "none",
                       minWidth: "90px",
-                      outline: ke === null && q === "stand" ? "2px solid #FFFFFF" : "none",
+                      outline: ge === null && q === "stand" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     },
                     onClick: Ve
                   }
                 ),
-                /* @__PURE__ */ i("div", { ref: s, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
+                /* @__PURE__ */ i("div", { ref: p, style: { display: "inline-flex" }, children: /* @__PURE__ */ i(
                   Ze,
                   {
                     ref: we,
                     variant: "primary",
                     size: "md",
-                    selected: ke === null && q === "roll",
-                    label: `Roll (${Ke})`,
+                    selected: ge === null && q === "roll",
+                    label: `Roll (${ve})`,
                     onMouseEnter: () => {
                       Qe(null), ue("roll");
                     },
@@ -5576,13 +5576,13 @@ function nt({
                     style: {
                       minWidth: "120px",
                       fontWeight: 800,
-                      outline: ke === null && q === "roll" ? "2px solid #FFFFFF" : "none",
+                      outline: ge === null && q === "roll" ? "2px solid #FFFFFF" : "none",
                       outlineOffset: "3px"
                     }
                   }
                 ) })
               ] }),
-              p === "p1-rolling" && /* @__PURE__ */ i(
+              a === "p1-rolling" && /* @__PURE__ */ i(
                 "div",
                 {
                   style: {
@@ -5596,7 +5596,7 @@ function nt({
                   children: "Rolling..."
                 }
               ),
-              (p === "p2-roll1" || p === "p2-rolling" || p === "p2-thinking") && /* @__PURE__ */ i(
+              (a === "p2-roll1" || a === "p2-rolling" || a === "p2-thinking") && /* @__PURE__ */ i(
                 "div",
                 {
                   style: {
@@ -5632,10 +5632,10 @@ function nt({
               q1,
               {
                 momentum: $,
-                isKnockout: v,
-                winner: b,
-                p1Wins: E,
-                p2Wins: w,
+                isKnockout: W,
+                winner: v,
+                p1Wins: g,
+                p2Wins: L,
                 roundNumber: M
               }
             )
@@ -5661,99 +5661,99 @@ var P0 = { exports: {} };
 	Licensed under the MIT License (MIT), see
 	http://jedwatson.github.io/classnames
 */
-var g2;
+var k2;
 function rt() {
-  return g2 || (g2 = 1, (function(t) {
+  return k2 || (k2 = 1, (function(t) {
     (function() {
       var e = {}.hasOwnProperty;
       function n() {
-        for (var a = "", l = 0; l < arguments.length; l++) {
+        for (var s = "", l = 0; l < arguments.length; l++) {
           var d = arguments[l];
-          d && (a = r(a, o(d)));
+          d && (s = r(s, o(d)));
         }
-        return a;
+        return s;
       }
-      function o(a) {
-        if (typeof a == "string" || typeof a == "number")
-          return a;
-        if (typeof a != "object")
+      function o(s) {
+        if (typeof s == "string" || typeof s == "number")
+          return s;
+        if (typeof s != "object")
           return "";
-        if (Array.isArray(a))
-          return n.apply(null, a);
-        if (a.toString !== Object.prototype.toString && !a.toString.toString().includes("[native code]"))
-          return a.toString();
+        if (Array.isArray(s))
+          return n.apply(null, s);
+        if (s.toString !== Object.prototype.toString && !s.toString.toString().includes("[native code]"))
+          return s.toString();
         var l = "";
-        for (var d in a)
-          e.call(a, d) && a[d] && (l = r(l, d));
+        for (var d in s)
+          e.call(s, d) && s[d] && (l = r(l, d));
         return l;
       }
-      function r(a, l) {
-        return l ? a ? a + " " + l : a + l : a;
+      function r(s, l) {
+        return l ? s ? s + " " + l : s + l : s;
       }
       t.exports ? (n.default = n, t.exports = n) : window.classNames = n;
     })();
   })(P0)), P0.exports;
 }
 var at = rt();
-const K2 = /* @__PURE__ */ P2(at);
-var S0 = { exports: {} }, J0 = { exports: {} }, K0, C2;
+const v2 = /* @__PURE__ */ P2(at);
+var S0 = { exports: {} }, J0 = { exports: {} }, v0, C2;
 function st() {
-  if (C2) return K0;
+  if (C2) return v0;
   C2 = 1;
   var t = 1e3, e = t * 60, n = e * 60, o = n * 24, r = o * 365.25;
-  K0 = function(m, s) {
-    s = s || {};
-    var p = typeof m;
-    if (p === "string" && m.length > 0)
-      return a(m);
-    if (p === "number" && isNaN(m) === !1)
-      return s.long ? d(m) : l(m);
+  v0 = function(m, p) {
+    p = p || {};
+    var a = typeof m;
+    if (a === "string" && m.length > 0)
+      return s(m);
+    if (a === "number" && isNaN(m) === !1)
+      return p.long ? d(m) : l(m);
     throw new Error(
       "val is not a non-empty string or a valid number. val=" + JSON.stringify(m)
     );
   };
-  function a(m) {
+  function s(m) {
     if (m = String(m), !(m.length > 100)) {
-      var s = /^((?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|years?|yrs?|y)?$/i.exec(
+      var p = /^((?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|years?|yrs?|y)?$/i.exec(
         m
       );
-      if (s) {
-        var p = parseFloat(s[1]), h = (s[2] || "ms").toLowerCase();
+      if (p) {
+        var a = parseFloat(p[1]), h = (p[2] || "ms").toLowerCase();
         switch (h) {
           case "years":
           case "year":
           case "yrs":
           case "yr":
           case "y":
-            return p * r;
+            return a * r;
           case "days":
           case "day":
           case "d":
-            return p * o;
+            return a * o;
           case "hours":
           case "hour":
           case "hrs":
           case "hr":
           case "h":
-            return p * n;
+            return a * n;
           case "minutes":
           case "minute":
           case "mins":
           case "min":
           case "m":
-            return p * e;
+            return a * e;
           case "seconds":
           case "second":
           case "secs":
           case "sec":
           case "s":
-            return p * t;
+            return a * t;
           case "milliseconds":
           case "millisecond":
           case "msecs":
           case "msec":
           case "ms":
-            return p;
+            return a;
           default:
             return;
         }
@@ -5766,63 +5766,63 @@ function st() {
   function d(m) {
     return c(m, o, "day") || c(m, n, "hour") || c(m, e, "minute") || c(m, t, "second") || m + " ms";
   }
-  function c(m, s, p) {
-    if (!(m < s))
-      return m < s * 1.5 ? Math.floor(m / s) + " " + p : Math.ceil(m / s) + " " + p + "s";
+  function c(m, p, a) {
+    if (!(m < p))
+      return m < p * 1.5 ? Math.floor(m / p) + " " + a : Math.ceil(m / p) + " " + a + "s";
   }
-  return K0;
+  return v0;
 }
 var M2;
 function ct() {
   return M2 || (M2 = 1, (function(t, e) {
-    e = t.exports = r.debug = r.default = r, e.coerce = c, e.disable = l, e.enable = a, e.enabled = d, e.humanize = st(), e.names = [], e.skips = [], e.formatters = {};
+    e = t.exports = r.debug = r.default = r, e.coerce = c, e.disable = l, e.enable = s, e.enabled = d, e.humanize = st(), e.names = [], e.skips = [], e.formatters = {};
     var n;
     function o(m) {
-      var s = 0, p;
-      for (p in m)
-        s = (s << 5) - s + m.charCodeAt(p), s |= 0;
-      return e.colors[Math.abs(s) % e.colors.length];
+      var p = 0, a;
+      for (a in m)
+        p = (p << 5) - p + m.charCodeAt(a), p |= 0;
+      return e.colors[Math.abs(p) % e.colors.length];
     }
     function r(m) {
-      function s() {
-        if (s.enabled) {
-          var p = s, h = +/* @__PURE__ */ new Date(), M = h - (n || h);
-          p.diff = M, p.prev = n, p.curr = h, n = h;
-          for (var y = new Array(arguments.length), E = 0; E < y.length; E++)
-            y[E] = arguments[E];
-          y[0] = e.coerce(y[0]), typeof y[0] != "string" && y.unshift("%O");
+      function p() {
+        if (p.enabled) {
+          var a = p, h = +/* @__PURE__ */ new Date(), M = h - (n || h);
+          a.diff = M, a.prev = n, a.curr = h, n = h;
+          for (var f = new Array(arguments.length), g = 0; g < f.length; g++)
+            f[g] = arguments[g];
+          f[0] = e.coerce(f[0]), typeof f[0] != "string" && f.unshift("%O");
           var x = 0;
-          y[0] = y[0].replace(/%([a-zA-Z%])/g, function(Z, g) {
-            if (Z === "%%") return Z;
+          f[0] = f[0].replace(/%([a-zA-Z%])/g, function(w, k) {
+            if (w === "%%") return w;
             x++;
-            var V = e.formatters[g];
+            var V = e.formatters[k];
             if (typeof V == "function") {
-              var $ = y[x];
-              Z = V.call(p, $), y.splice(x, 1), x--;
+              var $ = f[x];
+              w = V.call(a, $), f.splice(x, 1), x--;
             }
-            return Z;
-          }), e.formatArgs.call(p, y);
-          var w = s.log || e.log || console.log.bind(console);
-          w.apply(p, y);
+            return w;
+          }), e.formatArgs.call(a, f);
+          var L = p.log || e.log || console.log.bind(console);
+          L.apply(a, f);
         }
       }
-      return s.namespace = m, s.enabled = e.enabled(m), s.useColors = e.useColors(), s.color = o(m), typeof e.init == "function" && e.init(s), s;
+      return p.namespace = m, p.enabled = e.enabled(m), p.useColors = e.useColors(), p.color = o(m), typeof e.init == "function" && e.init(p), p;
     }
-    function a(m) {
+    function s(m) {
       e.save(m), e.names = [], e.skips = [];
-      for (var s = (typeof m == "string" ? m : "").split(/[\s,]+/), p = s.length, h = 0; h < p; h++)
-        s[h] && (m = s[h].replace(/\*/g, ".*?"), m[0] === "-" ? e.skips.push(new RegExp("^" + m.substr(1) + "$")) : e.names.push(new RegExp("^" + m + "$")));
+      for (var p = (typeof m == "string" ? m : "").split(/[\s,]+/), a = p.length, h = 0; h < a; h++)
+        p[h] && (m = p[h].replace(/\*/g, ".*?"), m[0] === "-" ? e.skips.push(new RegExp("^" + m.substr(1) + "$")) : e.names.push(new RegExp("^" + m + "$")));
     }
     function l() {
       e.enable("");
     }
     function d(m) {
-      var s, p;
-      for (s = 0, p = e.skips.length; s < p; s++)
-        if (e.skips[s].test(m))
+      var p, a;
+      for (p = 0, a = e.skips.length; p < a; p++)
+        if (e.skips[p].test(m))
           return !1;
-      for (s = 0, p = e.names.length; s < p; s++)
-        if (e.names[s].test(m))
+      for (p = 0, a = e.names.length; p < a; p++)
+        if (e.names[p].test(m))
           return !0;
       return !1;
     }
@@ -5834,7 +5834,7 @@ function ct() {
 var I2;
 function lt() {
   return I2 || (I2 = 1, (function(t, e) {
-    e = t.exports = ct(), e.log = r, e.formatArgs = o, e.save = a, e.load = l, e.useColors = n, e.storage = typeof chrome < "u" && typeof chrome.storage < "u" ? chrome.storage.local : d(), e.colors = [
+    e = t.exports = ct(), e.log = r, e.formatArgs = o, e.save = s, e.load = l, e.useColors = n, e.storage = typeof chrome < "u" && typeof chrome.storage < "u" ? chrome.storage.local : d(), e.colors = [
       "lightseagreen",
       "forestgreen",
       "goldenrod",
@@ -5859,18 +5859,18 @@ function lt() {
     function o(c) {
       var m = this.useColors;
       if (c[0] = (m ? "%c" : "") + this.namespace + (m ? " %c" : " ") + c[0] + (m ? "%c " : " ") + "+" + e.humanize(this.diff), !!m) {
-        var s = "color: " + this.color;
-        c.splice(1, 0, s, "color: inherit");
-        var p = 0, h = 0;
+        var p = "color: " + this.color;
+        c.splice(1, 0, p, "color: inherit");
+        var a = 0, h = 0;
         c[0].replace(/%[a-zA-Z%]/g, function(M) {
-          M !== "%%" && (p++, M === "%c" && (h = p));
-        }), c.splice(h, 0, s);
+          M !== "%%" && (a++, M === "%c" && (h = a));
+        }), c.splice(h, 0, p);
       }
     }
     function r() {
       return typeof console == "object" && console.log && Function.prototype.apply.call(console.log, console, arguments);
     }
-    function a(c) {
+    function s(c) {
       try {
         c == null ? e.storage.removeItem("debug") : e.storage.debug = c;
       } catch {
@@ -5893,38 +5893,38 @@ function lt() {
     }
   })(S0, S0.exports)), S0.exports;
 }
-var v0, w2;
+var K0, w2;
 function dt() {
-  if (w2) return v0;
+  if (w2) return K0;
   w2 = 1;
   var t = lt()("jsonp");
-  v0 = o;
+  K0 = o;
   var e = 0;
   function n() {
   }
-  function o(r, a, l) {
-    typeof a == "function" && (l = a, a = {}), a || (a = {});
-    var d = a.prefix || "__jp", c = a.name || d + e++, m = a.param || "callback", s = a.timeout != null ? a.timeout : 6e4, p = encodeURIComponent, h = document.getElementsByTagName("script")[0] || document.head, M, y;
-    s && (y = setTimeout(function() {
-      E(), l && l(new Error("Timeout"));
-    }, s));
-    function E() {
-      M.parentNode && M.parentNode.removeChild(M), window[c] = n, y && clearTimeout(y);
+  function o(r, s, l) {
+    typeof s == "function" && (l = s, s = {}), s || (s = {});
+    var d = s.prefix || "__jp", c = s.name || d + e++, m = s.param || "callback", p = s.timeout != null ? s.timeout : 6e4, a = encodeURIComponent, h = document.getElementsByTagName("script")[0] || document.head, M, f;
+    p && (f = setTimeout(function() {
+      g(), l && l(new Error("Timeout"));
+    }, p));
+    function g() {
+      M.parentNode && M.parentNode.removeChild(M), window[c] = n, f && clearTimeout(f);
     }
     function x() {
-      window[c] && E();
+      window[c] && g();
     }
-    return window[c] = function(w) {
-      t("jsonp got", w), E(), l && l(null, w);
-    }, r += (~r.indexOf("?") ? "&" : "?") + m + "=" + p(c), r = r.replace("?&", "?"), t('jsonp req "%s"', r), M = document.createElement("script"), M.src = r, h.parentNode.insertBefore(M, h), x;
+    return window[c] = function(L) {
+      t("jsonp got", L), g(), l && l(null, L);
+    }, r += (~r.indexOf("?") ? "&" : "?") + m + "=" + a(c), r = r.replace("?&", "?"), t('jsonp req "%s"', r), M = document.createElement("script"), M.src = r, h.parentNode.insertBefore(M, h), x;
   }
-  return v0;
+  return K0;
 }
 var mt = dt();
 const t0 = /* @__PURE__ */ P2(mt);
-var pt = Object.defineProperty, ht = Object.defineProperties, ut = Object.getOwnPropertyDescriptors, b0 = Object.getOwnPropertySymbols, v2 = Object.prototype.hasOwnProperty, W2 = Object.prototype.propertyIsEnumerable, R2 = (t, e, n) => e in t ? pt(t, e, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[e] = n, J = (t, e) => {
+var pt = Object.defineProperty, ht = Object.defineProperties, ut = Object.getOwnPropertyDescriptors, b0 = Object.getOwnPropertySymbols, K2 = Object.prototype.hasOwnProperty, W2 = Object.prototype.propertyIsEnumerable, R2 = (t, e, n) => e in t ? pt(t, e, { enumerable: !0, configurable: !0, writable: !0, value: n }) : t[e] = n, J = (t, e) => {
   for (var n in e || (e = {}))
-    v2.call(e, n) && R2(t, n, e[n]);
+    K2.call(e, n) && R2(t, n, e[n]);
   if (b0)
     for (var n of b0(e))
       W2.call(e, n) && R2(t, n, e[n]);
@@ -5932,21 +5932,21 @@ var pt = Object.defineProperty, ht = Object.defineProperties, ut = Object.getOwn
 }, z = (t, e) => ht(t, ut(e)), oe = (t, e) => {
   var n = {};
   for (var o in t)
-    v2.call(t, o) && e.indexOf(o) < 0 && (n[o] = t[o]);
+    K2.call(t, o) && e.indexOf(o) < 0 && (n[o] = t[o]);
   if (t != null && b0)
     for (var o of b0(t))
       e.indexOf(o) < 0 && W2.call(t, o) && (n[o] = t[o]);
   return n;
 };
 function ft(t, e) {
-  return _0.map(t, (n) => !$0(n) || n.props.fill !== void 0 ? n : g1(n, { fill: e }));
+  return _0.map(t, (n) => !$0(n) || n.props.fill !== void 0 ? n : k1(n, { fill: e }));
 }
 function le(t) {
   var e = t, {
     bgStyle: n = {},
     borderRadius: o = 0,
     children: r,
-    color: a,
+    color: s,
     iconFillColor: l = "white",
     round: d = !1,
     size: c = 64
@@ -5959,20 +5959,20 @@ function le(t) {
     "round",
     "size"
   ]);
-  const s = ft(r, l);
+  const p = ft(r, l);
   return /* @__PURE__ */ u("svg", z(J({ viewBox: "0 0 64 64", width: c, height: c }, m), { children: [
-    d ? /* @__PURE__ */ i("circle", { cx: "32", cy: "32", r: "32", fill: a, style: n }) : /* @__PURE__ */ i(
+    d ? /* @__PURE__ */ i("circle", { cx: "32", cy: "32", r: "32", fill: s, style: n }) : /* @__PURE__ */ i(
       "rect",
       {
         width: "64",
         height: "64",
         rx: o,
         ry: o,
-        fill: a,
+        fill: s,
         style: n
       }
     ),
-    s
+    p
   ] }));
 }
 function yt(t) {
@@ -6016,7 +6016,7 @@ const Et = {
   weibo: "Share on Weibo",
   whatsapp: "Share on WhatsApp",
   workplace: "Share on Workplace"
-}, kt = (t) => !!t && (typeof t == "object" || typeof t == "function") && "then" in t && typeof t.then == "function", gt = (t, e) => ({
+}, gt = (t) => !!t && (typeof t == "object" || typeof t == "function") && "then" in t && typeof t.then == "function", kt = (t, e) => ({
   left: window.outerWidth / 2 + (window.screenX || window.screenLeft || 0) - t / 2,
   top: window.outerHeight / 2 + (window.screenY || window.screenTop || 0) - e / 2
 }), Ct = (t, e) => ({
@@ -6036,10 +6036,10 @@ function N2(t) {
   return _0.toArray(t).some((e) => typeof e == "string" ? e.trim().length > 0 : typeof e == "number" ? !0 : $0(e) ? N2(e.props.children) : !1);
 }
 function It(t, e, n) {
-  var o = e, { height: r, width: a } = o, l = oe(o, ["height", "width"]);
+  var o = e, { height: r, width: s } = o, l = oe(o, ["height", "width"]);
   const d = J({
     height: r,
-    width: a,
+    width: s,
     location: "no",
     toolbar: "no",
     status: "no",
@@ -6058,8 +6058,8 @@ function It(t, e, n) {
     const m = window.setInterval(() => {
       try {
         (c === null || c.closed) && (window.clearInterval(m), n(c));
-      } catch (s) {
-        console.error(s);
+      } catch (p) {
+        console.error(p);
       }
     }, 1e3);
   }
@@ -6070,27 +6070,27 @@ function ce(t) {
     "aria-label": n,
     "aria-labelledby": o,
     beforeOnClick: r,
-    children: a,
+    children: s,
     className: l,
     disabled: d,
     disabledStyle: c = { opacity: 0.6 },
     forwardedRef: m,
-    htmlTitle: s,
-    networkLink: p,
+    htmlTitle: p,
+    networkLink: a,
     networkName: h,
     onClick: M,
-    onShareWindowClose: y,
-    openShareDialogOnClick: E = !0,
+    onShareWindowClose: f,
+    openShareDialogOnClick: g = !0,
     opts: x,
-    resetButtonStyle: w = !0,
-    style: Z,
-    title: g,
+    resetButtonStyle: L = !0,
+    style: w,
+    title: k,
     type: V = "button",
     url: $,
     windowHeight: F = 400,
-    windowPosition: v = "windowCenter",
-    windowWidth: Y = 550
-  } = e, b = oe(e, [
+    windowPosition: W = "windowCenter",
+    windowWidth: j = 550
+  } = e, v = oe(e, [
     "aria-label",
     "aria-labelledby",
     "beforeOnClick",
@@ -6118,43 +6118,43 @@ function ce(t) {
     "windowPosition",
     "windowWidth"
   ]);
-  const K = Mt(a), U = !n && !o && !N2(a) ? Et[h] : void 0, ee = async (G) => {
+  const G = Mt(s), U = !n && !o && !N2(s) ? Et[h] : void 0, ee = async (Q) => {
     if (d)
       return;
-    const W = p($, x);
-    if (G.preventDefault(), r) {
+    const K = a($, x);
+    if (Q.preventDefault(), r) {
       const N = r();
-      kt(N) && await N;
+      gt(N) && await N;
     }
-    if (E) {
+    if (g) {
       const N = J({
         height: F,
-        width: Y
-      }, v === "windowCenter" ? gt(Y, F) : Ct(Y, F));
-      It(W, N, y);
+        width: j
+      }, W === "windowCenter" ? kt(j, F) : Ct(j, F));
+      It(K, N, f);
     }
-    M && M(G, W);
-  }, ie = K2(
+    M && M(Q, K);
+  }, ie = v2(
     "react-share__ShareButton",
     {
       "react-share__ShareButton--disabled": !!d,
       disabled: !!d
     },
     l
-  ), I = J(J(w ? {
+  ), I = J(J(L ? {
     backgroundColor: "transparent",
     border: "none",
     padding: 0,
     display: "inline-flex",
-    borderRadius: K,
+    borderRadius: G,
     outlineOffset: 2,
     font: "inherit",
     color: "inherit",
     cursor: "pointer"
-  } : {}, Z), d && c);
+  } : {}, w), d && c);
   return /* @__PURE__ */ i(
     "button",
-    z(J({}, b), {
+    z(J({}, v), {
       "aria-label": n || U,
       "aria-labelledby": o,
       className: ie,
@@ -6162,9 +6162,9 @@ function ce(t) {
       onClick: ee,
       ref: m,
       style: I,
-      title: s,
+      title: p,
       type: V,
-      children: a
+      children: s
     })
   );
 }
@@ -6175,10 +6175,10 @@ function wt(t, { title: e, separator: n }) {
 }
 const O2 = ne(
   (t, e) => {
-    var n = t, { separator: o, title: r } = n, a = oe(n, ["separator", "title"]);
+    var n = t, { separator: o, title: r } = n, s = oe(n, ["separator", "title"]);
     return /* @__PURE__ */ i(
       ce,
-      z(J({}, a), {
+      z(J({}, s), {
         forwardedRef: e,
         networkName: "bluesky",
         networkLink: wt,
@@ -6199,7 +6199,7 @@ function Rt(t, { subject: e, body: n, separator: o }) {
 }
 const St = ne(
   (t, e) => {
-    var n = t, { body: o, separator: r, subject: a } = n, l = oe(n, ["body", "separator", "subject"]);
+    var n = t, { body: o, separator: r, subject: s } = n, l = oe(n, ["body", "separator", "subject"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, l), {
@@ -6211,7 +6211,7 @@ const St = ne(
         },
         openShareDialogOnClick: !1,
         opts: {
-          subject: a,
+          subject: s,
           body: o,
           separator: r || " "
         }
@@ -6232,7 +6232,7 @@ function Zt(t, { appId: e, redirectUri: n, to: o }) {
   });
 }
 const Lt = ne((t, e) => {
-  var n = t, { appId: o, redirectUri: r, to: a } = n, l = oe(n, ["appId", "redirectUri", "to"]);
+  var n = t, { appId: o, redirectUri: r, to: s } = n, l = oe(n, ["appId", "redirectUri", "to"]);
   return /* @__PURE__ */ i(
     ce,
     z(J({}, l), {
@@ -6242,7 +6242,7 @@ const Lt = ne((t, e) => {
       opts: {
         appId: o,
         redirectUri: r,
-        to: a
+        to: s
       },
       windowHeight: 820,
       windowWidth: 1e3
@@ -6281,19 +6281,19 @@ function jt(t) {
     children: n = (h) => h,
     className: o,
     getCount: r,
-    url: a
+    url: s
   } = e, l = oe(e, [
     "children",
     "className",
     "getCount",
     "url"
   ]);
-  const d = Tt(), [c, m] = P(void 0), [s, p] = P(!1);
+  const d = Tt(), [c, m] = P(void 0), [p, a] = P(!1);
   return X(() => {
-    p(!0), r(a, (h) => {
-      d() && (m(h), p(!1));
+    a(!0), r(s, (h) => {
+      d() && (m(h), a(!1));
     });
-  }, [a]), /* @__PURE__ */ i("span", z(J({ className: K2("react-share__ShareCount", o) }, l), { children: !s && c !== void 0 && n(c) }));
+  }, [s]), /* @__PURE__ */ i("span", z(J({ className: v2("react-share__ShareCount", o) }, l), { children: !p && c !== void 0 && n(c) }));
 }
 function i0(t) {
   const e = (n) => /* @__PURE__ */ i(jt, J({ getCount: t }, n));
@@ -6355,10 +6355,10 @@ function At(t, { title: e, description: n }) {
 }
 const V2 = ne(
   (t, e) => {
-    var n = t, { description: o, title: r } = n, a = oe(n, ["description", "title"]);
+    var n = t, { description: o, title: r } = n, s = oe(n, ["description", "title"]);
     return /* @__PURE__ */ i(
       ce,
-      z(J({}, a), {
+      z(J({}, s), {
         forwardedRef: e,
         networkName: "instapaper",
         networkLink: At,
@@ -6400,22 +6400,22 @@ const D2 = ne(
   }
 );
 D2.displayName = "LineShareButton";
-function Kt(t) {
+function vt(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#0077B5" }, t), { children: /* @__PURE__ */ i("path", { d: "M20.4,44h5.4V26.6h-5.4V44z M23.1,18c-1.7,0-3.1,1.4-3.1,3.1c0,1.7,1.4,3.1,3.1,3.1 c1.7,0,3.1-1.4,3.1-3.1C26.2,19.4,24.8,18,23.1,18z M39.5,26.2c-2.6,0-4.4,1.4-5.1,2.8h-0.1v-2.4h-5.2V44h5.4v-8.6 c0-2.3,0.4-4.5,3.2-4.5c2.8,0,2.8,2.6,2.8,4.6V44H46v-9.5C46,29.8,45,26.2,39.5,26.2z" }) }));
 }
-function vt(t, { title: e, summary: n, source: o }) {
+function Kt(t, { title: e, summary: n, source: o }) {
   return se(t, "linkedin.url"), "https://linkedin.com/shareArticle" + re({ url: t, mini: "true", title: e, summary: n, source: o });
 }
 const X2 = ne(
   (t, e) => {
-    var n = t, { source: o, summary: r, title: a } = n, l = oe(n, ["source", "summary", "title"]);
+    var n = t, { source: o, summary: r, title: s } = n, l = oe(n, ["source", "summary", "title"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, l), {
         forwardedRef: e,
         networkName: "linkedin",
-        networkLink: vt,
-        opts: { title: a, summary: r, source: o },
+        networkLink: Kt,
+        opts: { title: s, summary: r, source: o },
         windowHeight: 600,
         windowWidth: 750
       })
@@ -6434,10 +6434,10 @@ function Nt(t, { title: e, description: n }) {
 }
 const q2 = ne(
   (t, e) => {
-    var n = t, { description: o, title: r } = n, a = oe(n, ["description", "title"]);
+    var n = t, { description: o, title: r } = n, s = oe(n, ["description", "title"]);
     return /* @__PURE__ */ i(
       ce,
-      z(J({}, a), {
+      z(J({}, s), {
         forwardedRef: e,
         networkName: "livejournal",
         networkLink: Nt,
@@ -6465,7 +6465,7 @@ function Bt(t, { title: e, description: n, imageUrl: o }) {
 }
 const _2 = ne(
   (t, e) => {
-    var n = t, { description: o, imageUrl: r, title: a } = n, l = oe(n, ["description", "imageUrl", "title"]);
+    var n = t, { description: o, imageUrl: r, title: s } = n, l = oe(n, ["description", "imageUrl", "title"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, l), {
@@ -6473,7 +6473,7 @@ const _2 = ne(
         networkName: "mailru",
         networkLink: Bt,
         opts: {
-          title: a,
+          title: s,
           description: o,
           imageUrl: r
         },
@@ -6497,7 +6497,7 @@ function Vt(t, { title: e, description: n, image: o }) {
 }
 const $2 = ne(
   (t, e) => {
-    var n = t, { description: o, image: r, title: a } = n, l = oe(n, ["description", "image", "title"]);
+    var n = t, { description: o, image: r, title: s } = n, l = oe(n, ["description", "image", "title"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, l), {
@@ -6505,7 +6505,7 @@ const $2 = ne(
         networkName: "ok",
         networkLink: Vt,
         opts: {
-          title: a,
+          title: s,
           description: o,
           image: r
         },
@@ -6520,19 +6520,19 @@ $2.displayName = "OKShareButton";
 function Dt(t, e) {
   window.OK || (window.OK = {
     Share: {
-      count: function(a, l) {
+      count: function(s, l) {
         var d, c;
-        (c = (d = window.OK.callbacks)[a]) == null || c.call(d, l);
+        (c = (d = window.OK.callbacks)[s]) == null || c.call(d, l);
       }
     },
     callbacks: []
   });
   const n = "https://connect.ok.ru/dk", o = window.OK.callbacks.length;
   return window.ODKL = {
-    updateCount(r, a) {
+    updateCount(r, s) {
       var l, d;
       const c = r === "" ? 0 : parseInt(r.replace("react-share-", ""), 10);
-      (d = (l = window.OK.callbacks)[c]) == null || d.call(l, a === "" ? void 0 : parseInt(a, 10));
+      (d = (l = window.OK.callbacks)[c]) == null || d.call(l, s === "" ? void 0 : parseInt(s, 10));
     }
   }, window.OK.callbacks.push(e), t0(
     n + re({
@@ -6555,7 +6555,7 @@ function qt(t, { media: e, description: n, pinId: o }) {
 }
 const e1 = ne(
   (t, e) => {
-    var n = t, { description: o, media: r, pinId: a } = n, l = oe(n, ["description", "media", "pinId"]);
+    var n = t, { description: o, media: r, pinId: s } = n, l = oe(n, ["description", "media", "pinId"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, l), {
@@ -6565,7 +6565,7 @@ const e1 = ne(
         opts: {
           media: r,
           description: o,
-          pinId: a
+          pinId: s
         },
         windowHeight: 730,
         windowWidth: 1e3
@@ -6588,7 +6588,7 @@ i0(_t);
 function $t(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#EF3F56" }, t), { children: /* @__PURE__ */ i("path", { d: "M41.084 29.065l-7.528 7.882a2.104 2.104 0 0 1-1.521.666 2.106 2.106 0 0 1-1.522-.666l-7.528-7.882c-.876-.914-.902-2.43-.065-3.384.84-.955 2.228-.987 3.1-.072l6.015 6.286 6.022-6.286c.88-.918 2.263-.883 3.102.071.841.938.82 2.465-.06 3.383l-.015.002zm6.777-10.976C47.463 16.84 46.361 16 45.14 16H18.905c-1.2 0-2.289.82-2.716 2.044-.125.363-.189.743-.189 1.125v10.539l.112 2.096c.464 4.766 2.73 8.933 6.243 11.838.06.053.125.102.19.153l.04.033c1.882 1.499 3.986 2.514 6.259 3.014a14.662 14.662 0 0 0 6.13.052c.118-.042.235-.065.353-.087.03 0 .065-.022.098-.042a15.395 15.395 0 0 0 6.011-2.945l.039-.045.18-.153c3.502-2.902 5.765-7.072 6.248-11.852L48 29.674v-10.52c0-.366-.041-.728-.161-1.08l.022.015z" }) }));
 }
-function e4(t, { title: e }) {
+function ei(t, { title: e }) {
   return se(t, "pocket.url"), "https://getpocket.com/save" + re({
     url: t,
     title: e
@@ -6602,7 +6602,7 @@ const t1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "pocket",
-        networkLink: e4,
+        networkLink: ei,
         opts: { title: o },
         windowHeight: 500,
         windowWidth: 500
@@ -6611,10 +6611,10 @@ const t1 = ne(
   }
 );
 t1.displayName = "PocketShareButton";
-function t4(t) {
+function ti(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#FF4500" }, t), { children: /* @__PURE__ */ i("path", { d: "M 53.34375 32 C 53.277344 30.160156 52.136719 28.53125 50.429688 27.839844 C 48.722656 27.148438 46.769531 27.523438 45.441406 28.800781 C 41.800781 26.324219 37.519531 24.957031 33.121094 24.863281 L 35.199219 14.878906 L 42.046875 16.320312 C 42.214844 17.882812 43.496094 19.09375 45.066406 19.171875 C 46.636719 19.253906 48.03125 18.183594 48.359375 16.644531 C 48.6875 15.105469 47.847656 13.558594 46.382812 12.992188 C 44.914062 12.425781 43.253906 13.007812 42.464844 14.367188 L 34.625 12.800781 C 34.363281 12.742188 34.09375 12.792969 33.871094 12.9375 C 33.648438 13.082031 33.492188 13.308594 33.441406 13.566406 L 31.070312 24.671875 C 26.617188 24.738281 22.277344 26.105469 18.59375 28.609375 C 17.242188 27.339844 15.273438 26.988281 13.570312 27.707031 C 11.863281 28.429688 10.746094 30.089844 10.71875 31.941406 C 10.691406 33.789062 11.757812 35.484375 13.441406 36.257812 C 13.402344 36.726562 13.402344 37.195312 13.441406 37.664062 C 13.441406 44.832031 21.792969 50.65625 32.097656 50.65625 C 42.398438 50.65625 50.753906 44.832031 50.753906 37.664062 C 50.789062 37.195312 50.789062 36.726562 50.753906 36.257812 C 52.363281 35.453125 53.371094 33.800781 53.34375 32 Z M 21.34375 35.199219 C 21.34375 33.433594 22.777344 32 24.542969 32 C 26.3125 32 27.742188 33.433594 27.742188 35.199219 C 27.742188 36.96875 26.3125 38.398438 24.542969 38.398438 C 22.777344 38.398438 21.34375 36.96875 21.34375 35.199219 Z M 39.9375 44 C 37.664062 45.710938 34.871094 46.582031 32.03125 46.464844 C 29.191406 46.582031 26.398438 45.710938 24.128906 44 C 23.847656 43.65625 23.871094 43.15625 24.183594 42.839844 C 24.5 42.527344 25 42.503906 25.34375 42.785156 C 27.269531 44.195312 29.617188 44.90625 32 44.800781 C 34.386719 44.929688 36.746094 44.242188 38.6875 42.847656 C 39.042969 42.503906 39.605469 42.511719 39.953125 42.863281 C 40.296875 43.21875 40.289062 43.785156 39.9375 44.128906 Z M 39.359375 38.527344 C 37.59375 38.527344 36.160156 37.09375 36.160156 35.328125 C 36.160156 33.5625 37.59375 32.128906 39.359375 32.128906 C 41.128906 32.128906 42.558594 33.5625 42.558594 35.328125 C 42.59375 36.203125 42.269531 37.054688 41.65625 37.6875 C 41.046875 38.316406 40.203125 38.664062 39.328125 38.65625 Z M 39.359375 38.527344" }) }));
 }
-function i4(t, { title: e }) {
+function ii(t, { title: e }) {
   return se(t, "reddit.url"), "https://www.reddit.com/submit" + re({
     url: t,
     title: e
@@ -6628,7 +6628,7 @@ const i1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "reddit",
-        networkLink: i4,
+        networkLink: ii,
         opts: { title: o },
         windowHeight: 460,
         windowPosition: "windowCenter",
@@ -6638,7 +6638,7 @@ const i1 = ne(
   }
 );
 i1.displayName = "RedditShareButton";
-function n4(t, { title: e }) {
+function ni(t, { title: e }) {
   return se(t, "gab.url"), "https://gab.com/compose" + re({
     url: t,
     text: e
@@ -6652,7 +6652,7 @@ const n1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "gab",
-        networkLink: n4,
+        networkLink: ni,
         opts: { title: o },
         windowHeight: 640,
         windowPosition: "windowCenter",
@@ -6662,10 +6662,10 @@ const n1 = ne(
   }
 );
 n1.displayName = "GabShareButton";
-function o4(t) {
+function oi(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#00d178" }, t), { children: /* @__PURE__ */ i("path", { d: "m17.0506,23.97457l5.18518,0l0,14.23933c0,6.82699 -3.72695,10.09328 -9.33471,10.09328c-2.55969,0 -4.82842,-0.87286 -6.22084,-2.0713l2.07477,-3.88283c1.19844,0.81051 2.33108,1.29543 3.85511,1.29543c2.75366,0 4.44049,-1.97432 4.44049,-4.82149l0,-0.87286c-1.16728,1.39242 -2.81947,2.0713 -4.63446,2.0713c-4.44048,0 -7.81068,-3.68885 -7.81068,-8.28521c0,-4.59289 3.37019,-8.28174 7.81068,-8.28174c1.81499,0 3.46718,0.67888 4.63446,2.0713l0,-1.55521zm-3.62997,11.39217c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm25.7077,4.13913l-5.18518,0l0,-1.29197c-1.00448,1.13264 -2.3969,1.81152 -4.21188,1.81152c-3.62997,0 -5.63893,-2.52504 -5.63893,-5.4034c0,-4.27076 5.251,-5.85715 9.78846,-4.49937c-0.09698,-1.39241 -0.9733,-2.39343 -2.78829,-2.39343c-1.26426,0 -2.72248,0.48492 -3.62997,1.00102l-1.5552,-3.72003c1.19844,-0.77587 3.40136,-1.55174 5.96452,-1.55174c3.78931,0 7.25648,2.13365 7.25648,7.95962l0,8.08777zm-5.18518,-6.14809c-2.42806,-0.77587 -4.66563,-0.3533 -4.66563,1.36124c0,1.00101 0.84168,1.6799 1.84616,1.6799c1.20191,0 2.56315,-0.96984 2.81947,-3.04115zm13.00626,-17.66495l0,9.83695c1.16727,-1.39242 2.81946,-2.0713 4.63445,-2.0713c4.44048,0 7.81068,3.68885 7.81068,8.28174c0,4.59636 -3.37019,8.28521 -7.81068,8.28521c-1.81499,0 -3.46718,-0.67888 -4.63445,-2.0713l0,1.55174l-5.18519,0l0,-23.81304l5.18519,0zm3.62997,19.67391c1.97777,0 3.62997,-1.6522 3.62997,-3.62652c0,-1.97432 -1.6522,-3.62305 -3.62997,-3.62305c-1.97778,0 -3.62997,1.64873 -3.62997,3.62305c0,1.97432 1.65219,3.62652 3.62997,3.62652zm0,0" }) }));
 }
-function r4(t, e) {
+function ri(t, e) {
   const n = `https://www.reddit.com/api/info.json?limit=1&url=${t}`;
   t0(n, { param: "jsonp" }, (o, r) => {
     e(
@@ -6673,11 +6673,11 @@ function r4(t, e) {
     );
   });
 }
-i0(r4);
-function a4(t) {
+i0(ri);
+function ai(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#26A5E4" }, t), { children: /* @__PURE__ */ i("path", { d: "m45.90873,15.44335c-0.6901,-0.0281 -1.37668,0.14048 -1.96142,0.41265c-0.84989,0.32661 -8.63939,3.33986 -16.5237,6.39174c-3.9685,1.53296 -7.93349,3.06593 -10.98537,4.24067c-3.05012,1.1765 -5.34694,2.05098 -5.4681,2.09312c-0.80775,0.28096 -1.89996,0.63566 -2.82712,1.72788c-0.23354,0.27218 -0.46884,0.62161 -0.58825,1.10275c-0.11941,0.48114 -0.06673,1.09222 0.16682,1.5716c0.46533,0.96052 1.25376,1.35737 2.18443,1.71383c3.09051,0.99037 6.28638,1.93508 8.93263,2.8236c0.97632,3.44171 1.91401,6.89571 2.84116,10.34268c0.30554,0.69185 0.97105,0.94823 1.65764,0.95525l-0.00351,0.03512c0,0 0.53908,0.05268 1.06412,-0.07375c0.52679,-0.12292 1.18879,-0.42846 1.79109,-0.99212c0.662,-0.62161 2.45836,-2.38812 3.47683,-3.38552l7.6736,5.66477l0.06146,0.03512c0,0 0.84989,0.59703 2.09312,0.68132c0.62161,0.04214 1.4399,-0.07726 2.14229,-0.59176c0.70766,-0.51626 1.1765,-1.34683 1.396,-2.29506c0.65673,-2.86224 5.00979,-23.57745 5.75257,-27.00686l-0.02107,0.08077c0.51977,-1.93157 0.32837,-3.70159 -0.87096,-4.74991c-0.60054,-0.52152 -1.2924,-0.7498 -1.98425,-0.77965l0,0.00176zm-0.2072,3.29069c0.04741,0.0439 0.0439,0.0439 0.00351,0.04741c-0.01229,-0.00351 0.14048,0.2072 -0.15804,1.32576l-0.01229,0.04214l-0.00878,0.03863c-0.75858,3.50668 -5.15554,24.40802 -5.74203,26.96472c-0.08077,0.34417 -0.11414,0.31959 -0.09482,0.29852c-0.1756,-0.02634 -0.50045,-0.16506 -0.52679,-0.1756l-13.13468,-9.70175c4.4988,-4.33199 9.09945,-8.25307 13.744,-12.43229c0.8218,-0.41265 0.68483,-1.68573 -0.29852,-1.70681c-1.04305,0.24584 -1.92279,0.99564 -2.8798,1.47502c-5.49971,3.2626 -11.11882,6.13186 -16.55882,9.49279c-2.792,-0.97105 -5.57873,-1.77704 -8.15298,-2.57601c2.2336,-0.89555 4.00889,-1.55579 5.75608,-2.23009c3.05188,-1.1765 7.01687,-2.7042 10.98537,-4.24067c7.94051,-3.06944 15.92667,-6.16346 16.62028,-6.43037l0.05619,-0.02283l0.05268,-0.02283c0.19316,-0.0878 0.30378,-0.09658 0.35471,-0.10009c0,0 -0.01756,-0.05795 -0.00351,-0.04566l-0.00176,0zm-20.91715,22.0638l2.16687,1.60145c-0.93418,0.91311 -1.81743,1.77353 -2.45485,2.38812l0.28798,-3.98957" }) }));
 }
-function s4(t, { title: e }) {
+function si(t, { title: e }) {
   return se(t, "telegram.url"), "https://telegram.me/share/url" + re({
     url: t,
     text: e
@@ -6691,7 +6691,7 @@ const o1 = ne(
       z(J({}, r), {
         forwardedRef: e,
         networkName: "telegram",
-        networkLink: s4,
+        networkLink: si,
         opts: { title: o },
         windowHeight: 400,
         windowWidth: 550
@@ -6700,10 +6700,10 @@ const o1 = ne(
   }
 );
 o1.displayName = "TelegramShareButton";
-function c4(t) {
+function ci(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#000000" }, t), { children: /* @__PURE__ */ i("path", { d: "M41.4569 31.0027C41.2867 30.9181 41.1138 30.8366 40.9386 30.7586C40.6336 24.9274 37.5624 21.5891 32.4055 21.5549C32.3821 21.5548 32.3589 21.5548 32.3355 21.5548C29.251 21.5548 26.6857 22.9207 25.1067 25.4063L27.9429 27.4247C29.1224 25.5681 30.9736 25.1723 32.3369 25.1723C32.3526 25.1723 32.3684 25.1723 32.384 25.1724C34.082 25.1837 35.3633 25.6958 36.1926 26.6947C36.7961 27.4218 37.1997 28.4267 37.3996 29.6949C35.8941 29.4294 34.266 29.3478 32.5255 29.4513C27.6225 29.7443 24.4705 32.711 24.6822 36.8332C24.7896 38.9242 25.7937 40.7231 27.5094 41.8982C28.96 42.8916 30.8282 43.3774 32.7699 43.2674C35.3341 43.1216 37.3456 42.1066 38.749 40.2507C39.8148 38.8413 40.4889 37.0149 40.7865 34.7136C42.0085 35.4787 42.9142 36.4855 43.4144 37.6959C44.2649 39.7534 44.3145 43.1344 41.6553 45.8908C39.3255 48.3055 36.525 49.3501 32.2926 49.3824C27.5977 49.3463 24.0471 47.7842 21.7385 44.7396C19.5768 41.8886 18.4595 37.7706 18.4179 32.5C18.4595 27.2293 19.5768 23.1113 21.7385 20.2604C24.0471 17.2157 27.5977 15.6537 32.2925 15.6175C37.0215 15.654 40.634 17.2235 43.0309 20.2829C44.2062 21.7831 45.0923 23.6698 45.6764 25.8696L49 24.9496C48.2919 22.2419 47.1778 19.9087 45.6616 17.9736C42.5888 14.0514 38.0947 12.0417 32.3041 12H32.2809C26.5022 12.0415 22.0584 14.0589 19.073 17.9961C16.4165 21.4997 15.0462 26.3747 15.0001 32.4856L15 32.5L15.0001 32.5144C15.0462 38.6252 16.4165 43.5004 19.073 47.004C22.0584 50.941 26.5022 52.9586 32.2809 53H32.3041C37.4418 52.9631 41.0632 51.5676 44.0465 48.4753C47.9496 44.4297 47.8321 39.3587 46.5457 36.2457C45.6227 34.0134 43.8631 32.2002 41.4569 31.0027ZM32.5863 39.6551C30.4374 39.7807 28.205 38.78 28.0949 36.6367C28.0133 35.0476 29.185 33.2743 32.7182 33.0631C33.1228 33.0389 33.5199 33.027 33.9099 33.027C35.1933 33.027 36.3939 33.1564 37.4854 33.4039C37.0783 38.6788 34.6902 39.5353 32.5863 39.6551Z" }) }));
 }
-function l4(t, { title: e }) {
+function li(t, { title: e }) {
   return se(t, "threads.url"), "https://threads.net/intent/post" + re({
     url: t,
     text: e
@@ -6711,14 +6711,14 @@ function l4(t, { title: e }) {
 }
 const r1 = ne(
   (t, e) => {
-    var n = t, { hashtags: o, related: r, title: a, via: l } = n, d = oe(n, ["hashtags", "related", "title", "via"]);
+    var n = t, { hashtags: o, related: r, title: s, via: l } = n, d = oe(n, ["hashtags", "related", "title", "via"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, d), {
         forwardedRef: e,
         networkName: "threads",
-        networkLink: l4,
-        opts: { title: a },
+        networkLink: li,
+        opts: { title: s },
         windowHeight: 600,
         windowWidth: 550
       })
@@ -6726,10 +6726,10 @@ const r1 = ne(
   }
 );
 r1.displayName = "ThreadsShareButton";
-function d4(t) {
+function di(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#36465D" }, t), { children: /* @__PURE__ */ i("path", { d: "M39.2,41c-0.6,0.3-1.6,0.5-2.4,0.5c-2.4,0.1-2.9-1.7-2.9-3v-9.3h6v-4.5h-6V17c0,0-4.3,0-4.4,0 c-0.1,0-0.2,0.1-0.2,0.2c-0.3,2.3-1.4,6.4-5.9,8.1v3.9h3V39c0,3.4,2.5,8.1,9,8c2.2,0,4.7-1,5.2-1.8L39.2,41z" }) }));
 }
-function m4(t, {
+function mi(t, {
   title: e,
   caption: n,
   tags: o,
@@ -6745,16 +6745,16 @@ function m4(t, {
 }
 const a1 = ne(
   (t, e) => {
-    var n = t, { caption: o, posttype: r, tags: a, title: l } = n, d = oe(n, ["caption", "posttype", "tags", "title"]);
+    var n = t, { caption: o, posttype: r, tags: s, title: l } = n, d = oe(n, ["caption", "posttype", "tags", "title"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, d), {
         forwardedRef: e,
         networkName: "tumblr",
-        networkLink: m4,
+        networkLink: mi,
         opts: {
           title: l,
-          tags: (a || []).join(","),
+          tags: (s || []).join(","),
           caption: o,
           posttype: r || "link"
         },
@@ -6765,7 +6765,7 @@ const a1 = ne(
   }
 );
 a1.displayName = "TumblrShareButton";
-function p4(t, e) {
+function pi(t, e) {
   return t0(
     "https://api.tumblr.com/v2/share/stats" + re({
       url: t
@@ -6775,8 +6775,8 @@ function p4(t, e) {
     }
   );
 }
-i0(p4);
-function h4(t, {
+i0(pi);
+function hi(t, {
   title: e,
   via: n,
   hashtags: o = [],
@@ -6792,16 +6792,16 @@ function h4(t, {
 }
 const s1 = ne(
   (t, e) => {
-    var n = t, { hashtags: o, related: r, title: a, via: l } = n, d = oe(n, ["hashtags", "related", "title", "via"]);
+    var n = t, { hashtags: o, related: r, title: s, via: l } = n, d = oe(n, ["hashtags", "related", "title", "via"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, d), {
         forwardedRef: e,
         networkName: "twitter",
-        networkLink: h4,
+        networkLink: hi,
         opts: {
           hashtags: o,
-          title: a,
+          title: s,
           via: l,
           related: r
         },
@@ -6814,23 +6814,23 @@ const s1 = ne(
 s1.displayName = "XShareButton";
 const c1 = ne((t, e) => /* @__PURE__ */ i(s1, z(J({}, t), { ref: e })));
 c1.displayName = "TwitterShareButton";
-function u4(t) {
+function ui(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#7360F2" }, t), { children: /* @__PURE__ */ i("path", { d: "m31.0,12.3c9.0,0.2 16.4,6.2 18.0,15.2c0.2,1.5 0.3,3.0 0.4,4.6a1.0,1.0 0 0 1 -0.8,1.2l-0.1,0a1.1,1.1 0 0 1 -1.0,-1.2l0,0c-0.0,-1.2 -0.1,-2.5 -0.3,-3.8a16.1,16.1 0 0 0 -13.0,-13.5c-1.0,-0.1 -2.0,-0.2 -3.0,-0.3c-0.6,-0.0 -1.4,-0.1 -1.6,-0.8a1.1,1.1 0 0 1 0.9,-1.2l0.6,0l0.0,-0.0zm10.6,39.2a19.9,19.9 0 0 1 -2.1,-0.6c-6.9,-2.9 -13.2,-6.6 -18.3,-12.2a47.5,47.5 0 0 1 -7.0,-10.7c-0.8,-1.8 -1.6,-3.7 -2.4,-5.6c-0.6,-1.7 0.3,-3.4 1.4,-4.7a11.3,11.3 0 0 1 3.7,-2.8a2.4,2.4 0 0 1 3.0,0.7a39.0,39.0 0 0 1 4.7,6.5a3.1,3.1 0 0 1 -0.8,4.2c-0.3,0.2 -0.6,0.5 -1.0,0.8a3.3,3.3 0 0 0 -0.7,0.7a2.1,2.1 0 0 0 -0.1,1.9c1.7,4.9 4.7,8.7 9.7,10.8a5.0,5.0 0 0 0 2.5,0.6c1.5,-0.1 2.0,-1.8 3.1,-2.7a2.9,2.9 0 0 1 3.5,-0.1c1.1,0.7 2.2,1.4 3.3,2.2a37.8,37.8 0 0 1 3.1,2.4a2.4,2.4 0 0 1 0.7,3.0a10.4,10.4 0 0 1 -4.4,4.8a10.8,10.8 0 0 1 -1.9,0.6c-0.7,-0.2 0.6,-0.2 0,0l0.0,0l0,-0.0zm3.1,-21.4a4.2,4.2 0 0 1 -0.0,0.6a1.0,1.0 0 0 1 -1.9,0.1a2.7,2.7 0 0 1 -0.1,-0.8a10.9,10.9 0 0 0 -1.4,-5.5a10.2,10.2 0 0 0 -4.2,-4.0a12.3,12.3 0 0 0 -3.4,-1.0c-0.5,-0.0 -1.0,-0.1 -1.5,-0.2a0.9,0.9 0 0 1 -0.9,-1.0l0,-0.1a0.9,0.9 0 0 1 0.9,-0.9l0.1,0a14.1,14.1 0 0 1 5.9,1.5a11.9,11.9 0 0 1 6.5,9.3c0,0.1 0.0,0.3 0.0,0.5c0,0.4 0.0,0.9 0.0,1.5l0,0l0.0,0.0zm-5.6,-0.2a1.1,1.1 0 0 1 -1.2,-0.9l0,-0.1a11.3,11.3 0 0 0 -0.2,-1.4a4.0,4.0 0 0 0 -1.5,-2.3a3.9,3.9 0 0 0 -1.2,-0.5c-0.5,-0.1 -1.1,-0.1 -1.6,-0.2a1.0,1.0 0 0 1 -0.8,-1.1l0,0l0,0a1.0,1.0 0 0 1 1.1,-0.8c3.4,0.2 6.0,2.0 6.3,6.2a2.8,2.8 0 0 1 0,0.8a0.8,0.8 0 0 1 -0.8,0.7l0,0l0.0,-0.0z" }) }));
 }
-function f4(t, { title: e, separator: n }) {
+function fi(t, { title: e, separator: n }) {
   return se(t, "viber.url"), "viber://forward" + re({
     text: e ? e + n + t : t
   });
 }
 const l1 = ne(
   (t, e) => {
-    var n = t, { separator: o, title: r } = n, a = oe(n, ["separator", "title"]);
+    var n = t, { separator: o, title: r } = n, s = oe(n, ["separator", "title"]);
     return /* @__PURE__ */ i(
       ce,
-      z(J({}, a), {
+      z(J({}, s), {
         forwardedRef: e,
         networkName: "viber",
-        networkLink: f4,
+        networkLink: fi,
         opts: {
           title: r,
           separator: o || " "
@@ -6842,10 +6842,10 @@ const l1 = ne(
   }
 );
 l1.displayName = "ViberShareButton";
-function y4(t) {
+function yi(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#0077FF" }, t), { children: /* @__PURE__ */ i("path", { d: "M44.94,44.84h-0.2c-2.17-.36-3.66-1.92-4.92-3.37C39.1,40.66,38,38.81,36.7,39c-1.85.3-.93,3.52-1.71,4.9-0.62,1.11-3.29.91-5.12,0.71-5.79-.62-8.75-3.77-11.35-7.14A64.13,64.13,0,0,1,11.6,26a10.59,10.59,0,0,1-1.51-4.49C11,20.7,12.56,21,14.11,21c1.31,0,3.36-.29,4.32.2C19,21.46,19.57,23,20,24a37.18,37.18,0,0,0,3.31,5.82c0.56,0.81,1.41,2.35,2.41,2.14s1.06-2.63,1.1-4.18c0-1.77,0-4-.5-4.9S25,22,24.15,21.47c0.73-1.49,2.72-1.63,5.12-1.63,2,0,4.84-.23,5.62,1.12s0.25,3.85.2,5.71c-0.06,2.09-.41,4.25,1,5.21,1.09-.12,1.68-1.2,2.31-2A28,28,0,0,0,41.72,24c0.44-1,.91-2.65,1.71-3,1.21-.47,3.15-0.1,4.92-0.1,1.46,0,4.05-.41,4.52.61,0.39,0.85-.75,3-1.1,3.57a61.88,61.88,0,0,1-4.12,5.61c-0.58.78-1.78,2-1.71,3.27,0.05,0.94,1,1.67,1.71,2.35a33.12,33.12,0,0,1,3.92,4.18c0.47,0.62,1.5,2,1.4,2.76C52.66,45.81,46.88,44.24,44.94,44.84Z" }) }));
 }
-function x4(t, { title: e, image: n, noParse: o, noVkLinks: r }) {
+function xi(t, { title: e, image: n, noParse: o, noVkLinks: r }) {
   return se(t, "vk.url"), "https://vk.com/share.php" + re({
     url: t,
     title: e,
@@ -6856,18 +6856,18 @@ function x4(t, { title: e, image: n, noParse: o, noVkLinks: r }) {
 }
 const d1 = ne(
   (t, e) => {
-    var n = t, { image: o, noParse: r, noVkLinks: a, title: l } = n, d = oe(n, ["image", "noParse", "noVkLinks", "title"]);
+    var n = t, { image: o, noParse: r, noVkLinks: s, title: l } = n, d = oe(n, ["image", "noParse", "noVkLinks", "title"]);
     return /* @__PURE__ */ i(
       ce,
       z(J({}, d), {
         forwardedRef: e,
         networkName: "vk",
-        networkLink: x4,
+        networkLink: xi,
         opts: {
           title: l,
           image: o,
           noParse: r,
-          noVkLinks: a
+          noVkLinks: s
         },
         windowHeight: 460,
         windowWidth: 660
@@ -6876,11 +6876,11 @@ const d1 = ne(
   }
 );
 d1.displayName = "VKShareButton";
-function E4(t, e) {
+function Ei(t, e) {
   window.VK || (window.VK = {}), window.VK.Share = {
-    count: (r, a) => {
+    count: (r, s) => {
       var l, d;
-      return (d = (l = window.VK.callbacks) == null ? void 0 : l[r]) == null ? void 0 : d.call(l, a);
+      return (d = (l = window.VK.callbacks) == null ? void 0 : l[r]) == null ? void 0 : d.call(l, s);
     }
   }, window.VK.callbacks = [];
   const n = "https://vk.com/share.php", o = window.VK.callbacks.length;
@@ -6892,11 +6892,11 @@ function E4(t, e) {
     })
   );
 }
-i0(E4);
-function k4(t) {
+i0(Ei);
+function gi(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#E6162D" }, t), { children: /* @__PURE__ */ i("path", { d: "M40.9756152,15.0217119 C40.5000732,15.0546301 39.9999314,15.1204666 39.5325878,15.2192213 C38.6634928,15.4085016 38.0977589,16.2643757 38.2863368,17.1284787 C38.4667163,18.0008129 39.3194143,18.5686519 40.1885094,18.3793715 C42.8613908,17.8115326 45.7720411,18.6427174 47.7316073,20.8153207 C49.6911735,22.996153 50.2077122,25.975254 49.3714112,28.5840234 C49.1008441,29.4316684 49.5763861,30.3533789 50.4208857,30.6249537 C51.2653852,30.8965286 52.1754769,30.4192153 52.4542425,29.5715703 C53.6349013,25.9011885 52.9133876,21.7699494 50.1585171,18.7085538 C48.0923641,16.4042776 45.2063093,15.1533848 42.3530505,15.0217119 C41.8775084,14.9970227 41.4511594,14.9887937 40.9756152,15.0217119 Z M27.9227762,19.8277737 C24.9957268,20.140498 20.863421,22.4365431 17.2312548,26.0822378 C13.2711279,30.0571148 11,34.2871065 11,37.9328012 C11,44.9032373 19.8713401,49.125 28.5786978,49.125 C39.9917329,49.125 47.600423,42.4261409 47.600423,37.1427636 C47.600423,33.9496952 44.9603397,32.1638816 42.549827,31.4149913 C41.9594976,31.2339421 41.5167516,31.1434164 41.8283133,30.3616079 C42.5006339,28.66632 42.6236176,27.1932286 41.8939054,26.1480742 C40.5328692,24.1894405 36.7203236,24.2881952 32.448635,26.0822378 C32.448635,26.0822378 31.1203949,26.6912261 31.4647526,25.6213825 C32.1206742,23.4981576 32.0304845,21.712342 31.0056075,20.6836478 C30.2840938,19.9512176 29.2510184,19.6878718 27.9227762,19.8277737 Z M42.0906819,20.6836478 C41.6233383,20.6589586 41.1723917,20.716566 40.7132466,20.8153207 C39.9671353,20.9716828 39.4997917,21.7781784 39.6637721,22.5270687 C39.8277525,23.275959 40.5574647,23.7450433 41.303576,23.5804521 C42.1972686,23.3911718 43.2057485,23.6380596 43.8616701,24.3704897 C44.5175916,25.1029198 44.6733735,26.0657797 44.3864073,26.9381118 C44.1486363,27.6705419 44.5093932,28.4770397 45.2391054,28.7156963 C45.9688176,28.9461239 46.780521,28.5922524 47.0100936,27.8598223 C47.584026,26.0740087 47.2396661,24.0248493 45.8950269,22.5270687 C44.886547,21.4078489 43.4845162,20.7494842 42.0906819,20.6836478 Z M29.496988,29.9665891 C35.3100922,30.1723275 39.9917329,33.0691319 40.3852858,37.0769272 C40.8362324,41.6607904 35.5970585,45.9319315 28.6442899,46.6232144 C21.6915214,47.3144973 15.6488446,44.154347 15.197898,39.5787128 C14.7469514,34.9948495 20.059916,30.7237084 27.004486,30.0324256 C27.8735831,29.950131 28.6688875,29.9336709 29.496988,29.9665891 Z M25.5614586,34.3776322 C23.183744,34.5916017 20.9372116,35.9577073 19.9205332,37.9328012 C18.5348994,40.6238672 19.9041362,43.6029661 23.0689567,44.582284 C26.340366,45.5945202 30.1857056,44.0638213 31.5303448,41.1587879 C32.8503864,38.3195909 31.1613894,35.3734082 27.9227762,34.5751416 C27.1438688,34.3776322 26.356763,34.3035667 25.5614586,34.3776322 Z M24.052839,38.7228388 C24.3316067,38.7310678 24.5857748,38.8215935 24.8399449,38.9203482 C25.8648218,39.3400561 26.1845841,40.4428158 25.5614586,41.4221338 C24.9219361,42.3932227 23.5690963,42.8623069 22.5442194,42.4096807 C21.5357395,41.9652856 21.2487754,40.8542948 21.8882979,39.9078951 C22.3638421,39.2001542 23.2247386,38.7146097 24.052839,38.7228388 Z" }) }));
 }
-function g4(t, { title: e, image: n }) {
+function ki(t, { title: e, image: n }) {
   return se(t, "weibo.url"), "http://service.weibo.com/share/share.php" + re({
     url: t,
     title: e,
@@ -6905,13 +6905,13 @@ function g4(t, { title: e, image: n }) {
 }
 const m1 = ne(
   (t, e) => {
-    var n = t, { image: o, title: r } = n, a = oe(n, ["image", "title"]);
+    var n = t, { image: o, title: r } = n, s = oe(n, ["image", "title"]);
     return /* @__PURE__ */ i(
       ce,
-      z(J({}, a), {
+      z(J({}, s), {
         forwardedRef: e,
         networkName: "weibo",
-        networkLink: g4,
+        networkLink: ki,
         opts: {
           title: r,
           image: o
@@ -6924,23 +6924,23 @@ const m1 = ne(
   }
 );
 m1.displayName = "WeiboShareButton";
-function C4(t) {
+function Ci(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#25D366" }, t), { children: /* @__PURE__ */ i("path", { d: "m42.32286,33.93287c-0.5178,-0.2589 -3.04726,-1.49644 -3.52105,-1.66732c-0.4712,-0.17346 -0.81554,-0.2589 -1.15987,0.2589c-0.34175,0.51004 -1.33075,1.66474 -1.63108,2.00648c-0.30032,0.33658 -0.60064,0.36247 -1.11327,0.12945c-0.5178,-0.2589 -2.17994,-0.80259 -4.14759,-2.56312c-1.53269,-1.37217 -2.56312,-3.05503 -2.86603,-3.57283c-0.30033,-0.5178 -0.03366,-0.80259 0.22524,-1.06149c0.23301,-0.23301 0.5178,-0.59547 0.7767,-0.90616c0.25372,-0.31068 0.33657,-0.5178 0.51262,-0.85437c0.17088,-0.36246 0.08544,-0.64725 -0.04402,-0.90615c-0.12945,-0.2589 -1.15987,-2.79613 -1.58964,-3.80584c-0.41424,-1.00971 -0.84142,-0.88027 -1.15987,-0.88027c-0.29773,-0.02588 -0.64208,-0.02588 -0.98382,-0.02588c-0.34693,0 -0.90616,0.12945 -1.37736,0.62136c-0.4712,0.5178 -1.80194,1.76053 -1.80194,4.27186c0,2.51134 1.84596,4.945 2.10227,5.30747c0.2589,0.33657 3.63497,5.51458 8.80262,7.74113c1.23237,0.5178 2.1903,0.82848 2.94111,1.08738c1.23237,0.38836 2.35599,0.33657 3.24402,0.20712c0.99159,-0.15534 3.04985,-1.24272 3.47963,-2.45956c0.44013,-1.21683 0.44013,-2.22654 0.31068,-2.45955c-0.12945,-0.23301 -0.46601,-0.36247 -0.98382,-0.59548m-9.40068,12.84407l-0.02589,0c-3.05503,0 -6.08417,-0.82849 -8.72495,-2.38189l-0.62136,-0.37023l-6.47252,1.68286l1.73463,-6.29129l-0.41424,-0.64725c-1.70875,-2.71846 -2.6149,-5.85116 -2.6149,-9.07706c0,-9.39809 7.68934,-17.06155 17.15993,-17.06155c4.58253,0 8.88029,1.78642 12.11655,5.02268c3.23625,3.21036 5.02267,7.50812 5.02267,12.06476c-0.0078,9.3981 -7.69712,17.06155 -17.14699,17.06155m14.58906,-31.58846c-3.93529,-3.80584 -9.1133,-5.95471 -14.62789,-5.95471c-11.36055,0 -20.60848,9.2065 -20.61625,20.52564c0,3.61684 0.94757,7.14565 2.75211,10.26282l-2.92557,10.63564l10.93337,-2.85309c3.0136,1.63108 6.4052,2.4958 9.85634,2.49839l0.01037,0c11.36574,0 20.61884,-9.2091 20.62403,-20.53082c0,-5.48093 -2.14111,-10.64081 -6.03239,-14.51915" }) }));
 }
-function M4(t, { title: e, separator: n }) {
+function Mi(t, { title: e, separator: n }) {
   return se(t, "whatsapp.url"), "https://api.whatsapp.com/send" + re({
     text: e ? e + n + t : t
   });
 }
 const p1 = ne(
   (t, e) => {
-    var n = t, { separator: o, title: r } = n, a = oe(n, ["separator", "title"]);
+    var n = t, { separator: o, title: r } = n, s = oe(n, ["separator", "title"]);
     return /* @__PURE__ */ i(
       ce,
-      z(J({}, a), {
+      z(J({}, s), {
         forwardedRef: e,
         networkName: "whatsapp",
-        networkLink: M4,
+        networkLink: Mi,
         opts: {
           title: r,
           separator: o || " "
@@ -6952,10 +6952,10 @@ const p1 = ne(
   }
 );
 p1.displayName = "WhatsappShareButton";
-function I4(t) {
+function Ii(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#4526CE" }, t), { children: /* @__PURE__ */ i("path", { d: "M34.019,10.292c0.21,0.017,0.423,0.034,0.636,0.049 c3.657,0.262,6.976,1.464,9.929,3.635c3.331,2.448,5.635,5.65,6.914,9.584c0.699,2.152,0.983,4.365,0.885,6.623 c-0.136,3.171-1.008,6.13-2.619,8.867c-0.442,0.75-0.908,1.492-1.495,2.141c-0.588,0.651-1.29,1.141-2.146,1.383 c-1.496,0.426-3.247-0.283-3.961-1.642c-0.26-0.494-0.442-1.028-0.654-1.548c-1.156-2.838-2.311-5.679-3.465-8.519 c-0.017-0.042-0.037-0.082-0.065-0.145c-0.101,0.245-0.192,0.472-0.284,0.698c-1.237,3.051-2.475,6.103-3.711,9.155 c-0.466,1.153-1.351,1.815-2.538,2.045c-1.391,0.267-2.577-0.154-3.496-1.247c-0.174-0.209-0.31-0.464-0.415-0.717 c-2.128-5.22-4.248-10.442-6.37-15.665c-0.012-0.029-0.021-0.059-0.036-0.104c0.054-0.003,0.103-0.006,0.15-0.006 c1.498-0.001,2.997,0,4.495-0.004c0.12-0.001,0.176,0.03,0.222,0.146c1.557,3.846,3.117,7.691,4.679,11.536 c0.018,0.046,0.039,0.091,0.067,0.159c0.273-0.673,0.536-1.32,0.797-1.968c1.064-2.627,2.137-5.25,3.19-7.883 c0.482-1.208,1.376-1.917,2.621-2.135c1.454-0.255,2.644,0.257,3.522,1.449c0.133,0.18,0.229,0.393,0.313,0.603 c1.425,3.495,2.848,6.991,4.269,10.488c0.02,0.047,0.04,0.093,0.073,0.172c0.196-0.327,0.385-0.625,0.559-0.935 c0.783-1.397,1.323-2.886,1.614-4.461c0.242-1.312,0.304-2.634,0.187-3.962c-0.242-2.721-1.16-5.192-2.792-7.38 c-2.193-2.939-5.086-4.824-8.673-5.625c-1.553-0.346-3.124-0.405-4.705-0.257c-3.162,0.298-6.036,1.366-8.585,3.258 c-3.414,2.534-5.638,5.871-6.623,10.016c-0.417,1.76-0.546,3.547-0.384,5.348c0.417,4.601,2.359,8.444,5.804,11.517 c2.325,2.073,5.037,3.393,8.094,3.989c1.617,0.317,3.247,0.395,4.889,0.242c1-0.094,1.982-0.268,2.952-0.529 c0.04-0.01,0.081-0.018,0.128-0.028c0,1.526,0,3.047,0,4.586c-0.402,0.074-0.805,0.154-1.21,0.221 c-0.861,0.14-1.728,0.231-2.601,0.258c-0.035,0.002-0.071,0.013-0.108,0.021c-0.493,0-0.983,0-1.476,0 c-0.049-0.007-0.1-0.018-0.149-0.022c-0.315-0.019-0.629-0.033-0.945-0.058c-1.362-0.105-2.702-0.346-4.017-0.716 c-3.254-0.914-6.145-2.495-8.66-4.752c-2.195-1.971-3.926-4.29-5.176-6.963c-1.152-2.466-1.822-5.057-1.993-7.774 c-0.014-0.226-0.033-0.451-0.05-0.676c0-0.502,0-1.003,0-1.504c0.008-0.049,0.02-0.099,0.022-0.148 c0.036-1.025,0.152-2.043,0.338-3.052c0.481-2.616,1.409-5.066,2.8-7.331c2.226-3.625,5.25-6.386,9.074-8.254 c2.536-1.24,5.217-1.947,8.037-2.126c0.23-0.015,0.461-0.034,0.691-0.051C33.052,10.292,33.535,10.292,34.019,10.292z" }) }));
 }
-function w4(t, { quote: e, hashtag: n }) {
+function wi(t, { quote: e, hashtag: n }) {
   return se(t, "workplace.url"), "https://work.facebook.com/sharer.php" + re({
     u: t,
     quote: e,
@@ -6964,13 +6964,13 @@ function w4(t, { quote: e, hashtag: n }) {
 }
 const h1 = ne(
   (t, e) => {
-    var n = t, { hashtag: o, quote: r } = n, a = oe(n, ["hashtag", "quote"]);
+    var n = t, { hashtag: o, quote: r } = n, s = oe(n, ["hashtag", "quote"]);
     return /* @__PURE__ */ i(
       ce,
-      z(J({}, a), {
+      z(J({}, s), {
         forwardedRef: e,
         networkName: "workplace",
-        networkLink: w4,
+        networkLink: wi,
         opts: {
           quote: r,
           hashtag: o
@@ -6982,15 +6982,15 @@ const h1 = ne(
   }
 );
 h1.displayName = "WorkplaceShareButton";
-function R4(t) {
+function Ri(t) {
   return /* @__PURE__ */ i(le, z(J({ color: "#000000" }, t), { children: /* @__PURE__ */ i("path", { d: "M 41.116 18.375 h 4.962 l -10.8405 12.39 l 12.753 16.86 H 38.005 l -7.821 -10.2255 L 21.235 47.625 H 16.27 l 11.595 -13.2525 L 15.631 18.375 H 25.87 l 7.0695 9.3465 z m -1.7415 26.28 h 2.7495 L 24.376 21.189 H 21.4255 z" }) }));
 }
-const S4 = "Modern Flash", J4 = "Interactive vector graphics, physics, and retro audio built with Modern Flash.", Z4 = "/modern-flash-og.png", o2 = "https://modern-flash.pro", L4 = (t) => typeof window > "u" ? () => {
-} : (window.addEventListener("popstate", t), () => window.removeEventListener("popstate", t)), b4 = () => typeof window < "u" ? window.location.href : o2, T4 = () => o2, u1 = [
+const Si = "Modern Flash", Ji = "Interactive vector graphics, physics, and retro audio built with Modern Flash.", Zi = "/modern-flash-og.png", o2 = "https://modern-flash.pro", Li = (t) => typeof window > "u" ? () => {
+} : (window.addEventListener("popstate", t), () => window.removeEventListener("popstate", t)), bi = () => typeof window < "u" ? window.location.href : o2, Ti = () => o2, u1 = [
   {
     name: "WhatsApp",
     Button: p1,
-    Icon: C4,
+    Icon: Ci,
     getProps: (t, e) => ({ url: t, title: e, separator: " - " })
   },
   {
@@ -7002,25 +7002,25 @@ const S4 = "Modern Flash", J4 = "Interactive vector graphics, physics, and retro
   {
     name: "Twitter",
     Button: c1,
-    Icon: R4,
+    Icon: Ri,
     getProps: (t, e, n) => ({ url: t, title: `${e} - ${n}` })
   },
   {
     name: "LinkedIn",
     Button: X2,
-    Icon: Kt,
+    Icon: vt,
     getProps: (t, e, n) => ({ url: t, title: e, summary: n })
   },
   {
     name: "Reddit",
     Button: i1,
-    Icon: t4,
+    Icon: ti,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
     name: "Telegram",
     Button: o1,
-    Icon: a4,
+    Icon: ai,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
@@ -7032,7 +7032,7 @@ const S4 = "Modern Flash", J4 = "Interactive vector graphics, physics, and retro
   {
     name: "Threads",
     Button: r1,
-    Icon: c4,
+    Icon: ci,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
@@ -7050,7 +7050,7 @@ const S4 = "Modern Flash", J4 = "Interactive vector graphics, physics, and retro
   {
     name: "Tumblr",
     Button: a1,
-    Icon: d4,
+    Icon: di,
     getProps: (t, e, n) => ({ url: t, title: e, caption: n })
   },
   {
@@ -7062,25 +7062,25 @@ const S4 = "Modern Flash", J4 = "Interactive vector graphics, physics, and retro
   {
     name: "Viber",
     Button: l1,
-    Icon: u4,
+    Icon: ui,
     getProps: (t, e) => ({ url: t, title: e })
   },
   {
     name: "VK",
     Button: d1,
-    Icon: y4,
+    Icon: yi,
     getProps: (t, e, n, o) => ({ url: t, title: e, description: n, image: o })
   },
   {
     name: "Weibo",
     Button: m1,
-    Icon: k4,
+    Icon: gi,
     getProps: (t, e, n, o) => ({ url: t, title: e, image: o })
   },
   {
     name: "Workplace",
     Button: h1,
-    Icon: I4,
+    Icon: Ii,
     getProps: (t, e) => ({ url: t, quote: e })
   },
   {
@@ -7116,11 +7116,11 @@ const S4 = "Modern Flash", J4 = "Interactive vector graphics, physics, and retro
   {
     name: "Gab",
     Button: n1,
-    Icon: o4,
+    Icon: oi,
     getProps: (t, e) => ({ url: t, title: e })
   }
-], j4 = u1.slice(0, 4), Y4 = u1.slice(4);
-function Q4(t, e) {
+], ji = u1.slice(0, 4), Yi = u1.slice(4);
+function Qi(t, e) {
   if (/^https?:\/\//i.test(t)) return t;
   try {
     const n = new URL(e);
@@ -7129,7 +7129,7 @@ function Q4(t, e) {
     return t;
   }
 }
-function G4(t) {
+function Gi(t) {
   return typeof navigator < "u" && navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : new Promise((e, n) => {
     try {
       const o = document.createElement("textarea");
@@ -7139,17 +7139,42 @@ function G4(t) {
     }
   });
 }
-function z4({
+function zi({
   isOpen: t,
   onClose: e,
   url: n,
-  title: o = S4,
-  description: r = J4,
-  image: a,
+  title: o = Si,
+  description: r = Ji,
+  image: s,
   theme: l = "default"
 }) {
-  var Y;
-  const s = l === "budbuddies" ? {
+  var v;
+  const a = l === "trinitron" ? {
+    backdrop: "rgba(5, 8, 12, 0.78)",
+    panelBg: "linear-gradient(175deg, #1d222b 0%, #12151b 100%)",
+    panelBorder: "1px solid rgba(148, 163, 184, 0.28)",
+    headerBg: "#090d12",
+    divider: "rgba(148, 163, 184, 0.16)",
+    surfaceBg: "#090d12",
+    surfaceHoverBg: "#151b24",
+    surfaceBorder: "#2b323d",
+    accent: "#4ade80",
+    accentBorder: "rgba(74, 222, 128, 0.55)",
+    figureBg: "#090d12",
+    previewBg: "radial-gradient(ellipse at 50% 45%, #1d222b 0%, #090d12 100%)",
+    previewBadgeBg: "rgba(9, 13, 18, 0.92)",
+    previewBadgeBorder: "#2b323d",
+    previewBadgeText: "#4ade80",
+    figcaptionBg: "#090d12",
+    headingText: "#4ade80",
+    mutedText: "#94a3b8",
+    bodyText: "#cbd5e1",
+    copyIconBg: "#151b24",
+    copiedIconBg: "#166534",
+    copiedBadgeText: "#86efac",
+    copiedBadgeBg: "rgba(74, 222, 128, 0.16)",
+    copiedBadgeBorder: "rgba(74, 222, 128, 0.45)"
+  } : l === "budbuddies" ? {
     backdrop: "rgba(17, 6, 23, 0.82)",
     panelBg: "linear-gradient(160deg, #2D1538 0%, #1B0B24 100%)",
     panelBorder: "1px solid rgba(138, 106, 173, 0.35)",
@@ -7249,7 +7274,7 @@ function z4({
     copiedBadgeText: "#5eead4",
     copiedBadgeBg: "rgba(21, 134, 143, 0.25)",
     copiedBadgeBorder: "rgba(21, 134, 143, 0.45)"
-  }, [p, h] = P(!1), [M, y] = P(!1), E = S(null), x = C1(L4, b4, T4), w = n || x || o2, Z = typeof document < "u" && ((Y = document.querySelector('meta[property="og:image"]')) == null ? void 0 : Y.getAttribute("content")) || void 0, g = a || Z || Z4, V = Q4(g, w), $ = (() => {
+  }, [h, M] = P(!1), [f, g] = P(!1), x = S(null), L = C1(Li, bi, Ti), w = n || L || o2, k = typeof document < "u" && ((v = document.querySelector('meta[property="og:image"]')) == null ? void 0 : v.getAttribute("content")) || void 0, V = s || k || Zi, $ = Qi(V, w), F = (() => {
     try {
       return new URL(w).hostname.replace(/^www\./, "");
     } catch {
@@ -7258,45 +7283,45 @@ function z4({
   })();
   if (X(() => {
     if (!t) return;
-    const b = (K) => {
-      K.key === "Escape" && (K.stopPropagation(), e());
+    const G = (U) => {
+      U.key === "Escape" && (U.stopPropagation(), e());
     };
-    return window.addEventListener("keydown", b, !0), () => {
-      window.removeEventListener("keydown", b, !0);
+    return window.addEventListener("keydown", G, !0), () => {
+      window.removeEventListener("keydown", G, !0);
     };
   }, [t, e]), X(() => () => {
-    E.current !== null && window.clearTimeout(E.current);
+    x.current !== null && window.clearTimeout(x.current);
   }, []), !t || typeof document > "u")
     return null;
-  const F = async () => {
+  const W = async () => {
     try {
-      await G4(w), h(!0), E.current !== null && window.clearTimeout(E.current), E.current = window.setTimeout(() => {
-        h(!1);
+      await Gi(w), M(!0), x.current !== null && window.clearTimeout(x.current), x.current = window.setTimeout(() => {
+        M(!1);
       }, 2e3);
     } catch {
     }
-  }, v = ({ name: b, Button: K, Icon: U, getProps: ee }) => {
-    const ie = ee(w, o, r, V);
+  }, j = ({ name: G, Button: U, Icon: ee, getProps: ie }) => {
+    const I = ie(w, o, r, $);
     return /* @__PURE__ */ i(
-      K,
+      U,
       {
-        ...ie,
+        ...I,
         className: "pd-share-network-btn",
         onClick: () => e(),
         children: /* @__PURE__ */ u(
           "div",
           {
-            title: `Share to ${b}`,
-            "aria-label": `Share to ${b}`,
+            title: `Share to ${G}`,
+            "aria-label": `Share to ${G}`,
             className: "pd-share-network-row",
             children: [
-              /* @__PURE__ */ i(U, { size: 20, round: !0, style: { flexShrink: 0 } }),
-              /* @__PURE__ */ i("span", { style: { fontSize: "13px", fontWeight: 700 }, children: b })
+              /* @__PURE__ */ i(ee, { size: 20, round: !0, style: { flexShrink: 0 } }),
+              /* @__PURE__ */ i("span", { style: { fontSize: "13px", fontWeight: 700 }, children: G })
             ]
           }
         )
       },
-      b
+      G
     );
   };
   return ot(
@@ -7307,8 +7332,8 @@ function z4({
         "aria-modal": "true",
         "aria-label": "Share options",
         className: "pd-share-backdrop",
-        onClick: (b) => {
-          b.target === b.currentTarget && e();
+        onClick: (G) => {
+          G.target === G.currentTarget && e();
         },
         children: [
           /* @__PURE__ */ i("style", { children: `
@@ -7316,7 +7341,7 @@ function z4({
           position: fixed;
           inset: 0;
           z-index: 9999;
-          background: ${s.backdrop};
+          background: ${a.backdrop};
           backdrop-filter: blur(6px);
           display: flex;
           align-items: center;
@@ -7328,9 +7353,9 @@ function z4({
           width: 100%;
           max-width: 720px;
           max-height: min(88dvh, 720px);
-          background: ${s.panelBg};
-          color: ${s.headingText};
-          border: ${s.panelBorder};
+          background: ${a.panelBg};
+          color: ${a.headingText};
+          border: ${a.panelBorder};
           border-radius: 20px;
           box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
           display: flex;
@@ -7352,16 +7377,16 @@ function z4({
           }
           .pd-share-col-right {
             padding-left: 20px;
-            border-left: 1px solid ${s.divider};
+            border-left: 1px solid ${a.divider};
           }
         }
         .pd-share-close-btn {
           min-width: 44px;
           min-height: 44px;
           border-radius: 12px;
-          border: 1px solid ${s.surfaceBorder};
-          background: ${s.surfaceBg};
-          color: ${s.bodyText};
+          border: 1px solid ${a.surfaceBorder};
+          background: ${a.surfaceBg};
+          color: ${a.bodyText};
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -7369,15 +7394,15 @@ function z4({
           transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-close-btn:hover {
-          background: ${s.surfaceHoverBg};
-          border-color: ${s.accentBorder};
-          color: ${s.headingText};
+          background: ${a.surfaceHoverBg};
+          border-color: ${a.accentBorder};
+          color: ${a.headingText};
         }
         .pd-share-close-btn:focus-visible,
         .pd-share-copy-btn:focus-visible,
         .pd-share-more-btn:focus-visible,
         .pd-share-network-btn:focus-visible {
-          outline: 2px solid ${s.accent};
+          outline: 2px solid ${a.accent};
           outline-offset: 2px;
         }
         .pd-share-copy-btn {
@@ -7388,16 +7413,16 @@ function z4({
           min-height: 44px;
           padding: 8px 10px;
           border-radius: 12px;
-          border: 1px solid ${s.surfaceBorder};
-          background: ${s.surfaceBg};
+          border: 1px solid ${a.surfaceBorder};
+          background: ${a.surfaceBg};
           color: inherit;
           text-align: left;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-copy-btn:hover {
-          background: ${s.surfaceHoverBg};
-          border-color: ${s.accentBorder};
+          background: ${a.surfaceHoverBg};
+          border-color: ${a.accentBorder};
         }
         .pd-share-network-btn {
           display: flex !important;
@@ -7416,15 +7441,15 @@ function z4({
           min-height: 44px;
           padding: 8px 14px;
           border-radius: 12px;
-          background: ${s.surfaceBg};
-          border: 1px solid ${s.surfaceBorder};
-          color: ${s.headingText};
+          background: ${a.surfaceBg};
+          border: 1px solid ${a.surfaceBorder};
+          color: ${a.headingText};
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-network-row:hover {
-          background: ${s.surfaceHoverBg};
-          border-color: ${s.accentBorder};
+          background: ${a.surfaceHoverBg};
+          border-color: ${a.accentBorder};
         }
         .pd-share-more-btn {
           display: flex;
@@ -7434,18 +7459,18 @@ function z4({
           min-height: 44px;
           padding: 10px 14px;
           border-radius: 12px;
-          border: 1px solid ${s.surfaceBorder};
-          background: ${s.surfaceBg};
-          color: ${s.bodyText};
+          border: 1px solid ${a.surfaceBorder};
+          background: ${a.surfaceBg};
+          color: ${a.bodyText};
           font-size: 13px;
           font-weight: 700;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-more-btn:hover {
-          background: ${s.surfaceHoverBg};
-          border-color: ${s.accentBorder};
-          color: ${s.headingText};
+          background: ${a.surfaceHoverBg};
+          border-color: ${a.accentBorder};
+          color: ${a.headingText};
         }
       ` }),
           /* @__PURE__ */ u("div", { className: "pd-share-panel", children: [
@@ -7457,8 +7482,8 @@ function z4({
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "14px 20px",
-                  borderBottom: `1px solid ${s.divider}`,
-                  background: s.headerBg
+                  borderBottom: `1px solid ${a.divider}`,
+                  background: a.headerBg
                 },
                 children: [
                   /* @__PURE__ */ u("div", { style: { display: "flex", alignItems: "center", gap: "10px" }, children: [
@@ -7466,7 +7491,7 @@ function z4({
                       "div",
                       {
                         style: {
-                          color: s.headingText,
+                          color: a.headingText,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -7481,7 +7506,7 @@ function z4({
                         ] })
                       }
                     ),
-                    /* @__PURE__ */ i("h2", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: s.headingText }, children: "Share" })
+                    /* @__PURE__ */ i("h2", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: a.headingText }, children: "Share" })
                   ] }),
                   /* @__PURE__ */ i(
                     "button",
@@ -7508,8 +7533,8 @@ function z4({
                       margin: 0,
                       borderRadius: "14px",
                       overflow: "hidden",
-                      border: `1px solid ${s.surfaceBorder}`,
-                      background: s.figureBg,
+                      border: `1px solid ${a.surfaceBorder}`,
+                      background: a.figureBg,
                       display: "flex",
                       flexDirection: "column"
                     },
@@ -7522,13 +7547,13 @@ function z4({
                             width: "100%",
                             aspectRatio: "1.91 / 1",
                             overflow: "hidden",
-                            background: s.previewBg
+                            background: a.previewBg
                           },
                           children: [
                             /* @__PURE__ */ i(
                               "img",
                               {
-                                src: g,
+                                src: V,
                                 alt: o,
                                 style: {
                                   width: "100%",
@@ -7550,13 +7575,13 @@ function z4({
                                   gap: "4px",
                                   padding: "3px 8px",
                                   borderRadius: "999px",
-                                  background: s.previewBadgeBg,
-                                  color: s.previewBadgeText,
+                                  background: a.previewBadgeBg,
+                                  color: a.previewBadgeText,
                                   fontSize: "10px",
                                   fontWeight: 700,
                                   letterSpacing: "0.06em",
                                   textTransform: "uppercase",
-                                  border: `1px solid ${s.previewBadgeBorder}`
+                                  border: `1px solid ${a.previewBadgeBorder}`
                                 },
                                 children: [
                                   /* @__PURE__ */ u("svg", { width: "12", height: "12", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
@@ -7575,8 +7600,8 @@ function z4({
                         {
                           style: {
                             padding: "12px 14px",
-                            borderTop: `1px solid ${s.divider}`,
-                            background: s.figcaptionBg
+                            borderTop: `1px solid ${a.divider}`,
+                            background: a.figcaptionBg
                           },
                           children: [
                             /* @__PURE__ */ i(
@@ -7587,14 +7612,14 @@ function z4({
                                   fontWeight: 700,
                                   textTransform: "uppercase",
                                   letterSpacing: "0.06em",
-                                  color: s.mutedText,
+                                  color: a.mutedText,
                                   display: "block"
                                 },
-                                children: $
+                                children: F
                               }
                             ),
-                            /* @__PURE__ */ i("p", { style: { margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: s.headingText }, children: o }),
-                            r && /* @__PURE__ */ i("p", { style: { margin: "4px 0 0", fontSize: "11px", color: s.bodyText, lineHeight: 1.4 }, children: r })
+                            /* @__PURE__ */ i("p", { style: { margin: "3px 0 0", fontSize: "13px", fontWeight: 700, color: a.headingText }, children: o }),
+                            r && /* @__PURE__ */ i("p", { style: { margin: "4px 0 0", fontSize: "11px", color: a.bodyText, lineHeight: 1.4 }, children: r })
                           ]
                         }
                       )
@@ -7605,7 +7630,7 @@ function z4({
                   "button",
                   {
                     type: "button",
-                    onClick: F,
+                    onClick: W,
                     className: "pd-share-copy-btn",
                     children: [
                       /* @__PURE__ */ i(
@@ -7619,10 +7644,10 @@ function z4({
                             alignItems: "center",
                             justifyContent: "center",
                             flexShrink: 0,
-                            background: p ? s.copiedIconBg : s.copyIconBg,
+                            background: h ? a.copiedIconBg : a.copyIconBg,
                             color: "#ffffff"
                           },
-                          children: p ? /* @__PURE__ */ i("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ i("polyline", { points: "20 6 9 17 4 12" }) }) : /* @__PURE__ */ u("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
+                          children: h ? /* @__PURE__ */ i("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ i("polyline", { points: "20 6 9 17 4 12" }) }) : /* @__PURE__ */ u("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [
                             /* @__PURE__ */ i("rect", { x: "9", y: "9", width: "13", height: "13", rx: "2", ry: "2" }),
                             /* @__PURE__ */ i("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" })
                           ] })
@@ -7630,18 +7655,18 @@ function z4({
                       ),
                       /* @__PURE__ */ u("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }, children: [
                         /* @__PURE__ */ u("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }, children: [
-                          /* @__PURE__ */ i("span", { style: { fontSize: "13px", fontWeight: 700, color: s.headingText }, children: p ? "Link Copied!" : "Copy Link" }),
-                          p && /* @__PURE__ */ i(
+                          /* @__PURE__ */ i("span", { style: { fontSize: "13px", fontWeight: 700, color: a.headingText }, children: h ? "Link Copied!" : "Copy Link" }),
+                          h && /* @__PURE__ */ i(
                             "span",
                             {
                               style: {
                                 fontSize: "10px",
                                 fontWeight: 800,
-                                color: s.copiedBadgeText,
-                                background: s.copiedBadgeBg,
+                                color: a.copiedBadgeText,
+                                background: a.copiedBadgeBg,
                                 padding: "2px 6px",
                                 borderRadius: "6px",
-                                border: `1px solid ${s.copiedBadgeBorder}`
+                                border: `1px solid ${a.copiedBadgeBorder}`
                               },
                               children: "Copied"
                             }
@@ -7652,7 +7677,7 @@ function z4({
                           {
                             style: {
                               fontSize: "11px",
-                              color: s.mutedText,
+                              color: a.mutedText,
                               overflow: "hidden",
                               textOverflow: "ellipsis",
                               whiteSpace: "nowrap",
@@ -7667,16 +7692,16 @@ function z4({
                 )
               ] }),
               /* @__PURE__ */ u("div", { className: "pd-share-col-right", style: { display: "flex", flexDirection: "column", gap: "8px" }, children: [
-                j4.map(v),
+                ji.map(j),
                 /* @__PURE__ */ u(
                   "button",
                   {
                     type: "button",
-                    onClick: () => y((b) => !b),
-                    "aria-expanded": M,
+                    onClick: () => g((G) => !G),
+                    "aria-expanded": f,
                     className: "pd-share-more-btn",
                     children: [
-                      /* @__PURE__ */ i("span", { children: M ? "Fewer platforms" : "More platforms" }),
+                      /* @__PURE__ */ i("span", { children: f ? "Fewer platforms" : "More platforms" }),
                       /* @__PURE__ */ i(
                         "svg",
                         {
@@ -7690,7 +7715,7 @@ function z4({
                           strokeLinejoin: "round",
                           "aria-hidden": "true",
                           style: {
-                            transform: M ? "rotate(180deg)" : "rotate(0deg)",
+                            transform: f ? "rotate(180deg)" : "rotate(0deg)",
                             transition: "transform 0.2s ease"
                           },
                           children: /* @__PURE__ */ i("polyline", { points: "6 9 12 15 18 9" })
@@ -7699,7 +7724,7 @@ function z4({
                     ]
                   }
                 ),
-                M && /* @__PURE__ */ i("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: Y4.map(v) })
+                f && /* @__PURE__ */ i("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: Yi.map(j) })
               ] })
             ] })
           ] })
@@ -7709,7 +7734,7 @@ function z4({
     document.body
   );
 }
-function F4({ size: t = 20 }) {
+function Fi({ size: t = 20 }) {
   return /* @__PURE__ */ u(
     "svg",
     {
@@ -7737,40 +7762,40 @@ const S2 = {
   md: { dimension: "44px", iconSize: 19 },
   lg: { dimension: "50px", iconSize: 22 },
   fat: { dimension: "56px", iconSize: 24 }
-}, A4 = ne(function({
+}, Ai = ne(function({
   size: e = "md",
   onClick: n,
   ariaLabel: o = "Share",
   disabled: r = !1,
-  className: a,
+  className: s,
   style: l,
   soundEnabled: d = !0,
   url: c,
   title: m,
-  description: s,
-  image: p,
+  description: p,
+  image: a,
   tone: h = "light",
   dialogTheme: M = "default"
-}, y) {
-  const [E, x] = P(!1), [w, Z] = P(!1), [g, V] = P(!1), [$, F] = P(!1), v = S2[e] ?? S2.md, Y = E || w, b = h === "dark" ? "#0F172A" : "#FFFFFF", K = h === "dark" ? "#0F172A" : "#FFFFFF", U = {
+}, f) {
+  const [g, x] = P(!1), [L, w] = P(!1), [k, V] = P(!1), [$, F] = P(!1), W = S2[e] ?? S2.md, j = g || L, v = h === "dark" ? "#0F172A" : "#FFFFFF", G = h === "dark" ? "#0F172A" : "#FFFFFF", U = {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    width: v.dimension,
-    height: v.dimension,
-    minWidth: v.dimension,
-    minHeight: v.dimension,
+    width: W.dimension,
+    height: W.dimension,
+    minWidth: W.dimension,
+    minHeight: W.dimension,
     padding: 0,
     borderRadius: "9999px",
-    border: Y ? h === "dark" ? "1px solid rgba(15, 23, 42, 0.14)" : "1px solid rgba(255, 255, 255, 0.18)" : "1px solid transparent",
-    backgroundColor: Y ? h === "dark" ? "#FFFFFF" : "#000000" : "transparent",
-    color: Y ? h === "dark" ? "#0F172A" : "#FFFFFF" : b,
-    boxShadow: Y ? h === "dark" ? "0 8px 20px rgba(15, 23, 42, 0.12)" : "0 4px 16px rgba(0, 0, 0, 0.45)" : "none",
-    transform: w ? "scale(0.97)" : Y ? "scale(1.02)" : "scale(1)",
+    border: j ? h === "dark" ? "1px solid rgba(15, 23, 42, 0.14)" : "1px solid rgba(255, 255, 255, 0.18)" : "1px solid transparent",
+    backgroundColor: j ? h === "dark" ? "#FFFFFF" : "#000000" : "transparent",
+    color: j ? h === "dark" ? "#0F172A" : "#FFFFFF" : v,
+    boxShadow: j ? h === "dark" ? "0 8px 20px rgba(15, 23, 42, 0.12)" : "0 4px 16px rgba(0, 0, 0, 0.45)" : "none",
+    transform: L ? "scale(0.97)" : j ? "scale(1.02)" : "scale(1)",
     transition: "background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease",
     cursor: r ? "not-allowed" : "pointer",
     opacity: r ? 0.4 : 1,
-    outline: g ? `2px solid ${K}` : "none",
+    outline: k ? `2px solid ${G}` : "none",
     outlineOffset: "2px",
     userSelect: "none",
     WebkitTapHighlightColor: "transparent",
@@ -7797,48 +7822,48 @@ const S2 = {
     /* @__PURE__ */ i(
       "button",
       {
-        ref: y,
+        ref: f,
         type: "button",
         "aria-label": o,
         title: o,
         disabled: r,
-        className: `flash-share-btn ${a ?? ""}`.trim(),
+        className: `flash-share-btn ${s ?? ""}`.trim(),
         style: U,
         onClick: r ? void 0 : ie,
         onMouseEnter: ee,
         onMouseLeave: () => {
-          x(!1), Z(!1);
+          x(!1), w(!1);
         },
-        onMouseDown: () => !r && Z(!0),
-        onMouseUp: () => !r && Z(!1),
+        onMouseDown: () => !r && w(!0),
+        onMouseUp: () => !r && w(!1),
         onFocus: () => V(!0),
         onBlur: () => {
-          V(!1), Z(!1);
+          V(!1), w(!1);
         },
-        children: /* @__PURE__ */ i(F4, { size: v.iconSize })
+        children: /* @__PURE__ */ i(Fi, { size: W.iconSize })
       }
     ),
     !n && /* @__PURE__ */ i(
-      z4,
+      zi,
       {
         isOpen: $,
         onClose: () => F(!1),
         url: c,
         title: m,
-        description: s,
-        image: p,
+        description: p,
+        image: a,
         theme: M
       }
     )
   ] });
-}), H4 = {
+}), Hi = {
   front: "A",
   right: "K",
   top: "Q",
   left: "J",
   bottom: "10",
   back: "9"
-}, P4 = {
+}, Pi = {
   front: 1,
   back: 6,
   right: 2,
@@ -7852,37 +7877,37 @@ const S2 = {
   "left",
   "bottom",
   "back"
-], s0 = 320, K4 = 58, X0 = ne(
+], s0 = 320, vi = 58, X0 = ne(
   function({
     size: e = 320,
     width: n = "100%",
     height: o = "100%",
     className: r,
-    style: a,
+    style: s,
     color: l = "#FFFFFF",
     pipColor: d,
     strokeColor: c,
     cornerRadius: m = 12,
-    faces: s,
-    initialRotation: p,
+    faces: p,
+    initialRotation: a,
     rotation: h,
     focalLength: M = V0.focalLength,
-    cameraDistance: y = V0.distance,
-    autoSpin: E = !0,
+    cameraDistance: f = V0.distance,
+    autoSpin: g = !0,
     autoSpinSpeed: x,
-    interactive: w = !0,
-    showControls: Z = !0,
-    shareRightOffset: g,
+    interactive: L = !0,
+    showControls: w = !0,
+    shareRightOffset: k,
     onRollComplete: V,
     onFaceChange: $,
     onHomeFocusChange: F,
-    onPlay: v,
-    onComplete: Y
-  }, b) {
-    const [K, U] = P("poker"), [ee, ie] = P(E), [I, G] = P(!1), [W, N] = P(!1), [O, L] = P("settings"), [Q, Me] = P(!1), [ye, Ie] = P(0), [he, We] = P(Z ? "splash" : "showcase"), Ue = `pokerDiceFloorShadow-${T0().replace(/:/g, "")}`, Fe = S(null), q = S(null), ue = S(null), ke = S(null), Qe = S(null), Le = c0(() => ({ ...K === "poker" ? H4 : P4, ...s }), [K, s]), xe = S({
-      rx: (p == null ? void 0 : p.rx) ?? -24,
-      ry: (p == null ? void 0 : p.ry) ?? 34,
-      rz: (p == null ? void 0 : p.rz) ?? 0,
+    onPlay: W,
+    onComplete: j
+  }, v) {
+    const [G, U] = P("poker"), [ee, ie] = P(g), [I, Q] = P(!1), [K, N] = P(!1), [O, Z] = P("settings"), [Y, Me] = P(!1), [ye, Ie] = P(0), [he, We] = P(w ? "splash" : "showcase"), Ue = `pokerDiceFloorShadow-${T0().replace(/:/g, "")}`, Fe = S(null), q = S(null), ue = S(null), ge = S(null), Qe = S(null), Le = c0(() => ({ ...G === "poker" ? Hi : Pi, ...p }), [G, p]), xe = S({
+      rx: (a == null ? void 0 : a.rx) ?? -24,
+      ry: (a == null ? void 0 : a.ry) ?? 34,
+      rz: (a == null ? void 0 : a.rz) ?? 0,
       liftY: 0,
       scale: 1
     }), [we, Ae] = P(() => ({
@@ -7895,34 +7920,34 @@ const S2 = {
     }), He = S(
       A0(xe.current)
     ), fe = me(() => {
-      const f = { ...xe.current };
-      Ae(f);
-      const k = A0(f);
-      k !== He.current && (He.current = k, $ == null || $(k));
+      const y = { ...xe.current };
+      Ae(y);
+      const E = A0(y);
+      E !== He.current && (He.current = E, $ == null || $(E));
     }, [$]), pe = me(() => {
       Re.current && (Re.current.kill(), Re.current = null);
     }, []), Ce = me(
-      (f, k = 0.75) => {
+      (y, E = 0.75) => {
         pe(), ie(!1);
         const A = xe.current;
         Re.current = C.to(A, {
-          rx: f.rx ?? A.rx,
-          ry: f.ry ?? A.ry,
-          rz: f.rz ?? A.rz,
+          rx: y.rx ?? A.rx,
+          ry: y.ry ?? A.ry,
+          rz: y.rz ?? A.rz,
           liftY: 0,
           scale: 1,
-          duration: k,
+          duration: E,
           ease: "power3.out",
           onUpdate: fe
         });
       },
       [pe, fe]
     ), be = me(
-      (f, k = 90, A = 0.55) => {
+      (y, E = 90, A = 0.55) => {
         pe(), ie(!1);
-        const H = xe.current, _ = f === "x" ? "rx" : f === "y" ? "ry" : "rz";
+        const H = xe.current, _ = y === "x" ? "rx" : y === "y" ? "ry" : "rz";
         Re.current = C.to(H, {
-          [_]: H[_] + k,
+          [_]: H[_] + E,
           duration: A,
           ease: "power2.inOut",
           onUpdate: fe
@@ -7930,13 +7955,13 @@ const S2 = {
       },
       [pe, fe]
     ), Ge = me(
-      (f, k) => {
+      (y, E) => {
         var r2, a2, s2;
         pe(), ie(!1);
-        const A = (k == null ? void 0 : k.duration) ?? 1.15, H = (k == null ? void 0 : k.spins) ?? 2, _ = d2[f], ae = xe.current, Se = Math.round(ae.rx / 360), k0 = Math.round(ae.ry / 360), g0 = Math.round(ae.rz / 360), C0 = ((r2 = k == null ? void 0 : k.tilt) == null ? void 0 : r2.rx) ?? 0, Y0 = ((a2 = k == null ? void 0 : k.tilt) == null ? void 0 : a2.ry) ?? 0, M0 = ((s2 = k == null ? void 0 : k.tilt) == null ? void 0 : s2.rz) ?? 0, Q0 = (Se + H) * 360 + _.rx + C0, y1 = (k0 + H) * 360 + _.ry + Y0, x1 = (g0 + (H > 0 ? 1 : 0)) * 360 + _.rz + M0, G0 = C.timeline({
+        const A = (E == null ? void 0 : E.duration) ?? 1.15, H = (E == null ? void 0 : E.spins) ?? 2, _ = d2[y], ae = xe.current, Se = Math.round(ae.rx / 360), g0 = Math.round(ae.ry / 360), k0 = Math.round(ae.rz / 360), C0 = ((r2 = E == null ? void 0 : E.tilt) == null ? void 0 : r2.rx) ?? 0, Y0 = ((a2 = E == null ? void 0 : E.tilt) == null ? void 0 : a2.ry) ?? 0, M0 = ((s2 = E == null ? void 0 : E.tilt) == null ? void 0 : s2.rz) ?? 0, Q0 = (Se + H) * 360 + _.rx + C0, y1 = (g0 + H) * 360 + _.ry + Y0, x1 = (k0 + (H > 0 ? 1 : 0)) * 360 + _.rz + M0, G0 = C.timeline({
           onUpdate: fe,
           onComplete: () => {
-            V == null || V(f, Le[f]);
+            V == null || V(y, Le[y]);
           }
         });
         G0.to(
@@ -7971,18 +7996,18 @@ const S2 = {
       },
       [Le, V, pe, fe]
     ), ze = me(
-      (f) => {
-        const k = W0[Math.floor(Math.random() * W0.length)];
-        return Ge(k, f), k;
+      (y) => {
+        const E = W0[Math.floor(Math.random() * W0.length)];
+        return Ge(E, y), E;
       },
       [Ge]
     ), Ne = me(() => {
-      Q ? We("playing") : Y == null || Y();
-    }, [Q, Y]), n0 = me(() => {
+      Y ? We("playing") : j == null || j();
+    }, [Y, j]), n0 = me(() => {
       Me(!1), We("splash");
     }, []);
     Q2(
-      b,
+      v,
       () => ({
         spinTo: Ce,
         spinAxis: be,
@@ -8004,12 +8029,12 @@ const S2 = {
       if (!ee)
         return;
       pe();
-      const f = (k, A) => {
+      const y = (E, A) => {
         const H = Math.min(A, 50) / 1e3;
         xe.current.rx += Pe * H, xe.current.ry += Oe * H, xe.current.rz += o0 * H, fe();
       };
-      return C.ticker.add(f), () => {
-        C.ticker.remove(f);
+      return C.ticker.add(y), () => {
+        C.ticker.remove(y);
       };
     }, [ee, Pe, Oe, o0, pe, fe]), X(() => () => {
       pe();
@@ -8025,104 +8050,104 @@ const S2 = {
         { xPercent: -50, opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" }
       );
     }, [I]), X(() => {
-      he === "showcase" && (F == null || F(O === "home"), q.current && (O === "settings" ? e0(q.current) : W || Be(q.current)));
-    }, [O, F, he, W]), X(() => () => {
+      he === "showcase" && (F == null || F(O === "home"), q.current && (O === "settings" ? e0(q.current) : K || Be(q.current)));
+    }, [O, F, he, K]), X(() => () => {
       F == null || F(!1);
     }, [F]), X(() => {
-      if (!Z || he !== "showcase")
+      if (!w || he !== "showcase")
         return;
-      const f = (k) => {
-        switch (k.key) {
+      const y = (E) => {
+        switch (E.key) {
           case "ArrowLeft":
           case "ArrowUp":
           case "Backspace": {
-            if (k.preventDefault(), I) {
-              G(!1), L("settings");
+            if (E.preventDefault(), I) {
+              Q(!1), Z("settings");
               return;
             }
-            if (k.key === "Backspace" && O === "home") {
-              Y == null || Y();
+            if (E.key === "Backspace" && O === "home") {
+              j == null || j();
               return;
             }
-            L((A) => A === "settings" ? "home" : "settings");
+            Z((A) => A === "settings" ? "home" : "settings");
             break;
           }
           case "ArrowRight":
           case "ArrowDown": {
-            k.preventDefault(), I && G(!1), L((A) => A === "home" ? "settings" : "home");
+            E.preventDefault(), I && Q(!1), Z((A) => A === "home" ? "settings" : "home");
             break;
           }
           case "Enter":
           case " ": {
-            k.preventDefault(), O === "settings" ? G((A) => !A) : O === "home" && (G(!1), Y == null || Y());
+            E.preventDefault(), O === "settings" ? Q((A) => !A) : O === "home" && (Q(!1), j == null || j());
             break;
           }
           case "Escape": {
-            k.preventDefault(), I ? G(!1) : Y == null || Y();
+            E.preventDefault(), I ? Q(!1) : j == null || j();
             break;
           }
         }
       };
-      return window.addEventListener("keydown", f), () => window.removeEventListener("keydown", f);
-    }, [I, O, Y, Z, he]), X(() => {
+      return window.addEventListener("keydown", y), () => window.removeEventListener("keydown", y);
+    }, [I, O, j, w, he]), X(() => {
       if (!I)
         return;
-      const f = (k) => {
+      const y = (E) => {
         var H, _;
-        const A = k.target;
-        A && !((H = Fe.current) != null && H.contains(A)) && !((_ = q.current) != null && _.contains(A)) && G(!1);
+        const A = E.target;
+        A && !((H = Fe.current) != null && H.contains(A)) && !((_ = q.current) != null && _.contains(A)) && Q(!1);
       };
-      return window.addEventListener("pointerdown", f), () => {
-        window.removeEventListener("pointerdown", f);
+      return window.addEventListener("pointerdown", y), () => {
+        window.removeEventListener("pointerdown", y);
       };
     }, [I]);
-    const r0 = (f) => {
-      w && (pe(), ie(!1), f.currentTarget.setPointerCapture(f.pointerId), Ee.current = {
+    const r0 = (y) => {
+      L && (pe(), ie(!1), y.currentTarget.setPointerCapture(y.pointerId), Ee.current = {
         active: !0,
-        pointerId: f.pointerId,
-        lastX: f.clientX,
-        lastY: f.clientY
+        pointerId: y.pointerId,
+        lastX: y.clientX,
+        lastY: y.clientY
       });
-    }, d0 = (f) => {
+    }, d0 = (y) => {
       if (!Ee.current.active)
         return;
-      const k = f.clientX - Ee.current.lastX, A = f.clientY - Ee.current.lastY;
-      Ee.current.lastX = f.clientX, Ee.current.lastY = f.clientY, f.shiftKey ? xe.current.rz += k * 0.7 : (xe.current.ry -= k * 0.65, xe.current.rx += A * 0.65), fe();
-    }, Ve = (f) => {
-      Ee.current.active && Ee.current.pointerId === f.pointerId && (Ee.current.active = !1, f.currentTarget.hasPointerCapture(f.pointerId) && f.currentTarget.releasePointerCapture(f.pointerId));
+      const E = y.clientX - Ee.current.lastX, A = y.clientY - Ee.current.lastY;
+      Ee.current.lastX = y.clientX, Ee.current.lastY = y.clientY, y.shiftKey ? xe.current.rz += E * 0.7 : (xe.current.ry -= E * 0.65, xe.current.rx += A * 0.65), fe();
+    }, Ve = (y) => {
+      Ee.current.active && Ee.current.pointerId === y.pointerId && (Ee.current.active = !1, y.currentTarget.hasPointerCapture(y.pointerId) && y.currentTarget.releasePointerCapture(y.pointerId));
     }, Te = Math.max(0, Math.min(0.28, m / 12 * 0.14)), a0 = c0(
       () => A1({
-        halfSize: K4 * we.scale,
+        halfSize: vi * we.scale,
         rotation: we,
         camera: {
           focalLength: M,
-          distance: y,
+          distance: f,
           cx: s0 / 2,
           cy: s0 / 2 - 12
         },
         offset: { x: 0, y: we.liftY, z: 0 },
         cornerRatio: Te
       }),
-      [y, Te, M, we]
+      [f, Te, M, we]
     ), m0 = c0(
       () => F1(a0, Te),
       [a0, Te]
-    ), Ke = c0(
+    ), ve = c0(
       () => A0(we),
       [we]
-    ), T = Math.max(0.65, 1 + we.liftY / 110), R = Math.max(0.18, 0.36 + we.liftY / 160), j = (f) => `${(Math.round(f) % 360 + 360) % 360}°`, te = (f) => ({
+    ), b = Math.max(0.65, 1 + we.liftY / 110), R = Math.max(0.18, 0.36 + we.liftY / 160), T = (y) => `${(Math.round(y) % 360 + 360) % 360}°`, te = (y) => ({
       minHeight: "36px",
       padding: "6px 8px",
       borderRadius: B.radii.pill,
-      border: f ? `1px solid ${B.palette.primary}` : "1px solid rgba(255, 255, 255, 0.16)",
-      background: f ? B.palette.primary : B.palette.surfaceFrosted,
-      color: f ? B.palette.textPrimary : "#FFFFFF",
+      border: y ? `1px solid ${B.palette.primary}` : "1px solid rgba(255, 255, 255, 0.16)",
+      background: y ? B.palette.primary : B.palette.surfaceFrosted,
+      color: y ? B.palette.textPrimary : "#FFFFFF",
       fontSize: "13px",
       fontWeight: B.typography.weights.bold,
       fontFamily: B.typography.fontFamily,
       letterSpacing: "-0.01em",
       cursor: "pointer",
-      boxShadow: f ? B.shadows.insetBevel : "none"
+      boxShadow: y ? B.shadows.insetBevel : "none"
     });
     return /* @__PURE__ */ u(
       "div",
@@ -8141,7 +8166,7 @@ const S2 = {
           boxSizing: "border-box",
           userSelect: "none",
           overflow: he === "showcase" ? "visible" : "hidden",
-          ...a
+          ...s
         },
         children: [
           he !== "showcase" && /* @__PURE__ */ i(i2, {}),
@@ -8151,13 +8176,13 @@ const S2 = {
               style: {
                 position: "absolute",
                 bottom: "clamp(12px, 2vh, 20px)",
-                right: g ?? "clamp(12px, 2vw, 24px)",
+                right: k ?? "clamp(12px, 2vw, 24px)",
                 zIndex: 36,
                 display: "flex",
                 justifyContent: "flex-end"
               },
               children: /* @__PURE__ */ i(
-                A4,
+                Ai,
                 {
                   size: "fat",
                   title: "Poker Dice",
@@ -8170,13 +8195,13 @@ const S2 = {
           he === "splash" ? /* @__PURE__ */ i(
             B1,
             {
-              isResume: Q,
+              isResume: Y,
               onBack: Ne,
               onStart: () => {
-                Me(!0), Ie((f) => f + 1), We("playing"), v == null || v();
+                Me(!0), Ie((y) => y + 1), We("playing"), W == null || W();
               },
               onHomeFocusChange: F,
-              onExit: Y
+              onExit: j
             }
           ) : he === "playing" ? /* @__PURE__ */ i(
             nt,
@@ -8184,14 +8209,14 @@ const S2 = {
               onExitToSplash: n0,
               onShowRules: n0,
               onHomeFocusChange: F,
-              onExit: Y
+              onExit: j
             },
             `poker-dice-game-${ye}`
           ) : /* @__PURE__ */ u($e, { children: [
             /* @__PURE__ */ i(
               "div",
               {
-                ref: ke,
+                ref: ge,
                 style: {
                   flex: 1,
                   minHeight: 0,
@@ -8210,7 +8235,7 @@ const S2 = {
                     viewBox: `0 0 ${s0} ${s0}`,
                     role: "img",
                     "aria-label": `3D die showing ${String(
-                      typeof Le[Ke] == "object" ? Le[Ke].label ?? Ke : Le[Ke]
+                      typeof Le[ve] == "object" ? Le[ve].label ?? ve : Le[ve]
                     )}`,
                     onPointerDown: r0,
                     onPointerMove: d0,
@@ -8220,7 +8245,7 @@ const S2 = {
                       maxWidth: "100%",
                       maxHeight: "100%",
                       touchAction: "none",
-                      cursor: w ? "grab" : "default",
+                      cursor: L ? "grab" : "default",
                       overflow: "visible",
                       position: "relative",
                       zIndex: 1
@@ -8236,58 +8261,58 @@ const S2 = {
                         {
                           cx: s0 / 2,
                           cy: s0 - 40,
-                          rx: 86 * T,
-                          ry: 20 * T,
+                          rx: 86 * b,
+                          ry: 20 * b,
                           fill: `url(#${Ue})`
                         }
                       ),
-                      m0.length > 0 && /* @__PURE__ */ i("g", { children: m0.map((f) => {
-                        const k = Le[f.primaryFaceId], A = typeof k == "object" && k.background ? k.background : l, H = h2(
+                      m0.length > 0 && /* @__PURE__ */ i("g", { children: m0.map((y) => {
+                        const E = Le[y.primaryFaceId], A = typeof E == "object" && E.background ? E.background : l, H = h2(
                           A,
-                          Math.max(0.38, f.lightIntensity * 0.92)
+                          Math.max(0.38, y.lightIntensity * 0.92)
                         );
                         return /* @__PURE__ */ i(
                           "path",
                           {
-                            d: f.path,
+                            d: y.path,
                             fill: H,
                             stroke: H,
                             strokeWidth: 0.75,
                             strokeLinejoin: "round"
                           },
-                          f.key
+                          y.key
                         );
                       }) }),
-                      /* @__PURE__ */ i("g", { children: a0.map((f) => {
-                        const k = Le[f.id], A = typeof k == "object" && k.background ? k.background : l, H = h2(A, f.lightIntensity);
+                      /* @__PURE__ */ i("g", { children: a0.map((y) => {
+                        const E = Le[y.id], A = typeof E == "object" && E.background ? E.background : l, H = h2(A, y.lightIntensity);
                         return /* @__PURE__ */ u("g", { children: [
                           /* @__PURE__ */ i(
                             "path",
                             {
-                              d: f.roundedPath,
+                              d: y.roundedPath,
                               fill: H,
                               stroke: c ?? H,
                               strokeWidth: c ? 2.5 : 0.75,
                               strokeLinejoin: "round"
                             }
                           ),
-                          /* @__PURE__ */ i("g", { transform: f.svgMatrix, children: /* @__PURE__ */ i(
+                          /* @__PURE__ */ i("g", { transform: y.svgMatrix, children: /* @__PURE__ */ i(
                             N1,
                             {
-                              faceId: f.id,
-                              value: k,
-                              lightIntensity: f.lightIntensity,
+                              faceId: y.id,
+                              value: E,
+                              lightIntensity: y.lightIntensity,
                               pipColor: d
                             }
                           ) })
-                        ] }, f.id);
+                        ] }, y.id);
                       }) })
                     ]
                   }
                 )
               }
             ),
-            Z && /* @__PURE__ */ u($e, { children: [
+            w && /* @__PURE__ */ u($e, { children: [
               I && /* @__PURE__ */ u(
                 "div",
                 {
@@ -8347,7 +8372,7 @@ const S2 = {
                             "button",
                             {
                               type: "button",
-                              onClick: () => G(!1),
+                              onClick: () => Q(!1),
                               "aria-label": "Close 3D Dice Controls",
                               style: {
                                 width: "32px",
@@ -8414,7 +8439,7 @@ const S2 = {
                       {
                         style: {
                           display: "grid",
-                          gridTemplateColumns: s ? "1fr" : "repeat(2, 1fr)",
+                          gridTemplateColumns: p ? "1fr" : "repeat(2, 1fr)",
                           gap: "8px"
                         },
                         children: [
@@ -8424,16 +8449,16 @@ const S2 = {
                               variant: ee ? "primary" : "secondary",
                               size: "sm",
                               label: ee ? "Stop Spin" : "Auto Spin",
-                              onClick: () => ie((f) => !f)
+                              onClick: () => ie((y) => !y)
                             }
                           ),
-                          !s && /* @__PURE__ */ i(
+                          !p && /* @__PURE__ */ i(
                             Ze,
                             {
                               variant: "secondary",
                               size: "sm",
-                              label: K === "poker" ? "Pips (1-6)" : "Poker (A-9)",
-                              onClick: () => U((f) => f === "poker" ? "pips" : "poker")
+                              label: G === "poker" ? "Pips (1-6)" : "Poker (A-9)",
+                              onClick: () => U((y) => y === "poker" ? "pips" : "poker")
                             }
                           )
                         ]
@@ -8447,18 +8472,18 @@ const S2 = {
                           gridTemplateColumns: "repeat(6, 1fr)",
                           gap: "6px"
                         },
-                        children: W0.map((f) => {
-                          const k = Le[f], A = typeof k == "object" ? k.label ?? f : String(k), H = f === Ke;
+                        children: W0.map((y) => {
+                          const E = Le[y], A = typeof E == "object" ? E.label ?? y : String(E), H = y === ve;
                           return /* @__PURE__ */ i(
                             "button",
                             {
                               type: "button",
-                              onClick: () => Ce(d2[f], 0.65),
-                              "aria-label": `Show ${f} face (${A})`,
+                              onClick: () => Ce(d2[y], 0.65),
+                              "aria-label": `Show ${y} face (${A})`,
                               style: te(H),
                               children: A
                             },
-                            f
+                            y
                           );
                         })
                       }
@@ -8475,14 +8500,14 @@ const S2 = {
                         },
                         children: [
                           "X: ",
-                          j(we.rx),
+                          T(we.rx),
                           " | Y: ",
-                          j(we.ry),
+                          T(we.ry),
                           " | Z:",
                           " ",
-                          j(we.rz),
+                          T(we.rz),
                           " | Face: ",
-                          Ke.toUpperCase()
+                          ve.toUpperCase()
                         ]
                       }
                     )
@@ -8508,10 +8533,10 @@ const S2 = {
                       ref: q,
                       type: "button",
                       onClick: () => {
-                        L("settings"), G((f) => !f);
+                        Z("settings"), Q((y) => !y);
                       },
                       onMouseEnter: () => {
-                        N(!0), L("settings"), q.current && e0(q.current);
+                        N(!0), Z("settings"), q.current && e0(q.current);
                       },
                       onMouseLeave: () => {
                         N(!1), q.current && O !== "settings" && Be(q.current);
@@ -8530,8 +8555,8 @@ const S2 = {
                         height: "48px",
                         padding: "9px",
                         borderRadius: B.radii.pill,
-                        border: I || W || O === "settings" ? "1.5px solid rgba(255, 255, 255, 0.7)" : "1.5px solid rgba(255, 255, 255, 0.28)",
-                        background: I || W || O === "settings" ? "rgba(255, 255, 255, 0.08)" : "transparent",
+                        border: I || K || O === "settings" ? "1.5px solid rgba(255, 255, 255, 0.7)" : "1.5px solid rgba(255, 255, 255, 0.28)",
+                        background: I || K || O === "settings" ? "rgba(255, 255, 255, 0.08)" : "transparent",
                         boxShadow: "none",
                         display: "flex",
                         alignItems: "center",
@@ -8553,7 +8578,7 @@ const S2 = {
                             "path",
                             {
                               d: l2,
-                              fill: I || W || O === "settings" ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.65)",
+                              fill: I || K || O === "settings" ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.65)",
                               fillRule: "nonzero"
                             }
                           )
@@ -8570,13 +8595,13 @@ const S2 = {
     );
   }
 );
-function v4({
+function Ki({
   width: t = "100%",
   height: e = "auto",
   className: n,
   style: o,
   ariaLabel: r = "Time Machine",
-  decorative: a = !1
+  decorative: s = !1
 }) {
   const l = T0().replace(/:/g, ""), d = `${l}-metal`, c = `${l}-word`, m = `${l}-emerald`;
   return /* @__PURE__ */ i(
@@ -8592,9 +8617,9 @@ function v4({
         overflow: "visible",
         ...o
       },
-      role: a ? void 0 : "img",
-      "aria-label": a ? void 0 : r,
-      "aria-hidden": a ? !0 : void 0,
+      role: s ? void 0 : "img",
+      "aria-label": s ? void 0 : r,
+      "aria-hidden": s ? !0 : void 0,
       children: /* @__PURE__ */ u(
         "svg",
         {
@@ -8801,7 +8826,7 @@ function v4({
     }
   );
 }
-function W4({
+function Wi({
   background: t = "linear-gradient(180deg, #020408 0%, #060A14 40%, #0B1322 75%, #121C2E 100%)"
 } = {}) {
   const e = S(null);
@@ -8950,7 +8975,7 @@ const Z0 = [
   background: n,
   children: o
 }) => {
-  const r = S(null), [a, l] = P(!1);
+  const r = S(null), [s, l] = P(!1);
   return X(() => {
     const d = r.current;
     return () => {
@@ -8984,9 +9009,9 @@ const Z0 = [
         padding: "10px 16px",
         boxSizing: "border-box",
         borderRadius: "14px",
-        border: a ? "1.5px solid rgba(252, 255, 32, 0.72)" : "1.5px solid rgba(148, 163, 184, 0.24)",
+        border: s ? "1.5px solid rgba(252, 255, 32, 0.72)" : "1.5px solid rgba(148, 163, 184, 0.24)",
         background: "linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(2, 6, 23, 0.94))",
-        boxShadow: a ? "0 16px 36px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(252, 255, 32, 0.24)" : "0 10px 26px rgba(0, 0, 0, 0.38)",
+        boxShadow: s ? "0 16px 36px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(252, 255, 32, 0.24)" : "0 10px 26px rgba(0, 0, 0, 0.38)",
         overflow: "hidden",
         textDecoration: "none",
         pointerEvents: "auto"
@@ -9010,65 +9035,65 @@ const Z0 = [
       ]
     }
   );
-}, N4 = ({
+}, Ni = ({
   card: t,
   hasSelection: e,
   isSelected: n,
   isSettled: o,
   lockedSize: r,
-  registerRef: a,
+  registerRef: s,
   onSelect: l
 }) => {
-  const d = S(null), c = S(null), m = S(null), [s, p] = P(!1), [h, M] = P(!1), y = (b) => {
-    d.current = b, a(b);
+  const d = S(null), c = S(null), m = S(null), [p, a] = P(!1), [h, M] = P(!1), f = (v) => {
+    d.current = v, s(v);
   };
   X(() => {
-    const b = d.current;
+    const v = d.current;
     return () => {
-      b && C.killTweensOf(b);
+      v && C.killTweensOf(v);
     };
   }, []), X(() => {
-    const b = c.current, K = m.current;
-    if (!(!o || !b)) {
+    const v = c.current, G = m.current;
+    if (!(!o || !v)) {
       if (Ye()) {
-        C.set(b, { opacity: 1, y: 0 }), K && C.set(K, { opacity: 1, x: 0 });
+        C.set(v, { opacity: 1, y: 0 }), G && C.set(G, { opacity: 1, x: 0 });
         return;
       }
       return C.fromTo(
-        b,
+        v,
         { opacity: 0, y: 8 },
         { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }
-      ), K && C.fromTo(
-        K,
+      ), G && C.fromTo(
+        G,
         { opacity: 0, x: 12 },
         { opacity: 1, x: 0, duration: 0.28, ease: "power2.out", delay: 0.04 }
       ), () => {
-        C.killTweensOf(b), K && C.killTweensOf(K);
+        C.killTweensOf(v), G && C.killTweensOf(G);
       };
     }
   }, [o]);
-  const E = () => {
-    p(!0), e || e0(d.current);
+  const g = () => {
+    a(!0), e || e0(d.current);
   }, x = () => {
-    p(!1), e || Be(d.current);
-  }, w = () => {
+    a(!1), e || Be(d.current);
+  }, L = () => {
     e || l0(d.current);
-  }, Z = () => {
+  }, w = () => {
     l(t.id);
-  }, g = (b) => {
+  }, k = (v) => {
     try {
-      b.currentTarget.matches(":focus-visible") && (M(!0), e || e0(d.current));
+      v.currentTarget.matches(":focus-visible") && (M(!0), e || e0(d.current));
     } catch {
     }
   }, V = () => {
-    M(!1), !s && !e && Be(d.current);
-  }, $ = (b) => {
-    !e && (b.key === " " || b.key === "Enter") && l0(d.current);
-  }, F = t.id === "modern-flash", v = F && n, Y = r ? v ? Math.round(r * 0.55) : r : null;
+    M(!1), !p && !e && Be(d.current);
+  }, $ = (v) => {
+    !e && (v.key === " " || v.key === "Enter") && l0(d.current);
+  }, F = t.id === "modern-flash", W = F && n, j = r ? W ? Math.round(r * 0.55) : r : null;
   return /* @__PURE__ */ u(
     "div",
     {
-      ref: y,
+      ref: f,
       className: `flash-goldlabel-card-surface ${t.bgClassName}`,
       "aria-hidden": e && !n ? !0 : void 0,
       "data-card-id": t.id,
@@ -9094,11 +9119,11 @@ const Z0 = [
             type: "button",
             "aria-label": t.title,
             tabIndex: e && !n ? -1 : void 0,
-            onMouseEnter: E,
+            onMouseEnter: g,
             onMouseLeave: x,
-            onPointerDown: w,
-            onClick: Z,
-            onFocus: g,
+            onPointerDown: L,
+            onClick: w,
+            onFocus: k,
             onBlur: V,
             onKeyDown: $,
             style: {
@@ -9124,31 +9149,31 @@ const Z0 = [
             draggable: !1,
             style: {
               position: "absolute",
-              top: Y ? v ? "calc(50% + 28px)" : "calc(50% - 28px)" : "50%",
-              left: v ? "max(24px, calc(50% - 244px))" : "50%",
-              transform: v ? "translate(0, -50%)" : "translate(-50%, -50%)",
+              top: j ? W ? "calc(50% + 28px)" : "calc(50% - 28px)" : "50%",
+              left: W ? "max(24px, calc(50% - 244px))" : "50%",
+              transform: W ? "translate(0, -50%)" : "translate(-50%, -50%)",
               display: "block",
-              width: Y ? `${Y}px` : "100%",
-              height: Y ? `${Y}px` : "100%",
+              width: j ? `${j}px` : "100%",
+              height: j ? `${j}px` : "100%",
               objectFit: "contain",
               pointerEvents: "none",
               userSelect: "none"
             }
           }
         ),
-        o && r !== null && Y !== null && /* @__PURE__ */ u($e, { children: [
+        o && r !== null && j !== null && /* @__PURE__ */ u($e, { children: [
           /* @__PURE__ */ u(
             "span",
             {
               ref: c,
               style: {
                 position: "absolute",
-                top: v ? `calc(50% - ${Math.round(Y / 2) + 28}px)` : `calc(50% + ${Math.round(r / 2) - 24}px)`,
-                left: v ? "max(24px, calc(50% - 244px))" : 0,
-                right: v ? "auto" : 0,
+                top: W ? `calc(50% - ${Math.round(j / 2) + 28}px)` : `calc(50% + ${Math.round(r / 2) - 24}px)`,
+                left: W ? "max(24px, calc(50% - 244px))" : 0,
+                right: W ? "auto" : 0,
                 display: "block",
-                padding: v ? 0 : "0 24px",
-                textAlign: v ? "left" : "center",
+                padding: W ? 0 : "0 24px",
+                textAlign: W ? "left" : "center",
                 fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
                 pointerEvents: "none",
                 userSelect: "none"
@@ -9284,9 +9309,9 @@ const Z0 = [
                   {
                     href: "https://modern-flash.pro/timemachine",
                     label: "Time Machine",
-                    background: /* @__PURE__ */ i(W4, {}),
+                    background: /* @__PURE__ */ i(Wi, {}),
                     children: /* @__PURE__ */ i(
-                      v4,
+                      Ki,
                       {
                         width: "100%",
                         height: "auto",
@@ -9305,59 +9330,59 @@ const Z0 = [
   );
 }, f1 = ne(
   ({ mode: t, onCardClick: e }, n) => {
-    const o = S(null), r = S([]), a = S([]), l = S(null), [d, c] = P(null), [m, s] = P(null), [p, h] = P(null);
+    const o = S(null), r = S([]), s = S([]), l = S(null), [d, c] = P(null), [m, p] = P(null), [a, h] = P(null);
     X(() => () => {
-      var y;
-      (y = l.current) == null || y.kill();
+      var f;
+      (f = l.current) == null || f.kill();
     }, []), X(() => {
       if (!d) return;
-      const y = o.current, E = Z0.findIndex((g) => g.id === d), x = E >= 0 ? r.current[E] : null, w = E >= 0 ? a.current[E] : null;
-      if (!y || !x || !w || typeof ResizeObserver > "u") return;
-      const Z = new ResizeObserver(() => {
-        C.set(w, {
+      const f = o.current, g = Z0.findIndex((k) => k.id === d), x = g >= 0 ? r.current[g] : null, L = g >= 0 ? s.current[g] : null;
+      if (!f || !x || !L || typeof ResizeObserver > "u") return;
+      const w = new ResizeObserver(() => {
+        C.set(L, {
           x: -x.offsetLeft,
           y: -x.offsetTop,
-          width: y.clientWidth,
-          height: y.clientHeight
+          width: f.clientWidth,
+          height: f.clientHeight
         });
       });
-      return Z.observe(y), () => Z.disconnect();
+      return w.observe(f), () => w.disconnect();
     }, [d]);
-    const M = (y) => {
+    const M = (f) => {
       var ie;
-      const E = o.current, x = Z0.findIndex((I) => I.id === y), w = x >= 0 ? r.current[x] : null, Z = x >= 0 ? a.current[x] : null;
-      if (!E || !w || !Z) {
-        c((I) => I === y ? null : y), e == null || e(y);
+      const g = o.current, x = Z0.findIndex((I) => I.id === f), L = x >= 0 ? r.current[x] : null, w = x >= 0 ? s.current[x] : null;
+      if (!g || !L || !w) {
+        c((I) => I === f ? null : f), e == null || e(f);
         return;
       }
-      const g = Z0.map((I, G) => ({
-        el: a.current[G],
-        idx: G,
+      const k = Z0.map((I, Q) => ({
+        el: s.current[Q],
+        idx: Q,
         id: I.id
       })).filter(
-        (I) => !!(I.el && I.id !== y)
-      ), V = g.map((I) => I.el);
-      if ((ie = l.current) == null || ie.kill(), C.killTweensOf([Z, ...V]), d === y) {
-        if (s(null), c(null), e == null || e(y), Ye()) {
-          C.set(Z, {
+        (I) => !!(I.el && I.id !== f)
+      ), V = k.map((I) => I.el);
+      if ((ie = l.current) == null || ie.kill(), C.killTweensOf([w, ...V]), d === f) {
+        if (p(null), c(null), e == null || e(f), Ye()) {
+          C.set(w, {
             clearProps: "width,height,zIndex,transformOrigin,x,y,scaleX,scaleY"
           }), C.set(V, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }), h(null);
           return;
         }
         const I = C.timeline({
           onComplete: () => {
-            C.set(Z, {
+            C.set(w, {
               clearProps: "width,height,zIndex,transformOrigin,x,y,scaleX,scaleY"
             }), h(null);
           }
         });
         l.current = I, I.to(
-          Z,
+          w,
           {
             x: 0,
             y: 0,
-            width: w.offsetWidth,
-            height: w.offsetHeight,
+            width: L.offsetWidth,
+            height: L.offsetHeight,
             scaleX: 1,
             scaleY: 1,
             duration: 0.44,
@@ -9381,37 +9406,37 @@ const Z0 = [
         return;
       }
       if (d) {
-        e == null || e(y);
+        e == null || e(f);
         return;
       }
-      const $ = w.offsetWidth;
-      s(null), h($), c(y), e == null || e(y);
-      const F = -w.offsetLeft, v = -w.offsetTop, Y = E.clientWidth, b = E.clientHeight;
-      if (C.set(Z, {
+      const $ = L.offsetWidth;
+      p(null), h($), c(f), e == null || e(f);
+      const F = -L.offsetLeft, W = -L.offsetTop, j = g.clientWidth, v = g.clientHeight;
+      if (C.set(w, {
         zIndex: 10,
         width: $,
-        height: w.offsetHeight
+        height: L.offsetHeight
       }), Ye()) {
-        C.set(V, { opacity: 0 }), C.set(Z, {
+        C.set(V, { opacity: 0 }), C.set(w, {
           x: F,
-          y: v,
-          width: Y,
-          height: b,
+          y: W,
+          width: j,
+          height: v,
           scaleX: 1,
           scaleY: 1
-        }), s(y);
+        }), p(f);
         return;
       }
-      const K = C.timeline({
+      const G = C.timeline({
         onComplete: () => {
-          s(y);
+          p(f);
         }
       });
-      l.current = K;
-      const U = w.offsetLeft + w.offsetWidth / 2, ee = (typeof window < "u" ? window.innerHeight : 900) + 140;
-      g.forEach((I, G) => {
-        const W = r.current[I.idx], O = (W ? W.offsetLeft + W.offsetWidth / 2 : U) - U, L = Math.abs(O) > 4 ? Math.sign(O) : I.idx % 2 === 0 ? -1 : 1, Q = (ue, ke) => ue + Math.random() * (ke - ue), Me = G * 0.035 + Q(0, 0.035), ye = Q(0.15, 0.21), Ie = Q(0.32, 0.4), he = ye + Ie, We = L * Q(120, 230) + Q(-28, 28), Ue = -Q(36, 84), Fe = L * Q(14, 34) + Q(-6, 6), q = Q(0.7, 0.82);
-        K.to(
+      l.current = G;
+      const U = L.offsetLeft + L.offsetWidth / 2, ee = (typeof window < "u" ? window.innerHeight : 900) + 140;
+      k.forEach((I, Q) => {
+        const K = r.current[I.idx], O = (K ? K.offsetLeft + K.offsetWidth / 2 : U) - U, Z = Math.abs(O) > 4 ? Math.sign(O) : I.idx % 2 === 0 ? -1 : 1, Y = (ue, ge) => ue + Math.random() * (ge - ue), Me = Q * 0.035 + Y(0, 0.035), ye = Y(0.15, 0.21), Ie = Y(0.32, 0.4), he = ye + Ie, We = Z * Y(120, 230) + Y(-28, 28), Ue = -Y(36, 84), Fe = Z * Y(14, 34) + Y(-6, 6), q = Y(0.7, 0.82);
+        G.to(
           I.el,
           {
             x: We,
@@ -9421,7 +9446,7 @@ const Z0 = [
             ease: "power1.out"
           },
           Me
-        ), K.to(
+        ), G.to(
           I.el,
           {
             y: Ue,
@@ -9429,7 +9454,7 @@ const Z0 = [
             ease: "power2.out"
           },
           Me
-        ), K.to(
+        ), G.to(
           I.el,
           {
             y: ee,
@@ -9437,7 +9462,7 @@ const Z0 = [
             ease: "power2.in"
           },
           Me + ye
-        ), K.to(
+        ), G.to(
           I.el,
           {
             opacity: 0,
@@ -9446,13 +9471,13 @@ const Z0 = [
           },
           Me + he - 0.18
         );
-      }), K.to(
-        Z,
+      }), G.to(
+        w,
         {
           x: F,
-          y: v,
-          width: Y,
-          height: b,
+          y: W,
+          width: j,
+          height: v,
           scaleX: 1,
           scaleY: 1,
           duration: 0.52,
@@ -9528,29 +9553,29 @@ const Z0 = [
           }
         }
       ` }),
-          Z0.map((y, E) => /* @__PURE__ */ i(
+          Z0.map((f, g) => /* @__PURE__ */ i(
             "div",
             {
               ref: (x) => {
-                r.current[E] = x;
+                r.current[g] = x;
               },
               className: "flash-goldlabel-card-slot",
               children: /* @__PURE__ */ i(
-                N4,
+                Ni,
                 {
-                  card: y,
+                  card: f,
                   hasSelection: d !== null,
-                  isSelected: d === y.id,
-                  isSettled: m === y.id,
-                  lockedSize: d === y.id ? p : null,
+                  isSelected: d === f.id,
+                  isSettled: m === f.id,
+                  lockedSize: d === f.id ? a : null,
                   registerRef: (x) => {
-                    a.current[E] = x;
+                    s.current[g] = x;
                   },
                   onSelect: M
                 }
               )
             },
-            y.id
+            f.id
           ))
         ]
       }
@@ -9635,39 +9660,39 @@ function L2() {
   }
   return typeof window < "u" && ((t = window.matchMedia) != null && t.call(window, "(prefers-color-scheme: dark)").matches) ? "dark" : "light";
 }
-const O4 = ({
+const Oi = ({
   width: t = "100%",
   height: e = "100%",
   mode: n,
   theme: o,
   autoPlay: r = !0,
-  loop: a = !1,
+  loop: s = !1,
   speed: l = 1,
   holdDuration: d = 3,
   onComplete: c,
   onCardClick: m,
-  className: s,
-  style: p
+  className: p,
+  style: a
 }) => {
-  const h = () => n || o || L2(), [M, y] = P(h);
+  const h = () => n || o || L2(), [M, f] = P(h);
   X(() => {
-    n ? y(n) : o && y(o);
+    n ? f(n) : o && f(o);
   }, [n, o]), X(() => {
-    var L;
+    var Z;
     if (typeof window > "u") return;
-    const G = (Q) => {
-      const ye = Q.detail;
+    const Q = (Y) => {
+      const ye = Y.detail;
       if (typeof ye == "string" && (ye === "dark" || ye === "light"))
-        y(ye);
+        f(ye);
       else if (ye && typeof ye == "object") {
         const Ie = ye.mode || ye.theme;
-        (Ie === "dark" || Ie === "light") && y(Ie);
+        (Ie === "dark" || Ie === "light") && f(Ie);
       }
     };
-    window.addEventListener("flash:mode", G), window.addEventListener("goldlabel:mode", G), window.addEventListener("theme-change", G);
-    const W = () => {
-      n || o || y(L2());
-    }, N = new MutationObserver(W);
+    window.addEventListener("flash:mode", Q), window.addEventListener("goldlabel:mode", Q), window.addEventListener("theme-change", Q);
+    const K = () => {
+      n || o || f(L2());
+    }, N = new MutationObserver(K);
     N.observe(document.documentElement, {
       attributes: !0,
       attributeFilter: ["class", "data-theme"]
@@ -9675,23 +9700,23 @@ const O4 = ({
       attributes: !0,
       attributeFilter: ["class", "data-theme"]
     });
-    const O = (L = window.matchMedia) == null ? void 0 : L.call(window, "(prefers-color-scheme: dark)");
-    return O == null || O.addEventListener("change", W), () => {
-      window.removeEventListener("flash:mode", G), window.removeEventListener("goldlabel:mode", G), window.removeEventListener("theme-change", G), N.disconnect(), O == null || O.removeEventListener("change", W);
+    const O = (Z = window.matchMedia) == null ? void 0 : Z.call(window, "(prefers-color-scheme: dark)");
+    return O == null || O.addEventListener("change", K), () => {
+      window.removeEventListener("flash:mode", Q), window.removeEventListener("goldlabel:mode", Q), window.removeEventListener("theme-change", Q), N.disconnect(), O == null || O.removeEventListener("change", K);
     };
   }, [n, o]);
-  const E = S(null), x = S(null), w = S(null), Z = S([]), g = S(null), V = S(null), $ = S(null), F = (G) => {
-    G.forEach((W, N) => {
-      const O = O0[N], L = N % 2 === 0 ? -12 : 12;
-      C.set(W, {
+  const g = S(null), x = S(null), L = S(null), w = S([]), k = S(null), V = S(null), $ = S(null), F = (Q) => {
+    Q.forEach((K, N) => {
+      const O = O0[N], Z = N % 2 === 0 ? -12 : 12;
+      C.set(K, {
         opacity: 0,
         y: 14,
         scale: 0.86,
-        rotation: L,
+        rotation: Z,
         svgOrigin: `${O.cx} ${O.cy}`
       });
     });
-  }, v = () => {
+  }, W = () => {
     Ye() || !x.current || (C.killTweensOf(x.current), C.to(x.current, {
       scale: 1.04,
       y: -3,
@@ -9699,7 +9724,7 @@ const O4 = ({
       ease: "elastic.out(1.1, 0.5)",
       svgOrigin: "615 260"
     }));
-  }, Y = () => {
+  }, j = () => {
     Ye() || !x.current || (C.killTweensOf(x.current), C.to(x.current, {
       scale: 1,
       y: 0,
@@ -9707,34 +9732,34 @@ const O4 = ({
       ease: "power2.out",
       svgOrigin: "615 260"
     }));
-  }, b = () => {
-    var G;
-    (G = w.current) == null || G.goHome(), !Ye() && x.current && (C.killTweensOf(x.current), C.fromTo(
+  }, v = () => {
+    var Q;
+    (Q = L.current) == null || Q.goHome(), !Ye() && x.current && (C.killTweensOf(x.current), C.fromTo(
       x.current,
       { scale: 0.96, y: 1, svgOrigin: "615 260" },
       { scale: 1, y: 0, duration: 0.4, ease: "elastic.out(1.1, 0.5)", svgOrigin: "615 260" }
     ));
-  }, K = (G) => {
-    (G.key === "Enter" || G.key === " ") && (G.preventDefault(), b());
+  }, G = (Q) => {
+    (Q.key === "Enter" || Q.key === " ") && (Q.preventDefault(), v());
   };
   X(() => {
-    const G = E.current, W = Z.current.filter((Me) => Me !== null), N = g.current, O = V.current;
-    if (!G || W.length !== O0.length || !N || !O)
+    const Q = g.current, K = w.current.filter((Me) => Me !== null), N = k.current, O = V.current;
+    if (!Q || K.length !== O0.length || !N || !O)
       return;
-    const L = [N, O];
+    const Z = [N, O];
     if (Ye()) {
-      C.set(W, { opacity: 1, y: 0, scale: 1, rotation: 0 }), C.set(L, { x: J2, y: Z2, scale: 1, opacity: 1 }), C.set(N, { visibility: "hidden" }), C.set(O, { visibility: "visible" }), c == null || c();
+      C.set(K, { opacity: 1, y: 0, scale: 1, rotation: 0 }), C.set(Z, { x: J2, y: Z2, scale: 1, opacity: 1 }), C.set(N, { visibility: "hidden" }), C.set(O, { visibility: "visible" }), c == null || c();
       return;
     }
-    const Q = C.timeline({
+    const Y = C.timeline({
       paused: !r,
-      repeat: a ? -1 : 0,
+      repeat: s ? -1 : 0,
       repeatDelay: 0.4,
       onComplete: () => {
         c == null || c();
       }
     });
-    return $.current = Q, Q.timeScale(l), F(W), C.set(L, {
+    return $.current = Y, Y.timeScale(l), F(K), C.set(Z, {
       opacity: 0,
       x: -220,
       y: -620,
@@ -9743,8 +9768,8 @@ const O4 = ({
       scaleY: 4.4,
       rotation: -45,
       transformOrigin: "12px 12px"
-    }), C.set(N, { visibility: "hidden" }), C.set(O, { visibility: "visible" }), Q.to(
-      W,
+    }), C.set(N, { visibility: "hidden" }), C.set(O, { visibility: "visible" }), Y.to(
+      K,
       {
         opacity: 1,
         y: 0,
@@ -9755,16 +9780,16 @@ const O4 = ({
         stagger: 0.045
       },
       0
-    ), Q.to(
-      L,
+    ), Y.to(
+      Z,
       {
         opacity: 1,
         duration: 0.14,
         ease: "power1.out"
       },
       ">0.08"
-    ), Q.to(
-      L,
+    ), Y.to(
+      Z,
       {
         x: 90,
         y: 405,
@@ -9775,12 +9800,12 @@ const O4 = ({
         ease: "power2.in"
       },
       "<"
-    ), Q.to(L, {
+    ), Y.to(Z, {
       scaleX: 4.8,
       scaleY: 2.3,
       duration: 0.08,
       ease: "power2.out"
-    }), Q.to(L, {
+    }), Y.to(Z, {
       x: 245,
       y: 120,
       scaleX: 1.3,
@@ -9788,7 +9813,7 @@ const O4 = ({
       rotation: 210,
       duration: 0.54,
       ease: "power2.out"
-    }), Q.set(O, { visibility: "hidden" }), Q.set(N, { visibility: "visible" }), Q.to(L, {
+    }), Y.set(O, { visibility: "hidden" }), Y.set(N, { visibility: "visible" }), Y.to(Z, {
       x: 390,
       y: 422,
       scaleX: 0.92,
@@ -9796,12 +9821,12 @@ const O4 = ({
       rotation: 370,
       duration: 0.5,
       ease: "power2.in"
-    }), Q.to(L, {
+    }), Y.to(Z, {
       scaleX: 1.32,
       scaleY: 0.72,
       duration: 0.08,
       ease: "power2.out"
-    }), Q.to(L, {
+    }), Y.to(Z, {
       x: 525,
       y: 145,
       scaleX: 2.45,
@@ -9809,7 +9834,7 @@ const O4 = ({
       rotation: 525,
       duration: 0.52,
       ease: "power2.out"
-    }), Q.set(N, { visibility: "hidden" }), Q.set(O, { visibility: "visible" }), Q.to(L, {
+    }), Y.set(N, { visibility: "hidden" }), Y.set(O, { visibility: "visible" }), Y.to(Z, {
       x: 645,
       y: 407,
       scaleX: 3,
@@ -9817,12 +9842,12 @@ const O4 = ({
       rotation: 675,
       duration: 0.48,
       ease: "power2.in"
-    }), Q.to(L, {
+    }), Y.to(Z, {
       scaleX: 4.1,
       scaleY: 2.1,
       duration: 0.08,
       ease: "power2.out"
-    }), Q.to(L, {
+    }), Y.to(Z, {
       x: 740,
       y: 185,
       scaleX: 1.15,
@@ -9830,7 +9855,7 @@ const O4 = ({
       rotation: 810,
       duration: 0.46,
       ease: "power2.out"
-    }), Q.set(O, { visibility: "hidden" }), Q.set(N, { visibility: "visible" }), Q.to(L, {
+    }), Y.set(O, { visibility: "hidden" }), Y.set(N, { visibility: "visible" }), Y.to(Z, {
       x: 805,
       y: 422,
       scaleX: 0.94,
@@ -9838,12 +9863,12 @@ const O4 = ({
       rotation: 940,
       duration: 0.42,
       ease: "power2.in"
-    }), Q.to(L, {
+    }), Y.to(Z, {
       scaleX: 1.28,
       scaleY: 0.74,
       duration: 0.08,
       ease: "power2.out"
-    }), Q.set(N, { visibility: "hidden" }), Q.set(O, { visibility: "visible" }), Q.to(L, {
+    }), Y.set(N, { visibility: "hidden" }), Y.set(O, { visibility: "visible" }), Y.to(Z, {
       x: J2,
       y: Z2,
       scale: 1,
@@ -9852,20 +9877,20 @@ const O4 = ({
       rotation: 1080,
       duration: 0.64,
       ease: "power3.out"
-    }), Q.to(L, {
+    }), Y.to(Z, {
       scale: 1,
       scaleX: 1,
       scaleY: 1,
       duration: 0.64,
       ease: "elastic.out(1.4, 0.35)"
-    }), a && (Q.to({}, { duration: d }), Q.to(L, {
+    }), s && (Y.to({}, { duration: d }), Y.to(Z, {
       y: 200,
       scale: 0,
       opacity: 0,
       duration: 0.28,
       ease: "back.in(1.7)"
-    }), Q.to(
-      W,
+    }), Y.to(
+      K,
       {
         opacity: 0,
         y: -12,
@@ -9876,15 +9901,15 @@ const O4 = ({
       },
       "<0.04"
     )), () => {
-      Q.kill(), x.current && C.killTweensOf(x.current);
+      Y.kill(), x.current && C.killTweensOf(x.current);
     };
-  }, [r, a, l, d, c]);
+  }, [r, s, l, d, c]);
   const U = M === "dark", ee = "transparent", ie = U ? "#F8FAFC" : "#0F172A", I = "#15868F";
   return /* @__PURE__ */ u(
     "div",
     {
-      ref: E,
-      className: `flash-goldlabel ${s ?? ""}`.trim(),
+      ref: g,
+      className: `flash-goldlabel ${p ?? ""}`.trim(),
       "data-movieclip": "goldlabel",
       "data-mode": M,
       style: {
@@ -9902,7 +9927,7 @@ const O4 = ({
         padding: "12px 20px",
         boxSizing: "border-box",
         transition: "background-color 0.25s ease",
-        ...p
+        ...a
       },
       children: [
         /* @__PURE__ */ i(
@@ -9933,7 +9958,7 @@ const O4 = ({
                   ] }) }),
                   /* @__PURE__ */ i("rect", { width: "1200", height: "630", fill: ee }),
                   /* @__PURE__ */ i("rect", { width: "1200", height: "630", fill: "url(#gl-ambient-glow)", pointerEvents: "none" }),
-                  /* @__PURE__ */ u("g", { ref: g, transform: "translate(-220, -620)", style: { pointerEvents: "none" }, children: [
+                  /* @__PURE__ */ u("g", { ref: k, transform: "translate(-220, -620)", style: { pointerEvents: "none" }, children: [
                     /* @__PURE__ */ i(
                       "path",
                       {
@@ -9956,24 +9981,24 @@ const O4 = ({
                       role: "button",
                       tabIndex: 0,
                       "aria-label": "Goldlabel home",
-                      onMouseEnter: v,
-                      onMouseLeave: Y,
-                      onClick: b,
-                      onKeyDown: K,
+                      onMouseEnter: W,
+                      onMouseLeave: j,
+                      onClick: v,
+                      onKeyDown: G,
                       style: { cursor: "pointer", outline: "none" },
                       children: [
-                        /* @__PURE__ */ i("g", { "aria-label": "Goldlabel", transform: "translate(0, -81.71)", children: O0.map((G, W) => /* @__PURE__ */ i(
+                        /* @__PURE__ */ i("g", { "aria-label": "Goldlabel", transform: "translate(0, -81.71)", children: O0.map((Q, K) => /* @__PURE__ */ i(
                           "path",
                           {
                             ref: (N) => {
-                              Z.current[W] = N;
+                              w.current[K] = N;
                             },
-                            "data-letter": G.char,
-                            d: G.d,
+                            "data-letter": Q.char,
+                            d: Q.d,
                             fill: ie,
                             style: { transition: "fill 0.25s ease" }
                           },
-                          G.id
+                          Q.id
                         )) }),
                         /* @__PURE__ */ u("g", { ref: V, transform: "translate(-220, -620)", children: [
                           /* @__PURE__ */ i(
@@ -9999,7 +10024,7 @@ const O4 = ({
             )
           }
         ),
-        /* @__PURE__ */ i(f1, { ref: w, mode: M, onCardClick: m })
+        /* @__PURE__ */ i(f1, { ref: L, mode: M, onCardClick: m })
       ]
     }
   );
@@ -10023,18 +10048,18 @@ const O4 = ({
     holdDuration: 3
   }
 };
-function B4(t) {
+function Bi(t) {
   const e = t.container, n = M1(e);
   let o = {
     ...q0.defaultProps,
     ...t.props,
     onComplete: () => {
-      var a;
-      (a = t.onComplete) == null || a.call(t), t.dispatchEvent("flash:complete", { id: q0.id });
+      var s;
+      (s = t.onComplete) == null || s.call(t), t.dispatchEvent("flash:complete", { id: q0.id });
     }
   };
-  const r = (a) => {
-    n.render(D.createElement(O4, a));
+  const r = (s) => {
+    n.render(D.createElement(Oi, s));
   };
   return r(o), {
     play() {
@@ -10049,27 +10074,27 @@ function B4(t) {
     destroy() {
       try {
         n.unmount();
-      } catch (a) {
-        console.warn("[GoldlabelMovie] Error during root unmount:", a);
+      } catch (s) {
+        console.warn("[GoldlabelMovie] Error during root unmount:", s);
       }
     },
-    setProps(a) {
+    setProps(s) {
       o = {
         ...o,
-        ...a
+        ...s
       }, r(o);
     }
   };
 }
-const U4 = {
+const Ui = {
   manifest: q0,
-  mount: B4
+  mount: Bi
 };
 var Y2;
-typeof window < "u" && ((Y2 = window.FlashPlayer) == null || Y2.registerMovie(U4));
+typeof window < "u" && ((Y2 = window.FlashPlayer) == null || Y2.registerMovie(Ui));
 export {
-  U4 as default,
-  U4 as definition,
+  Ui as default,
+  Ui as definition,
   q0 as manifest,
-  B4 as mount
+  Bi as mount
 };

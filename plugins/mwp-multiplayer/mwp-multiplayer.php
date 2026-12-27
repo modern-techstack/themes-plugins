@@ -3,7 +3,7 @@
  * Plugin Name:       Modern Flash Multiplayer
  * Plugin URI:        https://modern-flash.pro
  * Description:       Real-time multiplayer synchronization and presence engine for Modern Flash vector stages and ActionScript MovieClips.
- * Version:           2.1.1
+ * Version:           2.1.2
  * Requires at least: 6.0
  * Requires PHP:      8.2
  * Author:            Modern Flash

@@ -25,7 +25,7 @@ final class Plugin {
 	 *
 	 * @var string
 	 */
-	public const VERSION = '2.1.1';
+	public const VERSION = '2.1.2';
 
 	/**
 	 * Singleton instance holder.

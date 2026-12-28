@@ -5,9 +5,16 @@
     <div class="reads-chapter-main">
       <!-- Disabled: wp:shortcode [mwp_reads_share_bar] /wp:shortcode -->
       <article class="reads-panel" style="padding:1.5rem;">
-        <!-- wp:shortcode -->[mwp_reads_chapter_book_header]<!-- /wp:shortcode -->
-        <!-- wp:post-title {"level":1,"style":{"typography":{"fontFamily":"var:preset|font-family|serif","fontSize":"1.875rem"},"spacing":{"margin":{"top":"0","bottom":"0.5rem"}}}} /-->
-        <!-- wp:post-date {"style":{"typography":{"fontSize":"0.8125rem"},"color":{"text":"var:preset|color|muted"},"spacing":{"margin":{"bottom":"1rem"}}}} /-->
+        <div class="reads-mobile-header">
+          <div class="reads-chapter-cover reads-mobile-cover">
+            <!-- wp:post-featured-image {"style":{"border":{"radius":"4px"}}} /-->
+          </div>
+          <div class="reads-mobile-header__text">
+            <!-- wp:shortcode -->[mwp_reads_chapter_book_header]<!-- /wp:shortcode -->
+            <!-- wp:post-title {"level":1,"style":{"typography":{"fontFamily":"var:preset|font-family|serif","fontSize":"1.875rem"},"spacing":{"margin":{"top":"0","bottom":"0.5rem"}}}} /-->
+            <!-- wp:post-date {"style":{"typography":{"fontSize":"0.8125rem"},"color":{"text":"var:preset|color|muted"},"spacing":{"margin":{"bottom":"1rem"}}}} /-->
+          </div>
+        </div>
         <!-- wp:shortcode -->[mwp_reads_chapter_book_actions]<!-- /wp:shortcode -->
         <!-- wp:post-content {"layout":{"type":"constrained"}} /-->
       </article>

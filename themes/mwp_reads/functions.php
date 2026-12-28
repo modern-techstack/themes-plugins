@@ -198,23 +198,7 @@ add_filter('render_block_core/template-part', static function (string $block_con
  * Helper to render accessible star ratings.
  */
 function mwp_reads_stars_html(int $rating): string {
-    $rating     = max(1, min(5, $rating));
-    $stars_html = '';
-
-    for ($i = 1; $i <= 5; $i++) {
-        $is_filled   = $i <= $rating;
-        $stars_html .= sprintf(
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="%s" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
-            $is_filled ? 'currentColor' : 'none'
-        );
-    }
-
-    return sprintf(
-        '<span class="reads-stars" role="img" aria-label="%d out of 5 stars">%s <span class="reads-stars__label">%d.0</span></span>',
-        $rating,
-        $stars_html,
-        $rating
-    );
+    return '';
 }
 
 function mwp_reads_clean_html(string $html): string {
@@ -327,7 +311,52 @@ function mwp_reads_categories_panel_html(): string {
 }
 
 /**
- * Left Sidebar: Reading Challenge, Sponsored Banner, Categories.
+ * Render the Authors sidebar panel, ordered by published book count.
+ */
+function mwp_reads_authors_panel_html(): string {
+    $authors = array_values(array_filter(
+        mwp_reads_all_authors(),
+        static fn (array $author): bool => !empty($author['books'])
+    ));
+
+    if (empty($authors)) {
+        return '';
+    }
+
+    usort($authors, static function (array $a, array $b): int {
+        $cmp = count($b['books']) <=> count($a['books']);
+        return 0 !== $cmp ? $cmp : strcasecmp($a['name'], $b['name']);
+    });
+
+    $authors       = array_slice($authors, 0, 5);
+    $active_author = sanitize_title((string) get_query_var('mwp_author_slug'));
+
+    ob_start();
+    ?>
+    <section class="reads-panel" aria-label="Authors">
+      <h2 class="reads-section-title">Authors</h2>
+      <ul class="reads-shelf-list reads-shelf-list--nested">
+        <?php foreach ($authors as $author) : ?>
+          <?php
+          $is_active = '' !== $active_author && $active_author === $author['slug'];
+          $url       = mwp_reads_author_url($author['name']);
+          $count     = count($author['books']);
+          ?>
+          <li>
+            <div class="reads-shelf-row">
+              <a href="<?php echo esc_url($url); ?>"<?php echo $is_active ? ' class="is-active" aria-current="true"' : ''; ?>><?php echo esc_html($author['name']); ?></a>
+              <span class="reads-shelf-count"><?php echo esc_html((string) $count); ?></span>
+            </div>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </section>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/**
+ * Left Sidebar: Reading Challenge, Sponsored Banner, Categories, Authors.
  */
 add_shortcode('mwp_reads_sidebar_left', static function (): string {
     ob_start();
@@ -339,6 +368,10 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
 
       <?php echo mwp_reads_categories_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
+      <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="/upload/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></a>
+
+      <?php echo mwp_reads_authors_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+
     </aside>
     <?php
     $html = mwp_reads_clean_html((string) ob_get_clean());
@@ -349,20 +382,15 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
  * Centre Column: Catalogue Grid with Pagination.
  */
 add_shortcode('mwp_reads_feed', static function (): string {
-    $allowed_per_page = [12, 24, 48, 96];
-    $per_page         = isset($_GET['per_page']) ? absint(wp_unslash($_GET['per_page'])) : 12; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    if (!in_array($per_page, $allowed_per_page, true)) {
-        $per_page = 12;
-    }
     $current_page = isset($_GET['catalogue_page']) ? max(1, absint(wp_unslash($_GET['catalogue_page']))) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $selected_cat = isset($_GET['category']) ? sanitize_title(wp_unslash($_GET['category'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $categories   = mwp_reads_get_live_categories();
 
     $query_args = [
-        'post_type'                 => 'book',
-        'post_status'               => 'publish',
-        'posts_per_page'            => $per_page,
-        'paged'          => $current_page,
+        'post_type'      => 'book',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'no_found_rows'  => true,
         'orderby'        => [
             'menu_order' => 'ASC',
             'modified'   => 'DESC',
@@ -382,7 +410,6 @@ add_shortcode('mwp_reads_feed', static function (): string {
 
     $catalogue_query = new WP_Query($query_args);
     $books           = $catalogue_query->posts;
-    $total_pages     = max(1, (int) $catalogue_query->max_num_pages);
 
     ob_start();
     ?>
@@ -392,9 +419,6 @@ add_shortcode('mwp_reads_feed', static function (): string {
           <h2 class="reads-section-title">Library</h2>
           <?php if (!empty($categories)) : ?>
             <form class="reads-library-filter" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-              <?php if (12 !== $per_page) : ?>
-                <input type="hidden" name="per_page" value="<?php echo esc_attr((string) $per_page); ?>" />
-              <?php endif; ?>
               <label class="screen-reader-text" for="reads-library-category">Filter library by category</label>
               <select id="reads-library-category" name="category" class="reads-library-select" onchange="if(this.value){this.form.submit();}else{window.location.href=this.form.action;}">
                 <option value="">All Categories</option>
@@ -411,7 +435,7 @@ add_shortcode('mwp_reads_feed', static function (): string {
         <?php if (empty($books)) : ?>
           <p style="margin:0;color:#59524C;">No books found in this category.</p>
         <?php else : ?>
-        <div class="reads-shelf-strip">
+        <div class="reads-shelf-strip" data-responsive-library="1" data-current-page="<?php echo esc_attr((string) $current_page); ?>">
           <?php foreach ($books as $book) :
               $cover       = get_the_post_thumbnail_url($book->ID, 'large') ?: mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
               $author      = (string) get_post_meta($book->ID, '_mwp_book_author', true) ?: 'Modern Publishing';
@@ -433,38 +457,13 @@ add_shortcode('mwp_reads_feed', static function (): string {
             </article>
           <?php endforeach; ?>
         </div>
-        <?php endif; ?>
-        <?php if (!empty($books)) : ?>
-          <nav class="reads-pagination" aria-label="Library pagination">
-            <?php if ($total_pages > 1) : ?>
-              <div class="reads-pagination__pages">
-                <?php
-                echo paginate_links([
-                    'base'      => esc_url_raw(add_query_arg('catalogue_page', '%#%')),
-                    'format'    => '',
-                    'current'   => $current_page,
-                    'total'     => $total_pages,
-                    'prev_text' => '&larr; Previous',
-                    'next_text' => 'Next &rarr;',
-                ]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                ?>
-              </div>
-            <?php endif; ?>
-            <form class="reads-pagination__size" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-              <?php if ('' !== $selected_cat) : ?>
-                <input type="hidden" name="category" value="<?php echo esc_attr($selected_cat); ?>" />
-              <?php endif; ?>
-              <label class="reads-pagination__size-label" for="reads-library-per-page">Per page</label>
-              <select id="reads-library-per-page" name="per_page" class="reads-library-select" onchange="this.form.submit();">
-                <?php foreach ($allowed_per_page as $size_option) : ?>
-                  <option value="<?php echo esc_attr((string) $size_option); ?>" <?php selected($per_page, $size_option); ?>>
-                    <?php echo esc_html((string) $size_option); ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
-              <noscript><button type="submit" class="reads-btn">Apply</button></noscript>
-            </form>
-          </nav>
+        <nav class="reads-pagination" aria-label="Library pagination" hidden>
+          <div class="reads-pagination__pages"></div>
+          <div class="reads-pagination__size">
+            <label class="reads-pagination__size-label" for="reads-library-per-page">Per page</label>
+            <select id="reads-library-per-page" class="reads-library-select"></select>
+          </div>
+        </nav>
         <?php endif; ?>
       </section>
     </div>
@@ -751,10 +750,12 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
     $epub_id       = (int) get_post_meta($book_id, '_mwp_book_epub_id', true);
     $epub_url      = $epub_id > 0 ? (string) wp_get_attachment_url($epub_id) : '';
     $amazon        = (string) get_post_meta($book_id, '_mwp_book_amazon_url', true);
+    $repo          = (string) get_post_meta($book_id, '_mwp_book_repo', true);
     $is_preview    = mwp_reads_is_book_preview($book_id);
     $can_read      = $force_allow || mwp_reads_can_open_reader($book_id);
     $download_html = mwp_reads_download_buttons_html($book_id, $force_allow);
-    if ((!$can_read || '' === $epub_url) && '' === $download_html && '' === $amazon) {
+    $repo_html     = $can_read ? mwp_reads_repo_button_html($repo) : '';
+    if ((!$can_read || '' === $epub_url) && '' === $download_html && '' === $repo_html && '' === $amazon) {
         return '';
     }
 
@@ -777,8 +778,9 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
       <button type="button" class="reads-btn" data-reads-open-reader><?php echo $read_icon; ?> <?php echo esc_html($read_label); ?></button>
     <?php endif;
     echo $download_html;
+    echo $repo_html;
     if ('' !== $amazon) : ?>
-      <a class="reads-btn reads-btn--secondary" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Buy</a>
+      <a class="reads-btn reads-btn--secondary" style="margin-left:0.35rem;" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Buy</a>
     <?php endif;
     return mwp_reads_clean_html((string) ob_get_clean());
 }
@@ -885,26 +887,7 @@ add_shortcode('mwp_reads_chapter_book_actions', static function (): string {
  * Chapter Sidebar Actions: GitHub ("Code") button under the chapter cover art.
  */
 add_shortcode('mwp_reads_chapter_actions', static function (): string {
-    $chapter_id = get_queried_object_id();
-    if (!$chapter_id || 'chapter' !== get_post_type($chapter_id)) {
-        return '';
-    }
-
-    $book_id   = (int) get_post_meta($chapter_id, '_mwp_chapter_book_id', true);
-    $repo      = $book_id > 0 ? (string) get_post_meta($book_id, '_mwp_book_repo', true) : '';
-    $repo_html = mwp_reads_repo_button_html($repo);
-    if ('' === $repo_html) {
-        return '';
-    }
-
-    ob_start();
-    ?>
-    <div class="reads-sidebar-actions">
-      <?php echo $repo_html; ?>
-    </div>
-    <?php
-    $html = mwp_reads_clean_html((string) ob_get_clean());
-    return (string) preg_replace('/>\s+</u', '><', $html);
+    return '';
 });
 
 /**
@@ -1005,29 +988,7 @@ add_shortcode('mwp_reads_chapter_nav', static function (): string {
  * Book Sidebar Actions: GitHub ("Code") button under the book cover art.
  */
 add_shortcode('mwp_reads_book_actions', static function (): string {
-    $post_id = get_queried_object_id();
-    if (!$post_id || 'book' !== get_post_type($post_id)) {
-        return '';
-    }
-
-    if (mwp_reads_book_price($post_id) > 0 && !mwp_reads_can_open_reader($post_id)) {
-        return '';
-    }
-
-    $repo = (string) get_post_meta($post_id, '_mwp_book_repo', true);
-    $repo_html = mwp_reads_repo_button_html($repo);
-    if ('' === $repo_html) {
-        return '';
-    }
-
-    ob_start();
-    ?>
-    <div class="reads-sidebar-actions">
-      <?php echo $repo_html; ?>
-    </div>
-    <?php
-    $html = mwp_reads_clean_html((string) ob_get_clean());
-    return (string) preg_replace('/>\s+</u', '><', $html);
+    return '';
 });
 
 /**
@@ -1045,17 +1006,28 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
     $year         = (string) get_post_meta($post_id, '_mwp_book_year', true) ?: '2026';
     $actions_html = mwp_reads_book_action_row_html($post_id);
     $toc_chapters = mwp_reads_resolve_book_toc($post_id);
+    $cover_html   = has_post_thumbnail($post_id)
+        ? get_the_post_thumbnail($post_id, 'medium', ['alt' => $title . ' cover'])
+        : '';
 
     ob_start();
     ?>
     <article class="reads-panel" style="padding:1.5rem;">
-      <h1 class="reads-book-hero__title"><?php echo esc_html($title); ?></h1>
-      <?php if ($subtitle) : ?>
-        <p class="reads-book-hero__subtitle"><?php echo esc_html($subtitle); ?></p>
-      <?php endif; ?>
-      <p class="reads-book-hero__author">by <strong><a href="<?php echo esc_url(mwp_reads_author_url($author)); ?>"><?php echo esc_html($author); ?></a></strong> · <?php echo esc_html($year); ?></p>
-      <?php echo mwp_reads_book_badges_html($post_id); ?>
-      <div style="margin-bottom:<?php echo '' !== $actions_html ? '0.75rem' : '1rem'; ?>;"><?php echo mwp_reads_stars_html(5); ?></div>
+      <div class="reads-mobile-header">
+        <?php if ('' !== $cover_html) : ?>
+          <div class="reads-chapter-cover reads-mobile-cover">
+            <figure class="wp-block-post-featured-image"><?php echo $cover_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+          </div>
+        <?php endif; ?>
+        <div class="reads-mobile-header__text">
+          <h1 class="reads-book-hero__title"><?php echo esc_html($title); ?></h1>
+          <?php if ($subtitle) : ?>
+            <p class="reads-book-hero__subtitle"><?php echo esc_html($subtitle); ?></p>
+          <?php endif; ?>
+          <p class="reads-book-hero__author">by <strong><a href="<?php echo esc_url(mwp_reads_author_url($author)); ?>"><?php echo esc_html($author); ?></a></strong> · <?php echo esc_html($year); ?></p>
+          <?php echo mwp_reads_book_badges_html($post_id); ?>
+        </div>
+      </div>
       <?php echo $actions_html; ?>
 
       <?php
@@ -1115,16 +1087,24 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
         return '';
     }
 
-    $can_read  = mwp_reads_can_open_reader($book_id);
-    $epub_id   = $can_read ? (int) get_post_meta($book_id, '_mwp_book_epub_id', true) : 0;
-    $epub_url  = $epub_id > 0 ? (string) wp_get_attachment_url($epub_id) : '';
-    $cover_url = (string) get_the_post_thumbnail_url($book_id, 'full');
-    $rest_url  = rest_url('mwp-reads/v1/book/' . $book_id . '/epub');
+    $can_read     = mwp_reads_can_open_reader($book_id);
+    $epub_id      = $can_read ? (int) get_post_meta($book_id, '_mwp_book_epub_id', true) : 0;
+    $epub_url     = $epub_id > 0 ? (string) wp_get_attachment_url($epub_id) : '';
+    $epub_path    = $epub_id > 0 ? (string) get_attached_file($epub_id) : '';
+    $epub_mtime   = ('' !== $epub_path && file_exists($epub_path)) ? (int) filemtime($epub_path) : 0;
+    $post_mtime   = (int) get_post_modified_time('U', true, $book_id);
+    $book_version = sprintf('%d-%d', $epub_mtime, $post_mtime);
+    $requires_auth = ((float) get_post_meta($book_id, '_mwp_book_price', true)) > 0.0;
+    $cover_url    = (string) get_the_post_thumbnail_url($book_id, 'full');
+    $rest_url     = rest_url('mwp-reads/v1/book/' . $book_id . '/epub');
+    if (!$requires_auth) {
+        $rest_url = add_query_arg('v', $book_version, $rest_url);
+    }
 
     static $rendered = false;
     if (!$rendered) {
         $rendered = true;
-        add_action('wp_footer', static function () use ($book_id, $book_title, $rest_url, $epub_url, $cover_url, $chapter_title): void {
+        add_action('wp_footer', static function () use ($book_id, $book_title, $rest_url, $epub_url, $cover_url, $chapter_title, $book_version, $requires_auth): void {
             $prev_btn = '<button type="button" class="reads-kindle-frame__nav-btn" data-kindle-prev aria-label="Previous page" title="Previous page">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
                 . '<polyline points="15 18 9 12 15 6"></polyline>'
@@ -1220,9 +1200,11 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
             $cover_attr = '' !== $cover_url
                 ? sprintf(' data-cover-url="%s"', esc_url($cover_url))
                 : '';
+            $version_attr = sprintf(' data-book-version="%s"', esc_attr($book_version));
+            $auth_attr    = $requires_auth ? ' data-book-requires-auth="1"' : '';
 
             printf(
-                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-rest-nonce="%s" data-epub-url="%s"%s%s>'
+                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-rest-nonce="%s" data-epub-url="%s"%s%s%s%s>'
                 . '<div class="reads-kindle-frame">'
                 . '<header class="reads-kindle-frame__header">%s</header>'
                 . '<div class="reads-kindle-frame__body">'
@@ -1249,6 +1231,8 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 esc_url($epub_url),
                 $chapter_attr,
                 $cover_attr,
+                $version_attr,
+                $auth_attr,
                 $header_html,
                 $prev_btn,
                 $panels_html,
@@ -1306,7 +1290,7 @@ function mwp_reads_share_icon_btn_html(): string
 }
 
 add_action('wp_footer', static function (): void {
-    if (is_admin()) {
+    if (is_admin() || '1' === (string) get_query_var('mwp_signin')) {
         return;
     }
     $site_host      = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
@@ -1321,19 +1305,34 @@ add_action('wp_footer', static function (): void {
         </div>
 
         <div data-mts-signed-out-view>
-          <p class="reads-signin-dialog__copy">Sign in with your Modern account to read purchased books.</p>
+          <p class="reads-signin-dialog__copy" data-mts-dialog-copy>Sign in with your Modern account to read purchased books or submit a manuscript.</p>
           <form class="reads-signin-form" data-mts-email-form>
             <label class="reads-signin-form__label" for="mts-signin-email">Email</label>
             <input id="mts-signin-email" class="reads-signin-form__input" type="email" name="email" required autocomplete="email" />
             <label class="reads-signin-form__label" for="mts-signin-password">Password</label>
-            <input id="mts-signin-password" class="reads-signin-form__input" type="password" name="password" required autocomplete="current-password" />
+            <div class="reads-password-wrap">
+              <input id="mts-signin-password" class="reads-signin-form__input" type="password" name="password" required minlength="6" autocomplete="current-password" />
+              <button type="button" class="reads-password-toggle" data-mts-password-toggle aria-label="Show password" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
             <p class="reads-signin-form__error" data-mts-signin-error hidden></p>
-            <button type="submit" class="reads-btn reads-btn--primary" style="width:100%;justify-content:center;" data-mts-email-submit>Sign in with email</button>
+            <button type="submit" class="reads-btn reads-btn--primary" style="width:100%;justify-content:center;" data-mts-email-submit>Sign in</button>
           </form>
           <div class="reads-signin-dialog__divider"><span>or</span></div>
-          <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-google-btn>Continue with Google</button>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-google-btn>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-github-btn>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+              <span>Continue with GitHub</span>
+            </button>
+          </div>
           <p class="reads-signin-dialog__foot">
-            New reader? <a href="<?php echo esc_url($techstack_base . '/login?redirect='); ?>" data-mts-signup-link>Create an account</a>
+            <span data-mts-mode-prompt>New to Modern Publishing?</span>
+            <button type="button" class="reads-signin-mode-btn" data-mts-mode-toggle>Create an account</button>
           </p>
         </div>
 
@@ -1341,7 +1340,7 @@ add_action('wp_footer', static function (): void {
           <p class="reads-signin-dialog__copy">Signed in as <strong data-mts-user-email></strong></p>
           <div style="display:flex;flex-direction:column;gap:0.65rem;">
             <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-portal-btn>Manage billing &amp; library</button>
-            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-signout-btn>Sign out</button>
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-signout-btn><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign out</span></button>
           </div>
         </div>
       </div>
@@ -1548,10 +1547,13 @@ add_action('init', static function (): void {
     add_rewrite_rule('^authors/?$', 'index.php?mwp_authors_index=1', 'top');
     add_rewrite_rule('^authors/([^/]+)/?$', 'index.php?mwp_author_slug=$matches[1]', 'top');
     add_rewrite_rule('^search/?$', 'index.php?mwp_live_search=1', 'top');
+    add_rewrite_rule('^sign-in/?$', 'index.php?mwp_signin=1', 'top');
+    add_rewrite_rule('^submissions/?$', 'index.php?mwp_submissions=1', 'top');
+    add_rewrite_rule('^account/?$', 'index.php?mwp_account=1', 'top');
 
-    if ('1.1' !== get_option('mwp_reads_rewrite_version')) {
+    if ('1.4' !== get_option('mwp_reads_rewrite_version')) {
         flush_rewrite_rules(false);
-        update_option('mwp_reads_rewrite_version', '1.1', true);
+        update_option('mwp_reads_rewrite_version', '1.4', true);
     }
 });
 
@@ -1559,6 +1561,9 @@ add_filter('query_vars', static function (array $vars): array {
     $vars[] = 'mwp_authors_index';
     $vars[] = 'mwp_author_slug';
     $vars[] = 'mwp_live_search';
+    $vars[] = 'mwp_signin';
+    $vars[] = 'mwp_submissions';
+    $vars[] = 'mwp_account';
     return $vars;
 });
 
@@ -1569,7 +1574,22 @@ add_filter('get_the_archive_title_prefix', static function (string $prefix): str
     return $prefix;
 });
 
+add_action('template_redirect', static function (): void {
+    if ('1' === (string) get_query_var('mwp_signin')) {
+        wp_safe_redirect(home_url('/account/'), 301);
+        exit;
+    }
+});
+
 add_filter('document_title_parts', static function (array $parts): array {
+    if ('1' === (string) get_query_var('mwp_submissions')) {
+        $parts['title'] = 'Submissions';
+        return $parts;
+    }
+    if ('1' === (string) get_query_var('mwp_account')) {
+        $parts['title'] = 'Account';
+        return $parts;
+    }
     if ('1' === (string) get_query_var('mwp_live_search')) {
         $parts['title'] = 'Search';
         return $parts;
@@ -1587,6 +1607,44 @@ add_filter('document_title_parts', static function (array $parts): array {
 });
 
 add_filter('template_include', static function (string $template): string {
+    if ('1' === (string) get_query_var('mwp_submissions')) {
+        $custom = get_theme_file_path('templates/submissions.php');
+        if (file_exists($custom)) {
+            $js_rel  = 'assets/js/submit-manuscript.js';
+            $js_path = get_theme_file_path($js_rel);
+            $js_ver  = file_exists($js_path) ? (string) filemtime($js_path) : '1.0.0';
+            wp_enqueue_script(
+                'mwp-reads-submit-manuscript',
+                get_theme_file_uri($js_rel),
+                ['mwp-mts-account'],
+                $js_ver,
+                true
+            );
+            return $custom;
+        }
+    }
+    if ('1' === (string) get_query_var('mwp_account')) {
+        $custom = get_theme_file_path('templates/account.php');
+        if (file_exists($custom)) {
+            $js_rel  = 'assets/js/submit-manuscript.js';
+            $js_path = get_theme_file_path($js_rel);
+            $js_ver  = file_exists($js_path) ? (string) filemtime($js_path) : '1.0.0';
+            wp_enqueue_script(
+                'mwp-reads-submit-manuscript',
+                get_theme_file_uri($js_rel),
+                ['mwp-mts-account'],
+                $js_ver,
+                true
+            );
+            return $custom;
+        }
+    }
+    if (is_page('upload')) {
+        $custom = get_theme_file_path('templates/upload.php');
+        if (file_exists($custom)) {
+            return $custom;
+        }
+    }
     if ('1' === (string) get_query_var('mwp_live_search')) {
         $custom = get_theme_file_path('templates/live-search.php');
         if (file_exists($custom)) {
@@ -1638,7 +1696,7 @@ function mwp_reads_book_currency(int $book_id): string {
 
 function mwp_reads_format_price(float $price, string $currency = 'GBP'): string {
     if ($price <= 0) {
-        return 'Free';
+        return 'Read';
     }
     $symbols = [
         'GBP' => '£',
@@ -1875,6 +1933,8 @@ add_shortcode('mwp_reads_footer', static function (): string {
         <div>
           <h2 class="reads-footer__heading">Community</h2>
           <ul class="reads-footer__links">
+            <li><a href="/how-it-works/">How It Works</a></li>
+            <li><a href="/upload/">Upload</a></li>
             <li><a href="/authors/">Authors</a></li>
             <li><a href="/readers/">Readers</a></li>
           </ul>
@@ -1897,4 +1957,118 @@ add_shortcode('mwp_reads_footer', static function (): string {
     <?php
     $html = mwp_reads_clean_html((string) ob_get_clean());
     return (string) preg_replace('/>\s+</u', '><', $html);
+});
+
+add_filter('mwp_share_should_auto_inject', '__return_false');
+
+add_filter('mwp_featured_image_fallback_enabled', static function (bool $enabled): bool {
+    if (is_page(['upload', 'submit-book', 'how-it-works'])) {
+        return false;
+    }
+    return $enabled;
+});
+
+add_action('template_redirect', static function (): void {
+    $req_path = (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if ('/submit-book' === untrailingslashit($req_path)) {
+        wp_safe_redirect(home_url('/upload/'), 301);
+        exit;
+    }
+});
+
+add_shortcode('mwp_reads_submit_manuscript', static function (): string {
+    $js_rel  = 'assets/js/submit-manuscript.js';
+    $js_path = get_theme_file_path($js_rel);
+    $js_ver  = file_exists($js_path) ? (string) filemtime($js_path) : '1.0.0';
+
+    wp_enqueue_script(
+        'mwp-reads-submit-manuscript',
+        get_theme_file_uri($js_rel),
+        ['mwp-mts-account'],
+        $js_ver,
+        true
+    );
+
+    ob_start();
+    ?>
+    <style>
+      .mwp-submit-gate,.mwp-submit-form,.mwp-submissions-history{margin-top:1.5rem}
+      .mwp-submit-field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+      .mwp-submit-field label{font-weight:600;font-size:.9375rem}
+      .mwp-submit-optional,.mwp-submit-muted{color:var(--wp--preset--color--muted,#64748b);font-weight:400}
+      .mwp-submit-field input,.mwp-submit-field textarea{width:100%;padding:.65rem .8rem;border:1px solid #cbd5e1;border-radius:6px;font:inherit;background:#fff;color:#0f172a;box-sizing:border-box}
+      .mwp-submit-upload{position:relative;display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border:1.5px dashed #cbd5e1;border-radius:10px;background:#f8fafc;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+      .mwp-submit-upload:hover,.mwp-submit-upload:focus-within,.mwp-submit-upload.is-dragover{border-color:#3858e9;background:#eff6ff;box-shadow:0 0 0 3px rgba(56,88,233,.12)}
+      .mwp-submit-upload.is-selected{border-style:solid;border-color:#3858e9;background:#f8faff}
+      .mwp-submit-upload__input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+      .mwp-submit-upload__icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:8px;background:#eff2ff;color:#3858e9;flex-shrink:0}
+      .mwp-submit-upload__text{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1}
+      .mwp-submit-upload__text strong{font-size:.9375rem;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .mwp-submit-upload__text span{font-size:.8125rem;color:#64748b}
+      .mwp-submit-upload__cta{display:inline-flex;align-items:center;padding:.4rem .8rem;border-radius:6px;background:#fff;border:1px solid #cbd5e1;font-size:.8125rem;font-weight:600;color:#0f172a;flex-shrink:0}
+      .mwp-submit-upload:hover .mwp-submit-upload__cta{border-color:#3858e9;color:#3858e9}
+      .mwp-submit-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+      .mwp-submit-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.75rem}
+      .mwp-submit-btn{background:#0f172a;color:#fff;border:0;border-radius:6px;padding:.7rem 1.25rem;font:inherit;font-weight:600;cursor:pointer}
+      .mwp-submit-btn:disabled{opacity:.6;cursor:not-allowed}
+      .mwp-submit-link{font-weight:600;text-decoration:underline}
+      .mwp-submit-progress{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:.75rem 0}
+      .mwp-submit-progress__bar{height:100%;background:#3858e9;transition:width .15s ease}
+      .mwp-submit-feedback{margin:.5rem 0;font-size:.9375rem}
+      .mwp-submit-feedback.is-error{color:#b91c1c}
+      .mwp-submit-feedback.is-success{color:#15803d}
+      .mwp-submit-banner{display:flex;align-items:flex-start;gap:.75rem;margin:1rem 0;padding:1rem 1.1rem;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a}
+      .mwp-submit-banner[hidden]{display:none}
+      .mwp-submit-banner__icon{flex-shrink:0;margin-top:.1rem}
+      .mwp-submit-banner__body{display:flex;flex-direction:column;gap:.25rem;font-size:.9375rem;line-height:1.5}
+      .mwp-submit-banner__body p{margin:0}
+      .mwp-submit-banner--success{background:#f0fdf4;border-color:#86efac;color:#14532d}
+      .mwp-submit-banner--success .mwp-submit-banner__icon{color:#16a34a}
+      .mwp-submit-banner--error{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}
+      .mwp-submit-banner--error .mwp-submit-banner__icon{color:#dc2626}
+      .mwp-submit-banner--info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+      .mwp-submissions-history{padding-top:1.5rem;border-top:1px solid #e2e8f0}
+      .mwp-submission-list{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.75rem}
+      .mwp-submission-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:8px;flex-wrap:wrap}
+      .mwp-pub-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:.25rem}
+      .mwp-pub-card{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:.9rem 1rem;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+      .mwp-pub-card:hover{border-color:#94a3b8}
+      .mwp-pub-card.is-selected{border-color:#3858e9;background:#f8faff;box-shadow:0 0 0 3px rgba(56,88,233,.1)}
+      .mwp-pub-card input[type="radio"]{position:absolute;opacity:0;pointer-events:none}
+      .mwp-pub-card__title{font-weight:700;font-size:.9375rem;color:#0f172a;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+      .mwp-pub-card__tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.15rem .45rem;border-radius:999px;background:#eff2ff;color:#3858e9}
+      .mwp-pub-card__desc{font-size:.8125rem;line-height:1.45;color:#475569;margin:0}
+      .mwp-pub-subpanel{margin-top:.75rem;padding:1rem;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;display:grid;gap:.85rem}
+      .mwp-pub-subpanel[hidden]{display:none}
+      .mwp-pub-price-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+      .mwp-pub-price-wrap{position:relative;display:inline-flex;align-items:center;width:140px}
+      .mwp-pub-price-prefix{position:absolute;left:.75rem;font-weight:600;color:#475569;pointer-events:none}
+      .mwp-pub-price-wrap input{padding-left:1.65rem!important;font-weight:600}
+      .mwp-pub-royalty{font-size:.875rem;color:#334155;line-height:1.4}
+      .mwp-pub-pro-check{display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;font-size:.875rem;line-height:1.45;color:#1e293b}
+      .mwp-pub-pro-check input[type="checkbox"]{width:auto;margin:.2rem 0 0;flex-shrink:0;cursor:pointer}
+      .mwp-submission-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+      .mwp-submission-delete-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;background:#fff;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+      .mwp-submission-delete-btn:hover{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+      .mwp-submission-delete-btn:focus-visible{outline:2px solid #b91c1c;outline-offset:2px}
+      .mwp-submission-delete-btn:disabled{opacity:.55;cursor:not-allowed}
+      .mwp-confirm-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+      .mwp-confirm-dialog{width:100%;max-width:440px;background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 20px 45px rgba(15,23,42,.22);border:1px solid #e2e8f0}
+      .mwp-confirm-dialog h2{margin:0 0 .5rem;font-size:1.125rem;color:#0f172a}
+      .mwp-confirm-dialog p{margin:0 0 1.25rem;font-size:.9375rem;line-height:1.55;color:#475569}
+      .mwp-confirm-dialog__actions{display:flex;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}
+      .mwp-confirm-cancel{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:6px;padding:.55rem 1rem;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+      .mwp-confirm-danger{display:inline-flex;align-items:center;gap:.45rem;background:#b91c1c;color:#fff;border:0;border-radius:6px;padding:.55rem 1rem;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+      .mwp-confirm-danger:disabled{opacity:.6;cursor:not-allowed}
+      .mwp-submission-item__main{display:flex;flex-direction:column;gap:.2rem}
+      .mwp-submission-item__meta{font-size:.8125rem;color:#64748b}
+      .mwp-submission-status{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.25rem .6rem;border-radius:999px;background:#f1f5f9;color:#334155}
+      .mwp-submission-status--agreed,.mwp-submission-status--published{background:#dcfce7;color:#166534}
+      .mwp-submission-status--declined{background:#fee2e2;color:#991b1b}
+    </style>
+    <div id="mwp-submit-manuscript">
+      <p class="mwp-submit-muted">Loading submission portal...</p>
+    </div>
+    <?php
+    return (string) ob_get_clean();
 });

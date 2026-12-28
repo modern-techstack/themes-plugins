@@ -22,7 +22,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
   <?php echo $header_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
   <main id="main-content" tabindex="-1">
-    <div class="reads-single-wrap">
+    <div class="reads-single-wrap" style="grid-template-columns:minmax(0,1fr);">
       <div>
         <section class="reads-panel" aria-label="Author profile">
           <div style="display:flex;gap:1.25rem;align-items:flex-start;flex-wrap:wrap;">
@@ -69,7 +69,6 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
         </section>
       </div>
 
-      <?php echo do_shortcode('[mwp_reads_sidebar_ads]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
     </div>
   </main>
 

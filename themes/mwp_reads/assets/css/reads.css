@@ -63,6 +63,31 @@
   color: #0F172A;
 }
 
+/* Flash Banner */
+.reads-flash-banner {
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  padding: 0 1rem;
+}
+
+.reads-flash-banner__player {
+  display: block;
+  width: 100%;
+  height: clamp(104px, 12vw, 140px);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.reads-flash-skyscraper__player {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 300 / 600;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
 .reads-nav {
   display: flex;
   align-items: center;
@@ -973,7 +998,7 @@
 /* Two-Column Homepage Grid (Left Sidebar + Library) */
 .reads-grid {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr) 300px;
   gap: 1.5rem;
   max-width: 1200px;
   margin: 1.5rem auto;
@@ -1018,10 +1043,7 @@
     grid-column: 2;
   }
   .reads-grid > .reads-col-right {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
+    display: none;
   }
 }
 
@@ -1932,7 +1954,7 @@ article.reads-panel .reads-chapter-crumb {
 
 /* Single Book & Single Post Layouts */
 .reads-single-wrap {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 1.5rem auto;
   padding: 0 1rem;
   display: grid;

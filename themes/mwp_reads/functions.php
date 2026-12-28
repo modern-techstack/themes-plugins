@@ -78,6 +78,50 @@ add_action('wp_enqueue_scripts', static function (): void {
         file_exists($js_path) ? (string) filemtime($js_path) : MWP_READS_VERSION,
         true
     );
+
+    $flash_player_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/flash-player.min.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/flash-player.min.js';
+    $flash_player_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/flash-player.min.js'
+        : content_url('plugins/mwp-flash/dist/flash-player.min.js');
+
+    if (is_readable($flash_player_path)) {
+        wp_enqueue_script(
+            'mwp-reads-flash-player',
+            $flash_player_url,
+            [],
+            (string) filemtime($flash_player_path),
+            [
+                'in_footer' => true,
+                'strategy'  => 'defer',
+            ]
+        );
+    }
+});
+
+/**
+ * Render the Publishing Flash Banner (<flash-player>) at the top of every page.
+ */
+add_shortcode('mwp_reads_flash_banner', static function (): string {
+    $swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/movies/publishing-flash-banner.swf.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/publishing-flash-banner.swf.js';
+    $swf_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/movies/publishing-flash-banner.swf.js'
+        : content_url('plugins/mwp-flash/dist/movies/publishing-flash-banner.swf.js');
+
+    if (!is_readable($swf_path)) {
+        return '';
+    }
+
+    $swf_src = add_query_arg('ver', (string) filemtime($swf_path), $swf_url);
+
+    return sprintf(
+        '<section class="reads-flash-banner" aria-label="%s"><flash-player class="reads-flash-banner__player" src="%s" scale-mode="exactFit" autoplay="true" loop="true"></flash-player></section>',
+        esc_attr__('Publishing Flash Banner', 'mwp_reads'),
+        esc_url($swf_src)
+    );
 });
 
 /**
@@ -476,24 +520,24 @@ add_shortcode('mwp_reads_feed', static function (): string {
  * Right Sidebar.
  */
 add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
-    ob_start();
-    ?>
-    <aside class="reads-col-right" aria-label="Recommendations">
-      <?php // echo mwp_reads_reader_poll_html(); ?>
-      <?php
-      echo mwp_reads_sponsored_banner_html([
-          'badge'    => 'Sponsored',
-          'title'    => 'Modern Flash',
-          'subtitle' => 'SVG & GSAP Stage',
-          'copy'     => 'Recreate classic Flash timelines in React, Next.js, and WordPress with vector SVG MovieClips and <code>&lt;flash-player&gt;</code> web components.',
-          'cta_text' => 'Find out more',
-          'cta_url'  => 'https://modern-flash.pro',
-      ], true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-      ?>
-    </aside>
-    <?php
-    $html = mwp_reads_clean_html((string) ob_get_clean());
-    return (string) preg_replace('/>\s+</u', '><', $html);
+    $swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/movies/publishing-skyscraper.swf.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/publishing-skyscraper.swf.js';
+    $swf_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/movies/publishing-skyscraper.swf.js'
+        : content_url('plugins/mwp-flash/dist/movies/publishing-skyscraper.swf.js');
+
+    if (!is_readable($swf_path)) {
+        return '';
+    }
+
+    $swf_src = add_query_arg('ver', (string) filemtime($swf_path), $swf_url);
+
+    return sprintf(
+        '<aside class="reads-col-right" aria-label="%s"><flash-player class="reads-flash-skyscraper__player" src="%s" scale-mode="exactFit" autoplay="true" loop="true"></flash-player></aside>',
+        esc_attr__('Publishing Skyscraper', 'mwp_reads'),
+        esc_url($swf_src)
+    );
 });
 
 /**
@@ -1356,11 +1400,11 @@ add_shortcode('mwp_reads_share_icon_btn', static function (): string {
  * Social Share Bar for Pages & Posts styled for the Reads Theme.
  */
 add_filter('mwp_share_should_auto_inject', static function (bool $allow): bool {
-    return $allow && !is_page(['government-standard', 'readers']);
+    return $allow && !is_page(['government-standard', 'readers', 'membership', 'e-reader', 'proposition']);
 });
 
 add_filter('mwp_display_featured_images', static function (bool $display): bool {
-    return $display && !is_page(['government-standard', 'readers']);
+    return $display && !is_page(['government-standard', 'readers', 'membership', 'e-reader', 'proposition']);
 });
 
 add_shortcode('mwp_reads_share_bar', static function (): string {
@@ -1933,6 +1977,8 @@ add_shortcode('mwp_reads_footer', static function (): string {
         <div>
           <h2 class="reads-footer__heading">Community</h2>
           <ul class="reads-footer__links">
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/e-reader/">E-Reader</a></li>
             <li><a href="/how-it-works/">How It Works</a></li>
             <li><a href="/upload/">Upload</a></li>
             <li><a href="/authors/">Authors</a></li>

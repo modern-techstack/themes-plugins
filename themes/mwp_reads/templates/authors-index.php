@@ -56,7 +56,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
         </section>
       </div>
 
-      <?php echo do_shortcode('[mwp_reads_sidebar_ads movie="membership-skyscraper"]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+      <?php echo do_shortcode('[mwp_reads_sidebar_ads movie="membership-skyscraper" always_show="1"]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
     </div>
   </main>
 

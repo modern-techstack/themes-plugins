@@ -303,6 +303,10 @@ body.reads-flash-intro-active .reads-hero-flash-section {
   align-items: center;
 }
 
+.reads-add-book[hidden] {
+  display: none;
+}
+
 .reads-add-book-btn {
   display: inline-flex;
   align-items: center;
@@ -418,6 +422,17 @@ body.reads-flash-intro-active .reads-hero-flash-section {
 .reads-add-book-menu__item:focus-visible {
   background: #F4F1EA;
   outline: none;
+}
+
+.reads-add-book-menu__item--warning {
+  color: #B91C1C;
+  font-weight: 600;
+}
+
+.reads-add-book-menu__item--warning:hover,
+.reads-add-book-menu__item--warning:focus-visible {
+  background: #FEF2F2;
+  color: #991B1B;
 }
 
 .reads-add-book-menu__item[hidden],
@@ -786,6 +801,10 @@ body.reads-flash-intro-active .reads-hero-flash-section {
   cursor: pointer;
 }
 
+.mwp-confirm-title--warning {
+  color: #B91C1C;
+}
+
 .mwp-confirm-danger {
   display: inline-flex;
   align-items: center;
@@ -814,8 +833,8 @@ body.reads-flash-intro-active .reads-hero-flash-section {
 }
 
 .mwp-account-avatar {
-  width: 56px;
-  height: 56px;
+  width: 112px;
+  height: 112px;
   border-radius: 999px;
   object-fit: cover;
   border: 1px solid #E2E8F0;
@@ -829,7 +848,7 @@ body.reads-flash-intro-active .reads-hero-flash-section {
   justify-content: center;
   background: #0F172A;
   color: #FFFFFF;
-  font-size: 1.25rem;
+  font-size: 2.5rem;
   font-weight: 700;
 }
 
@@ -1962,6 +1981,10 @@ article.reads-panel .reads-chapter-crumb {
   pointer-events: none;
 }
 
+.reads-shelf-item__started--complete {
+  background-color: rgba(21, 128, 61, 0.94);
+}
+
 .reads-book-card__started {
   display: inline-flex;
   align-items: center;
@@ -1975,6 +1998,10 @@ article.reads-panel .reads-chapter-crumb {
   letter-spacing: 0.02em;
   line-height: 1.3;
   vertical-align: middle;
+}
+
+.reads-book-card__started--complete {
+  background-color: #15803D;
 }
 
 .reads-shelf-item__cover {

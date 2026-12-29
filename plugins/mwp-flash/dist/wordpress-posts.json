@@ -1,8 +1,17 @@
 {
-  "generatedAt": "2026-12-29T11:18:55.569Z",
+  "generatedAt": "2026-12-29T11:47:16.291Z",
   "source": "http://localhost:8080",
   "count": 10,
   "posts": [
+    {
+      "id": 709,
+      "slug": "zero-trust-security-for-wordpress-fleets",
+      "title": "Zero Trust Security",
+      "path": "/zero-trust-security-for-wordpress-fleets/",
+      "link": "/zero-trust-security-for-wordpress-fleets/",
+      "modified": "2026-12-29T11:36:42",
+      "excerpt": "Applying Zero Trust principles to WordPress: edge admin lockdown, rotating CSPRNG credentials, least-privilege roles, and strict sanitisation."
+    },
     {
       "id": 708,
       "slug": "containerised-wordpress-with-docker",
@@ -83,15 +92,6 @@
       "link": "/what-is-jquery-migrate/",
       "modified": "2026-12-29T09:33:12",
       "excerpt": "Plain English explanation of jQuery Migrate in WordPress: why it loads on older sites and what happens when you update WordPress."
-    },
-    {
-      "id": 706,
-      "slug": "what-is-wp-query-in-wordpress",
-      "title": "What Is WP_Query?",
-      "path": "/what-is-wp-query-in-wordpress/",
-      "link": "/what-is-wp-query-in-wordpress/",
-      "modified": "2026-12-29T09:31:14",
-      "excerpt": "Plain English explanation of WP_Query: the engine that turns URLs and block settings into lists of WordPress posts."
     }
   ]
 }

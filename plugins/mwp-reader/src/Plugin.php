@@ -20,7 +20,7 @@ final class Plugin {
 	/**
 	 * Plugin version baseline constant.
 	 */
-	public const VERSION = '2.1.2';
+	public const VERSION = '2.2.2';
 
 	/**
 	 * Singleton instance holder.

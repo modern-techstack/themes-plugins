@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MWP_READS_VERSION', '2.1.1');
+define('MWP_READS_VERSION', '2.2.2');
 
 require_once __DIR__ . '/inc/community-reviews.php';
 require_once __DIR__ . '/inc/reading-challenge.php';
@@ -77,6 +77,163 @@ add_action('wp_enqueue_scripts', static function (): void {
         [],
         file_exists($js_path) ? (string) filemtime($js_path) : MWP_READS_VERSION,
         true
+    );
+
+    $flash_player_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/flash-player.min.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/flash-player.min.js';
+    $flash_player_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/flash-player.min.js'
+        : content_url('plugins/mwp-flash/dist/flash-player.min.js');
+
+    if (is_readable($flash_player_path)) {
+        wp_enqueue_script(
+            'mwp-reads-flash-player',
+            $flash_player_url,
+            [],
+            (string) filemtime($flash_player_path),
+            [
+                'in_footer' => true,
+                'strategy'  => 'defer',
+            ]
+        );
+
+        if (is_front_page()) {
+            wp_add_inline_script(
+                'mwp-reads-flash-player',
+                '(function(){var section=document.getElementById("reads-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("reads-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id","main-content");player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("reads-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("reads-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("reads-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
+            );
+        }
+    }
+});
+
+/**
+ * Resolve the homepage Flash hero movie path and URL.
+ *
+ * @return array{path:string,url:string,readable:bool,src:string}
+ */
+function mwp_reads_hero_flash_movie(): array {
+    $swf_rel  = 'dist/movies/home-flash.swf.js';
+    $swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . $swf_rel
+        : WP_PLUGIN_DIR . '/mwp-flash/' . $swf_rel;
+    $swf_url  = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . $swf_rel
+        : content_url('plugins/mwp-flash/' . $swf_rel);
+    $readable = is_readable($swf_path);
+    $src      = $readable ? add_query_arg('ver', (string) filemtime($swf_path), $swf_url) : '';
+
+    return [
+        'path'     => $swf_path,
+        'url'      => $swf_url,
+        'readable' => $readable,
+        'src'      => $src,
+    ];
+}
+
+/**
+ * Render the header Flash toggle button on the front page.
+ */
+add_shortcode('mwp_reads_hero_flash_btn', static function (): string {
+    if (!is_front_page()) {
+        return '';
+    }
+
+    $movie = mwp_reads_hero_flash_movie();
+    if (!$movie['readable']) {
+        return '';
+    }
+
+    $hero_default_open = (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
+    $hero_btn_label    = $hero_default_open
+        ? __('Close Flash movie', 'mwp_reads')
+        : __('Open Flash movie', 'mwp_reads');
+
+    return sprintf(
+        '<button type="button" id="reads-header-flash-btn" class="reads-header-flash-btn" aria-expanded="%s" aria-controls="reads-hero-flash-section" aria-label="%s" title="%s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></button>',
+        $hero_default_open ? 'true' : 'false',
+        esc_attr($hero_btn_label),
+        esc_attr($hero_btn_label)
+    );
+});
+
+/**
+ * Render the homepage Flash Hero (<flash-player>) section at the front of the publishing site.
+ */
+add_shortcode('mwp_reads_hero_flash', static function (): string {
+    if (!is_front_page()) {
+        return '';
+    }
+
+    $movie = mwp_reads_hero_flash_movie();
+    if (!$movie['readable']) {
+        return '';
+    }
+
+    $hero_default_open = (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
+    $player_html       = $hero_default_open
+        ? sprintf(
+            '<flash-player src="%s" scale-mode="exactFit" autoplay="true" loop="true" data-scroll-target-id="main-content" style="display:block;width:100%%;height:100%%;"></flash-player>',
+            esc_url($movie['src'])
+        )
+        : '';
+
+    return sprintf(
+        '<section id="reads-hero-flash-section" class="reads-hero-flash-section" aria-label="%s" data-swf-src="%s" data-default-open="%s"%s>%s</section>',
+        esc_attr__('Modern Publishing Flash Hero', 'mwp_reads'),
+        esc_url($movie['src']),
+        $hero_default_open ? 'true' : 'false',
+        $hero_default_open ? '' : ' hidden',
+        $player_html
+    );
+});
+
+/**
+ * Render the Publishing Flash Banner (<flash-player>) at the top of every page.
+ */
+add_shortcode('mwp_reads_flash_banner', static function ($atts = []): string {
+    $parsed = shortcode_atts([
+        'movie' => '',
+    ], is_array($atts) ? $atts : [], 'mwp_reads_flash_banner');
+
+    $movie = sanitize_key((string) $parsed['movie']);
+    if ($movie === '') {
+        $hide_banner = is_front_page()
+            || ('1' === (string) get_query_var('mwp_become_author'))
+            || ('1' === (string) get_query_var('mwp_submissions'))
+            || ('1' === (string) get_query_var('mwp_account'))
+            || is_page('upload')
+            || is_page('membership');
+        if ($hide_banner) {
+            return '';
+        }
+
+        $is_author_page = ('1' === (string) get_query_var('mwp_authors_index'))
+            || ('' !== (string) get_query_var('mwp_author_slug'));
+        $movie = $is_author_page ? 'author-flash-banner' : 'publishing-flash-banner';
+    }
+
+    $swf_rel  = 'dist/movies/' . $movie . '.swf.js';
+    $swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . $swf_rel
+        : WP_PLUGIN_DIR . '/mwp-flash/' . $swf_rel;
+    $swf_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . $swf_rel
+        : content_url('plugins/mwp-flash/' . $swf_rel);
+
+    if (!is_readable($swf_path)) {
+        return '';
+    }
+
+    $swf_src = add_query_arg('ver', (string) filemtime($swf_path), $swf_url);
+    $label   = $movie === 'author-flash-banner'
+        ? __('Author Flash Banner', 'mwp_reads')
+        : __('Publishing Flash Banner', 'mwp_reads');
+
+    return sprintf(
+        '<section class="reads-flash-banner" hidden aria-label="%s"><flash-player class="reads-flash-banner__player" src="%s" scale-mode="exactFit" autoplay="true" loop="true"></flash-player></section>',
+        esc_attr($label),
+        esc_url($swf_src)
     );
 });
 
@@ -442,15 +599,13 @@ add_shortcode('mwp_reads_feed', static function (): string {
               $price       = mwp_reads_book_price($book->ID);
               $currency    = mwp_reads_book_currency($book->ID);
               $price_label = mwp_reads_format_price($price, $currency);
-              $price_class = 'reads-shelf-item__price';
-              if ($price <= 0) {
-                  $price_class .= ' reads-shelf-item__price--free';
-              }
               ?>
-            <article class="reads-shelf-item">
+            <article class="reads-shelf-item" data-book-id="<?php echo esc_attr((string) $book->ID); ?>">
               <a class="reads-shelf-item__cover-wrap" href="<?php echo esc_url(get_permalink($book->ID)); ?>">
                 <img class="reads-shelf-item__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($book->post_title . ' cover'); ?>" loading="lazy" />
-                <span class="<?php echo esc_attr($price_class); ?>"><?php echo esc_html($price_label); ?></span>
+                <?php if ($price > 0) : ?>
+                  <span class="reads-shelf-item__price"><?php echo esc_html($price_label); ?></span>
+                <?php endif; ?>
               </a>
               <a class="reads-shelf-item__title" href="<?php echo esc_url(get_permalink($book->ID)); ?>"><?php echo esc_html($book->post_title); ?></a>
               <div class="reads-shelf-item__meta"><span class="reads-shelf-item__author"><a href="<?php echo esc_url(mwp_reads_author_url($author)); ?>"><?php echo esc_html($author); ?></a></span></div>
@@ -476,24 +631,115 @@ add_shortcode('mwp_reads_feed', static function (): string {
  * Right Sidebar.
  */
 add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
+    $parsed = shortcode_atts([
+        'movie' => 'publishing-skyscraper',
+        'label' => '',
+    ], is_array($atts) ? $atts : [], 'mwp_reads_sidebar_ads');
+
+    $movie = sanitize_key((string) $parsed['movie']);
+    if ($movie === '') {
+        $movie = 'publishing-skyscraper';
+    }
+
+    $label = (string) $parsed['label'];
+    if ($label === '') {
+        if ($movie === 'membership-skyscraper') {
+            $label = __('Membership Skyscraper', 'mwp_reads');
+        } elseif ($movie === 'techstack-skyscraper') {
+            $label = __('Techstack Skyscraper', 'mwp_reads');
+        } else {
+            $label = __('Publishing Skyscraper', 'mwp_reads');
+        }
+    }
+
+    $swf_rel  = 'dist/movies/' . $movie . '.swf.js';
+    $swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . $swf_rel
+        : WP_PLUGIN_DIR . '/mwp-flash/' . $swf_rel;
+    $swf_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . $swf_rel
+        : content_url('plugins/mwp-flash/' . $swf_rel);
+
+    if (!is_readable($swf_path)) {
+        return '';
+    }
+
+    $swf_src = add_query_arg('ver', (string) filemtime($swf_path), $swf_url);
+
+    return sprintf(
+        '<aside class="reads-col-right" hidden aria-label="%s"><flash-player class="reads-flash-skyscraper__player" src="%s" scale-mode="exactFit" autoplay="true" loop="true"></flash-player></aside>',
+        esc_attr($label),
+        esc_url($swf_src)
+    );
+});
+
+/**
+ * Render an inline Sign in / Account panel for right-column sidebars.
+ */
+add_shortcode('mwp_reads_inline_signin_panel', static function (): string {
     ob_start();
     ?>
-    <aside class="reads-col-right" aria-label="Recommendations">
-      <?php // echo mwp_reads_reader_poll_html(); ?>
-      <?php
-      echo mwp_reads_sponsored_banner_html([
-          'badge'    => 'Sponsored',
-          'title'    => 'Modern Flash',
-          'subtitle' => 'SVG & GSAP Stage',
-          'copy'     => 'Recreate classic Flash timelines in React, Next.js, and WordPress with vector SVG MovieClips and <code>&lt;flash-player&gt;</code> web components.',
-          'cta_text' => 'Find out more',
-          'cta_url'  => 'https://modern-flash.pro',
-      ], true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-      ?>
+    <aside class="reads-col-right" aria-label="<?php esc_attr_e('Account Sign In', 'mwp_reads'); ?>">
+      <section class="reads-panel" style="padding:1.25rem;max-width:360px;width:100%;" data-mwp-inline-signin-panel hidden>
+        <div data-mts-inline-signed-out hidden>
+          <h2 class="reads-section-title" style="margin:0 0 0.5rem;" data-mts-dialog-title>Sign in</h2>
+          <p class="reads-signin-dialog__copy" style="margin:0 0 0.85rem;font-size:0.875rem;" data-mts-dialog-copy>Sign in with your Modern account to submit a manuscript or manage your books.</p>
+          <form class="reads-signin-form" data-mts-email-form>
+            <label class="reads-signin-form__label" for="mts-side-email">Email</label>
+            <input id="mts-side-email" class="reads-signin-form__input" type="email" name="email" required autocomplete="email" />
+            <label class="reads-signin-form__label" for="mts-side-password">Password</label>
+            <div class="reads-password-wrap">
+              <input id="mts-side-password" class="reads-signin-form__input" type="password" name="password" required minlength="6" autocomplete="current-password" />
+              <button type="button" class="reads-password-toggle" data-mts-password-toggle aria-label="Show password" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="reads-signin-form__error" data-mts-signin-error hidden></p>
+            <button type="submit" class="reads-btn reads-btn--primary" style="width:100%;justify-content:center;" data-mts-email-submit>Sign in</button>
+          </form>
+          <div class="reads-signin-dialog__divider"><span>or</span></div>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;">
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-google-btn>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-github-btn>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+              <span>Continue with GitHub</span>
+            </button>
+          </div>
+          <p class="reads-signin-dialog__foot">
+            <span data-mts-mode-prompt>New to Modern Publishing?</span>
+            <button type="button" class="reads-signin-mode-btn" data-mts-mode-toggle>Create an account</button>
+          </p>
+        </div>
+
+        <div data-mts-inline-signed-in hidden>
+          <h2 class="reads-section-title" style="margin:0 0 0.5rem;">Author Account</h2>
+          <p class="reads-signin-dialog__copy" style="margin:0 0 0.9rem;">Signed in as <strong data-mts-inline-email></strong></p>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;">
+            <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="<?php echo esc_url(home_url('/account/')); ?>">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Account</span>
+            </a>
+            <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="<?php echo esc_url(home_url('/upload/')); ?>">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Upload</span>
+            </a>
+            <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="<?php echo esc_url(home_url('/submissions/')); ?>">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Submissions</span>
+            </a>
+            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-inline-signout>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Sign out</span>
+            </button>
+          </div>
+        </div>
+      </section>
     </aside>
     <?php
-    $html = mwp_reads_clean_html((string) ob_get_clean());
-    return (string) preg_replace('/>\s+</u', '><', $html);
+    return (string) ob_get_clean();
 });
 
 /**
@@ -823,7 +1069,168 @@ function mwp_reads_book_action_row_html(int $book_id): string {
     return '<div class="reads-book-actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;margin-bottom:1rem;">' . $inner_html . '</div>';
 }
 
+/**
+ * Record an author onboarding / "Become an Author" intent event.
+ *
+ * @param array<string, mixed> $meta
+ */
+function mwp_reads_record_author_intent_event(string $event, array $meta = []): void {
+    $allowed_events = ['become_author_click', 'become_author_view', 'become_author_step'];
+    $event_key      = sanitize_key($event);
+    if (!in_array($event_key, $allowed_events, true)) {
+        return;
+    }
+
+    $remote_addr = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    $entry       = [
+        'event'     => $event_key,
+        'source'    => sanitize_key((string) ($meta['source'] ?? 'direct')),
+        'step'      => sanitize_key((string) ($meta['step'] ?? '')),
+        'referrer'  => esc_url_raw((string) ($_SERVER['HTTP_REFERER'] ?? '')),
+        'user_id'   => get_current_user_id(),
+        'ip_hash'   => $remote_addr !== '' ? substr(hash('sha256', $remote_addr . wp_salt('auth')), 0, 12) : '',
+        'timestamp' => gmdate('c'),
+    ];
+
+    $log = get_option('mwp_reads_author_intent_events', []);
+    if (!is_array($log)) {
+        $log = [];
+    }
+    $log[] = $entry;
+    if (count($log) > 200) {
+        $log = array_slice($log, -200);
+    }
+    update_option('mwp_reads_author_intent_events', $log, false);
+
+    do_action('mwp_reads_author_intent_event', $entry);
+}
+
 add_action('rest_api_init', static function (): void {
+    register_rest_route('mwp-reads/v1', '/reading-progress', [
+        'methods'             => WP_REST_Server::CREATABLE,
+        'permission_callback' => '__return_true',
+        'callback'            => static function (WP_REST_Request $request) {
+            $body = $request->get_json_params();
+            if (!is_array($body)) {
+                $decoded = json_decode((string) $request->get_body(), true);
+                $body    = is_array($decoded) ? $decoded : [];
+            }
+
+            $book_id = absint($body['bookId'] ?? 0);
+            if ($book_id <= 0 || 'book' !== get_post_type($book_id)) {
+                return new WP_Error('mwp_reads_invalid_book', 'Invalid book ID.', ['status' => 400]);
+            }
+
+            $remote_addr = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+            $entry       = [
+                'book_id'       => $book_id,
+                'section_index' => max(0, (int) ($body['sectionIndex'] ?? 0)),
+                'page_index'    => max(0, (int) ($body['pageIndex'] ?? 0)),
+                'page_count'    => max(1, (int) ($body['pageCount'] ?? 1)),
+                'section_count' => max(1, (int) ($body['sectionCount'] ?? 1)),
+                'percent'       => max(0, min(100, (int) ($body['percent'] ?? 0))),
+                'pages_read'    => max(0, (int) ($body['pagesRead'] ?? 0)),
+                'user_id'       => get_current_user_id(),
+                'ip_hash'       => $remote_addr !== '' ? substr(hash('sha256', $remote_addr . wp_salt('auth')), 0, 12) : '',
+                'timestamp'     => gmdate('c'),
+            ];
+
+            $log = get_option('mwp_reads_reading_progress_events', []);
+            if (!is_array($log)) {
+                $log = [];
+            }
+            $log[] = $entry;
+            if (count($log) > 500) {
+                $log = array_slice($log, -500);
+            }
+            update_option('mwp_reads_reading_progress_events', $log, false);
+
+            $total_pages = (int) get_post_meta($book_id, '_mwp_book_pages_read_total', true);
+            update_post_meta($book_id, '_mwp_book_pages_read_total', $total_pages + 1);
+
+            do_action('mwp_reads_reading_progress_event', $entry);
+
+            return rest_ensure_response(['ok' => true]);
+        },
+    ]);
+
+    register_rest_route('mwp-reads/v1', '/telemetry/reset', [
+        'methods'             => WP_REST_Server::CREATABLE,
+        'permission_callback' => '__return_true',
+        'callback'            => static function (WP_REST_Request $request) {
+            $body = $request->get_json_params();
+            if (!is_array($body)) {
+                $decoded = json_decode((string) $request->get_body(), true);
+                $body    = is_array($decoded) ? $decoded : [];
+            }
+
+            if (!current_user_can('manage_options')) {
+                return rest_ensure_response(['ok' => true, 'serverReset' => false]);
+            }
+
+            $events   = get_option('mwp_reads_reading_progress_events', []);
+            $book_ids = get_posts([
+                'post_type'      => 'book',
+                'post_status'    => 'any',
+                'posts_per_page' => -1,
+                'fields'         => 'ids',
+            ]);
+            $totals = [];
+            foreach ($book_ids as $bid) {
+                $val = get_post_meta((int) $bid, '_mwp_book_pages_read_total', true);
+                if ($val !== '') {
+                    $totals[(string) $bid] = (int) $val;
+                }
+            }
+
+            $archives = get_option('mwp_reads_telemetry_archives', []);
+            if (!is_array($archives)) {
+                $archives = [];
+            }
+            $archives[] = [
+                'archived_at' => gmdate('c'),
+                'user_id'     => get_current_user_id(),
+                'events'      => is_array($events) ? $events : [],
+                'book_totals' => $totals,
+                'client'      => isset($body['client']) && is_array($body['client']) ? $body['client'] : [],
+            ];
+            if (count($archives) > 10) {
+                $archives = array_slice($archives, -10);
+            }
+            update_option('mwp_reads_telemetry_archives', $archives, false);
+
+            update_option('mwp_reads_reading_progress_events', [], false);
+            foreach ($book_ids as $bid) {
+                delete_post_meta((int) $bid, '_mwp_book_pages_read_total');
+            }
+
+            return rest_ensure_response(['ok' => true, 'serverReset' => true]);
+        },
+    ]);
+
+    register_rest_route('mwp-reads/v1', '/author-intent', [
+        'methods'             => WP_REST_Server::CREATABLE,
+        'permission_callback' => '__return_true',
+        'callback'            => static function (WP_REST_Request $request) {
+            $body = $request->get_json_params();
+            if (!is_array($body)) {
+                $decoded = json_decode((string) $request->get_body(), true);
+                $body    = is_array($decoded) ? $decoded : [];
+            }
+
+            $event  = (string) ($body['event'] ?? 'become_author_click');
+            $source = (string) ($body['source'] ?? 'banner');
+            $step   = (string) ($body['step'] ?? '');
+
+            mwp_reads_record_author_intent_event($event, [
+                'source' => $source,
+                'step'   => $step,
+            ]);
+
+            return rest_ensure_response(['ok' => true]);
+        },
+    ]);
+
     register_rest_route('mwp-reads/v1', '/book/(?P<id>\d+)/actions', [
         'methods'             => WP_REST_Server::READABLE,
         'permission_callback' => '__return_true',
@@ -1356,11 +1763,11 @@ add_shortcode('mwp_reads_share_icon_btn', static function (): string {
  * Social Share Bar for Pages & Posts styled for the Reads Theme.
  */
 add_filter('mwp_share_should_auto_inject', static function (bool $allow): bool {
-    return $allow && !is_page(['government-standard', 'readers']);
+    return $allow && !is_page(['government-standard', 'readers', 'membership', 'e-reader', 'proposition']);
 });
 
 add_filter('mwp_display_featured_images', static function (bool $display): bool {
-    return $display && !is_page(['government-standard', 'readers']);
+    return $display && !is_page(['government-standard', 'readers', 'membership', 'e-reader', 'proposition']);
 });
 
 add_shortcode('mwp_reads_share_bar', static function (): string {
@@ -1550,10 +1957,12 @@ add_action('init', static function (): void {
     add_rewrite_rule('^sign-in/?$', 'index.php?mwp_signin=1', 'top');
     add_rewrite_rule('^submissions/?$', 'index.php?mwp_submissions=1', 'top');
     add_rewrite_rule('^account/?$', 'index.php?mwp_account=1', 'top');
+    add_rewrite_rule('^become-an-author/?$', 'index.php?mwp_become_author=1', 'top');
+    add_rewrite_rule('^e-reader/([a-z0-9-]+)/?$', 'index.php?mwp_e_reader_device=$matches[1]', 'top');
 
-    if ('1.4' !== get_option('mwp_reads_rewrite_version')) {
+    if ('1.6' !== get_option('mwp_reads_rewrite_version')) {
         flush_rewrite_rules(false);
-        update_option('mwp_reads_rewrite_version', '1.4', true);
+        update_option('mwp_reads_rewrite_version', '1.6', true);
     }
 });
 
@@ -1564,6 +1973,8 @@ add_filter('query_vars', static function (array $vars): array {
     $vars[] = 'mwp_signin';
     $vars[] = 'mwp_submissions';
     $vars[] = 'mwp_account';
+    $vars[] = 'mwp_become_author';
+    $vars[] = 'mwp_e_reader_device';
     return $vars;
 });
 
@@ -1582,6 +1993,10 @@ add_action('template_redirect', static function (): void {
 });
 
 add_filter('document_title_parts', static function (array $parts): array {
+    if ('1' === (string) get_query_var('mwp_become_author')) {
+        $parts['title'] = 'Become an Author';
+        return $parts;
+    }
     if ('1' === (string) get_query_var('mwp_submissions')) {
         $parts['title'] = 'Submissions';
         return $parts;
@@ -1589,6 +2004,14 @@ add_filter('document_title_parts', static function (array $parts): array {
     if ('1' === (string) get_query_var('mwp_account')) {
         $parts['title'] = 'Account';
         return $parts;
+    }
+    $device_slug = sanitize_title((string) get_query_var('mwp_e_reader_device'));
+    if ('' !== $device_slug) {
+        $catalog = mwp_reads_e_reader_catalog();
+        if (isset($catalog[$device_slug])) {
+            $parts['title'] = $catalog[$device_slug]['title'] . ' | E-Reader Guide';
+            return $parts;
+        }
     }
     if ('1' === (string) get_query_var('mwp_live_search')) {
         $parts['title'] = 'Search';
@@ -1636,6 +2059,22 @@ add_filter('template_include', static function (string $template): string {
                 $js_ver,
                 true
             );
+            return $custom;
+        }
+    }
+    $device_slug = sanitize_title((string) get_query_var('mwp_e_reader_device'));
+    if ('' !== $device_slug) {
+        $catalog = mwp_reads_e_reader_catalog();
+        if (isset($catalog[$device_slug])) {
+            $custom = get_theme_file_path('templates/e-reader-device.php');
+            if (file_exists($custom)) {
+                return $custom;
+            }
+        }
+    }
+    if ('1' === (string) get_query_var('mwp_become_author')) {
+        $custom = get_theme_file_path('templates/become-an-author.php');
+        if (file_exists($custom)) {
             return $custom;
         }
     }
@@ -1933,6 +2372,8 @@ add_shortcode('mwp_reads_footer', static function (): string {
         <div>
           <h2 class="reads-footer__heading">Community</h2>
           <ul class="reads-footer__links">
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/e-reader/">E-Reader</a></li>
             <li><a href="/how-it-works/">How It Works</a></li>
             <li><a href="/upload/">Upload</a></li>
             <li><a href="/authors/">Authors</a></li>
@@ -2069,6 +2510,501 @@ add_shortcode('mwp_reads_submit_manuscript', static function (): string {
     <div id="mwp-submit-manuscript">
       <p class="mwp-submit-muted">Loading submission portal...</p>
     </div>
+    <?php
+    return (string) ob_get_clean();
+});
+
+/**
+ * Return the 6 recommended Amazon e-reader devices ordered from lowest price up.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function mwp_reads_e_reader_catalog(): array {
+    return [
+        'pocketbook-basic-lux-4' => [
+            'slug'    => 'pocketbook-basic-lux-4',
+            'badge'   => 'Lowest Price',
+            'title'   => 'PocketBook Basic Lux 4',
+            'spec'    => '6" E Ink Carta · Frontlight · Physical buttons · 8 GB + SD',
+            'summary' => 'The absolute minimum you want for reading books away from a phone or laptop. Real E-Ink paper contrast, physical page buttons, and native EPUB support.',
+            'query'   => 'PocketBook+Basic+Lux+4',
+            'prices'  => ['uk' => '£89.99', 'us' => '$99.00', 'ca' => 'CA$129.00', 'au' => 'A$169.00', 'de' => '€99.00', 'fr' => '€99.00', 'es' => '€99.00', 'it' => '€99.00', 'nl' => '€99.00', 'jp' => '¥16,800', 'in' => '₹9,499'],
+            'specs'   => [
+                'Display'      => '6-inch E Ink Carta (758 × 1024, 212 ppi)',
+                'Lighting'     => 'Integrated frontlight',
+                'Controls'     => 'Touchscreen + 4 physical front buttons',
+                'Storage'      => '8 GB internal + microSD card slot (up to 32 GB)',
+                'Connectivity' => 'Wi-Fi + USB-C',
+                'Waterproof'   => 'No',
+                'Weight'       => '155 g',
+                'Formats'      => 'EPUB, PDF, MOBI, FB2, TXT, DjVu (25 formats natively)',
+            ],
+            'why'     => 'If you simply want to get off your phone and read Modern Publishing books on genuine E-Ink without paying for extras you do not need, the Basic Lux 4 is the cleanest entry point.',
+            'loading' => 'Download any DRM-free EPUB or PDF from your Modern Publishing account and copy it over USB-C, microSD, or Send-to-PocketBook email.',
+            'pros'    => [
+                'Lowest cost of entry for a reputable E-Ink reader',
+                'Physical page-turn buttons along the bottom chin',
+                'Opens DRM-free EPUB and PDF files natively with zero conversion',
+                'Featherweight 155 g body that fits easily in a coat pocket',
+            ],
+            'tradeoffs' => [
+                '212 ppi screen is slightly softer than 300 ppi models',
+                'Cool-only frontlight (no warm amber night tint) and not waterproof',
+            ],
+        ],
+        'amazon-kindle' => [
+            'slug'    => 'amazon-kindle',
+            'badge'   => 'Lowest-Priced Kindle',
+            'title'   => 'Amazon Kindle (16 GB)',
+            'spec'    => '6" 300 ppi E Ink · Frontlight · 16 GB · Weeks of battery',
+            'summary' => 'The entry-level Kindle from Amazon: crisp 300 ppi text, compact frame, and effortless wireless delivery via Send to Kindle.',
+            'query'   => 'Amazon+Kindle+16GB+2024',
+            'prices'  => ['uk' => '£94.99', 'us' => '$109.99', 'ca' => 'CA$144.99', 'au' => 'A$199.00', 'de' => '€109.99', 'fr' => '€109.99', 'es' => '€109.99', 'it' => '€109.99', 'nl' => '€109.99', 'jp' => '¥19,980', 'in' => '₹9,999'],
+            'specs'   => [
+                'Display'      => '6-inch 300 ppi glare-free E Ink',
+                'Lighting'     => 'Adjustable frontlight (4 LEDs)',
+                'Controls'     => 'Touchscreen',
+                'Storage'      => '16 GB internal',
+                'Connectivity' => 'Wi-Fi + USB-C',
+                'Waterproof'   => 'No',
+                'Weight'       => '158 g',
+                'Formats'      => 'Kindle format, EPUB via Send to Kindle, PDF',
+            ],
+            'why'     => 'The lowest-priced Kindle gives you sharp 300 ppi typography and Amazon’s reliable Send to Kindle email and web uploader for Modern Publishing EPUBs.',
+            'loading' => 'Download the DRM-free EPUB from Modern Publishing and drop it into Amazon’s Send to Kindle page or email it to your Kindle address.',
+            'pros'    => [
+                'Sharp 300 ppi screen at an entry-level price',
+                '16 GB holds thousands of books',
+                'Compact, light, and widely available on every Amazon store',
+            ],
+            'tradeoffs' => [
+                'No warm light adjustment and not waterproof',
+                'Requires Send to Kindle or USB transfer for EPUBs rather than direct drag-and-drop',
+            ],
+        ],
+        'pocketbook-verse' => [
+            'slug'    => 'pocketbook-verse',
+            'badge'   => 'Open-Format + Buttons',
+            'title'   => 'PocketBook Verse (8 GB + SD)',
+            'spec'    => '6" E Ink Carta · SMARTlight warm/cool · Physical buttons',
+            'summary' => 'Adds warm SMARTlight for evening reading and a refined two-tone chassis while keeping physical page buttons and open EPUB support.',
+            'query'   => 'PocketBook+Verse+e-reader',
+            'prices'  => ['uk' => '£119.00', 'us' => '$129.00', 'ca' => 'CA$169.00', 'au' => 'A$229.00', 'de' => '€129.00', 'fr' => '€129.00', 'es' => '€129.00', 'it' => '€129.00', 'nl' => '€129.00', 'jp' => '¥21,800', 'in' => '₹13,999'],
+            'specs'   => [
+                'Display'      => '6-inch E Ink Carta (758 × 1024, 212 ppi)',
+                'Lighting'     => 'SMARTlight (adjustable warm + cool frontlight)',
+                'Controls'     => 'Touchscreen + 4 physical front buttons',
+                'Storage'      => '8 GB internal + microSD card slot (up to 128 GB)',
+                'Connectivity' => 'Wi-Fi + USB-C',
+                'Waterproof'   => 'No',
+                'Weight'       => '182 g',
+                'Formats'      => 'EPUB, PDF, AZW, MOBI, CBZ, CBR (25 formats natively)',
+            ],
+            'why'     => 'A step up from the Basic Lux 4 if you read at night and want warm amber lighting alongside tactile page buttons and zero ecosystem lock-in.',
+            'loading' => 'Copy Modern Publishing EPUB or PDF files over USB-C, microSD, PocketBook Cloud, or Send-to-PocketBook email.',
+            'pros'    => [
+                'Warm and cool SMARTlight reduces eye strain in bed',
+                'Physical page buttons plus microSD expansion',
+                'Zero account lock-in and native EPUB/PDF handling',
+            ],
+            'tradeoffs' => [
+                '212 ppi resolution rather than 300 ppi',
+                'Not waterproof',
+            ],
+        ],
+        'kobo-clara-bw' => [
+            'slug'    => 'kobo-clara-bw',
+            'badge'   => 'Lowest-Priced Kobo',
+            'title'   => 'Kobo Clara BW (16 GB)',
+            'spec'    => '6" Carta 1300 (300 ppi) · Warm light · IPX8 waterproof',
+            'summary' => 'The lowest-priced Kobo combines a crisp E Ink Carta 1300 screen, ComfortLight PRO warm lighting, waterproofing, and native EPUB support.',
+            'query'   => 'Kobo+Clara+BW',
+            'prices'  => ['uk' => '£129.99', 'us' => '$139.99', 'ca' => 'CA$159.99', 'au' => 'A$239.00', 'de' => '€139.99', 'fr' => '€139.99', 'es' => '€139.99', 'it' => '€139.99', 'nl' => '€139.99', 'jp' => '¥20,980', 'in' => '₹14,999'],
+            'specs'   => [
+                'Display'      => '6-inch E Ink Carta 1300 (1072 × 1448, 300 ppi)',
+                'Lighting'     => 'ComfortLight PRO (brightness + warm colour temperature)',
+                'Controls'     => 'Touchscreen',
+                'Storage'      => '16 GB internal',
+                'Connectivity' => 'Wi-Fi + Bluetooth + USB-C',
+                'Waterproof'   => 'IPX8 (up to 2 metres for 60 minutes)',
+                'Weight'       => '174 g',
+                'Formats'      => 'EPUB, EPUB3, FlePub, PDF, MOBI, CBZ, CBR',
+            ],
+            'why'     => 'For many readers, the Clara BW is the sweet spot: native EPUB support without conversion, a top-tier 300 ppi Carta 1300 panel, warm light, and full waterproofing.',
+            'loading' => 'Plug into your computer via USB-C and drag Modern Publishing EPUB files straight onto the Kobo drive, or sync via Pocket/Calibre.',
+            'pros'    => [
+                'New-generation E Ink Carta 1300 gives noticeably darker blacks and faster page turns',
+                'IPX8 waterproof and repairable design',
+                'Native EPUB3 support matches Modern Publishing editions cleanly',
+            ],
+            'tradeoffs' => [
+                'No physical page-turn buttons',
+                'No microSD slot (16 GB fixed internal storage)',
+            ],
+        ],
+        'kindle-paperwhite' => [
+            'slug'    => 'kindle-paperwhite',
+            'badge'   => 'Step-Up Kindle',
+            'title'   => 'Kindle Paperwhite (16 GB)',
+            'spec'    => '7" 300 ppi flush display · Warm light · IPX8 waterproof',
+            'summary' => 'Amazon’s most popular step-up reader: a larger 7-inch flush-front screen, adjustable warm light, waterproofing, and up to 12 weeks of battery.',
+            'query'   => 'Kindle+Paperwhite+16GB',
+            'prices'  => ['uk' => '£159.99', 'us' => '$159.99', 'ca' => 'CA$184.99', 'au' => 'A$299.00', 'de' => '€169.99', 'fr' => '€169.99', 'es' => '€169.99', 'it' => '€169.99', 'nl' => '€169.99', 'jp' => '¥27,980', 'in' => '₹16,999'],
+            'specs'   => [
+                'Display'      => '7-inch 300 ppi flush-front glare-free E Ink',
+                'Lighting'     => 'Adjustable warm light + brightness',
+                'Controls'     => 'Touchscreen',
+                'Storage'      => '16 GB internal',
+                'Connectivity' => 'Wi-Fi + USB-C',
+                'Waterproof'   => 'IPX8 (up to 2 metres for 60 minutes)',
+                'Weight'       => '211 g',
+                'Formats'      => 'Kindle format, EPUB via Send to Kindle, PDF',
+            ],
+            'why'     => 'The extra inch of screen height fits noticeably more prose per page, making long non-fiction and classic novels feel closer to a trade paperback.',
+            'loading' => 'Download the DRM-free EPUB from Modern Publishing and send it wirelessly using Amazon’s Send to Kindle web tool or email.',
+            'pros'    => [
+                '7-inch flush-front screen with rapid page turns',
+                'Warm light and IPX8 waterproofing',
+                'Up to 12 weeks of battery life per charge',
+            ],
+            'tradeoffs' => [
+                'Costs more than entry 6-inch readers',
+                'Requires Send to Kindle for EPUBs',
+            ],
+        ],
+        'kobo-libra-colour' => [
+            'slug'    => 'kobo-libra-colour',
+            'badge'   => 'Colour & Buttons',
+            'title'   => 'Kobo Libra Colour (32 GB)',
+            'spec'    => '7" Kaleido 3 colour E Ink · Side grip buttons · IPX8 waterproof',
+            'summary' => 'Asymmetric ergonomic grip with two physical page-turn buttons and a 7-inch colour E-Ink display that brings book covers and diagrams to life.',
+            'query'   => 'Kobo+Libra+Colour',
+            'prices'  => ['uk' => '£199.99', 'us' => '$219.99', 'ca' => 'CA$249.99', 'au' => 'A$359.00', 'de' => '€229.99', 'fr' => '€229.99', 'es' => '€229.99', 'it' => '€229.99', 'nl' => '€229.99', 'jp' => '¥34,800', 'in' => '₹22,999'],
+            'specs'   => [
+                'Display'      => '7-inch E Ink Kaleido 3 colour (300 ppi B&W / 150 ppi colour)',
+                'Lighting'     => 'ComfortLight PRO (brightness + warm colour temperature)',
+                'Controls'     => 'Touchscreen + 2 ergonomic page-turn buttons',
+                'Storage'      => '32 GB internal',
+                'Connectivity' => 'Wi-Fi + Bluetooth + USB-C + Google Drive / Dropbox',
+                'Waterproof'   => 'IPX8 (up to 2 metres for 60 minutes)',
+                'Weight'       => '199.5 g',
+                'Formats'      => 'EPUB, EPUB3, FlePub, PDF, MOBI, CBZ, CBR',
+            ],
+            'why'     => 'Ideal if you read illustrated editions, technical manuals with diagrams, or simply want the comfort of an asymmetric grip with physical page buttons.',
+            'loading' => 'Drag DRM-free EPUBs over USB-C, or drop them into your linked Google Drive or Dropbox folder to sync wirelessly.',
+            'pros'    => [
+                'Ergonomic side bezel with physical page-turn buttons and auto-rotate',
+                'Colour E-Ink renders book covers, charts, and highlights in colour',
+                '32 GB storage plus built-in Google Drive and Dropbox sync',
+            ],
+            'tradeoffs' => [
+                'Colour filter layer makes the unlit background slightly darker than monochrome Carta 1300',
+                'Highest price in this lineup',
+            ],
+        ],
+    ];
+}
+
+/**
+ * Render a brand-forward SVG lockup for a specific e-reader model.
+ */
+function mwp_reads_e_reader_svg(string $slug, int $width = 240, int $height = 110): string {
+    $brands = [
+        'pocketbook-basic-lux-4' => [
+            'bg1'     => '#1E293B',
+            'bg2'     => '#0F172A',
+            'accent'  => '#38BDF8',
+            'brand'   => 'PocketBook',
+            'model'   => 'Basic Lux 4',
+            'tagline' => '6" E Ink Carta · 155 g',
+        ],
+        'amazon-kindle' => [
+            'bg1'     => '#232F3E',
+            'bg2'     => '#131921',
+            'accent'  => '#FF9900',
+            'brand'   => 'amazon kindle',
+            'model'   => 'Kindle 16 GB',
+            'tagline' => '6" 300 ppi · Glare-Free',
+        ],
+        'pocketbook-verse' => [
+            'bg1'     => '#292524',
+            'bg2'     => '#1C1917',
+            'accent'  => '#F59E0B',
+            'brand'   => 'PocketBook',
+            'model'   => 'Verse',
+            'tagline' => 'SMARTlight · USB-C',
+        ],
+        'kobo-clara-bw' => [
+            'bg1'     => '#0F172A',
+            'bg2'     => '#1E3A5F',
+            'accent'  => '#38BDF8',
+            'brand'   => 'Rakuten kobo',
+            'model'   => 'Clara BW',
+            'tagline' => 'Carta 1300 · Waterproof',
+        ],
+        'kindle-paperwhite' => [
+            'bg1'     => '#1E293B',
+            'bg2'     => '#111827',
+            'accent'  => '#FF9900',
+            'brand'   => 'amazon kindle',
+            'model'   => 'Paperwhite',
+            'tagline' => '7" Flush · Warm Light',
+        ],
+        'kobo-libra-colour' => [
+            'bg1'     => '#1E1B4B',
+            'bg2'     => '#0F172A',
+            'accent'  => '#F43F5E',
+            'brand'   => 'Rakuten kobo',
+            'model'   => 'Libra Colour',
+            'tagline' => 'Kaleido 3 · Page Buttons',
+        ],
+    ];
+
+    $cfg  = $brands[$slug] ?? $brands['kobo-libra-colour'];
+    $grad = 'ereader-grad-' . preg_replace('/[^a-z0-9-]/', '', $slug);
+
+    $extra = '';
+    if (false !== strpos($slug, 'kindle')) {
+        $extra = '<path d="M84 44 Q120 55 156 42" stroke="' . $cfg['accent'] . '" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M151 39 L158 41.5 L153 47" stroke="' . $cfg['accent'] . '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+    } elseif ('kobo-libra-colour' === $slug) {
+        $extra = '<circle cx="198" cy="24" r="4" fill="#38BDF8"/><circle cx="209" cy="24" r="4" fill="#FACC15"/><circle cx="220" cy="24" r="4" fill="#F43F5E"/>';
+    }
+
+    return sprintf(
+        '<svg viewBox="0 0 240 110" width="%1$d" height="%2$d" style="width:100%%;height:auto;display:block;" fill="none" role="img" aria-label="%3$s">
+          <defs>
+            <linearGradient id="%4$s" x1="0" y1="0" x2="240" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%%" stop-color="%5$s"/>
+              <stop offset="100%%" stop-color="%6$s"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="110" rx="6" fill="url(#%4$s)"/>
+          <rect x="0" y="0" width="240" height="4" fill="%7$s"/>
+          <text x="20" y="34" fill="%7$s" font-size="11" font-weight="800" font-family="system-ui, -apple-system, sans-serif" letter-spacing="0.08em" text-transform="uppercase">%8$s</text>
+          %9$s
+          <text x="20" y="68" fill="#FFFFFF" font-size="22" font-weight="700" font-family="Georgia, serif">%10$s</text>
+          <text x="20" y="90" fill="#CBD5E1" font-size="10.5" font-weight="600" font-family="system-ui, -apple-system, sans-serif">%11$s</text>
+        </svg>',
+        $width,
+        $height,
+        esc_attr($cfg['brand'] . ' ' . $cfg['model']),
+        esc_attr($grad),
+        esc_attr($cfg['bg1']),
+        esc_attr($cfg['bg2']),
+        esc_attr($cfg['accent']),
+        esc_html(strtoupper($cfg['brand'])),
+        $extra,
+        esc_html($cfg['model']),
+        esc_html($cfg['tagline'])
+    );
+}
+
+/**
+ * Return supported Amazon storefronts keyed by short code.
+ *
+ * @return array<string, array{key: string, domain: string, label: string, currency: string, symbol: string}>
+ */
+function mwp_reads_amazon_stores(): array {
+    return [
+        'uk' => ['key' => 'uk', 'domain' => 'amazon.co.uk', 'ebay' => 'ebay.co.uk', 'backmarket' => 'backmarket.co.uk/en-gb', 'label' => 'Amazon UK', 'currency' => 'GBP', 'symbol' => '£'],
+        'us' => ['key' => 'us', 'domain' => 'amazon.com', 'ebay' => 'ebay.com', 'backmarket' => 'backmarket.com/en-us', 'label' => 'Amazon US', 'currency' => 'USD', 'symbol' => '$'],
+        'ca' => ['key' => 'ca', 'domain' => 'amazon.ca', 'ebay' => 'ebay.ca', 'backmarket' => 'backmarket.com/en-us', 'label' => 'Amazon Canada', 'currency' => 'CAD', 'symbol' => 'CA$'],
+        'au' => ['key' => 'au', 'domain' => 'amazon.com.au', 'ebay' => 'ebay.com.au', 'backmarket' => 'backmarket.com/en-us', 'label' => 'Amazon Australia', 'currency' => 'AUD', 'symbol' => 'A$'],
+        'de' => ['key' => 'de', 'domain' => 'amazon.de', 'ebay' => 'ebay.de', 'backmarket' => 'backmarket.de/de-de', 'label' => 'Amazon Germany', 'currency' => 'EUR', 'symbol' => '€'],
+        'fr' => ['key' => 'fr', 'domain' => 'amazon.fr', 'ebay' => 'ebay.fr', 'backmarket' => 'backmarket.fr/fr-fr', 'label' => 'Amazon France', 'currency' => 'EUR', 'symbol' => '€'],
+        'es' => ['key' => 'es', 'domain' => 'amazon.es', 'ebay' => 'ebay.es', 'backmarket' => 'backmarket.es/es-es', 'label' => 'Amazon Spain', 'currency' => 'EUR', 'symbol' => '€'],
+        'it' => ['key' => 'it', 'domain' => 'amazon.it', 'ebay' => 'ebay.it', 'backmarket' => 'backmarket.it/it-it', 'label' => 'Amazon Italy', 'currency' => 'EUR', 'symbol' => '€'],
+        'nl' => ['key' => 'nl', 'domain' => 'amazon.nl', 'ebay' => 'ebay.nl', 'backmarket' => 'backmarket.nl/nl-nl', 'label' => 'Amazon Netherlands', 'currency' => 'EUR', 'symbol' => '€'],
+        'jp' => ['key' => 'jp', 'domain' => 'amazon.co.jp', 'ebay' => 'ebay.com', 'backmarket' => 'backmarket.com/en-us', 'label' => 'Amazon Japan', 'currency' => 'JPY', 'symbol' => '¥'],
+        'in' => ['key' => 'in', 'domain' => 'amazon.in', 'ebay' => 'ebay.com', 'backmarket' => 'backmarket.com/en-us', 'label' => 'Amazon India', 'currency' => 'INR', 'symbol' => '₹'],
+    ];
+}
+
+/**
+ * Resolve default Amazon storefront metadata from request headers.
+ *
+ * @return array{key: string, domain: string, label: string, currency: string, symbol: string}
+ */
+function mwp_reads_detect_amazon_store(): array {
+    $stores = mwp_reads_amazon_stores();
+
+    $country = strtoupper(trim((string) ($_SERVER['HTTP_CF_IPCOUNTRY'] ?? $_SERVER['HTTP_X_COUNTRY_CODE'] ?? '')));
+    $country_map = [
+        'GB' => 'uk', 'UK' => 'uk', 'IE' => 'uk',
+        'US' => 'us',
+        'CA' => 'ca',
+        'AU' => 'au', 'NZ' => 'au',
+        'DE' => 'de', 'AT' => 'de', 'CH' => 'de',
+        'FR' => 'fr', 'BE' => 'fr',
+        'ES' => 'es',
+        'IT' => 'it',
+        'NL' => 'nl',
+        'JP' => 'jp',
+        'IN' => 'in',
+    ];
+    if ('' !== $country && isset($country_map[$country])) {
+        return $stores[$country_map[$country]];
+    }
+
+    $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''));
+    if (preg_match('/\b([a-z]{2})-([a-z]{2})\b/', $accept, $m)) {
+        $region = strtoupper($m[2]);
+        if (isset($country_map[$region])) {
+            return $stores[$country_map[$region]];
+        }
+    }
+    if (preg_match('/\b(de|fr|es|it|nl|ja)\b/', $accept, $m)) {
+        $lang_map = ['de' => 'de', 'fr' => 'fr', 'es' => 'es', 'it' => 'it', 'nl' => 'nl', 'ja' => 'jp'];
+        if (isset($lang_map[$m[1]])) {
+            return $stores[$lang_map[$m[1]]];
+        }
+    }
+
+    return $stores['uk'];
+}
+
+/**
+ * Render the client-side Amazon storefront detector/switcher script.
+ */
+function mwp_reads_amazon_store_script(): string {
+    $stores = [];
+    foreach (mwp_reads_amazon_stores() as $key => $info) {
+        $stores[$key] = [
+            'domain'     => $info['domain'],
+            'ebay'       => $info['ebay'],
+            'backmarket' => $info['backmarket'],
+            'label'      => $info['label'] . ' (' . $info['currency'] . ')',
+            'currency'   => $info['currency'],
+        ];
+    }
+    $stores_json = wp_json_encode($stores);
+
+    ob_start();
+    ?>
+    <script>
+    (function(){
+      var root = document.querySelector('[data-amazon-readers]');
+      if (!root) return;
+      var stores = <?php echo $stores_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>;
+      var selectEl = root.querySelector('[data-amazon-store-select]');
+      var labelEl = root.querySelector('[data-amazon-store-label]');
+      var cards = root.querySelectorAll('[data-amazon-card]');
+
+      function detectStoreKey() {
+        try {
+          var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+          var tzMap = [
+            [/^(europe\/london|europe\/belfast|europe\/dublin|europe\/guernsey|europe\/jersey|europe\/isle_of_man)/, 'uk'],
+            [/^(america\/(new_york|chicago|denver|los_angeles|phoenix|anchorage|detroit)|pacific\/honolulu)/, 'us'],
+            [/^(america\/(toronto|vancouver|montreal|edmonton|winnipeg|halifax|st_johns))/, 'ca'],
+            [/^(australia\/|pacific\/auckland)/, 'au'],
+            [/^(europe\/(berlin|vienna|zurich))/, 'de'],
+            [/^(europe\/(paris|brussels))/, 'fr'],
+            [/^(europe\/madrid)/, 'es'],
+            [/^(europe\/rome)/, 'it'],
+            [/^(europe\/amsterdam)/, 'nl'],
+            [/^(asia\/tokyo)/, 'jp'],
+            [/^(asia\/kolkata|asia\/calcutta)/, 'in']
+          ];
+          for (var i = 0; i < tzMap.length; i += 1) {
+            if (tzMap[i][0].test(tz)) return tzMap[i][1];
+          }
+        } catch (e) {}
+
+        var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).slice(0, 3);
+        var regionMap = { GB:'uk', UK:'uk', IE:'uk', US:'us', CA:'ca', AU:'au', NZ:'au', DE:'de', AT:'de', CH:'de', FR:'fr', BE:'fr', ES:'es', IT:'it', NL:'nl', JP:'jp', IN:'in' };
+        var langMap = { de:'de', fr:'fr', es:'es', it:'it', nl:'nl', ja:'jp' };
+        for (var j = 0; j < langs.length; j += 1) {
+          var parts = String(langs[j] || '').split(/[-_]/);
+          if (parts[1] && regionMap[parts[1].toUpperCase()]) return regionMap[parts[1].toUpperCase()];
+          if (parts[0] && langMap[parts[0].toLowerCase()]) return langMap[parts[0].toLowerCase()];
+        }
+        return root.getAttribute('data-default-store') || 'uk';
+      }
+
+      function applyStore(key) {
+        var s = stores[key] || stores.uk;
+        if (selectEl && selectEl.value !== key) selectEl.value = key;
+        if (labelEl) labelEl.textContent = s.label;
+        for (var i = 0; i < cards.length; i += 1) {
+          var card = cards[i];
+          var query = card.getAttribute('data-query') || '';
+          var prices = {};
+          try { prices = JSON.parse(card.getAttribute('data-prices') || '{}'); } catch (e) {}
+          var est = prices[key] ? prices[key] : '';
+          var priceEl = card.querySelector('[data-amazon-price]');
+          var btnPriceEl = card.querySelector('[data-amazon-btn-price]');
+          var linkEl = card.querySelector('[data-amazon-link]');
+          var ebayEl = card.querySelector('[data-ebay-link]');
+          var bmEl = card.querySelector('[data-backmarket-link]');
+          if (priceEl && est) priceEl.textContent = est;
+          if (btnPriceEl && est) btnPriceEl.textContent = est;
+          if (linkEl) linkEl.href = 'https://www.' + s.domain + '/s?k=' + query;
+          if (ebayEl) ebayEl.href = 'https://www.' + (s.ebay || 'ebay.co.uk') + '/sch/i.html?_nkw=' + query;
+          if (bmEl) bmEl.href = 'https://www.' + (s.backmarket || 'backmarket.co.uk/en-gb') + '/search?q=' + query;
+        }
+      }
+
+      applyStore(detectStoreKey());
+      if (selectEl) {
+        selectEl.addEventListener('change', function () {
+          applyStore(selectEl.value);
+        });
+      }
+    })();
+    </script>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/**
+ * Render the 6-product Amazon e-reader recommendation grid with store matching.
+ */
+add_shortcode('mwp_reads_amazon_readers', static function (): string {
+    $store   = mwp_reads_detect_amazon_store();
+    $catalog = mwp_reads_e_reader_catalog();
+
+    ob_start();
+    ?>
+    <div class="reads-amazon-wrap" data-amazon-readers data-default-store="<?php echo esc_attr($store['key']); ?>">
+      <div class="reads-amazon-grid">
+        <?php foreach ($catalog as $item) :
+            $url            = 'https://www.' . $store['domain'] . '/s?k=' . $item['query'];
+            $ebay_url       = 'https://www.' . $store['ebay'] . '/sch/i.html?_nkw=' . $item['query'];
+            $backmarket_url = 'https://www.' . $store['backmarket'] . '/search?q=' . $item['query'];
+            $price          = $item['prices'][$store['key']] ?? $item['prices']['uk'];
+            $prices_attr    = wp_json_encode($item['prices']);
+            $detail_url     = home_url('/e-reader/' . $item['slug'] . '/');
+        ?>
+        <article class="reads-amazon-card" data-amazon-card data-query="<?php echo esc_attr($item['query']); ?>" data-prices="<?php echo esc_attr((string) $prices_attr); ?>">
+          <div class="reads-amazon-card__top">
+            <span class="reads-amazon-card__badge"><?php echo esc_html($item['badge']); ?></span>
+            <span class="reads-amazon-card__price" data-amazon-price><?php echo esc_html($price); ?></span>
+          </div>
+          <div class="reads-amazon-card__device" aria-hidden="true">
+            <?php echo mwp_reads_e_reader_svg($item['slug']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+          </div>
+          <h2 class="reads-amazon-card__title"><a href="<?php echo esc_url($detail_url); ?>"><?php echo esc_html($item['title']); ?></a></h2>
+          <p class="reads-amazon-card__spec"><?php echo esc_html($item['spec']); ?></p>
+          <div class="reads-amazon-card__actions">
+            <a class="reads-amazon-card__cta" data-amazon-link href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer">
+              <span>Amazon</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="reads-amazon-card__ebay" data-ebay-link href="<?php echo esc_url($ebay_url); ?>" target="_blank" rel="noopener noreferrer">
+              <span>eBay</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="reads-amazon-card__backmarket" data-backmarket-link href="<?php echo esc_url($backmarket_url); ?>" target="_blank" rel="noopener noreferrer">
+              <span>Back Market</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php echo mwp_reads_amazon_store_script(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
     <?php
     return (string) ob_get_clean();
 });

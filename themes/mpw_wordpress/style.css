@@ -4,7 +4,7 @@ Theme URI: https://modern-wordpress.pro/
 Author: Modern WordPress
 Author URI: https://modern-wordpress.pro/
 Description: Editorial Full Site Editing block theme for Modern WordPress, shaped around WordPress.org typography (EB Garamond, Inter, IBM Plex Mono), colour rhythm, related-content discovery, WCAG 2.2 Level AA accessibility, and Government Standard conformance.
-Version: 2.1.2
+Version: 2.2.2
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 8.2
@@ -1658,7 +1658,7 @@ body a.mpw-filter-pill--active,
   padding: 0;
   background: transparent;
   background-color: transparent;
-  color: var(--wp--preset--color--charcoal-2, #23282d);
+  color: var(--wp--preset--color--charcoal-2, #23282d) !important;
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -1674,7 +1674,7 @@ body a.mpw-filter-pill--active,
   background-color: transparent;
   border: none;
   box-shadow: none;
-  color: var(--wp--preset--color--blueberry-1, #3858e9);
+  color: var(--wp--preset--color--blueberry-1, #3858e9) !important;
 }
 
 .wp-theme-mpw_wordpress .mwp-share-trigger-btn.mpw-share-icon-btn:active,
@@ -1683,7 +1683,7 @@ body a.mpw-filter-pill--active,
   background-color: transparent;
   border: none;
   box-shadow: none;
-  color: var(--wp--preset--color--deep-blueberry, #213fd4);
+  color: var(--wp--preset--color--deep-blueberry, #213fd4) !important;
 }
 
 .wp-theme-mpw_wordpress .mwp-share-trigger-btn.mpw-share-icon-btn:focus-visible,
@@ -2281,6 +2281,74 @@ body a.mpw-filter-pill--active,
   .mpw-contact-section {
     padding: 1.25rem;
   }
+}
+
+/* Homepage Flash Hero */
+.mpw-hero-flash-section {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - 61px);
+  min-height: 460px;
+  max-height: 960px;
+  background-color: var(--wp--preset--color--blueberry-1, #3858e9);
+  overflow: hidden;
+  transition:
+    height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    min-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease;
+}
+
+.mpw-hero-flash-section--collapsing {
+  height: 0;
+  min-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mpw-hero-flash-section[hidden] {
+  display: none;
+}
+
+/* Full-viewport Flash intro on homepage: hide header/footer and lock scroll until Skip intro */
+body.mpw-flash-intro-active {
+  height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+  overflow: hidden;
+}
+
+body.mpw-flash-intro-active .skip-link,
+body.mpw-flash-intro-active .mpw-site-header,
+body.mpw-flash-intro-active .mpw-site-footer {
+  display: none;
+}
+
+body.mpw-flash-intro-active .mpw-hero-flash-section {
+  height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+  max-height: none;
+}
+
+.mpw-header-flash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--wp--preset--color--charcoal-2, #23282d);
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.mpw-header-flash-btn[hidden] {
+  display: none;
+}
+
+.mpw-header-flash-btn:hover {
+  color: var(--wp--preset--color--blueberry-1, #3858e9);
+  background-color: var(--wp--preset--color--light-grey-2, #f6f6f6);
 }
 
 @media (prefers-reduced-motion: reduce) {

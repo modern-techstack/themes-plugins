@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MPW_WORDPRESS_VERSION', '2.1.1');
+define('MPW_WORDPRESS_VERSION', '2.2.2');
 
 /**
  * Register core theme supports.
@@ -44,6 +44,11 @@ add_filter('mwp_featured_image_fallback_enabled', '__return_false');
 add_filter('mwp_display_featured_images', static function (bool $enabled): bool {
     return is_page(['buy-the-book', 'the-book']) ? false : $enabled;
 });
+
+/**
+ * Disable automatic MWP Share bar injection in post/page content; the header provides the Share button.
+ */
+add_filter('mwp_share_should_auto_inject', '__return_false');
 
 /**
  * Position the MWP Share bar below the featured image (if present) and above the body content.
@@ -87,6 +92,30 @@ add_action('wp_enqueue_scripts', static function (): void {
         ['mpw_wordpress-fonts'],
         $style_ver
     );
+
+    $player_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/flash-player.min.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/flash-player.min.js';
+    $player_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/flash-player.min.js'
+        : content_url('plugins/mwp-flash/dist/flash-player.min.js');
+
+    if (is_readable($player_path)) {
+        wp_enqueue_script(
+            'mpw-flash-player',
+            $player_url,
+            [],
+            (string) filemtime($player_path),
+            [
+                'in_footer' => true,
+                'strategy'  => 'defer',
+            ]
+        );
+        wp_add_inline_script(
+            'mpw-flash-player',
+            '(function(){var section=document.getElementById("mpw-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("mpw-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id",document.getElementById("intro")?"intro":"main-content");player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("mpw-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("mpw-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("mpw-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
+        );
+    }
 });
 
 /**
@@ -499,6 +528,25 @@ add_shortcode('mpw_wordpress_header', static function (): string {
             </div>
 
             <div class="mpw-header-right">
+                <?php
+                $hero_default_open = (bool) apply_filters('mpw_wordpress_hero_flash_default_open', false);
+                $hero_btn_label    = $hero_default_open
+                    ? __('Close Flash movie', 'mpw_wordpress')
+                    : __('Open Flash movie', 'mpw_wordpress');
+                ?>
+                <button
+                    type="button"
+                    id="mpw-header-flash-btn"
+                    class="mpw-header-flash-btn"
+                    aria-expanded="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
+                    aria-controls="mpw-hero-flash-section"
+                    aria-label="<?php echo esc_attr($hero_btn_label); ?>"
+                    title="<?php echo esc_attr($hero_btn_label); ?>"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </button>
                 <?php echo mpw_wordpress_share_icon_btn_html('mpw-nav-share'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 <a class="mpw-nav-search" href="<?php echo esc_url(home_url('/?s=')); ?>" aria-label="<?php esc_attr_e('Search guides', 'mpw_wordpress'); ?>">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -550,6 +598,33 @@ add_shortcode('mpw_wordpress_header', static function (): string {
             </ul>
         </nav>
     </header>
+    <?php
+    $hero_swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/movies/home-flash.swf.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/home-flash.swf.js';
+    $hero_swf_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/movies/home-flash.swf.js'
+        : content_url('plugins/mwp-flash/dist/movies/home-flash.swf.js');
+    $has_hero_swf = is_readable($hero_swf_path);
+    $hero_swf_src = $has_hero_swf ? add_query_arg('ver', (string) filemtime($hero_swf_path), $hero_swf_url) : '';
+    if ($has_hero_swf) :
+        ?>
+        <section
+            id="mpw-hero-flash-section"
+            class="mpw-hero-flash-section"
+            aria-label="<?php esc_attr_e('Modern WordPress Flash Hero', 'mpw_wordpress'); ?>"
+            data-swf-src="<?php echo esc_url($hero_swf_src); ?>"
+            data-default-open="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
+            <?php echo $hero_default_open ? '' : 'hidden'; ?>
+        ><?php if ($hero_default_open) : ?><flash-player
+                    src="<?php echo esc_url($hero_swf_src); ?>"
+                    scale-mode="exactFit"
+                    autoplay="true"
+                    loop="true"
+                    data-scroll-target-id="<?php echo esc_attr(is_front_page() ? 'intro' : 'main-content'); ?>"
+                    style="display:block;width:100%;height:100%;"
+                ></flash-player><?php endif; ?></section>
+    <?php endif; ?>
     <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
 });
@@ -785,45 +860,31 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
 
     <section class="mpw-hero" id="intro" aria-labelledby="mpw-hero-heading">
         <div class="mpw-container">
-            <div class="mpw-hero-grid">
-                <div>
-                    <h1 id="mpw-hero-heading" class="mpw-hero-title">
-                        <?php esc_html_e('Meet Modern WordPress', 'mpw_wordpress'); ?>
-                    </h1>
-                    <p class="mpw-hero-subtitle">
-                        <?php esc_html_e('Keep your WordPress CMS and years of SEO whilst moving to a fast, portable, government standards architecture.', 'mpw_wordpress'); ?>
-                    </p>
-                    <div class="mpw-hero-actions">
-                        <?php if ($pathway instanceof \WP_Post) : ?>
-                            <a class="mpw-btn mpw-btn--primary" href="<?php echo esc_url((string) get_permalink($pathway->ID)); ?>">
-                                <?php esc_html_e('Modernise Your Site', 'mpw_wordpress'); ?>
-                            </a>
-                        <?php else : ?>
-                            <a class="mpw-btn mpw-btn--primary" href="#latest-guides">
-                                <?php esc_html_e('Explore Guides', 'mpw_wordpress'); ?>
-                            </a>
-                        <?php endif; ?>
+            <div>
+                <h1 id="mpw-hero-heading" class="mpw-hero-title">
+                    <?php esc_html_e('Meet Modern WordPress', 'mpw_wordpress'); ?>
+                </h1>
+                <p class="mpw-hero-subtitle">
+                    <?php esc_html_e('Keep your WordPress CMS and years of SEO whilst moving to a fast, portable, government standards architecture.', 'mpw_wordpress'); ?>
+                </p>
+                <div class="mpw-hero-actions">
+                    <?php if ($pathway instanceof \WP_Post) : ?>
+                        <a class="mpw-btn mpw-btn--primary" href="<?php echo esc_url((string) get_permalink($pathway->ID)); ?>">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                            <span><?php esc_html_e('Modernise Your Site', 'mpw_wordpress'); ?></span>
+                        </a>
+                    <?php else : ?>
+                        <a class="mpw-btn mpw-btn--primary" href="#latest-guides">
+                            <?php esc_html_e('Explore Guides', 'mpw_wordpress'); ?>
+                        </a>
+                    <?php endif; ?>
 
-                        <?php if ($toolkit instanceof \WP_Post) : ?>
-                            <a class="mpw-hero-link" href="<?php echo esc_url((string) get_permalink($toolkit->ID)); ?>">
-                                <?php esc_html_e('Open-Source Toolkit', 'mpw_wordpress'); ?> <span aria-hidden="true">&#8594;</span>
-                            </a>
-                        <?php endif; ?>
-                    </div>
+                    <?php if ($toolkit instanceof \WP_Post) : ?>
+                        <a class="mpw-hero-link" href="<?php echo esc_url((string) get_permalink($toolkit->ID)); ?>">
+                            <?php esc_html_e('Open-Source Toolkit', 'mpw_wordpress'); ?> <span aria-hidden="true">&#8594;</span>
+                        </a>
+                    <?php endif; ?>
                 </div>
-
-                <?php
-                $cover_posts = get_posts([
-                    'post_type'      => 'attachment',
-                    'name'           => 'modern-wordpress-book-cover',
-                    'post_status'    => 'inherit',
-                    'posts_per_page' => 1,
-                ]);
-                $cover_id = !empty($cover_posts) ? (int) $cover_posts[0]->ID : 0;
-                ?>
-                <aside class="mpw-hero-book-aside" aria-label="<?php esc_attr_e('Modern WordPress Book', 'mpw_wordpress'); ?>">
-                    <a class="mpw-hero-showcase mpw-hero-showcase--link" href="<?php echo esc_url(home_url('/buy-the-book/')); ?>"><span class="mpw-hero-book"><span class="mpw-hero-book-body"><span class="mpw-hero-showcase-title"><?php esc_html_e('Read The Book', 'mpw_wordpress'); ?></span><span class="mpw-hero-showcase-lead"><?php esc_html_e('Turn legacy WordPress codebases and messy databases into clean, containerised, type-safe web applications.', 'mpw_wordpress'); ?></span></span><?php if ($cover_id > 0) : ?><span class="mpw-hero-book-cover"><?php echo wp_get_attachment_image($cover_id, 'medium', false, ['class' => 'mpw-hero-book-img', 'loading' => 'eager', 'alt' => __('Modern WordPress: Agentic Engineering for WordPress book cover', 'mpw_wordpress')]); ?></span><?php endif; ?></span></a>
-                </aside>
             </div>
         </div>
     </section>
@@ -861,8 +922,15 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
 
             <div class="mpw-directory-list">
                 <?php
+                $excluded_directory_slugs  = ['all-tags', 'tags', 'topics', 'all-topics', 'buy-the-book', 'the-book'];
+                $excluded_directory_titles = ['all tags', 'buy the book'];
                 foreach ($pages as $page_item) {
-                    if ((int) $page_item->ID === (int) get_option('page_on_front')) {
+                    $title_key = strtolower(trim((string) $page_item->post_title));
+                    if (
+                        (int) $page_item->ID === (int) get_option('page_on_front')
+                        || in_array($page_item->post_name, $excluded_directory_slugs, true)
+                        || in_array($title_key, $excluded_directory_titles, true)
+                    ) {
                         continue;
                     }
                     ?>
@@ -874,6 +942,23 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
                 }
                 ?>
             </div>
+        </div>
+    </section>
+
+    <?php
+    $cover_posts = get_posts([
+        'post_type'      => 'attachment',
+        'name'           => 'modern-wordpress-book-cover',
+        'post_status'    => 'inherit',
+        'posts_per_page' => 1,
+    ]);
+    $cover_id = !empty($cover_posts) ? (int) $cover_posts[0]->ID : 0;
+    ?>
+    <section class="mpw-section mpw-section--light" aria-label="<?php esc_attr_e('Modern WordPress Book', 'mpw_wordpress'); ?>">
+        <div class="mpw-container">
+            <aside aria-label="<?php esc_attr_e('Modern WordPress Book', 'mpw_wordpress'); ?>">
+                <a class="mpw-hero-showcase mpw-hero-showcase--link" href="<?php echo esc_url(home_url('/buy-the-book/')); ?>"><span class="mpw-hero-book"><span class="mpw-hero-book-body"><span class="mpw-hero-showcase-title"><?php esc_html_e('Read The Book', 'mpw_wordpress'); ?></span><span class="mpw-hero-showcase-lead"><?php esc_html_e('Turn legacy WordPress codebases and messy databases into clean, containerised, type-safe web applications.', 'mpw_wordpress'); ?></span></span><?php if ($cover_id > 0) : ?><span class="mpw-hero-book-cover"><?php echo wp_get_attachment_image($cover_id, 'medium', false, ['class' => 'mpw-hero-book-img', 'loading' => 'lazy', 'alt' => __('Modern WordPress: Agentic Engineering for WordPress book cover', 'mpw_wordpress')]); ?></span><?php endif; ?></span></a>
+            </aside>
         </div>
     </section>
 
@@ -1004,6 +1089,33 @@ add_shortcode('mpw_wordpress_post_header', static function (): string {
             <h1 class="mpw-article-title"><?php echo esc_html(get_the_title($post_id)); ?></h1>
         </div>
     </header>
+    <?php
+    $hero_swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/movies/home-flash.swf.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/home-flash.swf.js';
+    $hero_swf_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/movies/home-flash.swf.js'
+        : content_url('plugins/mwp-flash/dist/movies/home-flash.swf.js');
+    $has_hero_swf = is_readable($hero_swf_path);
+    $hero_swf_src = $has_hero_swf ? add_query_arg('ver', (string) filemtime($hero_swf_path), $hero_swf_url) : '';
+    if ($has_hero_swf) :
+        ?>
+        <section
+            id="mpw-hero-flash-section"
+            class="mpw-hero-flash-section"
+            aria-label="<?php esc_attr_e('Modern WordPress Flash Hero', 'mpw_wordpress'); ?>"
+            data-swf-src="<?php echo esc_url($hero_swf_src); ?>"
+            data-default-open="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
+            <?php echo $hero_default_open ? '' : 'hidden'; ?>
+        ><?php if ($hero_default_open) : ?><flash-player
+                    src="<?php echo esc_url($hero_swf_src); ?>"
+                    scale-mode="exactFit"
+                    autoplay="true"
+                    loop="true"
+                    data-scroll-target-id="<?php echo esc_attr(is_front_page() ? 'intro' : 'main-content'); ?>"
+                    style="display:block;width:100%;height:100%;"
+                ></flash-player><?php endif; ?></section>
+    <?php endif; ?>
     <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
 });
@@ -1309,6 +1421,33 @@ add_shortcode('mpw_wordpress_archive_bar', static function (): string {
             <?php endif; ?>
         </div>
     </header>
+    <?php
+    $hero_swf_path = defined('MODERN_FLASH_DIR')
+        ? MODERN_FLASH_DIR . 'dist/movies/home-flash.swf.js'
+        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/home-flash.swf.js';
+    $hero_swf_url = defined('MODERN_FLASH_URL')
+        ? MODERN_FLASH_URL . 'dist/movies/home-flash.swf.js'
+        : content_url('plugins/mwp-flash/dist/movies/home-flash.swf.js');
+    $has_hero_swf = is_readable($hero_swf_path);
+    $hero_swf_src = $has_hero_swf ? add_query_arg('ver', (string) filemtime($hero_swf_path), $hero_swf_url) : '';
+    if ($has_hero_swf) :
+        ?>
+        <section
+            id="mpw-hero-flash-section"
+            class="mpw-hero-flash-section"
+            aria-label="<?php esc_attr_e('Modern WordPress Flash Hero', 'mpw_wordpress'); ?>"
+            data-swf-src="<?php echo esc_url($hero_swf_src); ?>"
+            data-default-open="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
+            <?php echo $hero_default_open ? '' : 'hidden'; ?>
+        ><?php if ($hero_default_open) : ?><flash-player
+                    src="<?php echo esc_url($hero_swf_src); ?>"
+                    scale-mode="exactFit"
+                    autoplay="true"
+                    loop="true"
+                    data-scroll-target-id="<?php echo esc_attr(is_front_page() ? 'intro' : 'main-content'); ?>"
+                    style="display:block;width:100%;height:100%;"
+                ></flash-player><?php endif; ?></section>
+    <?php endif; ?>
     <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
 });

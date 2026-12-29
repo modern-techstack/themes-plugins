@@ -216,18 +216,75 @@
       return null;
     }
 
+    var lastBeaconKey = '';
+    var lastBeaconAt = 0;
+
+    function sendReadingTelemetry(payload) {
+      if (!bookId || !payload) {
+        return;
+      }
+      var dedupeKey = payload.sectionIndex + ':' + payload.pageIndex + ':' + payload.percent;
+      var now = Date.now();
+      if (dedupeKey === lastBeaconKey && (now - lastBeaconAt) < 15000) {
+        return;
+      }
+      lastBeaconKey = dedupeKey;
+      lastBeaconAt = now;
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+          navigator.sendBeacon(
+            '/wp-json/mwp-reads/v1/reading-progress',
+            new Blob([JSON.stringify(payload)], { type: 'application/json' })
+          );
+        }
+        window.dispatchEvent(new CustomEvent('mwp:reading-progress', { detail: payload }));
+      } catch (_e) {}
+    }
+
     function saveProgress() {
       if (!storageKey || showingToc || !sections.length) {
         return;
       }
+      var prev = loadProgress();
+      var visitedPages = (prev && prev.visitedPages && typeof prev.visitedPages === 'object') ? prev.visitedPages : {};
+      var pct = 0;
+      if (!showingCover) {
+        var sectionFrac = (sectionIndex + ((pageIndex + 1) / Math.max(1, pageCount))) / sections.length;
+        pct = Math.max(1, Math.min(100, Math.round(sectionFrac * 100)));
+        visitedPages[sectionIndex + ':' + pageIndex] = 1;
+      } else if (prev && typeof prev.percent === 'number') {
+        pct = prev.percent;
+      }
+      var pagesRead = Object.keys(visitedPages).length;
+      var record = {
+        sectionIndex: sectionIndex,
+        pageIndex: pageIndex,
+        pageCount: pageCount,
+        sectionCount: sections.length,
+        percent: pct,
+        pagesRead: pagesRead,
+        visitedPages: visitedPages,
+        showingCover: Boolean(showingCover),
+        updatedAt: Date.now()
+      };
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify({
-          sectionIndex: sectionIndex,
-          pageIndex: pageIndex,
-          showingCover: Boolean(showingCover),
-          updatedAt: Date.now()
-        }));
+        window.localStorage.setItem(storageKey, JSON.stringify(record));
       } catch (_e) {}
+      if (bookId) {
+        markBookStarted(bookId);
+        sortAndFlagBookLists(document);
+        if (!showingCover) {
+          sendReadingTelemetry({
+            bookId: Number(bookId),
+            sectionIndex: sectionIndex,
+            pageIndex: pageIndex,
+            pageCount: pageCount,
+            sectionCount: sections.length,
+            percent: pct,
+            pagesRead: pagesRead
+          });
+        }
+      }
     }
 
     function isCurrentPageBookmarked() {
@@ -1534,6 +1591,9 @@
 
         var card = document.createElement('a');
         card.className = 'reads-book-card';
+        if (item.subtype === 'book' && item.id) {
+          card.setAttribute('data-book-id', String(item.id));
+        }
         card.href = item.url || '#';
 
         var body = document.createElement('div');
@@ -1567,6 +1627,7 @@
         card.appendChild(body);
         resultsEl.appendChild(card);
       });
+      sortAndFlagBookLists(resultsEl);
     }
 
     function runSearch(rawQuery) {
@@ -1943,13 +2004,197 @@
       });
     }
 
+    function confirmSignOut(onConfirm) {
+      var existing = document.getElementById('mwp-signout-confirm-backdrop');
+      if (existing) existing.remove();
+
+      var backdrop = document.createElement('div');
+      backdrop.id = 'mwp-signout-confirm-backdrop';
+      backdrop.className = 'mwp-confirm-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-labelledby', 'mwp-signout-confirm-title');
+      backdrop.innerHTML =
+        '<div class="mwp-confirm-dialog">' +
+        '<h2 id="mwp-signout-confirm-title">Sign out?</h2>' +
+        '<p>Are you sure you want to sign out of your Modern account?</p>' +
+        '<div class="mwp-confirm-dialog__actions">' +
+        '<button type="button" id="mwp-signout-cancel" class="mwp-confirm-cancel">Cancel</button>' +
+        '<button type="button" id="mwp-signout-confirm" class="reads-btn reads-btn--primary">Sign out</button>' +
+        '</div>' +
+        '</div>';
+
+      document.body.appendChild(backdrop);
+
+      function cleanup() {
+        document.removeEventListener('keydown', onKeyDown);
+        backdrop.remove();
+      }
+
+      function onKeyDown(e) {
+        if (e.key === 'Escape') {
+          cleanup();
+        }
+      }
+
+      document.addEventListener('keydown', onKeyDown);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) cleanup();
+      });
+
+      var cancelBtn = document.getElementById('mwp-signout-cancel');
+      var confirmBtn = document.getElementById('mwp-signout-confirm');
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', cleanup);
+        cancelBtn.focus();
+      }
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', function () {
+          cleanup();
+          if (typeof onConfirm === 'function') {
+            onConfirm();
+          }
+        });
+      }
+    }
+
+    window.mwpReadsConfirmSignOut = confirmSignOut;
+
     if (signoutBtn) {
       signoutBtn.addEventListener('click', function () {
-        if (window.mtsAccount && window.mtsAccount.signOut) {
-          window.mtsAccount.signOut().then(closeDialog);
-        }
+        confirmSignOut(function () {
+          if (window.mtsAccount && window.mtsAccount.signOut) {
+            window.mtsAccount.signOut().then(closeDialog);
+          }
+        });
       });
     }
+
+    window.mwpReadsBindAuthForm = function (container, onSuccess) {
+      if (!container) return;
+      var cTitle = container.querySelector('[data-mts-dialog-title]');
+      var cCopy = container.querySelector('[data-mts-dialog-copy]');
+      var cForm = container.querySelector('[data-mts-email-form]');
+      var cPass = cForm ? cForm.querySelector('input[name="password"]') : null;
+      var cToggle = cForm ? cForm.querySelector('[data-mts-password-toggle]') : null;
+      var cSubmit = container.querySelector('[data-mts-email-submit]');
+      var cError = container.querySelector('[data-mts-signin-error]');
+      var cGoogle = container.querySelector('[data-mts-google-btn]');
+      var cGithub = container.querySelector('[data-mts-github-btn]');
+      var cPrompt = container.querySelector('[data-mts-mode-prompt]');
+      var cModeBtn = container.querySelector('[data-mts-mode-toggle]');
+      var mode = 'signin';
+
+      function syncMode(next) {
+        mode = next === 'signup' ? 'signup' : 'signin';
+        if (cPass) {
+          cPass.type = 'password';
+          cPass.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+        }
+        if (cToggle) {
+          cToggle.setAttribute('aria-pressed', 'false');
+          cToggle.setAttribute('aria-label', 'Show password');
+          cToggle.innerHTML = EYE_OPEN_SVG;
+        }
+        if (cTitle) cTitle.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+        if (cCopy) {
+          cCopy.textContent =
+            mode === 'signup'
+              ? 'One account for all Modern sites.'
+              : 'Sign in with your Modern account to submit a manuscript.';
+        }
+        if (cSubmit) cSubmit.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+        if (cPrompt) cPrompt.textContent = mode === 'signup' ? 'Already have an account?' : 'New to Modern Publishing?';
+        if (cModeBtn) cModeBtn.textContent = mode === 'signup' ? 'Sign in' : 'Create an account';
+        if (cError) {
+          cError.hidden = true;
+          cError.textContent = '';
+        }
+      }
+
+      if (cToggle && cPass) {
+        cToggle.addEventListener('click', function () {
+          var hidden = cPass.type === 'password';
+          cPass.type = hidden ? 'text' : 'password';
+          cToggle.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+          cToggle.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+          cToggle.innerHTML = hidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+        });
+      }
+
+      if (cModeBtn) {
+        cModeBtn.addEventListener('click', function () {
+          syncMode(mode === 'signup' ? 'signin' : 'signup');
+        });
+      }
+
+      if (cForm) {
+        cForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!window.mtsAccount) return;
+          var emailVal = cForm.email ? cForm.email.value.trim() : '';
+          var passVal = cForm.password ? cForm.password.value : '';
+          if (cError) {
+            cError.hidden = true;
+            cError.textContent = '';
+          }
+          var isSignup = mode === 'signup';
+          if (cSubmit) {
+            cSubmit.disabled = true;
+            cSubmit.textContent = isSignup ? 'Creating account\u2026' : 'Signing in\u2026';
+          }
+          var action = isSignup && window.mtsAccount.signUpWithEmail
+            ? window.mtsAccount.signUpWithEmail(emailVal, passVal)
+            : window.mtsAccount.signInWithEmail(emailVal, passVal);
+          action
+            .then(function () { if (typeof onSuccess === 'function') onSuccess(); })
+            .catch(function (err) {
+              if (cError) {
+                cError.textContent = err && err.message ? err.message : (isSignup ? 'Unable to create account.' : 'Unable to sign in.');
+                cError.hidden = false;
+              }
+            })
+            .finally(function () {
+              if (cSubmit) {
+                cSubmit.disabled = false;
+                cSubmit.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+              }
+            });
+        });
+      }
+
+      function bindSocial(btn, getFn, fallback) {
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          if (!window.mtsAccount || btn.disabled) return;
+          var fn = getFn();
+          if (typeof fn !== 'function') return;
+          if (cError) {
+            cError.hidden = true;
+            cError.textContent = '';
+          }
+          if (cGoogle) cGoogle.disabled = true;
+          if (cGithub) cGithub.disabled = true;
+          if (cSubmit) cSubmit.disabled = true;
+          fn()
+            .then(function () { if (typeof onSuccess === 'function') onSuccess(); })
+            .catch(function (err) {
+              if (cError) {
+                cError.textContent = err && err.message ? err.message : fallback;
+                cError.hidden = false;
+              }
+            })
+            .finally(function () {
+              if (cGoogle) cGoogle.disabled = false;
+              if (cGithub) cGithub.disabled = false;
+              if (cSubmit) cSubmit.disabled = false;
+            });
+        });
+      }
+
+      bindSocial(cGoogle, function () { return window.mtsAccount && window.mtsAccount.signIn; }, 'Google sign-in failed.');
+      bindSocial(cGithub, function () { return window.mtsAccount && window.mtsAccount.signInWithGithub; }, 'GitHub sign-in failed.');
+    };
 
     var addBookWrap = document.querySelector('[data-add-book]');
     var addBookToggle = addBookWrap ? addBookWrap.querySelector('[data-add-book-toggle]') : null;
@@ -1963,6 +2208,7 @@
     var addBookSignin = addBookWrap ? addBookWrap.querySelector('[data-add-book-signin]') : null;
     var addBookSignup = addBookWrap ? addBookWrap.querySelector('[data-add-book-signup]') : null;
     var addBookSignout = addBookWrap ? addBookWrap.querySelector('[data-add-book-signout]') : null;
+    var addBookResetTelemetry = addBookWrap ? addBookWrap.querySelector('[data-add-book-reset-telemetry]') : null;
     var currentUser = (window.mtsAccount && window.mtsAccount.getState && window.mtsAccount.getState().user) || null;
 
     function isValidAvatarUrl(raw) {
@@ -1987,7 +2233,7 @@
         }
         if (addBookIcon) addBookIcon.hidden = false;
         if (addBookLabel) addBookLabel.hidden = false;
-        if (addBookCaret) addBookCaret.hidden = !currentUser;
+        if (addBookCaret) addBookCaret.hidden = false;
       }
     }
 
@@ -2021,17 +2267,12 @@
     if (addBookToggle && addBookMenu) {
       addBookToggle.addEventListener('click', function (e) {
         e.stopPropagation();
-        if (!currentUser) {
-          openDialog({ mode: 'signin' });
-          return;
-        }
         var nextOpen = addBookMenu.hidden;
         addBookMenu.hidden = !nextOpen;
         addBookToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
       });
 
       addBookToggle.addEventListener('keydown', function (e) {
-        if (!currentUser) return;
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
           addBookMenu.hidden = false;
@@ -2099,15 +2340,158 @@
     if (addBookSignout) {
       addBookSignout.addEventListener('click', function () {
         closeAddBookMenu();
-        if (window.mtsAccount && window.mtsAccount.signOut) {
-          window.mtsAccount.signOut();
+        confirmSignOut(function () {
+          if (window.mtsAccount && window.mtsAccount.signOut) {
+            window.mtsAccount.signOut();
+          }
+        });
+      });
+    }
+
+    function collectReadingTelemetry() {
+      var snapshot = {};
+      try {
+        Object.keys(window.localStorage).forEach(function (key) {
+          if (key && key.indexOf('mwp_reads_') === 0) {
+            snapshot[key] = window.localStorage.getItem(key);
+          }
+        });
+      } catch (e) {
+        // Ignore storage access errors.
+      }
+      return snapshot;
+    }
+
+    function downloadTelemetryBackup(snapshot) {
+      try {
+        var payload = {
+          exportedAt: new Date().toISOString(),
+          origin: window.location.origin,
+          localStorage: snapshot,
+        };
+        var json = JSON.stringify(payload, null, 2);
+        var blob = new Blob([json], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'mwp-reads-telemetry-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+      } catch (e) {
+        // Ignore download errors.
+      }
+    }
+
+    function clearReadingTelemetry() {
+      try {
+        Object.keys(window.localStorage).forEach(function (key) {
+          if (key && key.indexOf('mwp_reads_') === 0) {
+            window.localStorage.removeItem(key);
+          }
+        });
+      } catch (e) {
+        // Ignore storage access errors.
+      }
+      try {
+        if (window.indexedDB && typeof window.indexedDB.deleteDatabase === 'function') {
+          window.indexedDB.deleteDatabase('mwp_reads_book_cache_v1');
         }
+      } catch (e) {
+        // Ignore IndexedDB errors.
+      }
+    }
+
+    function confirmResetTelemetry() {
+      var existing = document.getElementById('mwp-telemetry-confirm-backdrop');
+      if (existing) existing.remove();
+
+      var backdrop = document.createElement('div');
+      backdrop.id = 'mwp-telemetry-confirm-backdrop';
+      backdrop.className = 'mwp-confirm-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-labelledby', 'mwp-telemetry-confirm-title');
+      backdrop.innerHTML =
+        '<div class="mwp-confirm-dialog">' +
+        '<h2 id="mwp-telemetry-confirm-title">Reset telemetry?</h2>' +
+        '<p>Your reading data (progress, bookmarks, started books, and viewed chapters) will be saved as a backup first, then reset to factory settings.</p>' +
+        '<div class="mwp-confirm-dialog__actions">' +
+        '<button type="button" id="mwp-telemetry-cancel" class="mwp-confirm-cancel">Cancel</button>' +
+        '<button type="button" id="mwp-telemetry-confirm" class="mwp-confirm-danger">Save &amp; reset</button>' +
+        '</div>' +
+        '</div>';
+
+      document.body.appendChild(backdrop);
+
+      function cleanup() {
+        document.removeEventListener('keydown', onKeyDown);
+        backdrop.remove();
+      }
+
+      function onKeyDown(e) {
+        if (e.key === 'Escape') {
+          cleanup();
+        }
+      }
+
+      document.addEventListener('keydown', onKeyDown);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) cleanup();
+      });
+
+      var cancelBtn = document.getElementById('mwp-telemetry-cancel');
+      var confirmBtn = document.getElementById('mwp-telemetry-confirm');
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', cleanup);
+        cancelBtn.focus();
+      }
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', function () {
+          confirmBtn.disabled = true;
+          confirmBtn.textContent = 'Resetting…';
+          var snapshot = collectReadingTelemetry();
+          downloadTelemetryBackup(snapshot);
+
+          var resetReq = window.fetch
+            ? window
+                .fetch('/wp-json/mwp-reads/v1/telemetry/reset', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  credentials: 'same-origin',
+                  body: JSON.stringify({ client: snapshot }),
+                })
+                .catch(function () {
+                  return null;
+                })
+            : Promise.resolve(null);
+
+          resetReq.finally(function () {
+            clearReadingTelemetry();
+            cleanup();
+            window.dispatchEvent(new CustomEvent('mwp:telemetry-reset'));
+            window.location.reload();
+          });
+        });
+      }
+    }
+
+    if (addBookResetTelemetry) {
+      addBookResetTelemetry.addEventListener('click', function () {
+        closeAddBookMenu();
+        confirmResetTelemetry();
       });
     }
 
     function syncAccountUi(state) {
       var user = state && state.user ? state.user : null;
       currentUser = user;
+      if (addBookWrap) {
+        addBookWrap.hidden = false;
+      }
       if (accountLabel) {
         accountLabel.textContent = user ? (user.email || 'Account') : 'Sign in';
       }
@@ -2131,7 +2515,7 @@
         addBookCaret.hidden = !user;
       }
       if (addBookToggle) {
-        addBookToggle.setAttribute('aria-haspopup', user ? 'menu' : 'false');
+        addBookToggle.setAttribute('aria-haspopup', 'menu');
         addBookToggle.setAttribute('aria-label', user ? (displayName || email || 'Account') : 'Account');
       }
       if (user && avatarUrl && addBookAvatar) {
@@ -2175,11 +2559,428 @@
       if (addBookSignin) addBookSignin.hidden = Boolean(user);
       if (addBookSignup) addBookSignup.hidden = Boolean(user);
       if (addBookSignout) addBookSignout.hidden = !user;
+
+      var loading = Boolean(state && state.loading);
+      var hideBanners = loading || Boolean(user);
+      document.querySelectorAll('.reads-flash-banner').forEach(function (el) {
+        el.hidden = hideBanners;
+      });
+      document.querySelectorAll('.reads-flash-skyscraper__player').forEach(function (player) {
+        var aside = player.closest('.reads-col-right');
+        if (aside) {
+          aside.hidden = hideBanners;
+        } else {
+          player.hidden = hideBanners;
+        }
+      });
     }
 
     if (window.mtsAccount && window.mtsAccount.onChange) {
       window.mtsAccount.onChange(syncAccountUi);
     }
+
+    window.addEventListener('mwp:avatar-updated', function (ev) {
+      var nextUrl = ev && ev.detail && isValidAvatarUrl(ev.detail.photoURL) ? ev.detail.photoURL.trim() : '';
+      if (nextUrl && addBookAvatar && currentUser) {
+        setAvatarMode(false);
+        addBookAvatar.setAttribute('src', nextUrl);
+        if (addBookAvatar.complete && addBookAvatar.naturalWidth > 0) {
+          setAvatarMode(true);
+        }
+      }
+    });
+
+    var inlinePanels = document.querySelectorAll('[data-mwp-inline-signin-panel]');
+    if (inlinePanels.length) {
+      inlinePanels.forEach(function (panel) {
+        if (typeof window.mwpReadsBindAuthForm === 'function') {
+          window.mwpReadsBindAuthForm(panel);
+        }
+        var signoutInline = panel.querySelector('[data-mts-inline-signout]');
+        if (signoutInline) {
+          signoutInline.addEventListener('click', function () {
+            confirmSignOut(function () {
+              if (window.mtsAccount && window.mtsAccount.signOut) {
+                window.mtsAccount.signOut();
+              }
+            });
+          });
+        }
+      });
+
+      function syncInlinePanels(state) {
+        var loading = Boolean(state && state.loading);
+        var user = state && state.user ? state.user : null;
+        inlinePanels.forEach(function (panel) {
+          var outEl = panel.querySelector('[data-mts-inline-signed-out]');
+          var inEl = panel.querySelector('[data-mts-inline-signed-in]');
+          var emailEl = panel.querySelector('[data-mts-inline-email]');
+          if (loading) {
+            panel.hidden = true;
+            if (outEl) outEl.hidden = true;
+            if (inEl) inEl.hidden = true;
+            return;
+          }
+          panel.hidden = false;
+          if (outEl) outEl.hidden = Boolean(user);
+          if (inEl) inEl.hidden = !user;
+          if (emailEl) emailEl.textContent = user && user.email ? user.email : '';
+        });
+      }
+
+      if (window.mtsAccount && window.mtsAccount.onChange) {
+        window.mtsAccount.onChange(syncInlinePanels);
+      }
+      if (window.mtsAccount && window.mtsAccount.getState) {
+        syncInlinePanels(window.mtsAccount.getState());
+      }
+    }
+  }
+
+  var STARTED_STORAGE_KEY = 'mwp_reads_started_books';
+  var VIEWED_CHAPTERS_STORAGE_KEY = 'mwp_reads_viewed_chapters';
+
+  function normalizePathKey(rawUrl) {
+    if (!rawUrl) {
+      return '';
+    }
+    try {
+      var parsed = new URL(rawUrl, window.location.origin);
+      return parsed.pathname.replace(/\/+$/, '') || '/';
+    } catch (e) {
+      return String(rawUrl).replace(/\/+$/, '');
+    }
+  }
+
+  function loadViewedChapters() {
+    try {
+      var raw = window.localStorage.getItem(VIEWED_CHAPTERS_STORAGE_KEY);
+      if (!raw) {
+        return {};
+      }
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function markChapterViewed(rawUrl) {
+    var pathKey = normalizePathKey(rawUrl);
+    if (!pathKey) {
+      return;
+    }
+    var map = loadViewedChapters();
+    map[pathKey] = Date.now();
+    try {
+      window.localStorage.setItem(VIEWED_CHAPTERS_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {
+      // Ignore storage errors.
+    }
+  }
+
+  function flagViewedChapters(root) {
+    var scope = root || document;
+    var viewedMap = loadViewedChapters();
+    var lists = Array.prototype.slice.call(scope.querySelectorAll('.reads-chapter-list'));
+    lists.forEach(function (list) {
+      var items = Array.prototype.slice.call(list.querySelectorAll('li'));
+      items.forEach(function (li) {
+        var link = li.querySelector('.reads-chapter-link[href]');
+        if (!link) {
+          return;
+        }
+        var pathKey = normalizePathKey(link.getAttribute('href'));
+        var isViewed = Boolean(pathKey && viewedMap[pathKey]);
+        var isActive = li.classList.contains('is-active');
+        li.classList.toggle('is-viewed', isViewed);
+        link.classList.toggle('is-viewed', isViewed);
+
+        var existingBadge = li.querySelector('.reads-chapter-viewed');
+        if (isViewed && !isActive && !existingBadge) {
+          var badge = document.createElement('span');
+          badge.className = 'reads-chapter-viewed';
+          badge.textContent = 'Viewed';
+          li.appendChild(badge);
+        } else if ((!isViewed || isActive) && existingBadge) {
+          existingBadge.remove();
+        }
+      });
+    });
+  }
+
+  function loadStartedBooks() {
+    try {
+      var raw = window.localStorage.getItem(STARTED_STORAGE_KEY);
+      if (!raw) {
+        return {};
+      }
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function markBookStarted(bookId) {
+    if (!bookId) {
+      return;
+    }
+    var id = String(bookId).trim();
+    if (!id) {
+      return;
+    }
+    var map = loadStartedBooks();
+    map[id] = Date.now();
+    try {
+      window.localStorage.setItem(STARTED_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {
+      // Ignore storage errors.
+    }
+  }
+
+  function sortItemsByStarted(items, startedMap) {
+    items.forEach(function (el, idx) {
+      if (!el.hasAttribute('data-orig-index')) {
+        el.setAttribute('data-orig-index', String(idx));
+      }
+    });
+    return items.slice().sort(function (a, b) {
+      var idA = a.getAttribute('data-book-id') || '';
+      var idB = b.getAttribute('data-book-id') || '';
+      var tsA = idA && startedMap[idA] ? Number(startedMap[idA]) : 0;
+      var tsB = idB && startedMap[idB] ? Number(startedMap[idB]) : 0;
+      if (tsA !== tsB) {
+        return tsB - tsA;
+      }
+      var origA = parseInt(a.getAttribute('data-orig-index') || '0', 10);
+      var origB = parseInt(b.getAttribute('data-orig-index') || '0', 10);
+      return origA - origB;
+    });
+  }
+
+  function getBookProgressPercent(bookId) {
+    if (!bookId) {
+      return null;
+    }
+    try {
+      var raw = window.localStorage.getItem('mwp_reads_kindle_progress_' + String(bookId).trim());
+      if (!raw) {
+        return null;
+      }
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.percent === 'number' && parsed.percent > 0) {
+        return Math.max(1, Math.min(100, Math.round(parsed.percent)));
+      }
+    } catch (_e) {}
+    return null;
+  }
+
+  function getBookChipLabel(bookId) {
+    var pct = getBookProgressPercent(bookId);
+    return pct !== null ? (pct + '% read') : 'Started';
+  }
+
+  function sortAndFlagBookLists(root) {
+    var scope = root || document;
+    var startedMap = loadStartedBooks();
+
+    var strips = Array.prototype.slice.call(scope.querySelectorAll('.reads-shelf-strip'));
+    strips.forEach(function (strip) {
+      var shelfItems = Array.prototype.slice.call(strip.querySelectorAll(':scope > .reads-shelf-item[data-book-id]'));
+      if (!shelfItems.length) {
+        return;
+      }
+      var sorted = sortItemsByStarted(shelfItems, startedMap);
+      sorted.forEach(function (item) {
+        var bookId = item.getAttribute('data-book-id') || '';
+        var isStarted = Boolean(bookId && startedMap[bookId]);
+        var chipLabel = isStarted ? getBookChipLabel(bookId) : '';
+        item.classList.toggle('is-started', isStarted);
+
+        var coverWrap = item.querySelector('.reads-shelf-item__cover-wrap');
+        if (coverWrap) {
+          var existingPill = coverWrap.querySelector('.reads-shelf-item__started');
+          if (isStarted && !existingPill) {
+            var pill = document.createElement('span');
+            pill.className = 'reads-shelf-item__started';
+            pill.textContent = chipLabel;
+            coverWrap.appendChild(pill);
+          } else if (isStarted && existingPill && existingPill.textContent !== chipLabel) {
+            existingPill.textContent = chipLabel;
+          } else if (!isStarted && existingPill) {
+            existingPill.remove();
+          }
+        }
+        strip.appendChild(item);
+      });
+    });
+
+    var cardContainers = [];
+    Array.prototype.slice.call(scope.querySelectorAll('.reads-book-card[data-book-id]')).forEach(function (card) {
+      if (card.parentElement && cardContainers.indexOf(card.parentElement) === -1) {
+        cardContainers.push(card.parentElement);
+      }
+    });
+
+    cardContainers.forEach(function (container) {
+      var cards = Array.prototype.slice.call(container.querySelectorAll(':scope > .reads-book-card'));
+      if (!cards.length) {
+        return;
+      }
+      var sortedCards = sortItemsByStarted(cards, startedMap);
+      sortedCards.forEach(function (card) {
+        var bookId = card.getAttribute('data-book-id') || '';
+        var isStarted = Boolean(bookId && startedMap[bookId]);
+        var chipLabel = isStarted ? getBookChipLabel(bookId) : '';
+        card.classList.toggle('is-started', isStarted);
+
+        var titleEl = card.querySelector('.reads-book-card__title');
+        if (titleEl) {
+          var existingBadge = titleEl.querySelector('.reads-book-card__started');
+          if (isStarted && !existingBadge) {
+            var badge = document.createElement('span');
+            badge.className = 'reads-book-card__started';
+            badge.textContent = chipLabel;
+            titleEl.appendChild(badge);
+          } else if (isStarted && existingBadge && existingBadge.textContent !== chipLabel) {
+            existingBadge.textContent = chipLabel;
+          } else if (!isStarted && existingBadge) {
+            existingBadge.remove();
+          }
+        }
+        container.appendChild(card);
+      });
+    });
+  }
+
+  function initChapterScrollProgress() {
+    if (!document.body || !document.body.classList.contains('single-chapter')) {
+      return;
+    }
+    var dialog = document.getElementById('reads-cover-dialog');
+    var bookId = dialog ? dialog.getAttribute('data-book-id') : '';
+    if (!bookId) {
+      return;
+    }
+    markBookStarted(bookId);
+
+    var chapterLinks = Array.prototype.slice.call(document.querySelectorAll('.reads-chapter-nav .reads-chapter-link'));
+    var totalChapters = Math.max(1, chapterLinks.length);
+    var activeIndex = 0;
+    chapterLinks.forEach(function (link, idx) {
+      if (link.classList.contains('is-active') || link.getAttribute('aria-current') === 'page') {
+        activeIndex = idx;
+      }
+    });
+
+    var sentMaxPct = 0;
+    var timer = null;
+    function recordScrollProgress() {
+      var docEl = document.documentElement;
+      var scrollTop = window.scrollY || docEl.scrollTop || 0;
+      var scrollRange = Math.max(1, (docEl.scrollHeight || 1) - (window.innerHeight || 0));
+      var chapterFrac = Math.max(0.05, Math.min(1, (scrollTop + (window.innerHeight || 0) * 0.35) / Math.max(1, docEl.scrollHeight || 1)));
+      if (scrollRange <= 10) {
+        chapterFrac = 1;
+      }
+      var pct = Math.max(1, Math.min(100, Math.round(((activeIndex + chapterFrac) / totalChapters) * 100)));
+      var storageKey = 'mwp_reads_kindle_progress_' + bookId;
+      try {
+        var raw = window.localStorage.getItem(storageKey);
+        var prev = raw ? JSON.parse(raw) : {};
+        var prevPct = prev && typeof prev.percent === 'number' ? prev.percent : 0;
+        var visited = (prev && prev.visitedPages && typeof prev.visitedPages === 'object') ? prev.visitedPages : {};
+        visited['ch:' + activeIndex] = 1;
+        var pagesRead = Object.keys(visited).length;
+        if (pct >= prevPct || !prevPct) {
+          window.localStorage.setItem(storageKey, JSON.stringify({
+            sectionIndex: activeIndex,
+            pageIndex: 0,
+            pageCount: 1,
+            sectionCount: totalChapters,
+            percent: Math.max(pct, prevPct),
+            pagesRead: pagesRead,
+            visitedPages: visited,
+            showingCover: false,
+            updatedAt: Date.now()
+          }));
+        }
+        if (pct > sentMaxPct) {
+          sentMaxPct = pct;
+          if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+            navigator.sendBeacon(
+              '/wp-json/mwp-reads/v1/reading-progress',
+              new Blob([JSON.stringify({
+                bookId: Number(bookId),
+                sectionIndex: activeIndex,
+                pageIndex: 0,
+                pageCount: 1,
+                sectionCount: totalChapters,
+                percent: Math.max(pct, prevPct),
+                pagesRead: pagesRead
+              })], { type: 'application/json' })
+            );
+          }
+        }
+      } catch (_e) {}
+    }
+
+    window.addEventListener('scroll', function () {
+      if (timer) return;
+      timer = window.setTimeout(function () {
+        timer = null;
+        recordScrollProgress();
+      }, 600);
+    }, { passive: true });
+    recordScrollProgress();
+  }
+
+  function initStartedBooks() {
+    if (document.body && document.body.classList.contains('single-book')) {
+      var dialog = document.getElementById('reads-cover-dialog');
+      var singleBookId = dialog ? dialog.getAttribute('data-book-id') : '';
+      if (singleBookId) {
+        markBookStarted(singleBookId);
+      }
+    }
+
+    if (document.body && document.body.classList.contains('single-chapter')) {
+      markChapterViewed(window.location.href);
+      var chapterDialog = document.getElementById('reads-cover-dialog');
+      var parentBookId = chapterDialog ? chapterDialog.getAttribute('data-book-id') : '';
+      if (parentBookId) {
+        markBookStarted(parentBookId);
+      }
+    }
+
+    initChapterScrollProgress();
+
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || typeof target.closest !== 'function') {
+        return;
+      }
+      var chapterLink = target.closest('.reads-chapter-link[href]');
+      if (chapterLink) {
+        markChapterViewed(chapterLink.getAttribute('href'));
+        return;
+      }
+      var bookEl = target.closest('.reads-shelf-item[data-book-id], .reads-book-card[data-book-id]');
+      if (bookEl) {
+        markBookStarted(bookEl.getAttribute('data-book-id'));
+        return;
+      }
+      if (target.closest('[data-reads-open-reader]')) {
+        var dialog = document.getElementById('reads-cover-dialog');
+        if (dialog) {
+          markBookStarted(dialog.getAttribute('data-book-id'));
+        }
+      }
+    });
+
+    sortAndFlagBookLists(document);
+    flagViewedChapters(document);
   }
 
   var initialized = false;
@@ -2196,6 +2997,7 @@
     }
     var pagesEl = nav.querySelector('.reads-pagination__pages');
     var sizeSelect = nav.querySelector('#reads-library-per-page');
+    sortAndFlagBookLists(strip.parentNode || document);
     var items = Array.prototype.slice.call(strip.querySelectorAll('.reads-shelf-item'));
     if (!items.length) {
       return;
@@ -2361,6 +3163,12 @@
 
     render();
 
+    window.addEventListener('pageshow', function () {
+      sortAndFlagBookLists(strip.parentNode || document);
+      items = Array.prototype.slice.call(strip.querySelectorAll('.reads-shelf-item'));
+      render();
+    });
+
     if (typeof window.ResizeObserver === 'function') {
       var rafId = 0;
       var ro = new window.ResizeObserver(function () {
@@ -2380,6 +3188,7 @@
       return;
     }
     initialized = true;
+    initStartedBooks();
     initLibraryPagination();
     initFeedTabs();
     initLikeButtons();
@@ -2390,6 +3199,13 @@
     initLiveSearch();
     initAccountModal();
   }
+
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) {
+      sortAndFlagBookLists(document);
+      flagViewedChapters(document);
+    }
+  });
 
   if (document.readyState !== 'loading' || document.getElementById('reads-cover-dialog')) {
     init();

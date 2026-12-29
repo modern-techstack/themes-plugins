@@ -57,7 +57,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
                 ]);
                 $item_url = get_permalink($item->ID);
                 ?>
-              <a class="reads-book-card" href="<?php echo esc_url($item_url); ?>">
+              <a class="reads-book-card"<?php echo $is_book ? ' data-book-id="' . esc_attr((string) $item->ID) . '"' : ''; ?> href="<?php echo esc_url($item_url); ?>">
                 <div class="reads-update__body reads-book-card__body">
                   <?php if ('' !== $cover) : ?>
                     <img class="reads-update__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($item->post_title . ' cover'); ?>" loading="lazy" />

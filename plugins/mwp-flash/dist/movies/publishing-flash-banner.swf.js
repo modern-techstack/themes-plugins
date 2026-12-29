@@ -1,8 +1,8 @@
-const g = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!g)
+const x = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!x)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
 var N;
-const e = ((N = g.React) == null ? void 0 : N.default) ?? g.React;
+const e = ((N = x.React) == null ? void 0 : N.default) ?? x.React;
 e.Children;
 e.Component;
 e.Fragment;
@@ -25,33 +25,33 @@ e.useCallback;
 e.useContext;
 e.useDebugValue;
 e.useDeferredValue;
-const T = e.useEffect, z = e.useId;
+const D = e.useEffect, S = e.useId;
 e.useImperativeHandle;
 e.useInsertionEffect;
 e.useLayoutEffect;
 e.useMemo;
 e.useOptimistic;
 e.useReducer;
-const p = e.useRef;
+const o = e.useRef;
 e.useState;
 e.useSyncExternalStore;
 e.useTransition;
 e.version;
-const x = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!x)
+const y = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!y)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-var $;
-const M = (($ = x.ReactDOMClient) == null ? void 0 : $.default) ?? x.ReactDOMClient, L = M.createRoot;
-M.hydrateRoot;
+var M;
+const A = ((M = y.ReactDOMClient) == null ? void 0 : M.default) ?? y.ReactDOMClient, j = A.createRoot;
+A.hydrateRoot;
 const B = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!B)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const w = B.ReactJSXRuntime;
-w.Fragment;
-const r = w.jsx, n = w.jsxs, A = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!A)
+const F = B.ReactJSXRuntime;
+F.Fragment;
+const r = F.jsx, n = F.jsxs, T = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!T)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const c = A.gsap, j = {
+const c = T.gsap, q = {
   position: "relative",
   width: "100%",
   height: "100%",
@@ -64,67 +64,78 @@ const c = A.gsap, j = {
   boxSizing: "border-box",
   userSelect: "none",
   fontFamily: 'Georgia, "Charter", serif'
-}, q = ({
+}, C = ({
   autoPlay: s = !0,
   loop: d = !0,
   speed: f = 1,
-  headline: a = "JOIN THE PUBLISHING HOUSE",
-  tagline: o = "PocketBook Verse Lite + 12 months of books for £149. No lock-in.",
-  ctaLabel: i = "Get Started",
-  href: P = "/membership/",
-  target: F = "_self",
-  onComplete: l
+  headline: a = "Read without glare",
+  tagline: l = "Compare paper-like E Ink readers for DRM-free books.",
+  ctaLabel: i = "E-Ink readers",
+  href: P = "http://localhost:8083/e-reader/",
+  target: _ = "_self",
+  onComplete: p
 }) => {
-  const t = z().replace(/:/g, ""), u = p(null), h = p(null), b = p(null), _ = p(null), k = p(null), v = p(null), m = p(null);
-  return T(() => {
-    var E;
+  const t = S().replace(/:/g, ""), u = o(null), b = o(null), h = o(null), g = o(null), k = o(null), v = o(null), E = o(null), m = o(null);
+  return D(() => {
+    var R;
     if (!u.current) return;
-    if (typeof window < "u" && ((E = window.matchMedia) == null ? void 0 : E.call(window, "(prefers-reduced-motion: reduce)").matches) || !s) {
+    if (typeof window < "u" && ((R = window.matchMedia) == null ? void 0 : R.call(window, "(prefers-reduced-motion: reduce)").matches) || !s) {
       if (!s) return;
-      l == null || l();
+      p == null || p();
       return;
     }
-    const S = c.context(() => {
-      const R = c.timeline({
+    const z = c.context(() => {
+      const $ = c.timeline({
         onComplete: () => {
-          l == null || l();
+          p == null || p();
         }
       });
-      R.fromTo(
-        h.current,
-        { x: -24, opacity: 0, rotate: -6 },
-        { x: 0, opacity: 1, rotate: -2, duration: 0.55, ease: "power3.out" }
-      ).fromTo(
+      $.fromTo(
         b.current,
-        { scale: 0.3, opacity: 0, rotate: -25 },
-        { scale: 1, opacity: 1, rotate: -8, duration: 0.45, ease: "back.out(1.8)" },
-        "-=0.35"
+        { x: -28, opacity: 0, rotate: -6 },
+        { x: 0, opacity: 1, rotate: -2, duration: 0.75, ease: "power3.out" }
       ).fromTo(
-        _.current,
-        { y: 10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
-        "-=0.32"
+        h.current,
+        { scale: 0.82, opacity: 0, rotate: -18, y: -6 },
+        { scale: 1, opacity: 1, rotate: -6, y: 0, duration: 0.75, ease: "elastic.out(1, 0.65)" },
+        "-=0.45"
       ).fromTo(
         k.current,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+        "-=0.55"
+      ).fromTo(
+        v.current,
         { scale: 0.9, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.5)" },
-        "-=0.28"
-      ), d && (c.to(b.current, {
+        { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.5)" },
+        "-=0.4"
+      ), d && (c.to(h.current, {
         rotate: 4,
-        scale: 1.05,
-        duration: 1.3,
+        scale: 1.07,
+        duration: 2,
         repeat: -1,
         yoyo: !0,
         ease: "sine.inOut"
-      }), c.to(h.current, {
+      }), g.current && c.fromTo(
+        g.current,
+        { scale: 1, opacity: 0.8 },
+        {
+          scale: 1.35,
+          opacity: 0,
+          duration: 1.8,
+          repeat: -1,
+          repeatDelay: 1.2,
+          ease: "power2.out"
+        }
+      ), c.to(b.current, {
         y: -2,
         rotate: 1,
-        duration: 2.2,
+        duration: 2.6,
         repeat: -1,
         yoyo: !0,
         ease: "sine.inOut"
       }), c.fromTo(
-        v.current,
+        E.current,
         { xPercent: -140, opacity: 0 },
         {
           xPercent: 280,
@@ -144,19 +155,19 @@ const c = A.gsap, j = {
           yoyo: !0,
           ease: "sine.inOut"
         }
-      )), R.timeScale(f);
+      )), $.timeScale(f);
     }, u);
     return () => {
-      S.revert();
+      z.revert();
     };
-  }, [s, d, f, l]), /* @__PURE__ */ n(
+  }, [s, d, f, p]), /* @__PURE__ */ n(
     "div",
     {
       ref: u,
       className: `pfb-stage pfb-stage--${t}`,
       role: "region",
       "aria-label": "Publishing Flash Banner: E-Reader and Membership Proposition",
-      style: j,
+      style: q,
       children: [
         /* @__PURE__ */ r("style", { children: `
         .pfb-stage--${t} .pfb-inner {
@@ -185,30 +196,38 @@ const c = A.gsap, j = {
           filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
         }
         .pfb-stage--${t} .pfb-burst {
+          position: relative;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          width: clamp(52px, 6.2cqw, 68px);
-          height: clamp(52px, 6.2cqw, 68px);
+          width: clamp(64px, 7.6cqw, 82px);
+          height: clamp(64px, 7.6cqw, 82px);
           border-radius: 999px;
           background: radial-gradient(circle at 35% 30%, #FDE047, #EAB308 70%, #CA8A04 100%);
           color: #0F172A;
-          border: 2px solid #FEF08A;
-          box-shadow: 0 4px 12px rgba(234, 179, 8, 0.45);
+          border: 2.5px solid #FEF08A;
+          box-shadow: 0 6px 18px rgba(234, 179, 8, 0.5);
           font-family: system-ui, -apple-system, sans-serif;
           line-height: 1;
           text-align: center;
           flex-shrink: 0;
         }
+        .pfb-stage--${t} .pfb-burst__ring {
+          position: absolute;
+          inset: -3px;
+          border-radius: 999px;
+          border: 2px solid rgba(253, 224, 71, 0.85);
+          pointer-events: none;
+        }
         .pfb-stage--${t} .pfb-burst__only {
-          font-size: 9px;
+          font-size: 10px;
           font-weight: 800;
           letter-spacing: 0.08em;
           text-transform: uppercase;
         }
         .pfb-stage--${t} .pfb-burst__price {
-          font-size: clamp(13px, 1.6cqw, 16px);
+          font-size: clamp(15px, 1.9cqw, 20px);
           font-weight: 900;
           letter-spacing: -0.02em;
           margin-top: 2px;
@@ -247,7 +266,7 @@ const c = A.gsap, j = {
           color: #FDE047;
         }
         .pfb-stage--${t} .pfb-headline {
-          margin: 0;
+          margin: clamp(0.25rem, 0.7cqw, 0.5rem) 0 0;
           font-size: clamp(0.95rem, 2.2cqw, 1.55rem);
           font-weight: 700;
           line-height: 1.1;
@@ -310,6 +329,20 @@ const c = A.gsap, j = {
           box-shadow: 0 3px 10px rgba(234, 179, 8, 0.35);
           transition: transform 0.15s ease, filter 0.15s ease;
         }
+        .pfb-stage--${t} {
+          cursor: pointer;
+        }
+        .pfb-stage--${t} .pfb-stage-link {
+          position: absolute;
+          inset: 0;
+          z-index: 4;
+          display: block;
+          text-decoration: none;
+        }
+        .pfb-stage--${t}:hover .pfb-cta {
+          transform: translateY(-1px);
+          filter: brightness(1.06);
+        }
         .pfb-stage--${t} .pfb-cta:hover {
           transform: translateY(-1px);
           filter: brightness(1.06);
@@ -347,21 +380,31 @@ const c = A.gsap, j = {
           }
         }
         @container (max-width: 540px) {
-          .pfb-stage--${t} .pfb-tagline,
-          .pfb-stage--${t} .pfb-burst {
+          .pfb-stage--${t} .pfb-copy,
+          .pfb-stage--${t} .pfb-burst,
+          .pfb-stage--${t} .pfb-price-box {
             display: none;
           }
-          .pfb-stage--${t} .pfb-headline {
-            white-space: normal;
-            font-size: 0.925rem;
+          .pfb-stage--${t} .pfb-inner {
+            justify-content: space-between;
           }
         }
       ` }),
         /* @__PURE__ */ r("div", { className: "pfb-grid-bg", "aria-hidden": "true" }),
-        /* @__PURE__ */ r("div", { ref: v, className: "pfb-sheen", "aria-hidden": "true" }),
+        /* @__PURE__ */ r("div", { ref: E, className: "pfb-sheen", "aria-hidden": "true" }),
+        /* @__PURE__ */ r(
+          "a",
+          {
+            className: "pfb-stage-link",
+            href: P,
+            target: _,
+            rel: _ === "_blank" ? "noopener noreferrer" : void 0,
+            "aria-label": i
+          }
+        ),
         /* @__PURE__ */ n("div", { className: "pfb-inner", children: [
           /* @__PURE__ */ n("div", { className: "pfb-left", children: [
-            /* @__PURE__ */ r("div", { ref: h, className: "pfb-device", "aria-hidden": "true", children: /* @__PURE__ */ n("svg", { viewBox: "0 0 80 106", width: "100%", height: "100%", fill: "none", children: [
+            /* @__PURE__ */ r("div", { ref: b, className: "pfb-device", "aria-hidden": "true", children: /* @__PURE__ */ n("svg", { viewBox: "0 0 80 106", width: "100%", height: "100%", fill: "none", children: [
               /* @__PURE__ */ r("rect", { x: "4", y: "3", width: "72", height: "100", rx: "8", fill: "#0F172A", stroke: "#64748B", strokeWidth: "2" }),
               /* @__PURE__ */ r("rect", { x: "11", y: "10", width: "58", height: "76", rx: "2", fill: "#F4F1EA" }),
               /* @__PURE__ */ r(
@@ -399,44 +442,35 @@ const c = A.gsap, j = {
               /* @__PURE__ */ r("rect", { x: "31", y: "91", width: "18", height: "4", rx: "2", fill: "#475569" }),
               /* @__PURE__ */ r("circle", { cx: "62", cy: "93", r: "1.8", fill: "#22C55E" })
             ] }) }),
-            /* @__PURE__ */ n("div", { ref: b, className: "pfb-burst", "aria-hidden": "true", children: [
-              /* @__PURE__ */ r("span", { className: "pfb-burst__only", children: "All In" }),
-              /* @__PURE__ */ r("span", { className: "pfb-burst__price", children: "£149" })
+            /* @__PURE__ */ n("div", { ref: h, className: "pfb-burst", "aria-hidden": "true", children: [
+              /* @__PURE__ */ r("span", { ref: g, className: "pfb-burst__ring", "aria-hidden": "true" }),
+              /* @__PURE__ */ r("span", { className: "pfb-burst__only", children: "From" }),
+              /* @__PURE__ */ r("span", { className: "pfb-burst__price", children: "$100" })
             ] })
           ] }),
-          /* @__PURE__ */ n("div", { ref: _, className: "pfb-copy", children: [
+          /* @__PURE__ */ n("div", { ref: k, className: "pfb-copy", children: [
             /* @__PURE__ */ n("div", { className: "pfb-badges", children: [
-              /* @__PURE__ */ r("span", { className: "pfb-tag", children: "Starter Bundle" }),
-              /* @__PURE__ */ r("span", { className: "pfb-subtag", children: "PocketBook Verse Lite Included" })
+              /* @__PURE__ */ r("span", { className: "pfb-tag", children: "E-Ink Guide" }),
+              /* @__PURE__ */ r("span", { className: "pfb-subtag", children: "6 Curated Readers" })
             ] }),
             /* @__PURE__ */ r("h2", { className: "pfb-headline", children: a }),
-            /* @__PURE__ */ r("p", { className: "pfb-tagline", children: o })
+            /* @__PURE__ */ r("p", { className: "pfb-tagline", children: l })
           ] }),
           /* @__PURE__ */ n("div", { className: "pfb-right", children: [
-            /* @__PURE__ */ n("div", { className: "pfb-price-box", "aria-label": "Reader plus 12 months membership for £149", children: [
-              /* @__PURE__ */ r("span", { className: "pfb-rrp", children: "Reader + 12 Months" }),
-              /* @__PURE__ */ r("span", { className: "pfb-now", children: "£149" })
+            /* @__PURE__ */ n("div", { className: "pfb-price-box", "aria-label": "From $100", children: [
+              /* @__PURE__ */ r("span", { className: "pfb-rrp", children: "from" }),
+              /* @__PURE__ */ r("span", { className: "pfb-now", children: "$100" })
             ] }),
-            /* @__PURE__ */ n(
-              "a",
-              {
-                ref: k,
-                className: "pfb-cta",
-                href: P,
-                target: F,
-                rel: F === "_blank" ? "noopener noreferrer" : void 0,
-                children: [
-                  /* @__PURE__ */ r("span", { children: i }),
-                  /* @__PURE__ */ r("span", { "aria-hidden": "true", children: "→" })
-                ]
-              }
-            )
+            /* @__PURE__ */ n("span", { ref: v, className: "pfb-cta", children: [
+              /* @__PURE__ */ r("span", { children: i }),
+              /* @__PURE__ */ r("span", { "aria-hidden": "true", children: "→" })
+            ] })
           ] })
         ] })
       ]
     }
   );
-}, y = {
+}, w = {
   id: "publishing-flash-banner",
   name: "Publishing Flash Banner",
   version: "1.0.0",
@@ -453,32 +487,33 @@ const c = A.gsap, j = {
     autoPlay: !0,
     loop: !0,
     speed: 1,
-    href: "/membership/",
+    ctaLabel: "E-Ink readers",
+    href: "http://localhost:8083/e-reader/",
     target: "_self"
   }
 };
-function D(s) {
-  const d = s.container, f = L(d);
+function L(s) {
+  const d = s.container, f = j(d);
   let a = {
-    ...y.defaultProps,
+    ...w.defaultProps,
     ...s.props,
     onComplete: () => {
       var i;
-      (i = s.onComplete) == null || i.call(s), s.dispatchEvent("flash:complete", { id: y.id });
+      (i = s.onComplete) == null || i.call(s), s.dispatchEvent("flash:complete", { id: w.id });
     }
   };
-  const o = (i) => {
-    f.render(e.createElement(q, i));
+  const l = (i) => {
+    f.render(e.createElement(C, i));
   };
-  return o(a), {
+  return l(a), {
     play() {
-      a = { ...a, autoPlay: !0 }, o(a);
+      a = { ...a, autoPlay: !0 }, l(a);
     },
     pause() {
-      a = { ...a, autoPlay: !1, loop: !1 }, o(a);
+      a = { ...a, autoPlay: !1, loop: !1 }, l(a);
     },
     stop() {
-      a = { ...a, autoPlay: !1, loop: !1 }, o(a);
+      a = { ...a, autoPlay: !1, loop: !1 }, l(a);
     },
     destroy() {
       try {
@@ -491,13 +526,13 @@ function D(s) {
       a = {
         ...a,
         ...i
-      }, o(a);
+      }, l(a);
     }
   };
 }
 const I = {
-  manifest: y,
-  mount: D
+  manifest: w,
+  mount: L
 };
 if (typeof window < "u") {
   const s = window;
@@ -505,6 +540,6 @@ if (typeof window < "u") {
 }
 export {
   I as definition,
-  y as manifest,
-  D as mount
+  w as manifest,
+  L as mount
 };

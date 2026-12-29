@@ -4,7 +4,7 @@ Theme URI: https://modern-wordpress.pro/
 Author: Modern WordPress
 Author URI: https://modern-wordpress.pro/
 Description: Editorial Full Site Editing block theme for Modern WordPress, shaped around WordPress.org typography (EB Garamond, Inter, IBM Plex Mono), colour rhythm, related-content discovery, WCAG 2.2 Level AA accessibility, and Government Standard conformance.
-Version: 2.1.2
+Version: 2.2.2
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 8.2
@@ -2309,19 +2309,37 @@ body a.mpw-filter-pill--active,
   display: none;
 }
 
+/* Full-viewport Flash intro on homepage: hide header/footer and lock scroll until Skip intro */
+body.mpw-flash-intro-active {
+  height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+  overflow: hidden;
+}
+
+body.mpw-flash-intro-active .skip-link,
+body.mpw-flash-intro-active .mpw-site-header,
+body.mpw-flash-intro-active .mpw-site-footer {
+  display: none;
+}
+
+body.mpw-flash-intro-active .mpw-hero-flash-section {
+  height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+  max-height: none;
+}
+
 .mpw-header-flash-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
-  border-radius: 999px;
-  border: 1px solid var(--wp--preset--color--blueberry-3, #c7d1ff);
-  background-color: var(--wp--preset--color--blueberry-1, #3858e9);
-  color: var(--wp--preset--color--white, #ffffff);
+  border: none;
+  background: transparent;
+  color: var(--wp--preset--color--charcoal-2, #23282d);
+  border-radius: 0;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .mpw-header-flash-btn[hidden] {
@@ -2329,8 +2347,8 @@ body a.mpw-filter-pill--active,
 }
 
 .mpw-header-flash-btn:hover {
-  background-color: var(--wp--preset--color--deep-blueberry, #213fd4);
-  transform: scale(1.06);
+  color: var(--wp--preset--color--blueberry-1, #3858e9);
+  background-color: var(--wp--preset--color--light-grey-2, #f6f6f6);
 }
 
 @media (prefers-reduced-motion: reduce) {

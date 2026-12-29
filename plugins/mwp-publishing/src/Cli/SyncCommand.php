@@ -91,8 +91,11 @@ final class SyncCommand {
 			$book_dir  = $books_root . '/' . $slug;
 			$book_json = $book_dir . '/book.json';
 			if ( ! file_exists( $book_json ) ) {
-				$matches = glob( $books_root . '/*/' . $slug . '/book.json' );
-				if ( is_array( $matches ) && ! empty( $matches[0] ) ) {
+				$matches = array_merge(
+					glob( $books_root . '/*/' . $slug . '/book.json' ) ?: array(),
+					glob( $books_root . '/*/*/' . $slug . '/book.json' ) ?: array()
+				);
+				if ( ! empty( $matches[0] ) ) {
 					$book_json = $matches[0];
 					$book_dir  = dirname( $book_json );
 				}

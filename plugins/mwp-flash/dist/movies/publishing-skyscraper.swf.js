@@ -1,8 +1,8 @@
-const m = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!m)
+const k = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!k)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
 var M;
-const e = ((M = m.React) == null ? void 0 : M.default) ?? m.React;
+const e = ((M = k.React) == null ? void 0 : M.default) ?? k.React;
 e.Children;
 e.Component;
 e.Fragment;
@@ -25,33 +25,33 @@ e.useCallback;
 e.useContext;
 e.useDebugValue;
 e.useDeferredValue;
-const z = e.useEffect, D = e.useId;
+const A = e.useEffect, j = e.useId;
 e.useImperativeHandle;
 e.useInsertionEffect;
 e.useLayoutEffect;
 e.useMemo;
 e.useOptimistic;
 e.useReducer;
-const a = e.useRef;
+const o = e.useRef;
 e.useState;
 e.useSyncExternalStore;
 e.useTransition;
 e.version;
-const k = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!k)
+const x = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!x)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-var $;
-const P = (($ = k.ReactDOMClient) == null ? void 0 : $.default) ?? k.ReactDOMClient, j = P.createRoot;
-P.hydrateRoot;
+var P;
+const D = ((P = x.ReactDOMClient) == null ? void 0 : P.default) ?? x.ReactDOMClient, I = D.createRoot;
+D.hydrateRoot;
 const S = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!S)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const b = S.ReactJSXRuntime;
-b.Fragment;
-const t = b.jsx, o = b.jsxs, T = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!T)
+const w = S.ReactJSXRuntime;
+w.Fragment;
+const t = w.jsx, a = w.jsxs, z = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!z)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const p = T.gsap, L = {
+const p = z.gsap, L = {
   position: "relative",
   width: "100%",
   height: "100%",
@@ -64,72 +64,83 @@ const p = T.gsap, L = {
   boxSizing: "border-box",
   userSelect: "none",
   fontFamily: 'Georgia, "Charter", serif'
-}, O = ({
+}, C = ({
   autoPlay: i = !0,
-  loop: u = !0,
+  loop: y = !0,
   speed: d = 1,
-  headline: s = "READ WITHOUT THE PHONE",
-  tagline: l = "PocketBook Verse Lite + 12 months of books for £149. No lock-in.",
-  ctaLabel: n = "Get Started",
-  href: B = "/membership/",
-  target: w = "_self",
+  headline: s = "Read without glare",
+  tagline: l = "Paper-like E Ink devices for your library.",
+  ctaLabel: n = "E-Ink readers",
+  href: B = "http://localhost:8083/e-reader/",
+  target: F = "_self",
   onComplete: c
 }) => {
-  const r = D().replace(/:/g, ""), y = a(null), F = a(null), f = a(null), h = a(null), _ = a(null), E = a(null), R = a(null), g = a(null);
-  return z(() => {
-    var v;
-    if (!y.current) return;
-    if (typeof window < "u" && ((v = window.matchMedia) == null ? void 0 : v.call(window, "(prefers-reduced-motion: reduce)").matches) || !i) {
+  const r = j().replace(/:/g, ""), u = o(null), _ = o(null), f = o(null), g = o(null), h = o(null), E = o(null), R = o(null), v = o(null), m = o(null);
+  return A(() => {
+    var N;
+    if (!u.current) return;
+    if (typeof window < "u" && ((N = window.matchMedia) == null ? void 0 : N.call(window, "(prefers-reduced-motion: reduce)").matches) || !i) {
       if (!i) return;
       c == null || c();
       return;
     }
-    const A = p.context(() => {
-      const N = p.timeline({
+    const T = p.context(() => {
+      const $ = p.timeline({
         onComplete: () => {
           c == null || c();
         }
       });
-      N.fromTo(
-        F.current,
-        { y: -12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }
+      $.fromTo(
+        _.current,
+        { y: -14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }
       ).fromTo(
         f.current,
-        { y: 18, opacity: 0, rotate: -4 },
-        { y: 0, opacity: 1, rotate: -1.5, duration: 0.55, ease: "power3.out" },
-        "-=0.25"
+        { y: 22, opacity: 0, rotate: -5 },
+        { y: 0, opacity: 1, rotate: -1.5, duration: 0.75, ease: "power3.out" },
+        "-=0.35"
       ).fromTo(
-        h.current,
-        { scale: 0.3, opacity: 0, rotate: -20 },
-        { scale: 1, opacity: 1, rotate: 6, duration: 0.45, ease: "back.out(1.8)" },
-        "-=0.3"
-      ).fromTo(
-        _.current,
-        { y: 10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
-        "-=0.25"
+        g.current,
+        { scale: 0.82, opacity: 0, rotate: -18, y: -6 },
+        { scale: 1, opacity: 1, rotate: 6, y: 0, duration: 0.75, ease: "elastic.out(1, 0.65)" },
+        "-=0.4"
       ).fromTo(
         E.current,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
+        "-=0.45"
+      ).fromTo(
+        R.current,
         { scale: 0.94, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.4)" },
-        "-=0.2"
-      ), u && (p.to(f.current, {
+        { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.4)" },
+        "-=0.35"
+      ), y && (p.to(f.current, {
         y: -4,
         rotate: 1.5,
-        duration: 2.4,
+        duration: 2.8,
         repeat: -1,
         yoyo: !0,
         ease: "sine.inOut"
-      }), p.to(h.current, {
+      }), p.to(g.current, {
         rotate: -4,
-        scale: 1.05,
-        duration: 1.4,
+        scale: 1.07,
+        duration: 2,
         repeat: -1,
         yoyo: !0,
         ease: "sine.inOut"
-      }), p.fromTo(
-        R.current,
+      }), h.current && p.fromTo(
+        h.current,
+        { scale: 1, opacity: 0.8 },
+        {
+          scale: 1.35,
+          opacity: 0,
+          duration: 1.8,
+          repeat: -1,
+          repeatDelay: 1.2,
+          ease: "power2.out"
+        }
+      ), p.fromTo(
+        v.current,
         { yPercent: -140, opacity: 0 },
         {
           yPercent: 280,
@@ -139,8 +150,8 @@ const p = T.gsap, L = {
           repeat: -1,
           repeatDelay: 3.4
         }
-      ), g.current && p.fromTo(
-        g.current,
+      ), m.current && p.fromTo(
+        m.current,
         { opacity: 0.14 },
         {
           opacity: 0.42,
@@ -149,15 +160,15 @@ const p = T.gsap, L = {
           yoyo: !0,
           ease: "sine.inOut"
         }
-      )), N.timeScale(d);
-    }, y);
+      )), $.timeScale(d);
+    }, u);
     return () => {
-      A.revert();
+      T.revert();
     };
-  }, [i, u, d, c]), /* @__PURE__ */ o(
+  }, [i, y, d, c]), /* @__PURE__ */ a(
     "div",
     {
-      ref: y,
+      ref: u,
       className: `psky-stage psky-stage--${r}`,
       role: "region",
       "aria-label": "Publishing Skyscraper: PocketBook E-Reader and Membership",
@@ -216,7 +227,7 @@ const p = T.gsap, L = {
           border-radius: 2px;
         }
         .psky-stage--${r} .psky-headline {
-          margin: 0;
+          margin: 0.5rem 0 0;
           font-size: 1.35rem;
           font-weight: 700;
           line-height: 1.15;
@@ -246,10 +257,10 @@ const p = T.gsap, L = {
         }
         .psky-stage--${r} .psky-burst {
           position: absolute;
-          top: 6px;
-          right: -6px;
-          width: 68px;
-          height: 68px;
+          top: 2px;
+          right: -12px;
+          width: 84px;
+          height: 84px;
           border-radius: 999px;
           background: radial-gradient(circle at 30% 30%, #FDE047, #EAB308);
           color: #0F172A;
@@ -259,17 +270,24 @@ const p = T.gsap, L = {
           justify-content: center;
           font-family: system-ui, -apple-system, sans-serif;
           line-height: 1;
-          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-          border: 2px solid #FEF08A;
+          box-shadow: 0 8px 22px rgba(234, 179, 8, 0.45), 0 4px 12px rgba(0, 0, 0, 0.4);
+          border: 2.5px solid #FEF08A;
+        }
+        .psky-stage--${r} .psky-burst__ring {
+          position: absolute;
+          inset: -3px;
+          border-radius: 999px;
+          border: 2px solid rgba(253, 224, 71, 0.85);
+          pointer-events: none;
         }
         .psky-stage--${r} .psky-burst__label {
-          font-size: 9px;
+          font-size: 10px;
           font-weight: 800;
           text-transform: uppercase;
-          letter-spacing: 0.05em;
+          letter-spacing: 0.06em;
         }
         .psky-stage--${r} .psky-burst__price {
-          font-size: 14px;
+          font-size: 18px;
           font-weight: 900;
           letter-spacing: -0.02em;
           margin-top: 2px;
@@ -346,27 +364,51 @@ const p = T.gsap, L = {
           box-sizing: border-box;
           transition: background-color 150ms ease, transform 150ms ease;
         }
+        .psky-stage--${r} {
+          cursor: pointer;
+        }
+        .psky-stage--${r} .psky-stage-link {
+          position: absolute;
+          inset: 0;
+          z-index: 4;
+          display: block;
+          text-decoration: none;
+        }
+        .psky-stage--${r}:hover .psky-cta {
+          background: #FDE047;
+          transform: translateY(-1px);
+        }
         .psky-stage--${r} .psky-cta:hover {
           background: #FDE047;
           transform: translateY(-1px);
         }
       ` }),
         /* @__PURE__ */ t("div", { className: "psky-grid-bg", "aria-hidden": "true" }),
-        /* @__PURE__ */ t("div", { ref: R, className: "psky-sheen", "aria-hidden": "true" }),
-        /* @__PURE__ */ o("div", { className: "psky-inner", children: [
-          /* @__PURE__ */ o("div", { ref: F, className: "psky-top", children: [
-            /* @__PURE__ */ t("span", { className: "psky-tag", children: "PocketBook Verse Lite" }),
+        /* @__PURE__ */ t("div", { ref: v, className: "psky-sheen", "aria-hidden": "true" }),
+        /* @__PURE__ */ t(
+          "a",
+          {
+            className: "psky-stage-link",
+            href: B,
+            target: F,
+            rel: F === "_blank" ? "noopener noreferrer" : void 0,
+            "aria-label": n
+          }
+        ),
+        /* @__PURE__ */ a("div", { className: "psky-inner", children: [
+          /* @__PURE__ */ a("div", { ref: _, className: "psky-top", children: [
+            /* @__PURE__ */ t("span", { className: "psky-tag", children: "E-Ink Readers" }),
             /* @__PURE__ */ t("h2", { className: "psky-headline", children: s }),
             /* @__PURE__ */ t("p", { className: "psky-tagline", children: l })
           ] }),
-          /* @__PURE__ */ o("div", { className: "psky-device-wrap", "aria-hidden": "true", children: [
-            /* @__PURE__ */ t("div", { ref: f, className: "psky-device", children: /* @__PURE__ */ o("svg", { viewBox: "0 0 136 180", width: "100%", height: "100%", fill: "none", children: [
+          /* @__PURE__ */ a("div", { className: "psky-device-wrap", "aria-hidden": "true", children: [
+            /* @__PURE__ */ t("div", { ref: f, className: "psky-device", children: /* @__PURE__ */ a("svg", { viewBox: "0 0 136 180", width: "100%", height: "100%", fill: "none", children: [
               /* @__PURE__ */ t("rect", { x: "6", y: "4", width: "124", height: "172", rx: "12", fill: "#0F172A", stroke: "#64748B", strokeWidth: "2.5" }),
               /* @__PURE__ */ t("rect", { x: "17", y: "16", width: "102", height: "130", rx: "3", fill: "#F4F1EA" }),
               /* @__PURE__ */ t(
                 "rect",
                 {
-                  ref: g,
+                  ref: m,
                   x: "17",
                   y: "16",
                   width: "102",
@@ -412,40 +454,32 @@ const p = T.gsap, L = {
               /* @__PURE__ */ t("rect", { x: "54", y: "156", width: "28", height: "5", rx: "2.5", fill: "#475569" }),
               /* @__PURE__ */ t("circle", { cx: "105", cy: "158.5", r: "2.5", fill: "#22C55E" })
             ] }) }),
-            /* @__PURE__ */ o("div", { ref: h, className: "psky-burst", children: [
-              /* @__PURE__ */ t("span", { className: "psky-burst__label", children: "All In" }),
-              /* @__PURE__ */ t("span", { className: "psky-burst__price", children: "£149" })
+            /* @__PURE__ */ a("div", { ref: g, className: "psky-burst", children: [
+              /* @__PURE__ */ t("span", { ref: h, className: "psky-burst__ring", "aria-hidden": "true" }),
+              /* @__PURE__ */ t("span", { className: "psky-burst__label", children: "From" }),
+              /* @__PURE__ */ t("span", { className: "psky-burst__price", children: "$100" })
             ] })
           ] }),
-          /* @__PURE__ */ o("ul", { ref: _, className: "psky-bullets", children: [
+          /* @__PURE__ */ a("ul", { ref: E, className: "psky-bullets", children: [
             /* @__PURE__ */ t("li", { children: "6″ E Ink Carta · Frontlight" }),
-            /* @__PURE__ */ t("li", { children: "12 months of books included" }),
-            /* @__PURE__ */ t("li", { children: "No lock-in · Cancel any time" })
+            /* @__PURE__ */ t("li", { children: "DRM-free EPUB & PDF" }),
+            /* @__PURE__ */ t("li", { children: "Weeks of battery life" })
           ] }),
-          /* @__PURE__ */ o("div", { ref: E, className: "psky-footer", children: [
-            /* @__PURE__ */ o("div", { className: "psky-price-row", children: [
-              /* @__PURE__ */ t("span", { className: "psky-price-sub", children: "Reader + 12 Months" }),
-              /* @__PURE__ */ t("span", { className: "psky-price-now", children: "£149" })
+          /* @__PURE__ */ a("div", { ref: R, className: "psky-footer", children: [
+            /* @__PURE__ */ a("div", { className: "psky-price-row", children: [
+              /* @__PURE__ */ t("span", { className: "psky-price-sub", children: "from" }),
+              /* @__PURE__ */ t("span", { className: "psky-price-now", children: "$100" })
             ] }),
-            /* @__PURE__ */ o(
-              "a",
-              {
-                className: "psky-cta",
-                href: B,
-                target: w,
-                rel: w === "_blank" ? "noopener noreferrer" : void 0,
-                children: [
-                  /* @__PURE__ */ t("span", { children: n }),
-                  /* @__PURE__ */ t("span", { "aria-hidden": "true", children: "→" })
-                ]
-              }
-            )
+            /* @__PURE__ */ a("span", { className: "psky-cta", children: [
+              /* @__PURE__ */ t("span", { children: n }),
+              /* @__PURE__ */ t("span", { "aria-hidden": "true", children: "→" })
+            ] })
           ] })
         ] })
       ]
     }
   );
-}, x = {
+}, b = {
   id: "publishing-skyscraper",
   name: "Publishing Skyscraper",
   version: "1.0.0",
@@ -462,22 +496,23 @@ const p = T.gsap, L = {
     autoPlay: !0,
     loop: !0,
     speed: 1,
-    href: "/membership/",
+    ctaLabel: "E-Ink readers",
+    href: "http://localhost:8083/e-reader/",
     target: "_self"
   }
 };
-function C(i) {
-  const u = i.container, d = j(u);
+function O(i) {
+  const y = i.container, d = I(y);
   let s = {
-    ...x.defaultProps,
+    ...b.defaultProps,
     ...i.props,
     onComplete: () => {
       var n;
-      (n = i.onComplete) == null || n.call(i), i.dispatchEvent("flash:complete", { id: x.id });
+      (n = i.onComplete) == null || n.call(i), i.dispatchEvent("flash:complete", { id: b.id });
     }
   };
   const l = (n) => {
-    d.render(e.createElement(O, n));
+    d.render(e.createElement(C, n));
   };
   return l(s), {
     play: () => {
@@ -504,16 +539,16 @@ function C(i) {
     }
   };
 }
-const I = {
-  manifest: x,
-  mount: C
+const W = {
+  manifest: b,
+  mount: O
 };
 if (typeof window < "u") {
   const i = window;
-  i.FlashPlayer && typeof i.FlashPlayer.registerMovie == "function" && i.FlashPlayer.registerMovie(I);
+  i.FlashPlayer && typeof i.FlashPlayer.registerMovie == "function" && i.FlashPlayer.registerMovie(W);
 }
 export {
-  I as definition,
-  x as manifest,
-  C as mount
+  W as definition,
+  b as manifest,
+  O as mount
 };

@@ -133,11 +133,51 @@
     '</svg>';
 
   function renderSignedOutGate() {
+    if (document.querySelector('[data-mwp-inline-signin-panel]')) {
+      var contextMsg = submissionsRoot
+        ? 'Sign in with your Modern account using the Author Account panel to view your submissions.'
+        : accountRoot
+          ? 'Sign in with your Modern account using the Author Account panel to view your account.'
+          : 'Sign in with your Modern account using the Author Account panel to upload a book.';
+      activeRoot.innerHTML =
+        '<div class="mwp-submit-gate">' +
+        '<p class="mwp-submit-muted">' + contextMsg + '</p>' +
+        '</div>';
+      return;
+    }
+
+    var dialog = document.querySelector('[data-mts-signin-dialog]');
+    var signedOutMarkup = '';
+    if (dialog) {
+      var view = dialog.querySelector('[data-mts-signed-out-view]');
+      if (view) {
+        signedOutMarkup = view.innerHTML
+          .replace(/id="mts-signin-email"/g, 'id="mts-inline-email"')
+          .replace(/for="mts-signin-email"/g, 'for="mts-inline-email"')
+          .replace(/id="mts-signin-password"/g, 'id="mts-inline-password"')
+          .replace(/for="mts-signin-password"/g, 'for="mts-inline-password"');
+      }
+    }
+
+    if (!signedOutMarkup) {
+      activeRoot.innerHTML =
+        '<div class="mwp-submit-gate">' +
+        '<p class="mwp-submit-muted">Sign in with your Modern account to continue.</p>' +
+        '<p><button type="button" class="reads-btn reads-btn--primary" data-mts-signin-open>Sign in</button></p>' +
+        '</div>';
+      return;
+    }
+
     activeRoot.innerHTML =
-      '<div class="mwp-submit-gate">' +
-      '<p class="mwp-submit-muted">Sign in with your Modern account to continue.</p>' +
-      '<p><button type="button" class="reads-btn reads-btn--primary" data-mts-signin-open>Sign in</button></p>' +
+      '<div class="mwp-submit-gate" style="max-width:420px;">' +
+      '<h2 class="reads-section-title" style="margin:0 0 0.5rem;" data-mts-dialog-title>Sign in</h2>' +
+      signedOutMarkup +
       '</div>';
+
+    var gateEl = activeRoot.querySelector('.mwp-submit-gate');
+    if (gateEl && typeof window.mwpReadsBindAuthForm === 'function') {
+      window.mwpReadsBindAuthForm(gateEl);
+    }
   }
 
   function openDeleteConfirm(title, onConfirm) {
@@ -759,6 +799,227 @@
     return /^https?:\/\//i.test(trimmed) ? trimmed : '';
   }
 
+  function processAvatarImageFile(file) {
+    var MAX_INPUT_BYTES = 20 * 1024 * 1024;
+    var AVATAR_SIZE = 512;
+    var TARGET_MAX_BYTES = 200 * 1024;
+
+    if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+      return Promise.reject(new Error('Please choose an image file (PNG, JPG, WebP, or GIF).'));
+    }
+    if (file.size > MAX_INPUT_BYTES) {
+      return Promise.reject(new Error('Image file is too large (max 20 MB).'));
+    }
+
+    return new Promise(function (resolve, reject) {
+      var objectUrl = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(objectUrl);
+        var srcWidth = img.naturalWidth || img.width;
+        var srcHeight = img.naturalHeight || img.height;
+        if (!srcWidth || !srcHeight) {
+          reject(new Error('Could not read image dimensions.'));
+          return;
+        }
+        var side = Math.min(srcWidth, srcHeight);
+        var sx = Math.floor((srcWidth - side) / 2);
+        var sy = Math.floor((srcHeight - side) / 2);
+
+        var canvas = document.createElement('canvas');
+        canvas.width = AVATAR_SIZE;
+        canvas.height = AVATAR_SIZE;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas 2D context is unavailable.'));
+          return;
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
+
+        function toBlob(mime, quality) {
+          return new Promise(function (res) {
+            canvas.toBlob(function (b) { res(b); }, mime, quality);
+          });
+        }
+
+        var contentType = 'image/webp';
+        var ext = 'webp';
+        toBlob(contentType, 0.86)
+          .then(function (blob) {
+            if (!blob || blob.type !== 'image/webp') {
+              contentType = 'image/jpeg';
+              ext = 'jpg';
+              return toBlob(contentType, 0.86);
+            }
+            return blob;
+          })
+          .then(function (blob) {
+            if (blob && blob.size > TARGET_MAX_BYTES) {
+              return toBlob(contentType, 0.7).then(function (compressed) {
+                return compressed || blob;
+              });
+            }
+            return blob;
+          })
+          .then(function (blob) {
+            if (!blob) {
+              reject(new Error('Failed to encode square avatar image.'));
+              return;
+            }
+            resolve({ blob: blob, contentType: contentType, ext: ext });
+          })
+          .catch(reject);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Could not decode image file.'));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  function decodeHtmlText(raw) {
+    if (!raw) return '';
+    var txt = document.createElement('textarea');
+    txt.innerHTML = String(raw);
+    return txt.value;
+  }
+
+  function renderAccountReadingProgress(container) {
+    if (!container) return;
+    var startedMap = {};
+    try {
+      var rawStarted = window.localStorage.getItem('mwp_reads_started_books');
+      var parsedStarted = rawStarted ? JSON.parse(rawStarted) : null;
+      if (parsedStarted && typeof parsedStarted === 'object' && !Array.isArray(parsedStarted)) {
+        startedMap = parsedStarted;
+      }
+    } catch (_e) {}
+
+    var progressMap = {};
+    var chapterMap = {};
+    var bookmarksMap = {};
+    try {
+      for (var i = 0; i < window.localStorage.length; i += 1) {
+        var key = window.localStorage.key(i) || '';
+        if (key.indexOf('mwp_reads_kindle_progress_') === 0) {
+          var bid = key.slice('mwp_reads_kindle_progress_'.length);
+          var pRaw = window.localStorage.getItem(key);
+          var pVal = pRaw ? JSON.parse(pRaw) : null;
+          if (bid && pVal && typeof pVal === 'object') {
+            progressMap[bid] = pVal;
+            if (!startedMap[bid]) {
+              startedMap[bid] = pVal.updatedAt || 0;
+            }
+          }
+        } else if (key.indexOf('mwp_reads_kindle_chapter_') === 0) {
+          var cBid = key.slice('mwp_reads_kindle_chapter_'.length);
+          var cVal = window.localStorage.getItem(key);
+          if (cBid && cVal) {
+            chapterMap[cBid] = cVal;
+          }
+        } else if (key.indexOf('mwp_reads_kindle_bookmarks_') === 0) {
+          var bBid = key.slice('mwp_reads_kindle_bookmarks_'.length);
+          var bRaw = window.localStorage.getItem(key);
+          var bVal = bRaw ? JSON.parse(bRaw) : null;
+          if (bBid && Array.isArray(bVal)) {
+            bookmarksMap[bBid] = bVal.length;
+          }
+        }
+      }
+    } catch (_e) {}
+
+    var bookIds = Object.keys(startedMap)
+      .filter(function (id) { return /^\d+$/.test(id); })
+      .sort(function (a, b) {
+        var aTime = (progressMap[a] && progressMap[a].updatedAt) || Number(startedMap[a]) || 0;
+        var bTime = (progressMap[b] && progressMap[b].updatedAt) || Number(startedMap[b]) || 0;
+        return bTime - aTime;
+      });
+
+    if (!bookIds.length) {
+      container.innerHTML =
+        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
+        '<p class="mwp-submit-muted" style="margin:0;">No books started yet.</p>';
+      return;
+    }
+
+    var renderRows = function (bookMetaById) {
+      var itemsHtml = bookIds
+        .map(function (id) {
+          var meta = bookMetaById[id] || {};
+          var title = meta.title || ('Book #' + id);
+          var link = meta.link || '';
+          var prog = progressMap[id] || null;
+          var pct = prog && typeof prog.percent === 'number'
+            ? Math.max(0, Math.min(100, Math.round(prog.percent)))
+            : 0;
+          var chapter = chapterMap[id] ? String(chapterMap[id]).trim() : '';
+          var pagesRead = prog && typeof prog.pagesRead === 'number' ? prog.pagesRead : 0;
+          var bmCount = bookmarksMap[id] || 0;
+          var updatedMs = (prog && prog.updatedAt) || Number(startedMap[id]) || 0;
+          var updatedLabel = updatedMs ? formatTimestamp(new Date(updatedMs)) : '';
+
+          var metaParts = [pct + '% complete'];
+          if (pagesRead > 0) metaParts.push(pagesRead + (pagesRead === 1 ? ' page read' : ' pages read'));
+          if (bmCount > 0) metaParts.push(bmCount + (bmCount === 1 ? ' bookmark' : ' bookmarks'));
+          if (updatedLabel && updatedLabel !== '—') metaParts.push('Last read ' + updatedLabel);
+
+          var titleHtml = link
+            ? '<a href="' + escapeHtml(link) + '" style="font-weight:600;color:#0F172A;text-decoration:none;">' + escapeHtml(title) + '</a>'
+            : '<strong style="color:#0F172A;">' + escapeHtml(title) + '</strong>';
+
+          return (
+            '<div class="mwp-account-details__row" style="grid-template-columns:1fr;gap:0.4rem;">' +
+            '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
+            titleHtml +
+            '<span style="font-size:0.8125rem;font-weight:600;color:#3858E9;">' + pct + '%</span>' +
+            '</div>' +
+            '<div style="width:100%;height:6px;background:#E2E8F0;border-radius:999px;overflow:hidden;">' +
+            '<div style="width:' + pct + '%;height:100%;background:#3858E9;border-radius:999px;"></div>' +
+            '</div>' +
+            (chapter
+              ? '<div style="font-size:0.8125rem;color:#334155;">Current chapter: ' + escapeHtml(chapter) + '</div>'
+              : '') +
+            '<div style="font-size:0.75rem;color:#64748B;">' + escapeHtml(metaParts.join(' · ')) + '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+
+      container.innerHTML =
+        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
+        '<div class="mwp-account-details" style="margin-top:0;">' +
+        itemsHtml +
+        '</div>';
+    };
+
+    renderRows({});
+
+    fetch('/wp-json/wp/v2/book?include=' + encodeURIComponent(bookIds.join(',')) + '&per_page=100&_fields=id,title,link', {
+      credentials: 'same-origin',
+    })
+      .then(function (res) {
+        return res.ok ? res.json() : [];
+      })
+      .then(function (books) {
+        if (!Array.isArray(books) || !books.length) return;
+        var byId = {};
+        books.forEach(function (b) {
+          if (b && b.id) {
+            byId[String(b.id)] = {
+              title: decodeHtmlText(b.title && b.title.rendered ? b.title.rendered : ''),
+              link: b.link || '',
+            };
+          }
+        });
+        renderRows(byId);
+      })
+      .catch(function () {});
+  }
+
   function renderAccountPage(firebase, user) {
     var db = firebase.firestore();
     db.collection('mts_users')
@@ -768,23 +1029,62 @@
         var data = docSnap.exists ? docSnap.data() || {} : {};
         var displayName = data.displayName || user.displayName || 'Not set';
         var email = data.email || user.email || 'Not set';
-        var avatarUrl = safeAvatarUrl(data.photoURL || data.avatarUrl || user.photoURL);
-        var avatarHtml = avatarUrl
-          ? '<div class="mwp-account-profile">' +
-            '<img class="mwp-account-avatar" src="' + escapeHtml(avatarUrl) + '" alt="' + escapeHtml(displayName) + '" referrerpolicy="no-referrer" />' +
-            '<div class="mwp-account-profile__meta">' +
-            '<strong>' + escapeHtml(displayName) + '</strong>' +
-            '<span>' + escapeHtml(email) + '</span>' +
-            '</div>' +
-            '</div>'
+        var avatarUrl = safeAvatarUrl(user.photoURL || data.photoURL || data.avatarUrl);
+        var initial = ((displayName !== 'Not set' ? displayName : email) || 'U').trim().charAt(0).toUpperCase() || 'U';
+        var avatarGraphicHtml = avatarUrl
+          ? '<img class="mwp-account-avatar" id="mwp-account-avatar-img" src="' + escapeHtml(avatarUrl) + '" alt="' + escapeHtml(displayName) + '" referrerpolicy="no-referrer" />'
+          : '<span class="mwp-account-avatar mwp-account-avatar--initial" id="mwp-account-avatar-initial" aria-hidden="true">' + escapeHtml(initial) + '</span>';
+
+        var avatarHtml =
+          '<div class="mwp-account-profile">' +
+          '<button type="button" class="mwp-account-avatar-btn" id="mwp-account-avatar-btn" aria-label="Edit avatar" title="Edit avatar">' +
+          avatarGraphicHtml +
+          '<span class="mwp-account-avatar-badge" aria-hidden="true">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
+          '</span>' +
+          '</button>' +
+          '<div class="mwp-account-profile__meta">' +
+          '<strong>' + escapeHtml(displayName) + '</strong>' +
+          '<span>' + escapeHtml(email) + '</span>' +
+          '<div class="mwp-account-avatar-controls">' +
+          '<button type="button" class="reads-btn reads-btn--ghost mwp-account-avatar-edit-btn" id="mwp-account-avatar-edit-btn">Edit avatar</button>' +
+          '<input type="file" id="mwp-account-avatar-input" accept="image/*" hidden />' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+          '<p class="mwp-account-avatar-status" id="mwp-account-avatar-status" role="status" hidden></p>';
+        var telemetry = (data.telemetry && typeof data.telemetry === 'object') ? data.telemetry : {};
+        var hasSavedTelemetry = Boolean(telemetry.lastSeen || telemetry.lastHost || telemetry.lastPath || telemetry.device);
+        var device = (telemetry.device && typeof telemetry.device === 'object') ? telemetry.device : {};
+        var livePlatform = (typeof navigator !== 'undefined' && navigator.platform) ? navigator.platform : '';
+        var liveLanguage = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : '';
+        var liveTimezone = '';
+        try {
+          liveTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch (e) {
+          liveTimezone = '';
+        }
+        var liveViewport = (typeof window !== 'undefined' && window.innerWidth && window.innerHeight)
+          ? (window.innerWidth + ' × ' + window.innerHeight)
           : '';
+        var viewportLabel = (device.viewport && device.viewport.w && device.viewport.h)
+          ? (device.viewport.w + ' × ' + device.viewport.h)
+          : (liveViewport || 'Not recorded yet');
+        var propertiesLabel = (Array.isArray(telemetry.properties) && telemetry.properties.length)
+          ? telemetry.properties.join(', ')
+          : ((window.__MTS_TELEMETRY__ && window.__MTS_TELEMETRY__.property) || 'modern-publishing');
+
         var rows = [
-          ['Name', displayName],
-          ['Email', email],
-          ['Role', data.admin ? 'Administrator' : (data.role || 'Member')],
-          ['Entitlements', formatEntitlements(data.entitlements)],
-          ['Created', formatTimestamp(data.createdAt || (user.metadata && user.metadata.creationTime))],
-          ['Last updated', formatTimestamp(data.updatedAt)],
+          ['Last seen', telemetry.lastSeen ? formatTimestamp(telemetry.lastSeen) : 'Pending first non-localhost sync'],
+          ['Last site', telemetry.lastHost || (typeof window !== 'undefined' ? window.location.hostname : 'Not recorded yet')],
+          ['Last page', telemetry.lastPath || (typeof window !== 'undefined' ? window.location.pathname : '/account/')],
+          ['Properties', propertiesLabel],
+          ['Page views', typeof telemetry.pageViewCount === 'number' ? String(telemetry.pageViewCount) : '0'],
+          ['Events', typeof telemetry.eventCount === 'number' ? String(telemetry.eventCount) : '0'],
+          ['Platform', device.platform || livePlatform || 'Not recorded yet'],
+          ['Language', device.language || liveLanguage || 'Not recorded yet'],
+          ['Timezone', device.timezone || liveTimezone || 'Not recorded yet'],
+          ['Viewport', viewportLabel],
         ];
 
         var rowsHtml = rows
@@ -798,17 +1098,21 @@
           })
           .join('');
 
+        var telemetryNoteHtml = hasSavedTelemetry
+          ? ''
+          : '<p class="mwp-submit-muted" style="margin:0.75rem 0 0;font-size:0.8125rem;">Showing current browser telemetry preview. Saved profile telemetry updates automatically on live sites once the telemetry function is deployed.</p>';
+
         accountRoot.innerHTML =
           avatarHtml +
-          '<details class="mwp-account-accordion">' +
-          '<summary class="mwp-account-accordion__summary">' +
-          '<span>Account details</span>' +
-          '<svg class="mwp-account-accordion__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
-          '</summary>' +
-          '<dl class="mwp-account-details">' +
+          '<div id="mwp-account-reading-progress" style="margin:1.25rem 0 0;">' +
+          '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
+          '<p class="mwp-submit-muted">Loading reading progress…</p>' +
+          '</div>' +
+          '<h2 class="reads-section-title" style="margin:1.25rem 0 0;font-size:1.05rem;">Telemetry</h2>' +
+          '<dl class="mwp-account-details" aria-label="Saved telemetry">' +
           rowsHtml +
           '</dl>' +
-          '</details>' +
+          telemetryNoteHtml +
           '<div class="mwp-account-actions">' +
           '<button type="button" class="reads-btn reads-btn--ghost" id="mwp-account-signout-btn">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +
@@ -816,12 +1120,130 @@
           '</button>' +
           '</div>';
 
+        renderAccountReadingProgress(document.getElementById('mwp-account-reading-progress'));
+
         var signoutBtn = document.getElementById('mwp-account-signout-btn');
         if (signoutBtn) {
           signoutBtn.addEventListener('click', function () {
-            if (window.mtsAccount && window.mtsAccount.signOut) {
-              window.mtsAccount.signOut();
+            var doSignOut = function () {
+              if (window.mtsAccount && window.mtsAccount.signOut) {
+                window.mtsAccount.signOut();
+              }
+            };
+            if (typeof window.mwpReadsConfirmSignOut === 'function') {
+              window.mwpReadsConfirmSignOut(doSignOut);
+            } else if (window.confirm('Sign out of your Modern account?')) {
+              doSignOut();
             }
+          });
+        }
+
+        var avatarBtn = document.getElementById('mwp-account-avatar-btn');
+        var avatarEditBtn = document.getElementById('mwp-account-avatar-edit-btn');
+        var avatarInput = document.getElementById('mwp-account-avatar-input');
+        var avatarStatus = document.getElementById('mwp-account-avatar-status');
+        var avatarBusy = false;
+
+        function setAvatarStatus(kind, message) {
+          if (!avatarStatus) return;
+          if (!message) {
+            avatarStatus.hidden = true;
+            avatarStatus.textContent = '';
+            avatarStatus.className = 'mwp-account-avatar-status';
+            return;
+          }
+          avatarStatus.hidden = false;
+          avatarStatus.textContent = message;
+          avatarStatus.className = 'mwp-account-avatar-status' + (kind === 'error' ? ' is-error' : kind === 'success' ? ' is-success' : '');
+        }
+
+        function triggerAvatarPicker() {
+          if (avatarBusy || !avatarInput) return;
+          avatarInput.click();
+        }
+
+        if (avatarBtn) {
+          avatarBtn.addEventListener('click', triggerAvatarPicker);
+        }
+        if (avatarEditBtn) {
+          avatarEditBtn.addEventListener('click', triggerAvatarPicker);
+        }
+        if (avatarInput) {
+          avatarInput.addEventListener('change', function () {
+            var file = avatarInput.files && avatarInput.files[0];
+            avatarInput.value = '';
+            if (!file || avatarBusy) return;
+
+            avatarBusy = true;
+            if (avatarBtn) avatarBtn.disabled = true;
+            if (avatarEditBtn) {
+              avatarEditBtn.disabled = true;
+              avatarEditBtn.textContent = 'Uploading…';
+            }
+            setAvatarStatus('', 'Uploading avatar…');
+
+            processAvatarImageFile(file)
+              .then(function (processed) {
+                var storageRef = firebase
+                  .storage()
+                  .ref('mts/users/' + user.uid + '/avatar-' + Date.now() + '.' + processed.ext);
+                return storageRef
+                  .put(processed.blob, {
+                    contentType: processed.contentType,
+                    cacheControl: 'public, max-age=31536000',
+                  })
+                  .then(function () {
+                    return storageRef.getDownloadURL();
+                  });
+              })
+              .then(function (url) {
+                return user.updateProfile({ photoURL: url }).then(function () {
+                  return db
+                    .collection('mts_users')
+                    .doc(user.uid)
+                    .set(
+                      {
+                        photoURL: url,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                      },
+                      { merge: true }
+                    )
+                    .catch(function () {
+                      // Non-admin Firestore rules may restrict photoURL writes on mts_users; Auth profile is authoritative.
+                    })
+                    .then(function () {
+                      return url;
+                    });
+                });
+              })
+              .then(function (url) {
+                var existingImg = document.getElementById('mwp-account-avatar-img');
+                var existingInitial = document.getElementById('mwp-account-avatar-initial');
+                if (existingImg) {
+                  existingImg.setAttribute('src', url);
+                } else if (existingInitial && avatarBtn) {
+                  var nextImg = document.createElement('img');
+                  nextImg.className = 'mwp-account-avatar';
+                  nextImg.id = 'mwp-account-avatar-img';
+                  nextImg.src = url;
+                  nextImg.alt = displayName;
+                  nextImg.setAttribute('referrerpolicy', 'no-referrer');
+                  avatarBtn.replaceChild(nextImg, existingInitial);
+                }
+                window.dispatchEvent(new CustomEvent('mwp:avatar-updated', { detail: { photoURL: url } }));
+                setAvatarStatus('success', 'Avatar updated.');
+              })
+              .catch(function (err) {
+                setAvatarStatus('error', err && err.message ? err.message : 'Unable to update avatar.');
+              })
+              .finally(function () {
+                avatarBusy = false;
+                if (avatarBtn) avatarBtn.disabled = false;
+                if (avatarEditBtn) {
+                  avatarEditBtn.disabled = false;
+                  avatarEditBtn.textContent = 'Edit avatar';
+                }
+              });
           });
         }
       })

@@ -22,7 +22,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
   <?php echo $header_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
   <main id="main-content" tabindex="-1">
-    <div class="reads-single-wrap" style="grid-template-columns:minmax(0,1fr);">
+    <div class="reads-single-wrap">
       <div>
         <section class="reads-panel" aria-label="Author profile">
           <div style="display:flex;gap:1.25rem;align-items:flex-start;flex-wrap:wrap;">
@@ -52,7 +52,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
                 $year     = (string) get_post_meta($book->ID, '_mwp_book_year', true) ?: get_the_date('Y', $book);
                 $book_url = get_permalink($book->ID);
                 ?>
-              <a class="reads-book-card" href="<?php echo esc_url($book_url); ?>">
+              <a class="reads-book-card" data-book-id="<?php echo esc_attr((string) $book->ID); ?>" href="<?php echo esc_url($book_url); ?>">
                 <div class="reads-update__body reads-book-card__body">
                   <img class="reads-update__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($book->post_title . ' cover'); ?>" loading="lazy" />
                   <div style="flex:1;min-width:0;">
@@ -69,6 +69,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
         </section>
       </div>
 
+      <?php echo do_shortcode('[mwp_reads_sidebar_ads movie="membership-skyscraper"]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
     </div>
   </main>
 

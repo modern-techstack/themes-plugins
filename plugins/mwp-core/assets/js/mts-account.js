@@ -7,7 +7,34 @@
   var initPromise = null;
   var pendingCustomToken = null;
   var provisionedUid = null;
+  var lastSyncedTelemetryUid = null;
   var DEFAULT_PROVISION_URL = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/provisionUserAccount';
+
+  function syncTelemetryUid(uid) {
+    var nextUid = uid || null;
+    if (window.__MTS_TELEMETRY__) {
+      if (nextUid) {
+        window.__MTS_TELEMETRY__.uid = nextUid;
+      } else {
+        delete window.__MTS_TELEMETRY__.uid;
+      }
+    }
+    var client = window.__MTS_TELEMETRY_CLIENT__;
+    if (client && typeof client.setUid === 'function') {
+      client.setUid(nextUid);
+      if (nextUid && lastSyncedTelemetryUid !== nextUid) {
+        lastSyncedTelemetryUid = nextUid;
+        if (typeof client.track === 'function') {
+          client.track('session_uid_linked');
+        }
+        if (typeof client.flush === 'function') {
+          client.flush();
+        }
+      } else if (!nextUid) {
+        lastSyncedTelemetryUid = null;
+      }
+    }
+  }
 
   function consumeUrlHandoffToken() {
     if (!window.location || !window.location.hash) return null;
@@ -204,6 +231,7 @@
             state.user = user;
             if (!user) {
               provisionedUid = null;
+              syncTelemetryUid(null);
               state.role = 'customer';
               state.entitlements = {};
               state.hasBillingProfile = false;
@@ -211,6 +239,7 @@
               notify();
               return;
             }
+            syncTelemetryUid(user.uid);
             ensureProvisioned(user)
               .then(function () {
                 return refreshEntitlements();

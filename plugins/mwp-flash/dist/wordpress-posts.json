@@ -1,8 +1,17 @@
 {
-  "generatedAt": "2026-12-29T16:13:00.698Z",
+  "generatedAt": "2026-12-29T16:26:11.778Z",
   "source": "http://localhost:8080",
   "count": 10,
   "posts": [
+    {
+      "id": 688,
+      "slug": "what-are-the-security-risks-of-uploading-svg-files",
+      "title": "What Are the Security Risks of Uploading SVG Files?",
+      "path": "/what-are-the-security-risks-of-uploading-svg-files/",
+      "link": "/what-are-the-security-risks-of-uploading-svg-files/",
+      "modified": "2026-12-29T16:13:49",
+      "excerpt": "Plain English explanation of why WordPress blocks SVG uploads by default, and how SVG files can carry hidden malicious code."
+    },
     {
       "id": 723,
       "slug": "xml-sitemaps-and-robots-txt-in-wordpress",
@@ -83,15 +92,6 @@
       "link": "/what-are-shortcodes-in-wordpress/",
       "modified": "2026-12-29T09:35:58",
       "excerpt": "Plain English explanation of WordPress shortcodes, why older sites are full of square-bracket tags, and how blocks replace them."
-    },
-    {
-      "id": 701,
-      "slug": "what-is-wp-cron",
-      "title": "What Is WP-Cron?",
-      "path": "/what-is-wp-cron/",
-      "link": "/what-is-wp-cron/",
-      "modified": "2026-12-29T09:34:43",
-      "excerpt": "Plain English explanation of WP-Cron: how WordPress runs scheduled posts and background tasks, and why high-traffic or quiet sites replace it."
     }
   ]
 }

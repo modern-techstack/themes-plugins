@@ -98,12 +98,10 @@ add_action('wp_enqueue_scripts', static function (): void {
             ]
         );
 
-        if (is_front_page()) {
-            wp_add_inline_script(
-                'mwp-reads-flash-player',
-                '(function(){var section=document.getElementById("reads-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("reads-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id","main-content");player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("reads-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("reads-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("reads-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
-            );
-        }
+        wp_add_inline_script(
+            'mwp-reads-flash-player',
+            '(function(){var section=document.getElementById("reads-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("reads-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id","main-content");player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("reads-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("reads-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("reads-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
+        );
     }
 });
 
@@ -132,19 +130,15 @@ function mwp_reads_hero_flash_movie(): array {
 }
 
 /**
- * Render the header Flash toggle button on the front page.
+ * Render the header Flash toggle button on every page.
  */
 add_shortcode('mwp_reads_hero_flash_btn', static function (): string {
-    if (!is_front_page()) {
-        return '';
-    }
-
     $movie = mwp_reads_hero_flash_movie();
     if (!$movie['readable']) {
         return '';
     }
 
-    $hero_default_open = (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
+    $hero_default_open = is_front_page() && (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
     $hero_btn_label    = $hero_default_open
         ? __('Close Flash movie', 'mwp_reads')
         : __('Open Flash movie', 'mwp_reads');
@@ -158,10 +152,11 @@ add_shortcode('mwp_reads_hero_flash_btn', static function (): string {
 });
 
 /**
- * Render the homepage Flash Hero (<flash-player>) section at the front of the publishing site.
+ * Build the Flash Hero (<flash-player>) section markup once per request.
  */
-add_shortcode('mwp_reads_hero_flash', static function (): string {
-    if (!is_front_page()) {
+function mwp_reads_hero_flash_html(): string {
+    static $rendered = false;
+    if ($rendered) {
         return '';
     }
 
@@ -170,7 +165,8 @@ add_shortcode('mwp_reads_hero_flash', static function (): string {
         return '';
     }
 
-    $hero_default_open = (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
+    $rendered          = true;
+    $hero_default_open = is_front_page() && (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
     $player_html       = $hero_default_open
         ? sprintf(
             '<flash-player src="%s" scale-mode="exactFit" autoplay="true" loop="true" data-scroll-target-id="main-content" style="display:block;width:100%%;height:100%%;"></flash-player>',
@@ -186,6 +182,17 @@ add_shortcode('mwp_reads_hero_flash', static function (): string {
         $hero_default_open ? '' : ' hidden',
         $player_html
     );
+}
+
+add_action('wp_body_open', static function (): void {
+    echo mwp_reads_hero_flash_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}, 5);
+
+/**
+ * Render the Flash Hero (<flash-player>) section via shortcode if not already output.
+ */
+add_shortcode('mwp_reads_hero_flash', static function (): string {
+    return mwp_reads_hero_flash_html();
 });
 
 /**
@@ -524,8 +531,6 @@ add_shortcode('mwp_reads_sidebar_left', static function (): string {
       <?php // echo mwp_reads_reader_pulse_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
       <?php echo mwp_reads_categories_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-
-      <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="/upload/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></a>
 
       <?php echo mwp_reads_authors_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 

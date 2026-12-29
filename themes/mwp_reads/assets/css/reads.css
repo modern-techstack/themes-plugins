@@ -1966,6 +1966,7 @@ article.reads-panel .reads-chapter-crumb {
   position: absolute;
   top: 0.45rem;
   left: 0.45rem;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.55rem;
@@ -1974,11 +1975,25 @@ article.reads-panel .reads-chapter-crumb {
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  font-family: inherit;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.25;
-  pointer-events: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.reads-shelf-item__started:hover,
+.reads-book-card__started:hover {
+  filter: brightness(1.08);
+}
+
+.reads-shelf-item__started:focus-visible,
+.reads-book-card__started:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
 }
 
 .reads-shelf-item__started--complete {
@@ -1990,18 +2005,56 @@ article.reads-panel .reads-chapter-crumb {
   align-items: center;
   padding: 0.12rem 0.5rem;
   margin-left: 0.45rem;
+  border: 0;
   border-radius: 999px;
   background-color: #3858E9;
   color: #FFFFFF;
+  font-family: inherit;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.3;
   vertical-align: middle;
+  cursor: pointer;
+  transition: filter 0.12s ease;
 }
 
 .reads-book-card__started--complete {
   background-color: #15803D;
+}
+
+.reads-chip-popover {
+  position: fixed;
+  z-index: 10050;
+  min-width: 156px;
+  padding: 0.3rem;
+  border-radius: 10px;
+  border: 1px solid #D8D5CC;
+  background-color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+}
+
+.reads-chip-popover__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reads-chip-popover__item:hover,
+.reads-chip-popover__item:focus-visible {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  outline: none;
 }
 
 .reads-shelf-item__cover {

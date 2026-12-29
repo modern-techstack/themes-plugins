@@ -278,4 +278,16 @@ final class SvgServiceTest extends TestCase
         $this->assertSame('https://example.com/wp-content/uploads/logo.svg', $enriched['sizes']['thumbnail']['url']);
         $this->assertSame('https://example.com/wp-content/uploads/logo.svg', $enriched['icon']);
     }
+
+    public function test_sanitise_svg_preserves_attributes_containing_on_substring(): void
+    {
+        $service = SvgService::get_instance();
+        $svg = file_get_contents(dirname(__DIR__) . '/plugins/mp-svg-sanitiser/government-standard-badge.svg');
+        $this->assertIsString($svg);
+
+        $sanitised = $service->sanitise_svg($svg);
+        $this->assertNotNull($sanitised);
+        $this->assertStringContainsString('font-family="Verdana,Geneva,DejaVu Sans,sans-serif"', $sanitised);
+        $this->assertStringContainsString('font-size="110"', $sanitised);
+    }
 }

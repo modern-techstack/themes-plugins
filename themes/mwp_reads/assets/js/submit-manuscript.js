@@ -252,20 +252,78 @@
         var metaParts = [
           escapeHtml(String(data.format || '').toUpperCase()),
           escapeHtml(formatBytes(data.fileSizeBytes)),
-          escapeHtml(created),
+          'Submitted ' + escapeHtml(created),
         ];
+        if (data.updatedAt && typeof data.updatedAt.toDate === 'function') {
+          var updated = data.updatedAt.toDate().toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          });
+          if (updated !== created) {
+            metaParts.push('Updated ' + escapeHtml(updated));
+          }
+        }
         if (modelSummary) {
           metaParts.push(escapeHtml(modelSummary));
         }
+
+        var subtitleHtml = data.subtitle
+          ? '<span class="mwp-submission-item__subtitle">' + escapeHtml(data.subtitle) + '</span>'
+          : '';
+        var fileHtml = data.fileName
+          ? '<span class="mwp-submission-item__file">File: ' + escapeHtml(data.fileName) + '</span>'
+          : '';
+        var pitchHtml = data.pitch
+          ? '<p class="mwp-submission-item__pitch">' + escapeHtml(data.pitch) + '</p>'
+          : '';
+
+        var emailLog = Array.isArray(data.emailLog) ? data.emailLog : [];
+        var emailsHtml = '';
+        if (emailLog.length) {
+          var emailItems = emailLog
+            .slice()
+            .reverse()
+            .map(function (entry) {
+              var sentLabel = entry && entry.sentAt ? formatTimestamp(entry.sentAt) : '';
+              return (
+                '<li class="mwp-submission-email">' +
+                '<div class="mwp-submission-email__head">' +
+                '<strong>' +
+                escapeHtml((entry && entry.subject) || 'Message from Modern Publishing') +
+                '</strong>' +
+                (sentLabel ? '<span class="mwp-submission-email__date">' + escapeHtml(sentLabel) + '</span>' : '') +
+                '</div>' +
+                (entry && entry.body
+                  ? '<p class="mwp-submission-email__body">' + escapeHtml(entry.body) + '</p>'
+                  : '') +
+                '</li>'
+              );
+            })
+            .join('');
+          emailsHtml =
+            '<div class="mwp-submission-emails">' +
+            '<span class="mwp-submission-emails__label">Messages (' +
+            emailLog.length +
+            ')</span>' +
+            '<ul class="mwp-submission-emails__list">' +
+            emailItems +
+            '</ul>' +
+            '</div>';
+        }
+
         return (
           '<li class="mwp-submission-item">' +
+          '<div class="mwp-submission-item__top">' +
           '<div class="mwp-submission-item__main">' +
           '<strong>' +
           escapeHtml(data.title || 'Untitled manuscript') +
           '</strong>' +
+          subtitleHtml +
           '<span class="mwp-submission-item__meta">' +
           metaParts.join(' · ') +
           '</span>' +
+          fileHtml +
           '</div>' +
           '<div class="mwp-submission-actions">' +
           '<span class="mwp-submission-status mwp-submission-status--' +
@@ -285,6 +343,9 @@
               '</button>'
             : '') +
           '</div>' +
+          '</div>' +
+          pitchHtml +
+          emailsHtml +
           '</li>'
         );
       })
@@ -309,6 +370,24 @@
 
     root.innerHTML =
       '<form id="mwp-submit-form" class="mwp-submit-form" novalidate>' +
+      '<div class="mwp-submit-field">' +
+      '<label for="mwp-sub-file">Manuscript</label>' +
+      '<div id="mwp-sub-dropzone" class="mwp-submit-upload">' +
+      '<input id="mwp-sub-file" class="mwp-submit-upload__input" name="file" type="file" accept=".pdf,.epub,.docx,.md,.markdown,.txt" required />' +
+      '<div class="mwp-submit-upload__icon" aria-hidden="true">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />' +
+      '<polyline points="17 8 12 3 7 8" />' +
+      '<line x1="12" y1="3" x2="12" y2="15" />' +
+      '</svg>' +
+      '</div>' +
+      '<div class="mwp-submit-upload__text">' +
+      '<strong id="mwp-sub-file-name">Choose a manuscript or drag it here</strong>' +
+      '<span id="mwp-sub-file-meta">PDF, EPUB, DOCX, Markdown or TXT, up to 50 MB</span>' +
+      '</div>' +
+      '<span class="mwp-submit-upload__cta">Browse</span>' +
+      '</div>' +
+      '</div>' +
       '<div class="mwp-submit-field">' +
       '<label>How would you like to publish?</label>' +
       '<div id="mwp-pub-models" class="mwp-pub-models" role="radiogroup" aria-label="Publishing model">' +
@@ -344,24 +423,6 @@
       '</div>' +
       '<div id="mwp-pub-pro-panel" class="mwp-pub-subpanel" hidden>' +
       '<p class="mwp-pub-royalty" style="margin:0;">Pro members can read your book at no extra cost. There is no per-copy royalty, but your book gains full Pro catalogue exposure, and when a reader joins Pro specifically to read your book, we split the membership sale <strong>50/50</strong>.</p>' +
-      '</div>' +
-      '</div>' +
-      '<div class="mwp-submit-field">' +
-      '<label for="mwp-sub-file">Manuscript file</label>' +
-      '<div id="mwp-sub-dropzone" class="mwp-submit-upload">' +
-      '<input id="mwp-sub-file" class="mwp-submit-upload__input" name="file" type="file" accept=".pdf,.epub,.docx,.md,.markdown,.txt" required />' +
-      '<div class="mwp-submit-upload__icon" aria-hidden="true">' +
-      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />' +
-      '<polyline points="17 8 12 3 7 8" />' +
-      '<line x1="12" y1="3" x2="12" y2="15" />' +
-      '</svg>' +
-      '</div>' +
-      '<div class="mwp-submit-upload__text">' +
-      '<strong id="mwp-sub-file-name">Choose a manuscript or drag it here</strong>' +
-      '<span id="mwp-sub-file-meta">PDF, EPUB, DOCX, Markdown or TXT, up to 50 MB</span>' +
-      '</div>' +
-      '<span class="mwp-submit-upload__cta">Browse</span>' +
       '</div>' +
       '</div>' +
       '<div class="mwp-submit-field">' +
@@ -1053,90 +1114,15 @@
           '</div>' +
           '</div>' +
           '<p class="mwp-account-avatar-status" id="mwp-account-avatar-status" role="status" hidden></p>';
-        var telemetry = (data.telemetry && typeof data.telemetry === 'object') ? data.telemetry : {};
-        var hasSavedTelemetry = Boolean(telemetry.lastSeen || telemetry.lastHost || telemetry.lastPath || telemetry.device);
-        var device = (telemetry.device && typeof telemetry.device === 'object') ? telemetry.device : {};
-        var livePlatform = (typeof navigator !== 'undefined' && navigator.platform) ? navigator.platform : '';
-        var liveLanguage = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : '';
-        var liveTimezone = '';
-        try {
-          liveTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        } catch (e) {
-          liveTimezone = '';
-        }
-        var liveViewport = (typeof window !== 'undefined' && window.innerWidth && window.innerHeight)
-          ? (window.innerWidth + ' × ' + window.innerHeight)
-          : '';
-        var viewportLabel = (device.viewport && device.viewport.w && device.viewport.h)
-          ? (device.viewport.w + ' × ' + device.viewport.h)
-          : (liveViewport || 'Not recorded yet');
-        var propertiesLabel = (Array.isArray(telemetry.properties) && telemetry.properties.length)
-          ? telemetry.properties.join(', ')
-          : ((window.__MTS_TELEMETRY__ && window.__MTS_TELEMETRY__.property) || 'modern-publishing');
-
-        var rows = [
-          ['Last seen', telemetry.lastSeen ? formatTimestamp(telemetry.lastSeen) : 'Pending first non-localhost sync'],
-          ['Last site', telemetry.lastHost || (typeof window !== 'undefined' ? window.location.hostname : 'Not recorded yet')],
-          ['Last page', telemetry.lastPath || (typeof window !== 'undefined' ? window.location.pathname : '/account/')],
-          ['Properties', propertiesLabel],
-          ['Page views', typeof telemetry.pageViewCount === 'number' ? String(telemetry.pageViewCount) : '0'],
-          ['Events', typeof telemetry.eventCount === 'number' ? String(telemetry.eventCount) : '0'],
-          ['Platform', device.platform || livePlatform || 'Not recorded yet'],
-          ['Language', device.language || liveLanguage || 'Not recorded yet'],
-          ['Timezone', device.timezone || liveTimezone || 'Not recorded yet'],
-          ['Viewport', viewportLabel],
-        ];
-
-        var rowsHtml = rows
-          .map(function (row) {
-            return (
-              '<div class="mwp-account-details__row">' +
-              '<dt>' + escapeHtml(row[0]) + '</dt>' +
-              '<dd>' + escapeHtml(row[1]) + '</dd>' +
-              '</div>'
-            );
-          })
-          .join('');
-
-        var telemetryNoteHtml = hasSavedTelemetry
-          ? ''
-          : '<p class="mwp-submit-muted" style="margin:0.75rem 0 0;font-size:0.8125rem;">Showing current browser telemetry preview. Saved profile telemetry updates automatically on live sites once the telemetry function is deployed.</p>';
 
         accountRoot.innerHTML =
           avatarHtml +
           '<div id="mwp-account-reading-progress" style="margin:1.25rem 0 0;">' +
           '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
           '<p class="mwp-submit-muted">Loading reading progress…</p>' +
-          '</div>' +
-          '<h2 class="reads-section-title" style="margin:1.25rem 0 0;font-size:1.05rem;">Telemetry</h2>' +
-          '<dl class="mwp-account-details" aria-label="Saved telemetry">' +
-          rowsHtml +
-          '</dl>' +
-          telemetryNoteHtml +
-          '<div class="mwp-account-actions">' +
-          '<button type="button" class="reads-btn reads-btn--ghost" id="mwp-account-signout-btn">' +
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +
-          '<span>Sign out</span>' +
-          '</button>' +
           '</div>';
 
         renderAccountReadingProgress(document.getElementById('mwp-account-reading-progress'));
-
-        var signoutBtn = document.getElementById('mwp-account-signout-btn');
-        if (signoutBtn) {
-          signoutBtn.addEventListener('click', function () {
-            var doSignOut = function () {
-              if (window.mtsAccount && window.mtsAccount.signOut) {
-                window.mtsAccount.signOut();
-              }
-            };
-            if (typeof window.mwpReadsConfirmSignOut === 'function') {
-              window.mwpReadsConfirmSignOut(doSignOut);
-            } else if (window.confirm('Sign out of your Modern account?')) {
-              doSignOut();
-            }
-          });
-        }
 
         var avatarBtn = document.getElementById('mwp-account-avatar-btn');
         var avatarEditBtn = document.getElementById('mwp-account-avatar-edit-btn');

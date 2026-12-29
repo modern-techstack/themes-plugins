@@ -130,6 +130,7 @@
     var showingToc = false;
     var showingCover = false;
     var tocTab = 'toc';
+    var pendingChapterTitle = '';
     var COLUMN_GAP = 32;
 
     var bookId = dialog.getAttribute('data-book-id') || '';
@@ -274,6 +275,7 @@
         markBookStarted(bookId);
         sortAndFlagBookLists(document);
         if (!showingCover) {
+          handleBookCompletion(bookId, pct);
           sendReadingTelemetry({
             bookId: Number(bookId),
             sectionIndex: sectionIndex,
@@ -495,13 +497,8 @@
       }
     }
 
-    function resolveInitialSection() {
-      var targetTitle = (dialog.getAttribute('data-chapter-title') || '').trim().toLowerCase();
-      if (!targetTitle && chapterKey) {
-        try {
-          targetTitle = (window.localStorage.getItem(chapterKey) || '').trim().toLowerCase();
-        } catch (_e) {}
-      }
+    function resolveSectionByTitle(rawTitle) {
+      var targetTitle = (rawTitle || '').trim().toLowerCase();
       if (!targetTitle) {
         return 0;
       }
@@ -517,6 +514,16 @@
         }
       }
       return 0;
+    }
+
+    function resolveInitialSection() {
+      var targetTitle = pendingChapterTitle || (dialog.getAttribute('data-chapter-title') || '').trim();
+      if (!targetTitle && chapterKey) {
+        try {
+          targetTitle = (window.localStorage.getItem(chapterKey) || '').trim();
+        } catch (_e) {}
+      }
+      return resolveSectionByTitle(targetTitle);
     }
 
     var preloaderText = dialog.querySelector('[data-kindle-preloader-text]');
@@ -739,9 +746,9 @@
             }
             return;
           }
-          var activeChapterTitle = (dialog.getAttribute('data-chapter-title') || '').trim();
+          var activeChapterTitle = pendingChapterTitle || (dialog.getAttribute('data-chapter-title') || '').trim();
           if (activeChapterTitle) {
-            renderSection(resolveInitialSection(), false);
+            renderSection(resolveSectionByTitle(activeChapterTitle), false);
             return;
           }
           var saved = loadProgress();
@@ -796,10 +803,11 @@
       } catch (_e) {}
     }
 
-    function openDialog() {
+    function openDialog(targetChapterTitle) {
       if (dialog.open) {
         return;
       }
+      pendingChapterTitle = typeof targetChapterTitle === 'string' ? targetChapterTitle.trim() : '';
       syncReaderUrlParam(true);
       openedAt = Date.now();
       lastFocused = document.activeElement;
@@ -822,9 +830,13 @@
       } catch (_e) {}
       loadBook();
       if (loaded) {
-        window.requestAnimationFrame(function () {
-          layoutPages(false);
-        });
+        if (pendingChapterTitle) {
+          renderSection(resolveSectionByTitle(pendingChapterTitle), false);
+        } else {
+          window.requestAnimationFrame(function () {
+            layoutPages(false);
+          });
+        }
       }
     }
 
@@ -1283,9 +1295,25 @@
     }
 
 
+    function isAutomatedVisitor() {
+      try {
+        if (window.navigator && window.navigator.webdriver === true) {
+          return true;
+        }
+        var ua = (window.navigator && window.navigator.userAgent) || '';
+        if (/bot|crawler|spider|slurp|bingpreview|gptbot|claudebot|anthropic|perplexity|bytespider|ccbot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|slackbot|discordbot|applebot|semrush|ahrefs|mj12bot|dotbot|petalbot|lighthouse/i.test(ua)) {
+          return true;
+        }
+      } catch (_e) {}
+      return false;
+    }
+
     function shouldAutoOpenBookMode() {
       try {
         var params = new URLSearchParams(window.location.search);
+        if (params.get('read') === '0' || params.get('book_mode') === '0') {
+          return false;
+        }
         if (params.has('read') || params.has('book_mode')) {
           return true;
         }
@@ -1293,6 +1321,14 @@
           return true;
         }
         if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+          return true;
+        }
+        if (
+          document.body &&
+          document.body.classList.contains('single-book') &&
+          dialog.getAttribute('data-rest-url') &&
+          !isAutomatedVisitor()
+        ) {
           return true;
         }
       } catch (_e) {}
@@ -1303,6 +1339,15 @@
       var trigger = e.target && e.target.closest ? e.target.closest('[data-reads-open-reader]') : null;
       if (trigger) {
         openDialog();
+        return;
+      }
+      var chapterLink = e.target && e.target.closest ? e.target.closest('.reads-chapter-list:not(.reads-chapter-nav__list) .reads-chapter-link') : null;
+      if (chapterLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && dialog.getAttribute('data-rest-url')) {
+        var chapterTitle = (chapterLink.getAttribute('data-reads-chapter-title') || chapterLink.textContent || '').trim();
+        if (chapterTitle) {
+          e.preventDefault();
+          openDialog(chapterTitle);
+        }
       }
     });
 
@@ -2417,11 +2462,11 @@
       backdrop.setAttribute('aria-labelledby', 'mwp-telemetry-confirm-title');
       backdrop.innerHTML =
         '<div class="mwp-confirm-dialog">' +
-        '<h2 id="mwp-telemetry-confirm-title">Reset telemetry?</h2>' +
-        '<p>Your reading data (progress, bookmarks, started books, and viewed chapters) will be saved as a backup first, then reset to factory settings.</p>' +
+        '<h2 id="mwp-telemetry-confirm-title" class="mwp-confirm-title--warning">Reset?</h2>' +
+        '<p>Your reading data (progress, bookmarks, started books, and viewed chapters) will be reset to factory settings.</p>' +
         '<div class="mwp-confirm-dialog__actions">' +
         '<button type="button" id="mwp-telemetry-cancel" class="mwp-confirm-cancel">Cancel</button>' +
-        '<button type="button" id="mwp-telemetry-confirm" class="mwp-confirm-danger">Save &amp; reset</button>' +
+        '<button type="button" id="mwp-telemetry-confirm" class="mwp-confirm-danger">Reset</button>' +
         '</div>' +
         '</div>';
 
@@ -2454,7 +2499,8 @@
           confirmBtn.disabled = true;
           confirmBtn.textContent = 'Resetting…';
           var snapshot = collectReadingTelemetry();
-          downloadTelemetryBackup(snapshot);
+          // Export JSON backup disabled for now.
+          // downloadTelemetryBackup(snapshot);
 
           var resetReq = window.fetch
             ? window
@@ -2487,10 +2533,14 @@
     }
 
     function syncAccountUi(state) {
+      var loading = Boolean(state && state.loading);
       var user = state && state.user ? state.user : null;
       currentUser = user;
       if (addBookWrap) {
-        addBookWrap.hidden = false;
+        addBookWrap.hidden = loading;
+      }
+      if (accountBtn) {
+        accountBtn.hidden = loading;
       }
       if (accountLabel) {
         accountLabel.textContent = user ? (user.email || 'Account') : 'Sign in';
@@ -2560,13 +2610,16 @@
       if (addBookSignup) addBookSignup.hidden = Boolean(user);
       if (addBookSignout) addBookSignout.hidden = !user;
 
-      var loading = Boolean(state && state.loading);
       var hideBanners = loading || Boolean(user);
       document.querySelectorAll('.reads-flash-banner').forEach(function (el) {
         el.hidden = hideBanners;
       });
       document.querySelectorAll('.reads-flash-skyscraper__player').forEach(function (player) {
         var aside = player.closest('.reads-col-right');
+        if (aside && aside.getAttribute('data-reads-always-show') === '1') {
+          aside.hidden = false;
+          return;
+        }
         if (aside) {
           aside.hidden = hideBanners;
         } else {
@@ -2759,6 +2812,105 @@
     });
   }
 
+  function launchConfettiCelebration() {
+    if (typeof document === 'undefined' || !document.body) {
+      return;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    var canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.position = 'fixed';
+    canvas.style.inset = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '99999';
+    document.body.appendChild(canvas);
+
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var width = window.innerWidth || 800;
+    var height = window.innerHeight || 600;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.scale(dpr, dpr);
+
+    var colours = ['#15803D', '#22C55E', '#3858E9', '#F59E0B', '#EC4899', '#14B8A6'];
+    var particles = [];
+    var count = 110;
+    for (var i = 0; i < count; i++) {
+      var angle = (Math.random() * Math.PI) - (Math.PI / 2);
+      var speed = 6 + Math.random() * 9;
+      particles.push({
+        x: width * (0.2 + Math.random() * 0.6),
+        y: height * (0.15 + Math.random() * 0.25),
+        vx: Math.sin(angle) * speed + (Math.random() - 0.5) * 4,
+        vy: -Math.cos(angle) * speed * 0.7 - Math.random() * 4,
+        size: 6 + Math.random() * 6,
+        color: colours[i % colours.length],
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.22,
+        alpha: 1
+      });
+    }
+
+    var startTime = Date.now();
+    var duration = 2800;
+    function frame() {
+      var elapsed = Date.now() - startTime;
+      ctx.clearRect(0, 0, width, height);
+      var alive = false;
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.vy += 0.28;
+        p.vx *= 0.99;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        if (elapsed > duration * 0.65) {
+          p.alpha = Math.max(0, 1 - (elapsed - duration * 0.65) / (duration * 0.35));
+        }
+        if (p.alpha > 0.02 && p.y < height + 40) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+      }
+      if (alive && elapsed < duration) {
+        window.requestAnimationFrame(frame);
+      } else {
+        canvas.remove();
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function handleBookCompletion(bookId, percent) {
+    if (!bookId || Number(percent) < 100) {
+      return;
+    }
+    var completedKey = 'mwp_reads_completed_' + String(bookId).trim();
+    try {
+      if (window.localStorage.getItem(completedKey) === '1') {
+        return;
+      }
+      window.localStorage.setItem(completedKey, '1');
+    } catch (_e) {}
+    launchConfettiCelebration();
+  }
+
   function getBookProgressPercent(bookId) {
     if (!bookId) {
       return null;
@@ -2795,6 +2947,7 @@
       sorted.forEach(function (item) {
         var bookId = item.getAttribute('data-book-id') || '';
         var isStarted = Boolean(bookId && startedMap[bookId]);
+        var isComplete = isStarted && getBookProgressPercent(bookId) === 100;
         var chipLabel = isStarted ? getBookChipLabel(bookId) : '';
         item.classList.toggle('is-started', isStarted);
 
@@ -2803,11 +2956,14 @@
           var existingPill = coverWrap.querySelector('.reads-shelf-item__started');
           if (isStarted && !existingPill) {
             var pill = document.createElement('span');
-            pill.className = 'reads-shelf-item__started';
+            pill.className = 'reads-shelf-item__started' + (isComplete ? ' reads-shelf-item__started--complete' : '');
             pill.textContent = chipLabel;
             coverWrap.appendChild(pill);
-          } else if (isStarted && existingPill && existingPill.textContent !== chipLabel) {
-            existingPill.textContent = chipLabel;
+          } else if (isStarted && existingPill) {
+            if (existingPill.textContent !== chipLabel) {
+              existingPill.textContent = chipLabel;
+            }
+            existingPill.classList.toggle('reads-shelf-item__started--complete', isComplete);
           } else if (!isStarted && existingPill) {
             existingPill.remove();
           }
@@ -2832,6 +2988,7 @@
       sortedCards.forEach(function (card) {
         var bookId = card.getAttribute('data-book-id') || '';
         var isStarted = Boolean(bookId && startedMap[bookId]);
+        var isComplete = isStarted && getBookProgressPercent(bookId) === 100;
         var chipLabel = isStarted ? getBookChipLabel(bookId) : '';
         card.classList.toggle('is-started', isStarted);
 
@@ -2840,11 +2997,14 @@
           var existingBadge = titleEl.querySelector('.reads-book-card__started');
           if (isStarted && !existingBadge) {
             var badge = document.createElement('span');
-            badge.className = 'reads-book-card__started';
+            badge.className = 'reads-book-card__started' + (isComplete ? ' reads-book-card__started--complete' : '');
             badge.textContent = chipLabel;
             titleEl.appendChild(badge);
-          } else if (isStarted && existingBadge && existingBadge.textContent !== chipLabel) {
-            existingBadge.textContent = chipLabel;
+          } else if (isStarted && existingBadge) {
+            if (existingBadge.textContent !== chipLabel) {
+              existingBadge.textContent = chipLabel;
+            }
+            existingBadge.classList.toggle('reads-book-card__started--complete', isComplete);
           } else if (!isStarted && existingBadge) {
             existingBadge.remove();
           }
@@ -2893,18 +3053,23 @@
         var visited = (prev && prev.visitedPages && typeof prev.visitedPages === 'object') ? prev.visitedPages : {};
         visited['ch:' + activeIndex] = 1;
         var pagesRead = Object.keys(visited).length;
+        var finalPct = Math.max(pct, prevPct);
         if (pct >= prevPct || !prevPct) {
           window.localStorage.setItem(storageKey, JSON.stringify({
             sectionIndex: activeIndex,
             pageIndex: 0,
             pageCount: 1,
             sectionCount: totalChapters,
-            percent: Math.max(pct, prevPct),
+            percent: finalPct,
             pagesRead: pagesRead,
             visitedPages: visited,
             showingCover: false,
             updatedAt: Date.now()
           }));
+        }
+        if (finalPct >= 100) {
+          handleBookCompletion(bookId, finalPct);
+          sortAndFlagBookLists(document);
         }
         if (pct > sentMaxPct) {
           sentMaxPct = pct;
@@ -2917,7 +3082,7 @@
                 pageIndex: 0,
                 pageCount: 1,
                 sectionCount: totalChapters,
-                percent: Math.max(pct, prevPct),
+                percent: finalPct,
                 pagesRead: pagesRead
               })], { type: 'application/json' })
             );

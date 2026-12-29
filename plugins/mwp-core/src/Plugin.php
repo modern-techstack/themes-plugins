@@ -20,6 +20,7 @@ use ModernWordPress\Core\Services\FeaturedImageService;
 use ModernWordPress\Core\Services\MailService;
 use ModernWordPress\Core\Services\PageTaxonomyService;
 use ModernWordPress\Core\Services\PingService;
+use ModernWordPress\Core\Services\ResearchPostTypeService;
 use ModernWordPress\Core\Services\SettingsService;
 use ModernWordPress\Core\Services\SvgService;
 use ModernWordPress\Core\Services\TelemetryService;
@@ -104,6 +105,7 @@ final class Plugin {
 		PageTaxonomyService::get_instance()->register();
 		AdminBarService::get_instance()->register();
 		PingService::get_instance()->register();
+		ResearchPostTypeService::get_instance()->register();
 		TelemetryService::get_instance()->register();
 		AccountService::get_instance()->register();
 

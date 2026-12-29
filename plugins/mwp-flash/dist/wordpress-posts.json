@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-29T16:13:00.698Z",
+  "source": "http://localhost:8080",
+  "count": 10,
+  "posts": [
+    {
+      "id": 723,
+      "slug": "xml-sitemaps-and-robots-txt-in-wordpress",
+      "title": "XML Sitemaps and robots.txt",
+      "path": "/xml-sitemaps-and-robots-txt-in-wordpress/",
+      "link": "/xml-sitemaps-and-robots-txt-in-wordpress/",
+      "modified": "2026-12-29T16:09:50",
+      "excerpt": "How to use WordPress’s built-in XML sitemap and robots.txt cleanly so crawlers focus on valuable pages rather than utility routes."
+    },
+    {
+      "id": 709,
+      "slug": "zero-trust-security-for-wordpress-fleets",
+      "title": "Zero Trust Security",
+      "path": "/zero-trust-security-for-wordpress-fleets/",
+      "link": "/zero-trust-security-for-wordpress-fleets/",
+      "modified": "2026-12-29T11:36:42",
+      "excerpt": "Applying Zero Trust principles to WordPress: edge admin lockdown, rotating CSPRNG credentials, least-privilege roles, and strict sanitisation."
+    },
+    {
+      "id": 708,
+      "slug": "containerised-wordpress-with-docker",
+      "title": "Containerised WordPress with Docker",
+      "path": "/containerised-wordpress-with-docker/",
+      "link": "/containerised-wordpress-with-docker/",
+      "modified": "2026-12-29T10:58:19",
+      "excerpt": "How Docker Compose eliminates ‘works on my machine’ surprises by pinning PHP, MariaDB, Caddy, and WP-CLI in reproducible containers."
+    },
+    {
+      "id": 726,
+      "slug": "internal-linking-and-topic-clusters",
+      "title": "Internal Linking and Topic Clusters",
+      "path": "/internal-linking-and-topic-clusters/",
+      "link": "/internal-linking-and-topic-clusters/",
+      "modified": "2026-12-29T10:57:09",
+      "excerpt": "How descriptive internal links and structured topic hubs help readers and search crawlers discover your best WordPress content."
+    },
+    {
+      "id": 693,
+      "slug": "what-is-a-brute-force-login-attack",
+      "title": "What Is a Brute-Force Login Attack?",
+      "path": "/what-is-a-brute-force-login-attack/",
+      "link": "/what-is-a-brute-force-login-attack/",
+      "modified": "2026-12-29T10:03:28",
+      "excerpt": "Plain English explanation of brute-force login attacks against wp-login.php and practical ways to lock down your admin area."
+    },
+    {
+      "id": 687,
+      "slug": "what-is-the-wordpress-media-library",
+      "title": "What Is the WordPress Media Library?",
+      "path": "/what-is-the-wordpress-media-library/",
+      "link": "/what-is-the-wordpress-media-library/",
+      "modified": "2026-12-29T09:43:26",
+      "excerpt": "Plain English explanation of the WordPress Media Library: how WordPress stores, resizes, and serves your images behind the scenes."
+    },
+    {
+      "id": 725,
+      "slug": "image-seo-in-wordpress",
+      "title": "Image SEO in WordPress",
+      "path": "/image-seo-in-wordpress/",
+      "link": "/image-seo-in-wordpress/",
+      "modified": "2026-12-29T09:41:44",
+      "excerpt": "Practical image SEO habits for WordPress: meaningful filenames, accurate alt text, explicit dimensions, and fast WebP delivery."
+    },
+    {
+      "id": 695,
+      "slug": "what-is-a-php-version-upgrade",
+      "title": "What Is a PHP Version Upgrade?",
+      "path": "/what-is-a-php-version-upgrade/",
+      "link": "/what-is-a-php-version-upgrade/",
+      "modified": "2026-12-29T09:39:54",
+      "excerpt": "Plain English explanation of PHP upgrades in WordPress: why old plugins break on PHP 8.2+ and how to upgrade safely."
+    },
+    {
+      "id": 698,
+      "slug": "what-are-shortcodes-in-wordpress",
+      "title": "What Are Shortcodes?",
+      "path": "/what-are-shortcodes-in-wordpress/",
+      "link": "/what-are-shortcodes-in-wordpress/",
+      "modified": "2026-12-29T09:35:58",
+      "excerpt": "Plain English explanation of WordPress shortcodes, why older sites are full of square-bracket tags, and how blocks replace them."
+    },
+    {
+      "id": 701,
+      "slug": "what-is-wp-cron",
+      "title": "What Is WP-Cron?",
+      "path": "/what-is-wp-cron/",
+      "link": "/what-is-wp-cron/",
+      "modified": "2026-12-29T09:34:43",
+      "excerpt": "Plain English explanation of WP-Cron: how WordPress runs scheduled posts and background tasks, and why high-traffic or quiet sites replace it."
+    }
+  ]
+}

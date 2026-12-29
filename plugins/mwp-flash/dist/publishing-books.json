@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-29T16:13:01.413Z",
+  "source": "http://localhost:8083",
+  "count": 5,
+  "books": [
+    {
+      "id": 2319,
+      "slug": "cognitive-bias",
+      "title": "Cognitive Bias",
+      "path": "/books/cognitive-bias/",
+      "link": "/books/cognitive-bias/",
+      "modified": "2026-12-29T12:58:06"
+    },
+    {
+      "id": 338,
+      "slug": "modern-flash",
+      "title": "Modern Flash",
+      "path": "/books/modern-flash/",
+      "link": "/books/modern-flash/",
+      "modified": "2026-12-29T12:54:13"
+    },
+    {
+      "id": 2365,
+      "slug": "dickensian",
+      "title": "Dickensian",
+      "path": "/books/dickensian/",
+      "link": "/books/dickensian/",
+      "modified": "2026-12-29T12:44:09"
+    },
+    {
+      "id": 71,
+      "slug": "dementia",
+      "title": "Dementia for People Who Don’t Have It",
+      "path": "/books/dementia/",
+      "link": "/books/dementia/",
+      "modified": "2026-12-27T14:05:28"
+    },
+    {
+      "id": 2279,
+      "slug": "childhood-autism",
+      "title": "Childhood Autism",
+      "path": "/books/childhood-autism/",
+      "link": "/books/childhood-autism/",
+      "modified": "2026-12-27T14:04:51"
+    }
+  ]
+}

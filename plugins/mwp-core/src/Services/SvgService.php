@@ -219,7 +219,7 @@ final class SvgService {
 		}
 
 		// Strip inline JavaScript event attributes (e.g. onload, onerror, onclick, onmouseover).
-		$clean = (string) preg_replace( '/\s*on[a-z0-9_-]+\s*=\s*(["\'][^"\']*["\']|[^\s>]+)/i', '', $clean );
+		$clean = (string) preg_replace( '/(?:\s+|(?<=["\']))on[a-z0-9_-]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $clean );
 
 		// Neutralise dangerous URI schemes in href, xlink:href, src, and action attributes.
 		$clean = (string) preg_replace(

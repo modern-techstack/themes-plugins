@@ -632,8 +632,9 @@ add_shortcode('mwp_reads_feed', static function (): string {
  */
 add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
     $parsed = shortcode_atts([
-        'movie' => 'publishing-skyscraper',
-        'label' => '',
+        'movie'       => 'publishing-skyscraper',
+        'label'       => '',
+        'always_show' => '0',
     ], is_array($atts) ? $atts : [], 'mwp_reads_sidebar_ads');
 
     $movie = sanitize_key((string) $parsed['movie']);
@@ -664,10 +665,13 @@ add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
         return '';
     }
 
-    $swf_src = add_query_arg('ver', (string) filemtime($swf_path), $swf_url);
+    $swf_src     = add_query_arg('ver', (string) filemtime($swf_path), $swf_url);
+    $always_show = in_array(strtolower((string) $parsed['always_show']), ['1', 'true', 'yes'], true);
+    $aside_attrs = $always_show ? ' data-reads-always-show="1"' : ' hidden';
 
     return sprintf(
-        '<aside class="reads-col-right" hidden aria-label="%s"><flash-player class="reads-flash-skyscraper__player" src="%s" scale-mode="exactFit" autoplay="true" loop="true"></flash-player></aside>',
+        '<aside class="reads-col-right"%s aria-label="%s"><flash-player class="reads-flash-skyscraper__player" src="%s" scale-mode="exactFit" autoplay="true" loop="true"></flash-player></aside>',
+        $aside_attrs,
         esc_attr($label),
         esc_url($swf_src)
     );
@@ -718,19 +722,19 @@ add_shortcode('mwp_reads_inline_signin_panel', static function (): string {
           <h2 class="reads-section-title" style="margin:0 0 0.5rem;">Author Account</h2>
           <p class="reads-signin-dialog__copy" style="margin:0 0 0.9rem;">Signed in as <strong data-mts-inline-email></strong></p>
           <div style="display:flex;flex-direction:column;gap:0.55rem;">
-            <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="<?php echo esc_url(home_url('/account/')); ?>">
+            <a class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" href="<?php echo esc_url(home_url('/account/')); ?>">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               <span>Account</span>
             </a>
-            <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="<?php echo esc_url(home_url('/upload/')); ?>">
+            <a class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" href="<?php echo esc_url(home_url('/upload/')); ?>">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               <span>Upload</span>
             </a>
-            <a class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" href="<?php echo esc_url(home_url('/submissions/')); ?>">
+            <a class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" href="<?php echo esc_url(home_url('/submissions/')); ?>">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               <span>Submissions</span>
             </a>
-            <button type="button" class="reads-btn reads-btn--secondary" style="width:100%;justify-content:center;" data-mts-inline-signout>
+            <button type="button" class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" data-mts-inline-signout>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Sign out</span>
             </button>
@@ -1148,6 +1152,35 @@ add_action('rest_api_init', static function (): void {
             $total_pages = (int) get_post_meta($book_id, '_mwp_book_pages_read_total', true);
             update_post_meta($book_id, '_mwp_book_pages_read_total', $total_pages + 1);
 
+            if ($entry['percent'] >= 100) {
+                $reader_key    = $entry['user_id'] > 0 ? 'u_' . $entry['user_id'] : 'ip_' . ($entry['ip_hash'] !== '' ? $entry['ip_hash'] : 'anon');
+                $transient_key = 'mwp_reads_finished_' . $book_id . '_' . $reader_key;
+                if (!get_transient($transient_key)) {
+                    set_transient($transient_key, 1, DAY_IN_SECONDS);
+                    $admin_email = (string) get_option('admin_email');
+                    if (is_email($admin_email)) {
+                        $book_title = wp_strip_all_tags((string) get_the_title($book_id));
+                        $book_url   = (string) get_permalink($book_id);
+                        $reader     = 'Guest reader';
+                        if ($entry['user_id'] > 0) {
+                            $user_obj = get_userdata($entry['user_id']);
+                            if ($user_obj instanceof WP_User) {
+                                $reader = $user_obj->display_name !== '' ? $user_obj->display_name . ' (' . $user_obj->user_email . ')' : $user_obj->user_email;
+                            }
+                        }
+                        $subject = sprintf('[Modern Publishing] Book finished: %s', $book_title);
+                        $message = sprintf(
+                            "A reader has finished reading \"%s\".\n\nBook: %s\nReader: %s\nFinished at: %s\n",
+                            $book_title,
+                            $book_url,
+                            $reader,
+                            $entry['timestamp']
+                        );
+                        wp_mail($admin_email, $subject, $message);
+                    }
+                }
+            }
+
             do_action('mwp_reads_reading_progress_event', $entry);
 
             return rest_ensure_response(['ok' => true]);
@@ -1454,7 +1487,7 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
             <?php foreach ($toc_chapters as $chapter) : ?>
               <li>
                 <?php if ('' !== $chapter['url']) : ?>
-                  <a class="reads-chapter-link" href="<?php echo esc_url($chapter['url']); ?>"><?php echo esc_html($chapter['title']); ?></a>
+                  <a class="reads-chapter-link" href="<?php echo esc_url($chapter['url']); ?>" data-reads-chapter-title="<?php echo esc_attr($chapter['title']); ?>"><?php echo esc_html($chapter['title']); ?></a>
                 <?php else : ?>
                   <?php echo esc_html($chapter['title']); ?>
                 <?php endif; ?>
@@ -2346,11 +2379,14 @@ add_shortcode('mwp_reads_footer', static function (): string {
     <footer class="reads-footer" role="contentinfo">
       <div class="reads-footer__inner">
         <div>
-          <h2 class="reads-footer__heading">Ecosystem</h2>
+          <h2 class="reads-footer__heading">Community</h2>
           <ul class="reads-footer__links">
-            <?php foreach ($ecosystem_links as $item) : ?>
-              <li><a href="<?php echo esc_url($item['url']); ?>"><?php echo esc_html($item['label']); ?></a></li>
-            <?php endforeach; ?>
+            <li><a href="/readers/">Readers</a></li>
+            <li><a href="/authors/">Authors</a></li>
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/e-reader/">E-Reader</a></li>
+            <li><a href="/how-it-works/">How It Works</a></li>
+            <li><a href="/upload/">Upload</a></li>
           </ul>
         </div>
         <div>
@@ -2370,14 +2406,11 @@ add_shortcode('mwp_reads_footer', static function (): string {
           </ul>
         </div>
         <div>
-          <h2 class="reads-footer__heading">Community</h2>
+          <h2 class="reads-footer__heading">Ecosystem</h2>
           <ul class="reads-footer__links">
-            <li><a href="/membership/">Membership</a></li>
-            <li><a href="/e-reader/">E-Reader</a></li>
-            <li><a href="/how-it-works/">How It Works</a></li>
-            <li><a href="/upload/">Upload</a></li>
-            <li><a href="/authors/">Authors</a></li>
-            <li><a href="/readers/">Readers</a></li>
+            <?php foreach ($ecosystem_links as $item) : ?>
+              <li><a href="<?php echo esc_url($item['url']); ?>"><?php echo esc_html($item['label']); ?></a></li>
+            <?php endforeach; ?>
           </ul>
         </div>
       </div>
@@ -2470,7 +2503,8 @@ add_shortcode('mwp_reads_submit_manuscript', static function (): string {
       .mwp-submit-banner--info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
       .mwp-submissions-history{padding-top:1.5rem;border-top:1px solid #e2e8f0}
       .mwp-submission-list{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.75rem}
-      .mwp-submission-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:8px;flex-wrap:wrap}
+      .mwp-submission-item{display:flex;flex-direction:column;gap:.65rem;padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:8px}
+      .mwp-submission-item__top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
       .mwp-pub-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:.25rem}
       .mwp-pub-card{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:.9rem 1rem;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
       .mwp-pub-card:hover{border-color:#94a3b8}
@@ -2502,7 +2536,17 @@ add_shortcode('mwp_reads_submit_manuscript', static function (): string {
       .mwp-confirm-danger{display:inline-flex;align-items:center;gap:.45rem;background:#b91c1c;color:#fff;border:0;border-radius:6px;padding:.55rem 1rem;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
       .mwp-confirm-danger:disabled{opacity:.6;cursor:not-allowed}
       .mwp-submission-item__main{display:flex;flex-direction:column;gap:.2rem}
+      .mwp-submission-item__subtitle{font-size:.875rem;color:#334155}
       .mwp-submission-item__meta{font-size:.8125rem;color:#64748b}
+      .mwp-submission-item__file{font-size:.8125rem;color:#475569}
+      .mwp-submission-item__pitch{margin:0;padding:.6rem .75rem;border-left:2px solid #cbd5e1;background:#f8fafc;border-radius:0 6px 6px 0;font-size:.875rem;line-height:1.5;color:#334155;white-space:pre-wrap}
+      .mwp-submission-emails{display:flex;flex-direction:column;gap:.45rem;padding-top:.6rem;border-top:1px solid #e2e8f0}
+      .mwp-submission-emails__label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+      .mwp-submission-emails__list{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+      .mwp-submission-email{padding:.6rem .75rem;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc}
+      .mwp-submission-email__head{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.875rem;color:#0f172a}
+      .mwp-submission-email__date{font-size:.75rem;color:#64748b}
+      .mwp-submission-email__body{margin:.35rem 0 0;font-size:.8125rem;line-height:1.5;color:#334155;white-space:pre-wrap}
       .mwp-submission-status{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.25rem .6rem;border-radius:999px;background:#f1f5f9;color:#334155}
       .mwp-submission-status--agreed,.mwp-submission-status--published{background:#dcfce7;color:#166534}
       .mwp-submission-status--declined{background:#fee2e2;color:#991b1b}

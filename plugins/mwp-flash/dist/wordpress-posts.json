@@ -1,8 +1,17 @@
 {
-  "generatedAt": "2026-12-29T13:20:12.833Z",
+  "generatedAt": "2026-12-29T16:13:00.698Z",
   "source": "http://localhost:8080",
   "count": 10,
   "posts": [
+    {
+      "id": 723,
+      "slug": "xml-sitemaps-and-robots-txt-in-wordpress",
+      "title": "XML Sitemaps and robots.txt",
+      "path": "/xml-sitemaps-and-robots-txt-in-wordpress/",
+      "link": "/xml-sitemaps-and-robots-txt-in-wordpress/",
+      "modified": "2026-12-29T16:09:50",
+      "excerpt": "How to use WordPress’s built-in XML sitemap and robots.txt cleanly so crawlers focus on valuable pages rather than utility routes."
+    },
     {
       "id": 709,
       "slug": "zero-trust-security-for-wordpress-fleets",
@@ -83,15 +92,6 @@
       "link": "/what-is-wp-cron/",
       "modified": "2026-12-29T09:34:43",
       "excerpt": "Plain English explanation of WP-Cron: how WordPress runs scheduled posts and background tasks, and why high-traffic or quiet sites replace it."
-    },
-    {
-      "id": 699,
-      "slug": "what-is-jquery-migrate",
-      "title": "What Is jQuery Migrate?",
-      "path": "/what-is-jquery-migrate/",
-      "link": "/what-is-jquery-migrate/",
-      "modified": "2026-12-29T09:33:12",
-      "excerpt": "Plain English explanation of jQuery Migrate in WordPress: why it loads on older sites and what happens when you update WordPress."
     }
   ]
 }

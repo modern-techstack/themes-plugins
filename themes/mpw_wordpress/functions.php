@@ -999,40 +999,37 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
     </section>
 
     <?php if ($example_page instanceof \WP_Post && $example_page->post_status === 'publish') :
+        $example_url       = (string) get_permalink($example_page->ID);
         $example_thumb_id  = (int) get_post_thumbnail_id($example_page->ID);
         $example_thumb_alt = $example_thumb_id > 0
             ? trim((string) get_post_meta($example_thumb_id, '_wp_attachment_image_alt', true))
             : '';
         $example_heading = $example_thumb_alt !== '' ? $example_thumb_alt : $example_page->post_title;
+        $example_summary = trim((string) get_post_field('post_excerpt', $example_page->ID));
+        if ($example_summary === '') {
+            $plain = trim(wp_strip_all_tags(strip_shortcodes((string) $example_page->post_content)));
+            $plain = (string) preg_replace('/^Government Standard\s+/i', '', $plain);
+            $decoded_heading = html_entity_decode($example_heading, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            foreach ([$decoded_heading, $example_heading, (string) $example_page->post_title] as $prefix) {
+                if ($prefix !== '' && stripos($plain, $prefix) === 0) {
+                    $plain = ltrim(substr($plain, strlen($prefix)));
+                }
+            }
+            if (preg_match('/^(.+?[.!?])(?:\s|$)/', $plain, $sentence_match) && str_word_count($sentence_match[1]) >= 12) {
+                $example_summary = $sentence_match[1];
+            } else {
+                $example_summary = wp_trim_words($plain, 24, '...');
+            }
+        }
         ?>
         <section id="featured-example" class="mpw-section mpw-section--slate" aria-labelledby="mpw-example-heading">
             <div class="mpw-container">
-                <a class="mpw-hero-showcase mpw-hero-showcase--link" href="<?php echo esc_url((string) get_permalink($example_page->ID)); ?>" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;gap:1.5rem;">
-                    <div>
-                        <span class="mpw-section-eyebrow"><?php echo esc_html($example_page->post_title); ?></span>
-                        <h2 id="mpw-example-heading" class="mpw-hero-showcase-title" style="margin:0.35rem 0 0.5rem;font-size:1.35rem;line-height:1.25;">
-                            <?php echo esc_html($example_heading); ?>
-                        </h2>
-                        <span class="mpw-hero-showcase-lead" style="display:block;">
-                            <?php echo esc_html(mpw_wordpress_excerpt((int) $example_page->ID, 28)); ?>
-                        </span>
-                    </div>
+                <div class="mpw-example-grid">
+                    <div class="mpw-example-body"><span class="mpw-section-eyebrow"><?php echo esc_html($example_page->post_title); ?></span><h2 id="mpw-example-heading" class="mpw-section-title mpw-example-title"><?php echo esc_html($example_heading); ?></h2><?php if ($example_summary !== '') : ?><p class="mpw-section-lead mpw-example-lead"><?php echo esc_html($example_summary); ?></p><?php endif; ?><div class="mpw-example-actions"><a class="mpw-btn mpw-btn--primary" href="<?php echo esc_url($example_url); ?>"><span><?php esc_html_e('Explore live example', 'mpw_wordpress'); ?></span><span aria-hidden="true">&#8594;</span></a></div></div>
                     <?php if ($example_thumb_id > 0) : ?>
-                        <span style="display:block;">
-                            <?php
-                            echo wp_get_attachment_image(
-                                $example_thumb_id,
-                                'large',
-                                false,
-                                [
-                                    'style'   => 'width:100%;height:auto;display:block;',
-                                    'loading' => 'eager',
-                                ]
-                            );
-                            ?>
-                        </span>
+                        <div class="mpw-example-media-wrap"><a class="mpw-example-media" href="<?php echo esc_url($example_url); ?>" aria-label="<?php echo esc_attr($example_heading); ?>"><?php echo wp_get_attachment_image($example_thumb_id, 'large', false, ['class' => 'mpw-example-img', 'loading' => 'eager']); ?></a></div>
                     <?php endif; ?>
-                </a>
+                </div>
             </div>
         </section>
     <?php endif; ?>

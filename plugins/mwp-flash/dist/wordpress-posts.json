@@ -1,8 +1,35 @@
 {
-  "generatedAt": "2026-12-29T09:57:15.969Z",
+  "generatedAt": "2026-12-29T11:18:55.569Z",
   "source": "http://localhost:8080",
   "count": 10,
   "posts": [
+    {
+      "id": 708,
+      "slug": "containerised-wordpress-with-docker",
+      "title": "Containerised WordPress with Docker",
+      "path": "/containerised-wordpress-with-docker/",
+      "link": "/containerised-wordpress-with-docker/",
+      "modified": "2026-12-29T10:58:19",
+      "excerpt": "How Docker Compose eliminates ‘works on my machine’ surprises by pinning PHP, MariaDB, Caddy, and WP-CLI in reproducible containers."
+    },
+    {
+      "id": 726,
+      "slug": "internal-linking-and-topic-clusters",
+      "title": "Internal Linking and Topic Clusters",
+      "path": "/internal-linking-and-topic-clusters/",
+      "link": "/internal-linking-and-topic-clusters/",
+      "modified": "2026-12-29T10:57:09",
+      "excerpt": "How descriptive internal links and structured topic hubs help readers and search crawlers discover your best WordPress content."
+    },
+    {
+      "id": 693,
+      "slug": "what-is-a-brute-force-login-attack",
+      "title": "What Is a Brute-Force Login Attack?",
+      "path": "/what-is-a-brute-force-login-attack/",
+      "link": "/what-is-a-brute-force-login-attack/",
+      "modified": "2026-12-29T10:03:28",
+      "excerpt": "Plain English explanation of brute-force login attacks against wp-login.php and practical ways to lock down your admin area."
+    },
     {
       "id": 687,
       "slug": "what-is-the-wordpress-media-library",
@@ -65,33 +92,6 @@
       "link": "/what-is-wp-query-in-wordpress/",
       "modified": "2026-12-29T09:31:14",
       "excerpt": "Plain English explanation of WP_Query: the engine that turns URLs and block settings into lists of WordPress posts."
-    },
-    {
-      "id": 709,
-      "slug": "zero-trust-security-for-wordpress-fleets",
-      "title": "Zero Trust Security",
-      "path": "/zero-trust-security-for-wordpress-fleets/",
-      "link": "/zero-trust-security-for-wordpress-fleets/",
-      "modified": "2026-12-29T08:59:42",
-      "excerpt": "Applying Zero Trust principles to WordPress: edge admin lockdown, rotating CSPRNG credentials, least-privilege roles, and strict sanitisation."
-    },
-    {
-      "id": 715,
-      "slug": "replacing-manual-ftp",
-      "title": "Replacing Manual FTP",
-      "path": "/replacing-manual-ftp/",
-      "link": "/replacing-manual-ftp/",
-      "modified": "2026-12-29T08:33:51",
-      "excerpt": "Move away from editing live PHP over FTP by versioning themes and plugins in Git, testing in Docker, and automating deployments."
-    },
-    {
-      "id": 714,
-      "slug": "hardening-an-exposed-legacy-wordpress-admin",
-      "title": "Hardening an Exposed Legacy WordPress Admin",
-      "path": "/hardening-an-exposed-legacy-wordpress-admin/",
-      "link": "/hardening-an-exposed-legacy-wordpress-admin/",
-      "modified": "2026-12-29T08:25:35",
-      "excerpt": "Lock down legacy WordPress authentication, rotate weak salts and passwords, and remove public admin attack surfaces."
     }
   ]
 }

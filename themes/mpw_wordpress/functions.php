@@ -1241,24 +1241,27 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
         return '';
     }
 
-    $is_single_post = $post_obj->post_type === 'post';
-    $word_count     = str_word_count(wp_strip_all_tags((string) $post_obj->post_content));
-    $read_mins      = max(1, (int) ceil($word_count / 200));
-    $published_date = get_the_date('j F Y', $post_id);
-    $modified_ts    = (int) get_post_modified_time('U', true, $post_id);
-    $modified_ago   = sprintf(
-        /* translators: %s: human-readable time difference */
-        __('%s ago', 'mpw_wordpress'),
-        human_time_diff($modified_ts, time())
-    );
-    $cats           = $is_single_post ? get_the_category($post_id) : [];
-    $tags           = $is_single_post ? get_the_tags($post_id) : [];
-    $archive_url    = (string) get_post_type_archive_link('post');
     $thumb_id       = (int) get_post_thumbnail_id($post_id);
     $thumb_alt      = $thumb_id > 0 ? trim((string) get_post_meta($thumb_id, '_wp_attachment_image_alt', true)) : '';
     $thumb_link_url = ($post_obj->post_type === 'page' && $post_obj->post_name === 'examples')
         ? 'https://govmint.modern-wordpress.pro'
         : '';
+
+    $is_get_started = $post_obj->post_type === 'page'
+        && in_array($post_obj->post_name, ['get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'], true);
+    $swf_src        = '';
+    if (!$is_get_started) {
+        $swf_rel  = 'dist/movies/wordpress-skyscraper.swf.js';
+        $swf_path = defined('MODERN_FLASH_DIR')
+            ? MODERN_FLASH_DIR . $swf_rel
+            : WP_PLUGIN_DIR . '/mwp-flash/' . $swf_rel;
+        $swf_url = defined('MODERN_FLASH_URL')
+            ? MODERN_FLASH_URL . $swf_rel
+            : content_url('plugins/mwp-flash/' . $swf_rel);
+        if (is_readable($swf_path)) {
+            $swf_src = add_query_arg('ver', (string) filemtime($swf_path), $swf_url);
+        }
+    }
 
     ob_start();
     ?>
@@ -1286,38 +1289,45 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
             <?php endif; ?>
         </figure>
     <?php endif; ?>
-    <div class="mpw-single-meta-card">
-        <div class="mpw-single-meta-row mpw-single-meta-contact">
-            <?php echo mpw_wordpress_render_contact_form(true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+    <?php if ($swf_src !== '') : ?>
+        <div class="mpw-flash-skyscraper">
+            <flash-player
+                class="mpw-flash-skyscraper__player"
+                src="<?php echo esc_url($swf_src); ?>"
+                scale-mode="exactFit"
+                autoplay="true"
+                loop="true"
+                style="display:block;width:300px;height:600px;margin:0 auto;"
+            ></flash-player>
         </div>
+    <?php endif; ?>
+    <?php
+    return mpw_wordpress_compact_html((string) ob_get_clean());
+});
 
-        <?php if (!empty($tags) && !is_wp_error($tags)) : ?>
-            <div class="mpw-single-meta-row">
-                <span class="mpw-single-meta-label"><?php esc_html_e('Tags', 'mpw_wordpress'); ?></span>
-                <div class="mpw-single-tags">
-                    <?php foreach ($tags as $tag_item) : ?>
-                        <a class="mpw-filter-pill mpw-single-tag-pill" href="<?php echo esc_url((string) get_tag_link($tag_item->term_id)); ?>">
-                            <?php echo esc_html($tag_item->name); ?>
-                        </a>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-        <?php endif; ?>
+/**
+ * Shortcode: Post Tags rendered below the main body content.
+ */
+add_shortcode('mpw_wordpress_post_tags', static function (): string {
+    $post_id = get_queried_object_id();
+    if ($post_id <= 0 || get_post_type($post_id) !== 'post') {
+        return '';
+    }
 
-        <?php if ($is_single_post) : ?>
-            <div class="mpw-single-meta-row">
-                <span class="mpw-single-meta-label"><?php esc_html_e('Published', 'mpw_wordpress'); ?></span>
-                <time class="mpw-single-meta-value" datetime="<?php echo esc_attr((string) get_the_date('c', $post_id)); ?>">
-                    <?php echo esc_html((string) $published_date); ?>
-                </time>
-            </div>
-        <?php endif; ?>
+    $tags = get_the_tags($post_id);
+    if (empty($tags) || is_wp_error($tags)) {
+        return '';
+    }
 
-        <div class="mpw-single-meta-row">
-            <span class="mpw-single-meta-label"><?php esc_html_e('Updated', 'mpw_wordpress'); ?></span>
-            <time class="mpw-single-meta-value" datetime="<?php echo esc_attr((string) get_the_modified_date('c', $post_id)); ?>">
-                <?php echo esc_html($modified_ago); ?>
-            </time>
+    ob_start();
+    ?>
+    <div class="mpw-single-body-tags">
+        <div class="mpw-single-tags">
+            <?php foreach ($tags as $tag_item) : ?>
+                <a class="mpw-filter-pill mpw-single-tag-pill" href="<?php echo esc_url((string) get_tag_link($tag_item->term_id)); ?>">
+                    <?php echo esc_html($tag_item->name); ?>
+                </a>
+            <?php endforeach; ?>
         </div>
     </div>
     <?php
@@ -1399,8 +1409,8 @@ add_shortcode('mpw_wordpress_post_nav', static function (): string {
     ?>
     <nav class="mpw-post-nav" aria-label="<?php esc_attr_e('Article Navigation', 'mpw_wordpress'); ?>">
         <?php if ($prev instanceof \WP_Post) : ?>
-            <a class="mpw-post-nav-link" href="<?php echo esc_url((string) get_permalink($prev->ID)); ?>">
-                <span class="mpw-post-nav-dir"><?php esc_html_e('Previous Guide', 'mpw_wordpress'); ?></span>
+            <a class="mpw-post-nav-link" href="<?php echo esc_url((string) get_permalink($prev->ID)); ?>" aria-label="<?php echo esc_attr(sprintf(__('Previous: %s', 'mpw_wordpress'), $prev->post_title)); ?>">
+                <span class="mpw-post-nav-dir" aria-hidden="true">&larr;</span>
                 <span class="mpw-post-nav-label"><?php echo esc_html($prev->post_title); ?></span>
             </a>
         <?php else : ?>
@@ -1408,8 +1418,8 @@ add_shortcode('mpw_wordpress_post_nav', static function (): string {
         <?php endif; ?>
 
         <?php if ($next instanceof \WP_Post) : ?>
-            <a class="mpw-post-nav-link" href="<?php echo esc_url((string) get_permalink($next->ID)); ?>" style="text-align: right;">
-                <span class="mpw-post-nav-dir"><?php esc_html_e('Next Guide', 'mpw_wordpress'); ?></span>
+            <a class="mpw-post-nav-link" href="<?php echo esc_url((string) get_permalink($next->ID)); ?>" style="text-align: right;" aria-label="<?php echo esc_attr(sprintf(__('Next: %s', 'mpw_wordpress'), $next->post_title)); ?>">
+                <span class="mpw-post-nav-dir" aria-hidden="true">&rarr;</span>
                 <span class="mpw-post-nav-label"><?php echo esc_html($next->post_title); ?></span>
             </a>
         <?php endif; ?>
@@ -2263,7 +2273,7 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
                             <?php esc_html_e('WordPress URL', 'mpw_wordpress'); ?>
                         </label>
                         <input
-                            type="url"
+                            type="text"
                             id="<?php echo esc_attr($uid . '-site'); ?>"
                             name="site_url"
                             class="mpw-contact-input"
@@ -2378,8 +2388,6 @@ add_action('wp_footer', static function (): void {
                 });
 
                 const emailVal = emailInput.value.trim();
-                const siteUrlInput = form.querySelector('[name="site_url"]');
-                const siteUrlVal = siteUrlInput ? siteUrlInput.value.trim() : '';
 
                 let firstInvalid = null;
                 let errorMessage = '';
@@ -2387,9 +2395,6 @@ add_action('wp_footer', static function (): void {
                 if (!emailVal || !emailInput.checkValidity()) {
                     firstInvalid = emailInput;
                     errorMessage = 'Please enter a valid email address.';
-                } else if (siteUrlInput && siteUrlVal && !siteUrlInput.checkValidity()) {
-                    firstInvalid = siteUrlInput;
-                    errorMessage = 'Please enter a valid WordPress URL (for example, https://example.com).';
                 } else {
                     const fallbackInvalid = form.querySelector(':invalid');
                     if (fallbackInvalid) {

@@ -1393,6 +1393,7 @@ body a.mpw-filter-pill--active,
 .mpw-flash-skyscraper {
   display: flex;
   justify-content: center;
+  margin: 0 0 1.25rem;
 }
 
 .mpw-sidebar-featured-image {
@@ -1453,6 +1454,10 @@ body a.mpw-filter-pill--active,
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--wp--preset--color--charcoal-1, #1e1e1e);
+}
+
+.mpw-single-body-tags {
+  margin-top: 1.5rem;
 }
 
 .mpw-single-tags {
@@ -1520,9 +1525,7 @@ body a.mpw-filter-pill--active,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--wp--preset--color--light-grey-1, #d9d9d9);
+  margin-top: 2rem;
 }
 
 @media (max-width: 640px) {

@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-29T09:57:16.155Z",
+  "source": "http://localhost:8080",
+  "count": 4,
+  "items": [
+    {
+      "label": "Example",
+      "path": "/example/",
+      "url": "/example/",
+      "cta": false
+    },
+    {
+      "label": "Plain English",
+      "path": "/category/plain-english/",
+      "url": "/category/plain-english/",
+      "cta": false
+    },
+    {
+      "label": "Pricing",
+      "path": "/pricing/",
+      "url": "/pricing/",
+      "cta": false
+    },
+    {
+      "label": "Get started",
+      "path": "/get-started/",
+      "url": "/get-started/",
+      "cta": true
+    }
+  ]
+}

@@ -1,8 +1,80 @@
 {
-  "generatedAt": "2026-12-29T08:46:31.009Z",
+  "generatedAt": "2026-12-29T09:57:15.969Z",
   "source": "http://localhost:8080",
   "count": 10,
   "posts": [
+    {
+      "id": 687,
+      "slug": "what-is-the-wordpress-media-library",
+      "title": "What Is the WordPress Media Library?",
+      "path": "/what-is-the-wordpress-media-library/",
+      "link": "/what-is-the-wordpress-media-library/",
+      "modified": "2026-12-29T09:43:26",
+      "excerpt": "Plain English explanation of the WordPress Media Library: how WordPress stores, resizes, and serves your images behind the scenes."
+    },
+    {
+      "id": 725,
+      "slug": "image-seo-in-wordpress",
+      "title": "Image SEO in WordPress",
+      "path": "/image-seo-in-wordpress/",
+      "link": "/image-seo-in-wordpress/",
+      "modified": "2026-12-29T09:41:44",
+      "excerpt": "Practical image SEO habits for WordPress: meaningful filenames, accurate alt text, explicit dimensions, and fast WebP delivery."
+    },
+    {
+      "id": 695,
+      "slug": "what-is-a-php-version-upgrade",
+      "title": "What Is a PHP Version Upgrade?",
+      "path": "/what-is-a-php-version-upgrade/",
+      "link": "/what-is-a-php-version-upgrade/",
+      "modified": "2026-12-29T09:39:54",
+      "excerpt": "Plain English explanation of PHP upgrades in WordPress: why old plugins break on PHP 8.2+ and how to upgrade safely."
+    },
+    {
+      "id": 698,
+      "slug": "what-are-shortcodes-in-wordpress",
+      "title": "What Are Shortcodes?",
+      "path": "/what-are-shortcodes-in-wordpress/",
+      "link": "/what-are-shortcodes-in-wordpress/",
+      "modified": "2026-12-29T09:35:58",
+      "excerpt": "Plain English explanation of WordPress shortcodes, why older sites are full of square-bracket tags, and how blocks replace them."
+    },
+    {
+      "id": 701,
+      "slug": "what-is-wp-cron",
+      "title": "What Is WP-Cron?",
+      "path": "/what-is-wp-cron/",
+      "link": "/what-is-wp-cron/",
+      "modified": "2026-12-29T09:34:43",
+      "excerpt": "Plain English explanation of WP-Cron: how WordPress runs scheduled posts and background tasks, and why high-traffic or quiet sites replace it."
+    },
+    {
+      "id": 699,
+      "slug": "what-is-jquery-migrate",
+      "title": "What Is jQuery Migrate?",
+      "path": "/what-is-jquery-migrate/",
+      "link": "/what-is-jquery-migrate/",
+      "modified": "2026-12-29T09:33:12",
+      "excerpt": "Plain English explanation of jQuery Migrate in WordPress: why it loads on older sites and what happens when you update WordPress."
+    },
+    {
+      "id": 706,
+      "slug": "what-is-wp-query-in-wordpress",
+      "title": "What Is WP_Query?",
+      "path": "/what-is-wp-query-in-wordpress/",
+      "link": "/what-is-wp-query-in-wordpress/",
+      "modified": "2026-12-29T09:31:14",
+      "excerpt": "Plain English explanation of WP_Query: the engine that turns URLs and block settings into lists of WordPress posts."
+    },
+    {
+      "id": 709,
+      "slug": "zero-trust-security-for-wordpress-fleets",
+      "title": "Zero Trust Security",
+      "path": "/zero-trust-security-for-wordpress-fleets/",
+      "link": "/zero-trust-security-for-wordpress-fleets/",
+      "modified": "2026-12-29T08:59:42",
+      "excerpt": "Applying Zero Trust principles to WordPress: edge admin lockdown, rotating CSPRNG credentials, least-privilege roles, and strict sanitisation."
+    },
     {
       "id": 715,
       "slug": "replacing-manual-ftp",
@@ -20,78 +92,6 @@
       "link": "/hardening-an-exposed-legacy-wordpress-admin/",
       "modified": "2026-12-29T08:25:35",
       "excerpt": "Lock down legacy WordPress authentication, rotate weak salts and passwords, and remove public admin attack surfaces."
-    },
-    {
-      "id": 666,
-      "slug": "why-you-dont-need-to-throw-away-your-old-wordpress-site",
-      "title": "Why You Don’t Need to Throw Away Your Old WordPress Site",
-      "path": "/why-you-dont-need-to-throw-away-your-old-wordpress-site/",
-      "link": "/why-you-dont-need-to-throw-away-your-old-wordpress-site/",
-      "modified": "2026-12-06T14:33:45",
-      "excerpt": "Throwing away an old WordPress site wastes sunk cost and risks years of SEO. Incremental modernisation keeps what works."
-    },
-    {
-      "id": 709,
-      "slug": "zero-trust-security-for-wordpress-fleets",
-      "title": "Zero Trust Security for WordPress Fleets: Control, Don’t Assume Trust",
-      "path": "/zero-trust-security-for-wordpress-fleets/",
-      "link": "/zero-trust-security-for-wordpress-fleets/",
-      "modified": "2026-12-06T09:45:00",
-      "excerpt": "Applying Zero Trust principles to WordPress: edge admin lockdown, rotating CSPRNG credentials, least-privilege roles, and strict sanitisation."
-    },
-    {
-      "id": 713,
-      "slug": "modernising-legacy-media-libraries-and-assets",
-      "title": "Modernising Legacy Media Libraries and Render-Blocking Assets",
-      "path": "/modernising-legacy-media-libraries-and-assets/",
-      "link": "/modernising-legacy-media-libraries-and-assets/",
-      "modified": "2026-12-05T15:45:00",
-      "excerpt": "Trim megabytes off legacy WordPress pages by converting old images to WebP, fixing thumbnails, and dequeuing unused scripts."
-    },
-    {
-      "id": 726,
-      "slug": "internal-linking-and-topic-clusters",
-      "title": "Internal Linking and Topic Clusters: Turning Scattered Posts into Authority",
-      "path": "/internal-linking-and-topic-clusters/",
-      "link": "/internal-linking-and-topic-clusters/",
-      "modified": "2026-12-05T13:00:00",
-      "excerpt": "How descriptive internal links and structured topic hubs help readers and search crawlers discover your best WordPress content."
-    },
-    {
-      "id": 708,
-      "slug": "containerised-wordpress-with-docker",
-      "title": "Containerised WordPress with Docker: Identical Dev and Production Environments",
-      "path": "/containerised-wordpress-with-docker/",
-      "link": "/containerised-wordpress-with-docker/",
-      "modified": "2026-12-05T11:30:00",
-      "excerpt": "How Docker Compose eliminates ‘works on my machine’ surprises by pinning PHP, MariaDB, Caddy, and WP-CLI in reproducible containers."
-    },
-    {
-      "id": 712,
-      "slug": "auditing-and-pruning-a-bloated-plugin-stack",
-      "title": "Auditing and Pruning a Bloated 40-Plugin WordPress Stack",
-      "path": "/auditing-and-pruning-a-bloated-plugin-stack/",
-      "link": "/auditing-and-pruning-a-bloated-plugin-stack/",
-      "modified": "2026-12-05T09:15:00",
-      "excerpt": "How to audit 40 overlapping plugins, replace trivial utilities with lean MU-plugin code, and clear database autoload bloat."
-    },
-    {
-      "id": 711,
-      "slug": "upgrading-legacy-php-7-codebases-to-modern-php-8",
-      "title": "Upgrading Legacy PHP 7 Codebases to Modern PHP 8.2+",
-      "path": "/upgrading-legacy-php-7-codebases-to-modern-php-8/",
-      "link": "/upgrading-legacy-php-7-codebases-to-modern-php-8/",
-      "modified": "2026-12-04T14:30:00",
-      "excerpt": "A practical path for bringing old PHP 7.x WordPress themes and plugins onto supported PHP 8.2+ without crashing production."
-    },
-    {
-      "id": 707,
-      "slug": "running-wordpress-on-dedicated-virtual-machines",
-      "title": "Running WordPress on Dedicated Virtual Machines Without Hosting Lock-In",
-      "path": "/running-wordpress-on-dedicated-virtual-machines/",
-      "link": "/running-wordpress-on-dedicated-virtual-machines/",
-      "modified": "2026-12-04T10:15:00",
-      "excerpt": "Why running WordPress on a standard Linux virtual machine beats proprietary managed hosting panels for control, cost, and portability."
     }
   ]
 }

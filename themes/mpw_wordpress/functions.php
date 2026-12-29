@@ -253,6 +253,40 @@ function mpw_wordpress_excerpt(int $post_id, int $word_limit = 24): string
 /**
  * Render a reusable article/guide card.
  */
+/**
+ * Pick the single most defining tag for a post, preferring tags named in the title
+ * and breaking ties by lowest post count (highest specificity).
+ */
+function mpw_wordpress_pick_defining_tag(int $post_id, string $title, string $exclude_slug = ''): ?\WP_Term
+{
+    $tags = get_the_tags($post_id);
+    if (!is_array($tags) || empty($tags)) {
+        return null;
+    }
+
+    $candidates = array_values(array_filter(
+        $tags,
+        static fn ($tag): bool => $tag instanceof \WP_Term && $tag->slug !== $exclude_slug
+    ));
+    if (empty($candidates)) {
+        return null;
+    }
+
+    $norm_title = strtolower((string) preg_replace('/[^a-z0-9]+/i', '', $title));
+    usort($candidates, static function (\WP_Term $a, \WP_Term $b) use ($norm_title): int {
+        $norm_a = strtolower((string) preg_replace('/[^a-z0-9]+/i', '', $a->name));
+        $norm_b = strtolower((string) preg_replace('/[^a-z0-9]+/i', '', $b->name));
+        $in_a   = ($norm_a !== '' && str_contains($norm_title, $norm_a)) ? 1 : 0;
+        $in_b   = ($norm_b !== '' && str_contains($norm_title, $norm_b)) ? 1 : 0;
+        if ($in_a !== $in_b) {
+            return $in_b <=> $in_a;
+        }
+        return $a->count <=> $b->count;
+    });
+
+    return $candidates[0];
+}
+
 function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): string
 {
     $post_id   = (int) $item->ID;
@@ -262,13 +296,30 @@ function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): stri
     $cats      = get_the_category($post_id);
     $badge     = '';
 
-    if (!empty($cats) && $cats[0] instanceof \WP_Term) {
+    $queried_cat = is_category() ? get_queried_object() : null;
+    if (
+        $queried_cat instanceof \WP_Term
+        && !empty($cats)
+        && $cats[0] instanceof \WP_Term
+        && (int) $cats[0]->term_id === (int) $queried_cat->term_id
+    ) {
+        $defining_tag = mpw_wordpress_pick_defining_tag($post_id, $title, $queried_cat->slug);
+        if ($defining_tag instanceof \WP_Term) {
+            $badge = sprintf(
+                '<a class="mpw-badge" href="%s">%s</a>',
+                esc_url((string) get_tag_link($defining_tag->term_id)),
+                esc_html($defining_tag->name)
+            );
+        }
+    }
+
+    if ($badge === '' && !empty($cats) && $cats[0] instanceof \WP_Term) {
         $badge = sprintf(
             '<a class="mpw-badge" href="%s">%s</a>',
             esc_url((string) get_category_link($cats[0]->term_id)),
             esc_html($cats[0]->name)
         );
-    } elseif ($item->post_type === 'page') {
+    } elseif ($badge === '' && $item->post_type === 'page') {
         $badge = '<span class="mpw-badge">' . esc_html__('Core Guide', 'mpw_wordpress') . '</span>';
     }
 
@@ -455,23 +506,40 @@ function mpw_wordpress_gov_banner_html(): string {
 }
 
 /**
- * Shortcode: Site Header.
+ * Resolve the primary modernisation pathway page across historical slugs.
+ *
+ * @return \WP_Post|null
  */
-add_shortcode('mpw_wordpress_header', static function (): string {
-    $site_name = get_bloginfo('name');
-    $home_url  = home_url('/');
-    $cats      = mpw_wordpress_get_active_categories(4);
-    $examples  = get_page_by_path('examples');
-    $glossary  = get_page_by_path('plain-english-glossary');
-    $pathway   = get_page_by_path('modernise-your-wordpress-site') ?? get_page_by_path('modernise-today') ?? get_page_by_path('modernise');
-    $pricing   = get_page_by_path('pricing');
-    $work      = get_page_by_path('work-with-us');
+function mpw_wordpress_get_pathway_page(): ?\WP_Post {
+    foreach (['get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'] as $slug) {
+        $page = get_page_by_path($slug);
+        if ($page instanceof \WP_Post && $page->post_status === 'publish') {
+            return $page;
+        }
+    }
 
-    $excluded_slugs = ['architecture', 'seo'];
+    return null;
+}
+
+/**
+ * Build the primary header navigation items for Modern WordPress.
+ *
+ * @param bool $include_work Whether to append the Work With Us link.
+ * @return array<int, array{label:string,url:string,current:bool,cta?:bool}>
+ */
+function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
+    $cats     = mpw_wordpress_get_active_categories(4);
+    $examples = get_page_by_path('example') ?? get_page_by_path('examples');
+    $glossary = get_page_by_path('plain-english-glossary');
+    $pathway  = mpw_wordpress_get_pathway_page();
+    $pricing  = get_page_by_path('pricing');
+    $work     = $include_work ? get_page_by_path('work-with-us') : null;
+
+    $excluded_slugs = ['architecture', 'seo', 'modernise'];
     $nav_cats = array_values(array_filter(
         $cats,
         static fn (\WP_Term $cat): bool => !in_array($cat->slug, $excluded_slugs, true)
-            && !($pathway instanceof \WP_Post && ($cat->slug === 'modernise' || $cat->slug === 'modernise-today' || $cat->slug === 'modernise-your-wordpress-site' || $cat->name === $pathway->post_title))
+            && !($pathway instanceof \WP_Post && ($cat->slug === 'get-started' || $cat->slug === 'modernise-now' || $cat->slug === 'modernise-today' || $cat->slug === 'modernise-your-wordpress-site' || $cat->name === $pathway->post_title))
     ));
     $nav_items = [];
     if ($examples instanceof \WP_Post) {
@@ -488,13 +556,6 @@ add_shortcode('mpw_wordpress_header', static function (): string {
             'current' => is_category($cat->term_id),
         ];
     }
-    if ($pathway instanceof \WP_Post) {
-        $nav_items[] = [
-            'label'   => __('Modernise Now', 'mpw_wordpress'),
-            'url'     => (string) get_permalink($pathway->ID),
-            'current' => is_page($pathway->ID),
-        ];
-    }
     if ($glossary instanceof \WP_Post) {
         $nav_items[] = [
             'label'   => __('Glossary', 'mpw_wordpress'),
@@ -509,6 +570,35 @@ add_shortcode('mpw_wordpress_header', static function (): string {
             'current' => is_page($pricing->ID),
         ];
     }
+    if ($pathway instanceof \WP_Post) {
+        $nav_items[] = [
+            'label'   => $pathway->post_title,
+            'url'     => (string) get_permalink($pathway->ID),
+            'current' => is_page($pathway->ID),
+            'cta'     => true,
+            'outline' => true,
+        ];
+    }
+    if ($work instanceof \WP_Post) {
+        $nav_items[] = [
+            'label'   => $work->post_title,
+            'url'     => (string) get_permalink($work->ID),
+            'current' => is_page($work->ID),
+            'cta'     => true,
+        ];
+    }
+
+    return $nav_items;
+}
+
+/**
+ * Shortcode: Site Header.
+ */
+add_shortcode('mpw_wordpress_header', static function (): string {
+    $site_name = get_bloginfo('name');
+    $home_url  = home_url('/');
+    $work      = get_page_by_path('work-with-us');
+    $nav_items = mpw_wordpress_get_header_nav_items(false);
 
     ob_start();
     ?>
@@ -525,8 +615,13 @@ add_shortcode('mpw_wordpress_header', static function (): string {
                 <nav class="mpw-primary-nav" aria-label="<?php esc_attr_e('Primary Navigation', 'mpw_wordpress'); ?>">
                     <ul class="mpw-nav-list">
                         <?php foreach ($nav_items as $item) : ?>
+                            <?php
+                            $nav_class = !empty($item['cta'])
+                                ? (!empty($item['outline']) ? 'mpw-nav-cta mpw-nav-cta--outline' : 'mpw-nav-cta')
+                                : 'mpw-nav-link';
+                            ?>
                             <li>
-                                <a class="mpw-nav-link" href="<?php echo esc_url($item['url']); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>>
+                                <a class="<?php echo esc_attr($nav_class); ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>>
                                     <?php echo esc_html($item['label']); ?>
                                 </a>
                             </li>
@@ -590,8 +685,13 @@ add_shortcode('mpw_wordpress_header', static function (): string {
         <nav id="mpw-mobile-nav-drawer" class="mpw-mobile-nav-drawer" aria-label="<?php esc_attr_e('Mobile Navigation', 'mpw_wordpress'); ?>" hidden>
             <ul class="mpw-mobile-nav-list">
                 <?php foreach ($nav_items as $item) : ?>
-                    <li>
-                        <a class="mpw-mobile-nav-link" href="<?php echo esc_url($item['url']); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>>
+                    <?php
+                    $mobile_nav_class = !empty($item['cta'])
+                        ? (!empty($item['outline']) ? 'mpw-mobile-nav-cta mpw-mobile-nav-cta--outline' : 'mpw-mobile-nav-cta')
+                        : 'mpw-mobile-nav-link';
+                    ?>
+                    <li<?php echo !empty($item['cta']) ? ' class="mpw-mobile-nav-cta-item"' : ''; ?>>
+                        <a class="<?php echo esc_attr($mobile_nav_class); ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>>
                             <?php echo esc_html($item['label']); ?>
                         </a>
                     </li>
@@ -712,17 +812,22 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
     $site_name = get_bloginfo('name');
     $cats      = mpw_wordpress_get_active_categories(4);
 
+    $pathway_page     = mpw_wordpress_get_pathway_page();
+    $start_here_links = [
+        [
+            'label' => __('Update your WordPress site', 'mpw_wordpress'),
+            'url'   => $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/get-started/'),
+        ],
+    ];
     $start_here_slugs = [
-        'modernise-your-wordpress-site' => __('Update your WordPress site', 'mpw_wordpress'),
         'managed-modernisation-service' => __('Our managed service', 'mpw_wordpress'),
         'pricing'                       => __('Pricing', 'mpw_wordpress'),
         'buy-the-book'                  => __('Buy The Book', 'mpw_wordpress'),
     ];
-    $start_here_links = [];
     foreach ($start_here_slugs as $slug => $fallback_label) {
         $pg = get_page_by_path($slug);
         $start_here_links[] = [
-            'label' => in_array($slug, ['modernise-your-wordpress-site', 'managed-modernisation-service'], true)
+            'label' => $slug === 'managed-modernisation-service'
                 ? $fallback_label
                 : ($pg instanceof \WP_Post ? $pg->post_title : $fallback_label),
             'url'   => $pg instanceof \WP_Post ? (string) get_permalink($pg->ID) : home_url('/' . $slug . '/'),
@@ -733,11 +838,6 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
     $audit_url  = $audit_page instanceof \WP_Post
         ? (string) get_permalink($audit_page->ID)
         : home_url('/government-standard-audit/');
-
-    $lighthouse_page = get_page_by_path('lighthouse-report');
-    $lighthouse_url  = $lighthouse_page instanceof \WP_Post
-        ? (string) get_permalink($lighthouse_page->ID)
-        : home_url('/lighthouse-report/');
 
     $site_host       = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
     $is_local        = in_array($site_host, ['localhost', '127.0.0.1'], true);
@@ -804,7 +904,6 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
                     <h2 class="mpw-footer-heading"><?php esc_html_e('Standards & more', 'mpw_wordpress'); ?></h2>
                     <ul class="mpw-footer-links">
                         <li><a href="<?php echo esc_url($audit_url); ?>"><?php esc_html_e('Standards Audit', 'mpw_wordpress'); ?></a></li>
-                        <li><a href="<?php echo esc_url($lighthouse_url); ?>"><?php esc_html_e('Lighthouse Report', 'mpw_wordpress'); ?></a></li>
                         <li><a href="<?php echo esc_url(home_url('/wp-json/wp/v2/posts')); ?>"><?php esc_html_e('REST API Feed', 'mpw_wordpress'); ?></a></li>
                         <li><a href="<?php echo esc_url(home_url('/llms.txt')); ?>"><?php esc_html_e('LLMs', 'mpw_wordpress'); ?></a></li>
                     </ul>
@@ -845,7 +944,7 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
     ]);
     $post_counts = wp_count_posts('post');
     $pub_posts   = isset($post_counts->publish) ? (int) $post_counts->publish : count($recent);
-    $pathway     = get_page_by_path('modernise-your-wordpress-site') ?? get_page_by_path('modernise-today') ?? get_page_by_path('modernise');
+    $pathway     = mpw_wordpress_get_pathway_page();
     $toolkit     = get_page_by_path('the-open-source-toolkit');
     $work        = get_page_by_path('work-with-us');
 
@@ -1625,6 +1724,31 @@ add_shortcode('mpw_wordpress_404_suggestions', static function (): string {
  * REST endpoint: Live debounced search lookup returning rendered card grid HTML.
  */
 add_action('rest_api_init', static function (): void {
+    register_rest_route('mpw-wordpress/v1', '/nav', [
+        'methods'             => 'GET',
+        'permission_callback' => '__return_true',
+        'callback'            => static function (): \WP_REST_Response {
+            $items = array_map(
+                static function (array $item): array {
+                    $path = (string) (wp_parse_url($item['url'], PHP_URL_PATH) ?: '/');
+                    return [
+                        'label' => $item['label'],
+                        'url'   => $item['url'],
+                        'path'  => $path,
+                        'cta'   => !empty($item['cta']),
+                    ];
+                },
+                mpw_wordpress_get_header_nav_items(true)
+            );
+
+            return rest_ensure_response([
+                'source' => home_url('/'),
+                'count'  => count($items),
+                'items'  => $items,
+            ]);
+        },
+    ]);
+
     register_rest_route('mpw-wordpress/v1', '/search', [
         'methods'             => 'GET',
         'permission_callback' => '__return_true',
@@ -1890,7 +2014,9 @@ add_action('wp_footer', static function (): void {
  * Shortcode: Modern three-tier pricing grid for /pricing/.
  */
 add_shortcode('mpw_wordpress_pricing', static function (): string {
-    $tiers = [
+    $pathway_page = mpw_wordpress_get_pathway_page();
+    $pathway_url  = $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/get-started/');
+    $tiers        = [
         [
             'id'           => 'managed-migration',
             'badge'        => __('Limited-Time Launch Offer', 'mpw_wordpress'),
@@ -1901,7 +2027,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
             'description'  => sprintf(
                 /* translators: %s: link to Modernise your WordPress site */
                 esc_html__('We do everything outlined in %s end-to-end whilst your live WordPress site keeps running.', 'mpw_wordpress'),
-                '<a href="' . esc_url(home_url('/modernise-your-wordpress-site/')) . '">' . esc_html__('Modernise your WordPress site', 'mpw_wordpress') . '</a>'
+                '<a href="' . esc_url($pathway_url) . '">' . esc_html__('Modernise your WordPress site', 'mpw_wordpress') . '</a>'
             ),
             'features'     => [
                 __('Full SEO baseline, URL audit & redirect mapping', 'mpw_wordpress'),
@@ -2043,7 +2169,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
             printf(
                 /* translators: %s: link to Modernise your WordPress site */
                 esc_html__('Managed Modernisation is an initial estimate based on the four-stage %s pathway. Final scope and fixed pricing are confirmed after a free site assessment.', 'mpw_wordpress'),
-                '<a href="' . esc_url(home_url('/modernise-your-wordpress-site/')) . '">' . esc_html__('Modernise your WordPress site', 'mpw_wordpress') . '</a>'
+                '<a href="' . esc_url($pathway_url) . '">' . esc_html__('Modernise your WordPress site', 'mpw_wordpress') . '</a>'
             );
             ?>
         </p>
@@ -2325,19 +2451,19 @@ add_action('wp_footer', static function (): void {
  * Append Modern WordPress key platform pages to /llms.txt and /llms-full.txt.
  */
 add_filter('mwp_agentic_browsing_llms_content', static function (string $markdown): string {
-    $pages = [
-        'modernise-your-wordpress-site' => ['Modernise your WordPress site', 'Four-stage engineering playbook for upgrading legacy WordPress sites without losing SEO.'],
+    $pathway_page = mpw_wordpress_get_pathway_page();
+    $pages        = [
+        'get-started'                   => ['Modernise your WordPress site', 'Four-stage engineering playbook for upgrading legacy WordPress sites without losing SEO.'],
         'managed-modernisation-service' => ['Our managed service', 'End-to-end fixed-scope WordPress modernisation with zero downtime.'],
         'pricing'                       => ['Pricing', 'Plans and fixed-scope modernisation options.'],
         'buy-the-book'                  => ['Buy The Book', 'Agentic Engineering for WordPress.'],
         'government-standard-audit'     => ['Standards Audit', 'WCAG 2.2 AA, Zero Trust security, and public-sector compliance audit.'],
-        'lighthouse-report'             => ['Lighthouse Report', 'Live production Core Web Vitals, accessibility, best practices, and SEO benchmarks.'],
         'plain-english-glossary'        => ['Plain-English Glossary', 'Jargon-free explanations of modern WordPress and web engineering terms.'],
     ];
 
     $lines = ['', '## Key Platform Pages', ''];
     foreach ($pages as $slug => $meta) {
-        $pg  = get_page_by_path($slug);
+        $pg  = $slug === 'get-started' ? $pathway_page : get_page_by_path($slug);
         $url = $pg instanceof \WP_Post ? (string) get_permalink($pg->ID) : home_url('/' . $slug . '/');
         $lines[] = '- [' . $meta[0] . '](' . $url . '): ' . $meta[1];
     }

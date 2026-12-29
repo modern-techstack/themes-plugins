@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-29T09:57:16.419Z",
+  "source": "http://localhost:8083",
+  "count": 5,
+  "books": [
+    {
+      "id": 2319,
+      "slug": "cognitive-bias",
+      "title": "Cognitive Bias",
+      "path": "/books/cognitive-bias/",
+      "link": "/books/cognitive-bias/",
+      "modified": "2026-12-29T07:09:21"
+    },
+    {
+      "id": 338,
+      "slug": "modern-flash",
+      "title": "Modern Flash",
+      "path": "/books/modern-flash/",
+      "link": "/books/modern-flash/",
+      "modified": "2026-12-28T17:13:37"
+    },
+    {
+      "id": 71,
+      "slug": "dementia",
+      "title": "Dementia for People Who Don’t Have It",
+      "path": "/books/dementia/",
+      "link": "/books/dementia/",
+      "modified": "2026-12-27T14:05:28"
+    },
+    {
+      "id": 2279,
+      "slug": "childhood-autism",
+      "title": "Childhood Autism",
+      "path": "/books/childhood-autism/",
+      "link": "/books/childhood-autism/",
+      "modified": "2026-12-27T14:04:51"
+    },
+    {
+      "id": 2251,
+      "slug": "rso",
+      "title": "RSO (Rick Simpson Oil)",
+      "path": "/books/rso/",
+      "link": "/books/rso/",
+      "modified": "2026-12-27T14:00:39"
+    }
+  ]
+}

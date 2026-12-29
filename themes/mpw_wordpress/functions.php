@@ -38,11 +38,11 @@ add_action('after_setup_theme', static function (): void {
 add_filter('mwp_featured_image_fallback_enabled', '__return_false');
 
 /**
- * Suppress automatic full-width featured image injection on The Book page,
- * where the cover is rendered in a dedicated sidebar frame.
+ * Suppress automatic full-width featured image injection inside singular post/page content,
+ * where the featured image is rendered above the right-hand metadata sidebar instead.
  */
 add_filter('mwp_display_featured_images', static function (bool $enabled): bool {
-    return is_page(['buy-the-book', 'the-book']) ? false : $enabled;
+    return is_singular(['post', 'page']) ? false : $enabled;
 });
 
 /**
@@ -461,6 +461,7 @@ add_shortcode('mpw_wordpress_header', static function (): string {
     $site_name = get_bloginfo('name');
     $home_url  = home_url('/');
     $cats      = mpw_wordpress_get_active_categories(4);
+    $examples  = get_page_by_path('examples');
     $glossary  = get_page_by_path('plain-english-glossary');
     $pathway   = get_page_by_path('modernise-your-wordpress-site') ?? get_page_by_path('modernise-today') ?? get_page_by_path('modernise');
     $pricing   = get_page_by_path('pricing');
@@ -473,6 +474,13 @@ add_shortcode('mpw_wordpress_header', static function (): string {
             && !($pathway instanceof \WP_Post && ($cat->slug === 'modernise' || $cat->slug === 'modernise-today' || $cat->slug === 'modernise-your-wordpress-site' || $cat->name === $pathway->post_title))
     ));
     $nav_items = [];
+    if ($examples instanceof \WP_Post) {
+        $nav_items[] = [
+            'label'   => $examples->post_title,
+            'url'     => (string) get_permalink($examples->ID),
+            'current' => is_page($examples->ID),
+        ];
+    }
     foreach (array_slice($nav_cats, 0, 3) as $cat) {
         $nav_items[] = [
             'label'   => $cat->name,
@@ -1147,9 +1155,38 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
     $cats           = $is_single_post ? get_the_category($post_id) : [];
     $tags           = $is_single_post ? get_the_tags($post_id) : [];
     $archive_url    = (string) get_post_type_archive_link('post');
+    $thumb_id       = (int) get_post_thumbnail_id($post_id);
+    $thumb_alt      = $thumb_id > 0 ? trim((string) get_post_meta($thumb_id, '_wp_attachment_image_alt', true)) : '';
+    $thumb_link_url = ($post_obj->post_type === 'page' && $post_obj->post_name === 'examples')
+        ? 'https://govmint.modern-wordpress.pro'
+        : '';
 
     ob_start();
     ?>
+    <?php if ($thumb_id > 0) : ?>
+        <figure class="mpw-sidebar-featured-image">
+            <?php if ($thumb_link_url !== '') : ?>
+                <a class="mpw-sidebar-featured-link" href="<?php echo esc_url($thumb_link_url); ?>" target="_blank" rel="noopener noreferrer">
+            <?php endif; ?>
+            <?php
+            echo wp_get_attachment_image(
+                $thumb_id,
+                'medium_large',
+                false,
+                [
+                    'class'   => 'mpw-sidebar-featured-img',
+                    'loading' => 'eager',
+                ]
+            );
+            ?>
+            <?php if ($thumb_link_url !== '') : ?>
+                </a>
+            <?php endif; ?>
+            <?php if ($thumb_alt !== '') : ?>
+                <figcaption class="mpw-sidebar-featured-caption"><?php echo esc_html($thumb_alt); ?></figcaption>
+            <?php endif; ?>
+        </figure>
+    <?php endif; ?>
     <div class="mpw-single-meta-card">
         <div class="mpw-single-meta-row mpw-single-meta-contact">
             <?php echo mpw_wordpress_render_contact_form(true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -1298,20 +1335,25 @@ add_shortcode('mpw_wordpress_related_content', static function (): string {
 
     ob_start();
     ?>
-    <aside class="mpw-section mpw-section--light" aria-labelledby="mpw-related-heading">
+    <aside class="mpw-section mpw-section--light" aria-label="<?php esc_attr_e('More like this', 'mpw_wordpress'); ?>">
         <div class="mpw-container">
-            <div class="mpw-section-header">
-                <div>
-                    <span id="mpw-related-heading" class="mpw-section-eyebrow"><?php esc_html_e('More like this', 'mpw_wordpress'); ?></span>
+            <details class="mpw-related-accordion">
+                <summary class="mpw-filter-pill mpw-related-toggle">
+                    <span><?php esc_html_e('More like this', 'mpw_wordpress'); ?></span>
+                    <svg class="mpw-related-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </summary>
+                <div class="mpw-related-panel">
+                    <div class="mpw-grid-2">
+                        <?php
+                        foreach ($related as $item) {
+                            echo mpw_wordpress_render_card($item, true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                        }
+                        ?>
+                    </div>
                 </div>
-            </div>
-            <div class="mpw-grid-2">
-                <?php
-                foreach ($related as $item) {
-                    echo mpw_wordpress_render_card($item, true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                }
-                ?>
-            </div>
+            </details>
         </div>
     </aside>
     <?php
@@ -2324,8 +2366,8 @@ add_action('wp_footer', static function (): void {
     .mwp-action-dialog-close-btn { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; min-width: 44px; min-height: 44px; padding: 0; background: transparent; border: 1px solid transparent; cursor: pointer; }
     .mwp-action-dialog-body { padding: 1rem 1.25rem 2rem; }
     .mwp-share-preview-card { display: flex; flex-direction: column; margin: 0 0 1rem; overflow: hidden; }
-    .mwp-share-preview-media { width: 100%; aspect-ratio: 1200 / 630; max-height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #ffffff; border-bottom: 1px solid var(--wp--preset--color--light-grey-1, #d9d9d9); }
-    .mwp-share-preview-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .mwp-share-preview-media { width: 100%; aspect-ratio: 1200 / 630; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #ffffff; border-bottom: 1px solid var(--wp--preset--color--light-grey-1, #d9d9d9); }
+    .mwp-share-preview-image { display: block; width: 100%; height: 100%; object-fit: cover; }
     .mwp-share-preview-meta { padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
     .mwp-share-preview-domain { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--wp--preset--color--charcoal-4, #656a71); }
     .mwp-share-preview-title { margin: 0; }

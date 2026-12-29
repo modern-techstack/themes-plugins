@@ -823,7 +823,7 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
     $start_here_slugs = [
         'managed-modernisation-service' => __('Our managed service', 'mpw_wordpress'),
         'pricing'                       => __('Pricing', 'mpw_wordpress'),
-        'buy-the-book'                  => __('Buy The Book', 'mpw_wordpress'),
+        'buy-the-book'                  => __('Read', 'mpw_wordpress'),
     ];
     foreach ($start_here_slugs as $slug => $fallback_label) {
         $pg = get_page_by_path($slug);
@@ -1434,7 +1434,7 @@ add_shortcode('mpw_wordpress_book_aside', static function (): string {
             </figure>
         <?php endif; ?>
 
-        <div class="mpw-book-cta-wrap"><a class="mpw-btn mpw-btn--outline-dark mpw-book-cta" href="<?php echo esc_url('https://modern-publishing.pro/books/modern-wordpress/'); ?>" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span><?php esc_html_e('Buy The Book', 'mpw_wordpress'); ?></span></a></div>
+        <div class="mpw-book-cta-wrap"><a class="mpw-btn mpw-btn--outline-dark mpw-book-cta" href="<?php echo esc_url('https://modern-publishing.pro/books/modern-wordpress/'); ?>" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span><?php esc_html_e('Read', 'mpw_wordpress'); ?></span></a></div>
         <dl class="mpw-book-meta">
             <div class="mpw-book-meta-row">
                 <dt><?php esc_html_e('Author', 'mpw_wordpress'); ?></dt>
@@ -2325,7 +2325,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
         [
             'id'          => 'buy-the-book',
             'badge'       => __('The Manual', 'mpw_wordpress'),
-            'title'       => __('Buy The Book', 'mpw_wordpress'),
+            'title'       => __('Read', 'mpw_wordpress'),
             'price'       => __('£25', 'mpw_wordpress'),
             'period'      => __('One-time purchase', 'mpw_wordpress'),
             'description' => __('Using the book you can actually use the free code to create something you really want. It costs £25. Consider the value that represents.', 'mpw_wordpress'),
@@ -2335,7 +2335,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
                 __('Full Site Editing & theme.json v3 architecture', 'mpw_wordpress'),
                 __('Zero Trust security, WCAG 2.2 AA & agentic discovery', 'mpw_wordpress'),
             ],
-            'cta_label'   => __('Buy The Book', 'mpw_wordpress'),
+            'cta_label'   => __('Read', 'mpw_wordpress'),
             'cta_url'     => home_url('/buy-the-book/'),
             'cta_icon'    => 'bag',
             'external'    => false,
@@ -2786,7 +2786,7 @@ add_filter('mwp_agentic_browsing_llms_content', static function (string $markdow
         'get-started'                   => ['Modernise your WordPress site', 'Four-stage engineering playbook for upgrading legacy WordPress sites without losing SEO.'],
         'managed-modernisation-service' => ['Our managed service', 'End-to-end fixed-scope WordPress modernisation with zero downtime.'],
         'pricing'                       => ['Pricing', 'Plans and fixed-scope modernisation options.'],
-        'buy-the-book'                  => ['Buy The Book', 'Agentic Engineering for WordPress.'],
+        'buy-the-book'                  => ['Read', 'Agentic Engineering for WordPress.'],
         'government-standard-audit'     => ['Standards Audit', 'WCAG 2.2 AA, Zero Trust security, and public-sector compliance audit.'],
         'plain-english-glossary'        => ['Plain-English Glossary', 'Jargon-free explanations of modern WordPress and web engineering terms.'],
     ];

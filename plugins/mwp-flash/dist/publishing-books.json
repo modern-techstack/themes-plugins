@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:58:04.374Z",
+  "generatedAt": "2026-12-29T13:20:13.205Z",
   "source": "http://localhost:8083",
   "count": 5,
   "books": [
@@ -9,7 +9,7 @@
       "title": "Cognitive Bias",
       "path": "/books/cognitive-bias/",
       "link": "/books/cognitive-bias/",
-      "modified": "2026-12-29T07:09:21"
+      "modified": "2026-12-29T12:58:06"
     },
     {
       "id": 338,
@@ -17,7 +17,15 @@
       "title": "Modern Flash",
       "path": "/books/modern-flash/",
       "link": "/books/modern-flash/",
-      "modified": "2026-12-28T17:13:37"
+      "modified": "2026-12-29T12:54:13"
+    },
+    {
+      "id": 2365,
+      "slug": "dickensian",
+      "title": "Dickensian",
+      "path": "/books/dickensian/",
+      "link": "/books/dickensian/",
+      "modified": "2026-12-29T12:44:09"
     },
     {
       "id": 71,
@@ -34,14 +42,6 @@
       "path": "/books/childhood-autism/",
       "link": "/books/childhood-autism/",
       "modified": "2026-12-27T14:04:51"
-    },
-    {
-      "id": 2251,
-      "slug": "rso",
-      "title": "RSO (Rick Simpson Oil)",
-      "path": "/books/rso/",
-      "link": "/books/rso/",
-      "modified": "2026-12-27T14:00:39"
     }
   ]
 }

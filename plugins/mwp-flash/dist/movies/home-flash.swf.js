@@ -9066,10 +9066,10 @@ const vi = ({
         lineHeight: 1.3,
         textAlign: "left",
         opacity: p ? 0.85 : 1,
-        boxShadow: n && !p ? "0 6px 16px rgba(0, 0, 0, 0.18)" : "0 2px 8px rgba(0, 0, 0, 0.08)",
+        boxShadow: "none",
         cursor: p ? "default" : e ? "pointer" : "default",
         boxSizing: "border-box",
-        transition: "background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease"
+        transition: "background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease"
       },
       children: [
         p ? /* @__PURE__ */ o(
@@ -9091,8 +9091,8 @@ const vi = ({
           "span",
           {
             style: {
-              width: "68px",
-              height: "68px",
+              width: "40px",
+              height: "40px",
               borderRadius: "50%",
               overflow: "hidden",
               flexShrink: 0,
@@ -9101,7 +9101,7 @@ const vi = ({
               justifyContent: "center",
               backgroundColor: n ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
               color: n ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
-              fontSize: "1.6rem",
+              fontSize: "1.05rem",
               fontWeight: 700,
               transition: "background-color 0.15s ease, color 0.15s ease"
             },

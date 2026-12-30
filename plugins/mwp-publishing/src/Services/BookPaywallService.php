@@ -17,6 +17,8 @@ namespace ModernWordPress\Publishing\Services;
  */
 final class BookPaywallService {
 
+	private const COURSE_BOOK_SLUGS = array( 'modern-flash', 'modern-wordpress' );
+
 	private static ?self $instance = null;
 
 	private static bool $bypass_gate = false;
@@ -70,12 +72,14 @@ final class BookPaywallService {
 			if ( ! $book instanceof \WP_Post ) {
 				return $content;
 			}
-			$price = (float) \get_post_meta( $book->ID, '_mwp_book_price', true );
+			$price = $this->get_effective_price( $book );
 			if ( $price <= 0.0 ) {
 				return $content;
 			}
-			$product_slug = 'book-' . $book->post_name;
-			$banner       = $this->render_purchase_banner( $book->post_title, $product_slug, $price );
+			$product_slug       = 'book-' . $book->post_name;
+			$exclude_membership = $this->is_membership_excluded( $book );
+			$requires_coder     = $this->requires_coder( $book );
+			$banner             = $this->render_purchase_banner( $book->post_title, $product_slug, $price, $exclude_membership, $requires_coder );
 			return $banner . $content;
 		}
 
@@ -94,20 +98,24 @@ final class BookPaywallService {
 				return $content;
 			}
 
-			$price = (float) \get_post_meta( $book->ID, '_mwp_book_price', true );
+			$price = $this->get_effective_price( $book );
 			if ( $price <= 0.0 ) {
 				return $content;
 			}
 
-			$product_slug = 'book-' . $book->post_name;
-			$preview_html = $this->truncate_preview_html( $content );
-			$lock_html    = $preview_html . $this->render_chapter_gate( $book->post_title, $product_slug, $price );
-			$unlock_url   = \rest_url( 'mwp-publishing/v1/chapter/' . $chapter->ID . '/content' );
+			$product_slug       = 'book-' . $book->post_name;
+			$exclude_membership = $this->is_membership_excluded( $book );
+			$requires_coder     = $this->requires_coder( $book );
+			$preview_html       = $this->truncate_preview_html( $content );
+			$lock_html          = $preview_html . $this->render_chapter_gate( $book->post_title, $product_slug, $price, $exclude_membership, $requires_coder );
+			$unlock_url         = \rest_url( 'mwp-publishing/v1/chapter/' . $chapter->ID . '/content' );
 
 			return sprintf(
-				'<div class="mwp-paywall-gate" data-mts-gate="%s" data-mts-unlock-url="%s"><div data-mts-lock>%s</div><div data-mts-unlocked hidden></div></div>',
+				'<div class="mwp-paywall-gate" data-mts-gate="%s" data-mts-unlock-url="%s"%s%s><div data-mts-lock>%s</div><div data-mts-unlocked hidden></div></div>',
 				\esc_attr( $product_slug ),
 				\esc_url( $unlock_url ),
+				$exclude_membership ? ' data-mts-exclude-membership="1"' : '',
+				$requires_coder ? ' data-mts-requires-coder="1"' : '',
 				$lock_html
 			);
 		}
@@ -115,7 +123,29 @@ final class BookPaywallService {
 		return $content;
 	}
 
-	private function render_purchase_banner( string $title, string $product_slug, float $price ): string {
+	private function get_effective_price( \WP_Post $book ): float {
+		$price = (float) \get_post_meta( $book->ID, '_mwp_book_price', true );
+		if ( $price <= 0.0 && in_array( $book->post_name, self::COURSE_BOOK_SLUGS, true ) ) {
+			return 25.0;
+		}
+		return $price;
+	}
+
+	private function is_membership_excluded( \WP_Post $book ): bool {
+		if ( in_array( $book->post_name, self::COURSE_BOOK_SLUGS, true ) ) {
+			return true;
+		}
+		return (bool) filter_var( \get_post_meta( $book->ID, '_mwp_book_exclude_membership', true ), FILTER_VALIDATE_BOOLEAN );
+	}
+
+	private function requires_coder( \WP_Post $book ): bool {
+		if ( in_array( $book->post_name, self::COURSE_BOOK_SLUGS, true ) ) {
+			return true;
+		}
+		return (bool) filter_var( \get_post_meta( $book->ID, '_mwp_book_requires_coder', true ), FILTER_VALIDATE_BOOLEAN );
+	}
+
+	private function render_purchase_banner( string $title, string $product_slug, float $price, bool $exclude_membership = false, bool $requires_coder = false ): string {
 		$formatted_price = number_format( $price, 2 );
 		$site_host       = (string) \wp_parse_url( \home_url( '/' ), PHP_URL_HOST );
 		$is_local        = in_array( $site_host, array( 'localhost', '127.0.0.1' ), true );
@@ -124,41 +154,74 @@ final class BookPaywallService {
 			$is_local ? 'http://localhost:3840/account' : 'https://modern-techstack.pro/account'
 		);
 
+		$membership_button = $exclude_membership
+			? ''
+			: sprintf(
+				'<button type="button" data-mts-buy="pro" data-mts-book="%s" data-mts-owned-label="Membership Active" style="padding:0.6rem 1.1rem;border:1px solid #d4d4d8;border-radius:6px;background:#fff;color:#111827;font-weight:600;cursor:pointer;">Membership (All Books)</button>',
+				\esc_attr( $product_slug )
+			);
+
+		$course_note = $exclude_membership
+			? '<div style="font-size:0.8125rem;opacity:0.75;margin-top:0.2rem;">Not included in Membership' . ( $requires_coder ? ' &middot; Coder (GitHub) account required for private course repos' : '' ) . '</div>'
+			: '';
+
 		return sprintf(
-			'<div class="mwp-book-purchase-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;margin:0 0 1.5rem;border:1px solid #d4d4d8;border-radius:8px;background:#fafafa;">' .
-			'<div><strong>%s</strong> <span style="opacity:0.75;">&middot; &pound;%s</span></div>' .
+			'<div class="mwp-book-purchase-bar" data-mts-purchase-bar="%s"%s style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;margin:0 0 1.5rem;border:1px solid #d4d4d8;border-radius:8px;background:#fafafa;">' .
+			'<div><strong>%s</strong> <span style="opacity:0.75;">&middot; &pound;%s</span>%s</div>' .
 			'<div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">' .
-			'<button type="button" data-mts-buy="%s" data-mts-book="%s" data-mts-owned-label="Unlocked in Library" style="padding:0.6rem 1.1rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
-			'<button type="button" data-mts-buy="pro" data-mts-book="%s" data-mts-owned-label="Membership Active" style="padding:0.6rem 1.1rem;border:1px solid #d4d4d8;border-radius:6px;background:#fff;color:#111827;font-weight:600;cursor:pointer;">Membership (All Books)</button>' .
+			'<button type="button" data-mts-buy="%s" data-mts-book="%s"%s data-mts-owned-label="Unlocked in Library" style="padding:0.6rem 1.1rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
+			'%s' .
 			'<a href="%s" style="font-size:0.875rem;color:inherit;">Account</a>' .
 			'</div></div>',
+			\esc_attr( $product_slug ),
+			$exclude_membership ? ' data-mts-exclude-membership="1"' : '',
 			\esc_html( $title ),
 			\esc_html( $formatted_price ),
+			$course_note,
 			\esc_attr( $product_slug ),
 			\esc_attr( $product_slug ),
+			$exclude_membership ? ' data-mts-exclude-membership="1"' : '',
 			\esc_html( $formatted_price ),
-			\esc_attr( $product_slug ),
+			$membership_button,
 			\esc_url( $account_url )
 		);
 	}
 
-	private function render_chapter_gate( string $book_title, string $product_slug, float $price ): string {
-		$formatted_price = number_format( $price, 2 );
+	private function render_chapter_gate( string $book_title, string $product_slug, float $price, bool $exclude_membership = false, bool $requires_coder = false ): string {
+		$formatted_price   = number_format( $price, 2 );
+		$gate_copy         = $exclude_membership
+			? sprintf(
+				'This course book is &pound;%s (not included in Membership).%s',
+				\esc_html( $formatted_price ),
+				$requires_coder ? ' A Coder (GitHub) account is required to access the private course repositories.' : ''
+			)
+			: sprintf(
+				'Buy this single book for &pound;%s, or get a Membership to unlock every book.',
+				\esc_html( $formatted_price )
+			);
+		$membership_button = $exclude_membership
+			? ''
+			: sprintf(
+				'<button type="button" data-mts-buy="pro" data-mts-book="%s" data-mts-owned-label="Membership Active" style="padding:0.7rem 1.15rem;border:1px solid #111827;border-radius:6px;background:#fff;color:#111827;font-weight:600;cursor:pointer;">Membership (All Books)</button>',
+				\esc_attr( $product_slug )
+			);
+
 		return sprintf(
 			'<div class="mwp-chapter-lock" style="padding:2rem;border:1px solid #d4d4d8;border-radius:8px;background:#fafafa;text-align:center;margin:1.5rem 0;">' .
 			'<h3 style="margin-top:0;">Continue reading %s</h3>' .
-			'<p style="opacity:0.8;">Buy this single book for &pound;%s, or get a Membership to unlock every book.</p>' .
+			'<p style="opacity:0.8;">%s</p>' .
 			'<div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">' .
-			'<button type="button" data-mts-buy="%s" data-mts-book="%s" data-mts-owned-label="Unlocked" style="padding:0.7rem 1.25rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
-			'<button type="button" data-mts-buy="pro" data-mts-book="%s" data-mts-owned-label="Membership Active" style="padding:0.7rem 1.15rem;border:1px solid #111827;border-radius:6px;background:#fff;color:#111827;font-weight:600;cursor:pointer;">Membership (All Books)</button>' .
+			'<button type="button" data-mts-buy="%s" data-mts-book="%s"%s data-mts-owned-label="Unlocked" style="padding:0.7rem 1.25rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Book (&pound;%s)</button>' .
+			'%s' .
 			'<button type="button" data-mts-signin-open onclick="if(!document.querySelector(\'[data-mts-signin-dialog]\')&&window.mtsAccount){window.mtsAccount.signIn();}" style="padding:0.7rem 1.1rem;border:1px solid #d4d4d8;border-radius:6px;background:#fff;color:#111827;cursor:pointer;">Already purchased? Sign in</button>' .
 			'</div></div>',
 			\esc_html( $book_title ),
-			\esc_html( $formatted_price ),
+			$gate_copy,
 			\esc_attr( $product_slug ),
 			\esc_attr( $product_slug ),
+			$exclude_membership ? ' data-mts-exclude-membership="1"' : '',
 			\esc_html( $formatted_price ),
-			\esc_attr( $product_slug )
+			$membership_button
 		);
 	}
 
@@ -185,7 +248,7 @@ final class BookPaywallService {
 			return null;
 		}
 
-		$price = (float) \get_post_meta( $book->ID, '_mwp_book_price', true );
+		$price = $this->get_effective_price( $book );
 		if ( $price <= 0.0 ) {
 			return null;
 		}
@@ -252,6 +315,12 @@ final class BookPaywallService {
 			if ( null === $entitlement_data ) {
 				return new \WP_Error( 'unauthorized', 'Invalid or expired session.', array( 'status' => 401 ) );
 			}
+
+			$book               = $book_id > 0 ? \get_post( $book_id ) : null;
+			$exclude_membership = $book instanceof \WP_Post ? $this->is_membership_excluded( $book ) : false;
+			if ( ! $this->user_has_entitlement( $entitlement_data, $required_slug, $exclude_membership ) ) {
+				return new \WP_Error( 'forbidden', 'Purchase required to read this chapter.', array( 'status' => 403 ) );
+			}
 		}
 
 		self::$bypass_gate = true;
@@ -299,5 +368,38 @@ final class BookPaywallService {
 
 		\set_transient( $cache_key, $data, 60 );
 		return $data;
+	}
+
+	/**
+	 * Check whether the verified entitlement payload grants access to a book slug.
+	 *
+	 * @param array<string, mixed> $entitlement_data Payload from getEntitlements.
+	 * @param string               $required_slug    Product slug (e.g. book-modern-flash).
+	 * @param bool                 $exclude_membership Whether Pro/Membership is excluded.
+	 */
+	private function user_has_entitlement( array $entitlement_data, string $required_slug, bool $exclude_membership ): bool {
+		$role = isset( $entitlement_data['role'] ) ? (string) $entitlement_data['role'] : 'customer';
+		if ( in_array( $role, array( 'admin', 'superadmin' ), true ) ) {
+			return true;
+		}
+
+		$entitlements = isset( $entitlement_data['entitlements'] ) && is_array( $entitlement_data['entitlements'] )
+			? $entitlement_data['entitlements']
+			: array();
+
+		if ( ! empty( $entitlements[ $required_slug ] ) ) {
+			return true;
+		}
+
+		if ( ! $exclude_membership ) {
+			if ( in_array( $role, array( 'pro', 'member', 'viewer' ), true ) ) {
+				return true;
+			}
+			if ( ! empty( $entitlements['pro'] ) || ! empty( $entitlements['membership'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

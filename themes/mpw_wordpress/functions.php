@@ -287,12 +287,39 @@ function mpw_wordpress_pick_defining_tag(int $post_id, string $title, string $ex
     return $candidates[0];
 }
 
-function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): string
+function mpw_wordpress_research_industry_label(\WP_Post $item): string
+{
+    $custom = trim((string) get_post_meta((int) $item->ID, '_mwp_research_industry', true));
+    if ($custom !== '') {
+        return $custom;
+    }
+
+    $slug  = strtolower((string) $item->post_name);
+    $title = strtolower((string) $item->post_title);
+    $hay   = $slug . ' ' . $title;
+
+    $map = [
+        'dive'      => 'Diving',
+        'powerboat' => 'Marine',
+        'art'       => 'Art',
+        'bakery'    => 'Bakery',
+    ];
+
+    foreach ($map as $needle => $label) {
+        if (str_contains($hay, $needle)) {
+            return $label;
+        }
+    }
+
+    return __('Research', 'mpw_wordpress');
+}
+
+function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true, bool $show_excerpt = true, bool $show_footer = true): string
 {
     $post_id   = (int) $item->ID;
     $permalink = (string) get_permalink($post_id);
     $title     = get_the_title($post_id);
-    $excerpt   = mpw_wordpress_excerpt($post_id, 22);
+    $excerpt   = $show_excerpt ? mpw_wordpress_excerpt($post_id, 22) : '';
     $cats      = get_the_category($post_id);
     $badge     = '';
 
@@ -322,7 +349,7 @@ function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): stri
     } elseif ($badge === '' && $item->post_type === 'page') {
         $badge = '<span class="mpw-badge">' . esc_html__('Core Guide', 'mpw_wordpress') . '</span>';
     } elseif ($badge === '' && $item->post_type === 'research') {
-        $badge = '<span class="mpw-badge">' . esc_html__('Research', 'mpw_wordpress') . '</span>';
+        $badge = '<span class="mpw-badge">' . esc_html(mpw_wordpress_research_industry_label($item)) . '</span>';
     }
 
     ob_start();
@@ -337,16 +364,20 @@ function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): stri
             <h3 class="mpw-card-title" style="margin-top: 0.75rem;">
                 <a href="<?php echo esc_url($permalink); ?>"><?php echo esc_html($title); ?></a>
             </h3>
-            <p class="mpw-card-excerpt" style="margin-top: 0.5rem;">
-                <?php echo esc_html($excerpt); ?>
-            </p>
+            <?php if ($show_excerpt && $excerpt !== '') : ?>
+                <p class="mpw-card-excerpt" style="margin-top: 0.5rem;">
+                    <?php echo esc_html($excerpt); ?>
+                </p>
+            <?php endif; ?>
         </div>
-        <div class="mpw-card-footer">
-            <span></span>
-            <a class="mpw-card-arrow" href="<?php echo esc_url($permalink); ?>" aria-label="<?php echo esc_attr(sprintf('Read %s', $title)); ?>">
-                <span aria-hidden="true">&#8594;</span>
-            </a>
-        </div>
+        <?php if ($show_footer) : ?>
+            <div class="mpw-card-footer">
+                <span></span>
+                <a class="mpw-card-arrow" href="<?php echo esc_url($permalink); ?>" aria-label="<?php echo esc_attr(sprintf('Read %s', $title)); ?>">
+                    <span aria-hidden="true">&#8594;</span>
+                </a>
+            </div>
+        <?php endif; ?>
     </article>
     <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
@@ -1744,7 +1775,7 @@ add_shortcode('mpw_wordpress_research_grid', static function (): string {
             <?php
             foreach ($items as $item) {
                 if ($item instanceof \WP_Post) {
-                    echo mpw_wordpress_render_card($item, true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo mpw_wordpress_render_card($item, true, false, false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                 }
             }
             ?>

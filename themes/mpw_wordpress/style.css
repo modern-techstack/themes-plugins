@@ -298,7 +298,11 @@ body .mpw-nav-split--outline a.mpw-nav-split-link:visited {
 }
 
 .mpw-nav-split--link:hover .mpw-nav-split-link,
+body .mpw-nav-split--link:hover a.mpw-nav-split-link,
+body .mpw-nav-split--link:hover a.mpw-nav-split-link:visited,
 .mpw-nav-split--link .mpw-nav-split-link:focus-visible,
+body .mpw-nav-split--link a.mpw-nav-split-link:focus-visible,
+body .mpw-nav-split--link a.mpw-nav-split-link:visited:focus-visible,
 .mpw-nav-split--link:hover .mpw-nav-submenu-toggle,
 .mpw-nav-split--link .mpw-nav-submenu-toggle:hover,
 .mpw-nav-split--link .mpw-nav-submenu-toggle:focus-visible,
@@ -310,7 +314,11 @@ body .mpw-nav-split--outline a.mpw-nav-split-link:visited {
 }
 
 .mpw-nav-split--outline:hover .mpw-nav-split-link,
+body .mpw-nav-split--outline:hover a.mpw-nav-split-link,
+body .mpw-nav-split--outline:hover a.mpw-nav-split-link:visited,
 .mpw-nav-split--outline .mpw-nav-split-link:focus-visible,
+body .mpw-nav-split--outline a.mpw-nav-split-link:focus-visible,
+body .mpw-nav-split--outline a.mpw-nav-split-link:visited:focus-visible,
 .mpw-nav-item--has-children.is-active-branch .mpw-nav-split--outline .mpw-nav-split-link {
   background-color: var(--wp--preset--color--blueberry-1, #3858e9);
   color: #ffffff;

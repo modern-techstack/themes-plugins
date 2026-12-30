@@ -54,7 +54,10 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
                 ?>
               <a class="reads-book-card" data-book-id="<?php echo esc_attr((string) $book->ID); ?>" href="<?php echo esc_url($book_url); ?>">
                 <div class="reads-update__body reads-book-card__body">
-                  <img class="reads-update__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($book->post_title . ' cover'); ?>" loading="lazy" />
+                  <span class="reads-book-card__cover-wrap">
+                    <img class="reads-update__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($book->post_title . ' cover'); ?>" loading="lazy" />
+                    <?php echo mwp_reads_customise_pill_html($book->ID); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                  </span>
                   <div style="flex:1;min-width:0;">
                     <span class="reads-update__book-title reads-book-card__title"><?php echo esc_html($book->post_title); ?></span>
                     <?php if ('' !== $subtitle) : ?>

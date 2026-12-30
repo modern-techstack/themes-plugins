@@ -4225,3 +4225,115 @@ article.reads-panel .reads-chapter-crumb {
   background-color: #2A46C7;
   color: #FFFFFF;
 }
+
+/* Per-book character name customiser */
+.reads-customiser {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.reads-customiser__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.reads-customiser__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--reads-muted, #475569);
+}
+
+.reads-customiser__reset {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.reads-customiser__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.reads-customiser__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.reads-customiser__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reads-customiser__label small {
+  font-weight: 400;
+  color: var(--reads-muted, #64748b);
+}
+
+.reads-customiser__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.92rem;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.reads-customiser__input:focus {
+  outline: 2px solid #0f172a;
+  outline-offset: 1px;
+}
+
+.reads-kindle-customiser-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+}
+
+.reads-kindle-customiser-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reads-kindle-customiser-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.reads-customise-pill {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FEF08A 0%, #FACC15 55%, #D97706 100%);
+  color: #451A03;
+  border: 1px solid rgba(255, 251, 235, 0.9);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.reads-book-card__cover-wrap .reads-customise-pill {
+  bottom: 0.3rem;
+  padding: 0.14rem 0.45rem;
+  font-size: 0.52rem;
+}

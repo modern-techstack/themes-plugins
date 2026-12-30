@@ -18,16 +18,19 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
   <?php echo $header_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
   <main id="main-content" tabindex="-1">
-    <section class="mpw-section mpw-section--light" style="padding:3rem 0 4rem;" aria-labelledby="mpw-account-heading">
-      <div class="mpw-container" style="max-width:460px;">
-        <div id="mpw-account-root" style="background:#ffffff;border:1px solid #dcdcde;border-radius:10px;padding:2rem;box-shadow:0 2px 10px rgba(0,0,0,0.04);">
-          <div data-mpw-account-loading>
+    <section class="mpw-section mpw-section--light mpw-account-section" aria-labelledby="mpw-account-heading">
+      <div class="mpw-container" id="mpw-account-root">
+
+        <div data-mpw-account-loading class="mpw-account-auth-wrap">
+          <div class="mpw-account-auth-card">
             <h1 id="mpw-account-heading" style="margin:0 0 0.5rem;font-size:1.5rem;">Account</h1>
             <p style="margin:0;color:#50575e;">Checking authentication&#8230;</p>
           </div>
+        </div>
 
-          <div data-mpw-account-signed-out hidden>
-            <h1 id="mpw-account-heading" style="margin:0 0 0.4rem;font-size:1.5rem;" data-mpw-auth-title>Sign in</h1>
+        <div data-mpw-account-signed-out hidden class="mpw-account-auth-wrap">
+          <div class="mpw-account-auth-card">
+            <h1 style="margin:0 0 0.4rem;font-size:1.5rem;" data-mpw-auth-title>Sign in</h1>
             <p style="margin:0 0 1.25rem;color:#50575e;font-size:0.95rem;" data-mpw-auth-copy>Sign in with your Modern account.</p>
 
             <form data-mpw-email-form style="display:flex;flex-direction:column;gap:0.75rem;">
@@ -65,23 +68,137 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
               <button type="button" data-mpw-mode-toggle style="background:none;border:0;padding:0 0 0 0.25rem;color:#3858e9;font-weight:600;cursor:pointer;font-size:inherit;">Create an account</button>
             </p>
           </div>
+        </div>
 
-          <div data-mpw-account-signed-in hidden>
-            <div style="display:flex;align-items:center;gap:0.9rem;margin-bottom:1.25rem;">
-              <img data-mpw-user-avatar alt="" referrerpolicy="no-referrer" hidden style="width:48px;height:48px;border-radius:9999px;object-fit:cover;border:1px solid #dcdcde;" />
-              <span data-mpw-user-initial aria-hidden="true" style="width:48px;height:48px;border-radius:9999px;background:#1e1e1e;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;">U</span>
-              <div style="min-width:0;">
-                <h1 style="margin:0;font-size:1.25rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" data-mpw-user-name>Account</h1>
-                <p style="margin:0.15rem 0 0;color:#50575e;font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" data-mpw-user-email></p>
-              </div>
+        <div data-mpw-account-signed-in hidden>
+          <header class="mpw-account-page-header">
+            <h1 class="mpw-account-page-title">Account</h1>
+            <p class="mpw-account-page-lead">Manage your Modern WordPress profile, API key, access, and billing.</p>
+          </header>
+
+          <div class="mpw-account-grid">
+            <div class="mpw-account-col">
+              <section class="mpw-account-card" aria-labelledby="mpw-profile-heading">
+                <div class="mpw-account-card__header">
+                  <div>
+                    <h2 id="mpw-profile-heading" class="mpw-account-card__title">Profile &amp; Identity</h2>
+                    <p class="mpw-account-card__subtitle">Your public display details and role permissions.</p>
+                  </div>
+                  <div class="mpw-account-badges">
+                    <span class="mpw-account-badge mpw-account-badge--emerald">Signed in</span>
+                    <span class="mpw-account-badge" data-mpw-role-badge>Customer</span>
+                  </div>
+                </div>
+
+                <div class="mpw-account-card__body">
+                  <div class="mpw-account-profile-row">
+                    <img data-mpw-user-avatar alt="" referrerpolicy="no-referrer" hidden class="mpw-account-avatar" />
+                    <span data-mpw-user-initial aria-hidden="true" class="mpw-account-avatar-initial">U</span>
+                    <div class="mpw-account-profile-meta">
+                      <p class="mpw-account-profile-name" data-mpw-user-name>Modern Member</p>
+                      <p class="mpw-account-profile-email" data-mpw-user-email hidden></p>
+                    </div>
+                  </div>
+
+                  <dl class="mpw-account-kv-list">
+                    <div class="mpw-account-kv-row">
+                      <dt>Account role</dt>
+                      <dd data-mpw-role-label>Customer</dd>
+                    </div>
+                    <div class="mpw-account-kv-row" data-mpw-email-row hidden>
+                      <dt>Email address</dt>
+                      <dd data-mpw-user-email-kv></dd>
+                    </div>
+                    <div class="mpw-account-kv-row">
+                      <dt>Billing profile</dt>
+                      <dd data-mpw-billing-status>None</dd>
+                    </div>
+                  </dl>
+
+                  <p class="mpw-account-note" data-mpw-coder-note hidden>
+                    Coder account active via GitHub: deeper technical guides, code sharing, and repository access are enabled.
+                  </p>
+
+                  <p class="mpw-account-status" data-mpw-portal-status hidden></p>
+                </div>
+
+                <div class="mpw-account-card__footer">
+                  <div class="mpw-account-card__actions">
+                    <button type="button" class="mpw-btn mpw-btn--outline-dark" data-mpw-portal-btn hidden>Manage Billing &amp; Receipts</button>
+                  </div>
+                  <button type="button" class="mpw-account-ghost-btn" data-mpw-signout-btn>Sign out</button>
+                </div>
+              </section>
+
+              <section class="mpw-account-card" aria-labelledby="mpw-entitlements-heading" data-mpw-entitlements-card hidden>
+                <div class="mpw-account-card__header">
+                  <div>
+                    <h2 id="mpw-entitlements-heading" class="mpw-account-card__title">Unlocked Access</h2>
+                    <p class="mpw-account-card__subtitle">Products and memberships active on your account.</p>
+                  </div>
+                  <span class="mpw-account-badge mpw-account-badge--emerald" data-mpw-entitlements-count>0 active</span>
+                </div>
+                <div class="mpw-account-card__body">
+                  <div class="mpw-account-badges" data-mpw-entitlements-list></div>
+                </div>
+              </section>
+
+              <section class="mpw-account-card" aria-labelledby="mpw-orders-heading" data-mpw-orders-card hidden>
+                <div class="mpw-account-card__header">
+                  <div>
+                    <h2 id="mpw-orders-heading" class="mpw-account-card__title">Order History</h2>
+                    <p class="mpw-account-card__subtitle">Recent purchases and receipts.</p>
+                  </div>
+                </div>
+                <div class="mpw-account-card__body">
+                  <div class="mpw-account-orders" data-mpw-orders-list></div>
+                </div>
+              </section>
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.6rem;">
-              <button type="button" class="mpw-btn mpw-btn--outline-dark" style="width:100%;justify-content:center;" data-mpw-portal-btn>Manage billing</button>
-              <button type="button" class="mpw-btn mpw-btn--outline-dark" style="width:100%;justify-content:center;" data-mpw-signout-btn>Sign out</button>
+            <div class="mpw-account-col">
+              <section class="mpw-account-card" aria-labelledby="mpw-apikey-heading">
+                <div class="mpw-account-card__header">
+                  <div>
+                    <h2 id="mpw-apikey-heading" class="mpw-account-card__title">WordPress API Key</h2>
+                    <p class="mpw-account-card__subtitle">Authenticate Modern WordPress plugins and CLI tools.</p>
+                  </div>
+                  <span class="mpw-account-badge" data-mpw-apikey-badge>Inactive</span>
+                </div>
+
+                <div class="mpw-account-card__body">
+                  <div data-mpw-apikey-masked-wrap hidden>
+                    <div class="mpw-account-token-box">
+                      <code class="mpw-account-token-code" data-mpw-apikey-masked></code>
+                    </div>
+                    <p class="mpw-account-card__subtitle" style="margin:0.75rem 0 0;">
+                      Full keys are only shown once at creation. Rotate your API key to generate a new key you can copy.
+                    </p>
+                  </div>
+
+                  <div class="mpw-account-token-box" data-mpw-apikey-new-wrap hidden>
+                    <code class="mpw-account-token-code" data-mpw-apikey-new></code>
+                    <button type="button" class="mpw-btn mpw-btn--outline-dark" data-mpw-apikey-copy>Copy Key</button>
+                  </div>
+
+                  <p class="mpw-account-note" data-mpw-apikey-empty>
+                    No active API key yet. Generate a free key to connect your WordPress sites.
+                  </p>
+
+                  <p class="mpw-account-status" data-mpw-apikey-status hidden></p>
+                </div>
+
+                <div class="mpw-account-card__footer">
+                  <div class="mpw-account-card__actions">
+                    <button type="button" class="mpw-btn mpw-btn--primary" data-mpw-apikey-issue>Generate Free API Key</button>
+                    <button type="button" class="mpw-account-ghost-btn" data-mpw-apikey-revoke hidden>Revoke Key</button>
+                  </div>
+                </div>
+              </section>
             </div>
           </div>
         </div>
+
       </div>
     </section>
   </main>
@@ -92,6 +209,9 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
 (function () {
   var root = document.getElementById('mpw-account-root');
   if (!root) return;
+
+  var ISSUE_KEY_URL = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/issueApiKey';
+  var REVOKE_KEY_URL = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/revokeApiKey';
 
   var loadingEl = root.querySelector('[data-mpw-account-loading]');
   var outEl = root.querySelector('[data-mpw-account-signed-out]');
@@ -107,14 +227,56 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
   var githubBtn = root.querySelector('[data-mpw-github-btn]');
   var modePrompt = root.querySelector('[data-mpw-mode-prompt]');
   var modeToggle = root.querySelector('[data-mpw-mode-toggle]');
+
   var avatarImg = root.querySelector('[data-mpw-user-avatar]');
   var initialEl = root.querySelector('[data-mpw-user-initial]');
   var nameEl = root.querySelector('[data-mpw-user-name]');
   var emailTextEl = root.querySelector('[data-mpw-user-email]');
+  var emailRowEl = root.querySelector('[data-mpw-email-row]');
+  var emailKvEl = root.querySelector('[data-mpw-user-email-kv]');
+  var roleBadgeEl = root.querySelector('[data-mpw-role-badge]');
+  var roleLabelEl = root.querySelector('[data-mpw-role-label]');
+  var billingStatusEl = root.querySelector('[data-mpw-billing-status]');
+  var coderNoteEl = root.querySelector('[data-mpw-coder-note]');
+  var portalStatusEl = root.querySelector('[data-mpw-portal-status]');
   var portalBtn = root.querySelector('[data-mpw-portal-btn]');
   var signoutBtn = root.querySelector('[data-mpw-signout-btn]');
 
+  var entitlementsCard = root.querySelector('[data-mpw-entitlements-card]');
+  var entitlementsCount = root.querySelector('[data-mpw-entitlements-count]');
+  var entitlementsList = root.querySelector('[data-mpw-entitlements-list]');
+
+  var ordersCard = root.querySelector('[data-mpw-orders-card]');
+  var ordersList = root.querySelector('[data-mpw-orders-list]');
+
+  var apiKeyBadge = root.querySelector('[data-mpw-apikey-badge]');
+  var apiKeyMaskedWrap = root.querySelector('[data-mpw-apikey-masked-wrap]');
+  var apiKeyMasked = root.querySelector('[data-mpw-apikey-masked]');
+  var apiKeyNewWrap = root.querySelector('[data-mpw-apikey-new-wrap]');
+  var apiKeyNew = root.querySelector('[data-mpw-apikey-new]');
+  var apiKeyCopyBtn = root.querySelector('[data-mpw-apikey-copy]');
+  var apiKeyEmpty = root.querySelector('[data-mpw-apikey-empty]');
+  var apiKeyStatusEl = root.querySelector('[data-mpw-apikey-status]');
+  var apiKeyIssueBtn = root.querySelector('[data-mpw-apikey-issue]');
+  var apiKeyRevokeBtn = root.querySelector('[data-mpw-apikey-revoke]');
+
   var mode = 'signin';
+  var loadedUid = null;
+  var firestorePromise = null;
+  var apiKeyMeta = { active: false, prefix: null, last4: null };
+  var newApiKey = null;
+  var apiKeyBusy = false;
+
+  function formatRoleLabel(role) {
+    switch (role) {
+      case 'superadmin': return 'Superadmin';
+      case 'admin': return 'Admin';
+      case 'viewer': return 'Viewer';
+      case 'coder': return 'Coder';
+      case 'member': return 'Member';
+      default: return 'Customer';
+    }
+  }
 
   function setError(msg) {
     if (!errorEl) return;
@@ -142,6 +304,183 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
     if (submitBtn) submitBtn.disabled = busy;
     if (googleBtn) googleBtn.disabled = busy;
     if (githubBtn) githubBtn.disabled = busy;
+  }
+
+  function setApiKeyStatus(msg) {
+    if (!apiKeyStatusEl) return;
+    if (!msg) {
+      apiKeyStatusEl.hidden = true;
+      apiKeyStatusEl.textContent = '';
+    } else {
+      apiKeyStatusEl.hidden = false;
+      apiKeyStatusEl.textContent = msg;
+    }
+  }
+
+  function renderApiKey() {
+    if (apiKeyBadge) {
+      apiKeyBadge.textContent = apiKeyMeta.active ? 'Active' : 'Inactive';
+      apiKeyBadge.classList.toggle('mpw-account-badge--emerald', apiKeyMeta.active);
+    }
+    var showMasked = Boolean(apiKeyMeta.active && apiKeyMeta.prefix && apiKeyMeta.last4 && !newApiKey);
+    if (apiKeyMaskedWrap) apiKeyMaskedWrap.hidden = !showMasked;
+    if (showMasked && apiKeyMasked) {
+      apiKeyMasked.textContent = apiKeyMeta.prefix + '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' + apiKeyMeta.last4;
+    }
+    if (apiKeyNewWrap) apiKeyNewWrap.hidden = !newApiKey;
+    if (newApiKey && apiKeyNew) {
+      apiKeyNew.textContent = newApiKey;
+    }
+    if (apiKeyEmpty) apiKeyEmpty.hidden = Boolean(apiKeyMeta.active || newApiKey);
+    if (apiKeyIssueBtn) {
+      apiKeyIssueBtn.textContent = apiKeyMeta.active ? 'Rotate API Key' : 'Generate Free API Key';
+      apiKeyIssueBtn.disabled = apiKeyBusy;
+    }
+    if (apiKeyRevokeBtn) {
+      apiKeyRevokeBtn.hidden = !apiKeyMeta.active;
+      apiKeyRevokeBtn.disabled = apiKeyBusy;
+    }
+  }
+
+  function renderEntitlements(entitlements) {
+    var slugs = [];
+    if (Array.isArray(entitlements)) {
+      slugs = entitlements.filter(function (x) { return typeof x === 'string' && x; });
+    } else if (entitlements && typeof entitlements === 'object') {
+      Object.keys(entitlements).forEach(function (k) {
+        if (entitlements[k] === true) slugs.push(k);
+      });
+    }
+    if (!entitlementsCard || !entitlementsList) return;
+    if (!slugs.length) {
+      entitlementsCard.hidden = true;
+      return;
+    }
+    entitlementsCard.hidden = false;
+    if (entitlementsCount) {
+      entitlementsCount.textContent = slugs.length + ' active';
+    }
+    entitlementsList.innerHTML = '';
+    slugs.forEach(function (slug) {
+      var badge = document.createElement('span');
+      badge.className = 'mpw-account-badge mpw-account-badge--emerald';
+      badge.textContent = slug;
+      entitlementsList.appendChild(badge);
+    });
+  }
+
+  function renderOrders(orders) {
+    if (!ordersCard || !ordersList) return;
+    if (!orders || !orders.length) {
+      ordersCard.hidden = true;
+      return;
+    }
+    ordersCard.hidden = false;
+    ordersList.innerHTML = '';
+    orders.forEach(function (o) {
+      var row = document.createElement('div');
+      row.className = 'mpw-account-order-row';
+
+      var title = document.createElement('span');
+      title.className = 'mpw-account-order-title';
+      title.textContent = o.productSlug || 'Order';
+
+      var meta = document.createElement('span');
+      meta.className = 'mpw-account-order-meta';
+
+      var amount = document.createElement('span');
+      var cents = typeof o.amountCents === 'number' ? o.amountCents : 0;
+      var currency = (o.currency || 'gbp').toUpperCase();
+      amount.textContent = '\u00a3' + (cents / 100).toFixed(2) + ' ' + currency;
+
+      var statusBadge = document.createElement('span');
+      statusBadge.className = 'mpw-account-badge mpw-account-badge--emerald';
+      statusBadge.textContent = o.status || 'paid';
+
+      meta.appendChild(amount);
+      meta.appendChild(statusBadge);
+      row.appendChild(title);
+      row.appendChild(meta);
+      ordersList.appendChild(row);
+    });
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === '1') return resolve();
+        existing.addEventListener('load', resolve, { once: true });
+        existing.addEventListener('error', reject, { once: true });
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () {
+        s.dataset.loaded = '1';
+        resolve();
+      };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureFirestore() {
+    if (firestorePromise) return firestorePromise;
+    firestorePromise = loadScript('https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore-compat.js').then(function () {
+      if (!window.firebase || typeof window.firebase.firestore !== 'function') {
+        throw new Error('Firestore unavailable.');
+      }
+      return window.firebase.firestore();
+    });
+    return firestorePromise;
+  }
+
+  function loadUserDetails(uid) {
+    if (!uid || loadedUid === uid) return;
+    loadedUid = uid;
+    ensureFirestore()
+      .then(function (db) {
+        db.collection('mts_users')
+          .doc(uid)
+          .get()
+          .then(function (snap) {
+            var data = snap && snap.exists ? snap.data() : null;
+            if (!data) return;
+            var hasBilling = typeof data.stripeCustomerId === 'string' && data.stripeCustomerId.length > 0;
+            if (billingStatusEl) {
+              billingStatusEl.textContent = hasBilling ? 'Connected via Stripe' : 'None';
+            }
+            if (portalBtn) {
+              portalBtn.hidden = !hasBilling;
+            }
+            apiKeyMeta = {
+              active: data.apiKeyActive === true,
+              prefix: typeof data.apiKeyPrefix === 'string' ? data.apiKeyPrefix : null,
+              last4: typeof data.apiKeyLast4 === 'string' ? data.apiKeyLast4 : null,
+            };
+            renderApiKey();
+            if (data.entitlements) {
+              renderEntitlements(data.entitlements);
+            }
+          })
+          .catch(function () {});
+
+        db.collection('mts_orders')
+          .where('uid', '==', uid)
+          .orderBy('createdAt', 'desc')
+          .get()
+          .then(function (snap) {
+            var rows = [];
+            snap.forEach(function (doc) {
+              rows.push(doc.data() || {});
+            });
+            renderOrders(rows);
+          })
+          .catch(function () {});
+      })
+      .catch(function () {});
   }
 
   if (modeToggle) {
@@ -200,9 +539,17 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
 
   if (portalBtn) {
     portalBtn.addEventListener('click', function () {
-      if (window.mtsAccount && window.mtsAccount.openBillingPortal) {
-        window.mtsAccount.openBillingPortal(window.location.href);
+      if (!window.mtsAccount || !window.mtsAccount.openBillingPortal) return;
+      if (portalStatusEl) {
+        portalStatusEl.hidden = false;
+        portalStatusEl.textContent = 'Opening billing portal\u2026';
       }
+      window.mtsAccount.openBillingPortal(window.location.href).catch(function (err) {
+        if (portalStatusEl) {
+          portalStatusEl.hidden = false;
+          portalStatusEl.textContent = err && err.message ? err.message : 'Unable to open billing portal.';
+        }
+      });
     });
   }
 
@@ -214,17 +561,151 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
     });
   }
 
+  if (apiKeyIssueBtn) {
+    apiKeyIssueBtn.addEventListener('click', function () {
+      if (apiKeyBusy || !window.mtsAccount || !window.mtsAccount.getIdToken) return;
+      apiKeyBusy = true;
+      setApiKeyStatus('');
+      renderApiKey();
+      window.mtsAccount
+        .getIdToken()
+        .then(function (token) {
+          if (!token) throw new Error('Authentication required.');
+          return fetch(ISSUE_KEY_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + token,
+            },
+          });
+        })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok || !result.data || !result.data.apiKey) {
+            setApiKeyStatus((result.data && result.data.error) || 'Unable to generate API key.');
+            return;
+          }
+          newApiKey = result.data.apiKey;
+          apiKeyMeta = {
+            active: true,
+            prefix: result.data.prefix || null,
+            last4: result.data.last4 || null,
+          };
+          setApiKeyStatus('New API key generated. Copy it now: it will not be shown again.');
+        })
+        .catch(function (err) {
+          setApiKeyStatus(err && err.message ? err.message : 'Unable to generate API key.');
+        })
+        .finally(function () {
+          apiKeyBusy = false;
+          renderApiKey();
+        });
+    });
+  }
+
+  if (apiKeyRevokeBtn) {
+    apiKeyRevokeBtn.addEventListener('click', function () {
+      if (apiKeyBusy || !window.mtsAccount || !window.mtsAccount.getIdToken) return;
+      apiKeyBusy = true;
+      setApiKeyStatus('');
+      renderApiKey();
+      window.mtsAccount
+        .getIdToken()
+        .then(function (token) {
+          if (!token) throw new Error('Authentication required.');
+          return fetch(REVOKE_KEY_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + token,
+            },
+          });
+        })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            setApiKeyStatus((result.data && result.data.error) || 'Unable to revoke API key.');
+            return;
+          }
+          newApiKey = null;
+          apiKeyMeta.active = false;
+          setApiKeyStatus('API key revoked.');
+        })
+        .catch(function (err) {
+          setApiKeyStatus(err && err.message ? err.message : 'Unable to revoke API key.');
+        })
+        .finally(function () {
+          apiKeyBusy = false;
+          renderApiKey();
+        });
+    });
+  }
+
+  if (apiKeyCopyBtn) {
+    apiKeyCopyBtn.addEventListener('click', function () {
+      if (!newApiKey) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(newApiKey)
+          .then(function () {
+            setApiKeyStatus('API key copied to clipboard.');
+          })
+          .catch(function () {
+            setApiKeyStatus('Copy failed. Please select and copy the key manually.');
+          });
+      } else {
+        setApiKeyStatus('Copy failed. Please select and copy the key manually.');
+      }
+    });
+  }
+
   function sync(state) {
     var loading = Boolean(state && state.loading);
     var user = state && state.user ? state.user : null;
     if (loadingEl) loadingEl.hidden = !loading;
     if (outEl) outEl.hidden = loading || Boolean(user);
     if (inEl) inEl.hidden = loading || !user;
-    if (!user) return;
+    if (!user) {
+      loadedUid = null;
+      newApiKey = null;
+      apiKeyMeta = { active: false, prefix: null, last4: null };
+      renderApiKey();
+      renderEntitlements([]);
+      renderOrders([]);
+      return;
+    }
+
     var displayName = user.displayName ? user.displayName.trim() : '';
     var email = user.email ? user.email.trim() : '';
-    if (nameEl) nameEl.textContent = displayName || email || 'Account';
-    if (emailTextEl) emailTextEl.textContent = email && email !== displayName ? email : '';
+    var role = (state && state.role) || 'customer';
+    var roleText = formatRoleLabel(role);
+    var hasBilling = Boolean(state && state.hasBillingProfile);
+
+    if (nameEl) nameEl.textContent = displayName || email || 'Modern Member';
+    if (emailTextEl) {
+      emailTextEl.textContent = email && email !== displayName ? email : '';
+      emailTextEl.hidden = !emailTextEl.textContent;
+    }
+    if (emailRowEl) emailRowEl.hidden = !email;
+    if (emailKvEl) emailKvEl.textContent = email;
+
+    if (roleBadgeEl) {
+      roleBadgeEl.textContent = roleText;
+      roleBadgeEl.classList.toggle('mpw-account-badge--emerald', role === 'coder' || role === 'admin' || role === 'superadmin');
+    }
+    if (roleLabelEl) roleLabelEl.textContent = roleText;
+    if (billingStatusEl) billingStatusEl.textContent = hasBilling ? 'Connected via Stripe' : 'None';
+    if (portalBtn) portalBtn.hidden = !hasBilling;
+    if (coderNoteEl) coderNoteEl.hidden = !(role === 'coder' || role === 'admin' || role === 'superadmin');
+
     var photo = user.photoURL && /^https?:\/\//i.test(user.photoURL.trim()) ? user.photoURL.trim() : '';
     if (photo && avatarImg) {
       avatarImg.src = photo;
@@ -237,6 +718,12 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
         initialEl.textContent = (displayName[0] || email[0] || 'U').toUpperCase();
       }
     }
+
+    if (state && state.entitlements) {
+      renderEntitlements(state.entitlements);
+    }
+    renderApiKey();
+    loadUserDetails(user.uid);
   }
 
   if (window.mtsAccount && window.mtsAccount.onChange) {

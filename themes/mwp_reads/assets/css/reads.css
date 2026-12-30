@@ -1220,6 +1220,12 @@ body.reads-flash-intro-active .reads-hero-flash-section {
   align-items: start;
 }
 
+@media (min-width: 1025px) {
+  .reads-grid:not(:has(> .reads-col-right:not([hidden]))) {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
 .reads-grid > br,
 .reads-grid > p:empty,
 .reads-single-wrap > br,

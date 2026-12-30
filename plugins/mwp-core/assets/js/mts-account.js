@@ -78,9 +78,13 @@
     'book-modern-wordpress': true,
   };
 
-  function hasEntitlement(slug, excludeMembership) {
+  function hasEntitlement(slug, excludeMembership, requiresCoder) {
     if (!slug) return false;
     var isExcluded = Boolean(excludeMembership) || Boolean(COURSE_BOOK_SLUGS[slug]);
+    var needsCoder = Boolean(requiresCoder) || Boolean(COURSE_BOOK_SLUGS[slug]);
+    if (needsCoder) {
+      return state.role === 'coder' && Boolean(state.entitlements && state.entitlements[slug] === true);
+    }
     if (state.role === 'admin' || state.role === 'superadmin') {
       return true;
     }
@@ -108,7 +112,8 @@
     gated.forEach(function (el) {
       var slug = el.getAttribute('data-mts-gate');
       var excludeMembership = el.getAttribute('data-mts-exclude-membership') === '1';
-      var unlocked = hasEntitlement(slug, excludeMembership);
+      var requiresCoder = el.getAttribute('data-mts-requires-coder') === '1';
+      var unlocked = hasEntitlement(slug, excludeMembership, requiresCoder);
       var lockEl = el.querySelector('[data-mts-lock]');
       var bodyEl = el.querySelector('[data-mts-unlocked]');
       var unlockUrl = el.getAttribute('data-mts-unlock-url');
@@ -176,7 +181,8 @@
     buyButtons.forEach(function (btn) {
       var slug = btn.getAttribute('data-mts-buy');
       var excludeMembership = btn.getAttribute('data-mts-exclude-membership') === '1';
-      var owned = hasEntitlement(slug, excludeMembership);
+      var requiresCoder = btn.getAttribute('data-mts-requires-coder') === '1';
+      var owned = hasEntitlement(slug, excludeMembership, requiresCoder);
       btn.hidden = owned;
       btn.style.display = owned ? 'none' : '';
       var bar = btn.closest ? btn.closest('.mwp-book-purchase-bar') : null;
@@ -428,6 +434,15 @@
     return firebaseAuth.signOut();
   }
 
+  function resetPassword(email) {
+    return ensureAuth().then(function (auth) {
+      if (!auth) {
+        return Promise.reject(new Error('Firebase Auth is not configured.'));
+      }
+      return auth.sendPasswordResetEmail(email);
+    });
+  }
+
   function buyProduct(productSlug, opts) {
     opts = opts || {};
     var currentUrl = window.location.href.split('#')[0];
@@ -509,6 +524,7 @@
     signInWithGithub: signInWithGithub,
     signInWithEmail: signInWithEmail,
     signUpWithEmail: signUpWithEmail,
+    resetPassword: resetPassword,
     signOut: signOut,
     buyProduct: buyProduct,
     openBillingPortal: openBillingPortal,

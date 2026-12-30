@@ -63,7 +63,7 @@ final class BookPaywallService {
 	 * @return string
 	 */
 	public function filter_book_or_chapter_content( string $content ): string {
-		if ( self::$bypass_gate || \is_admin() || \is_user_logged_in() || ! \in_the_loop() || ! \is_main_query() ) {
+		if ( self::$bypass_gate || \is_admin() || ! \in_the_loop() || ! \is_main_query() ) {
 			return $content;
 		}
 
@@ -72,13 +72,16 @@ final class BookPaywallService {
 			if ( ! $book instanceof \WP_Post ) {
 				return $content;
 			}
+			$requires_coder = $this->requires_coder( $book );
+			if ( \is_user_logged_in() && ! $requires_coder ) {
+				return $content;
+			}
 			$price = $this->get_effective_price( $book );
 			if ( $price <= 0.0 ) {
 				return $content;
 			}
 			$product_slug       = 'book-' . $book->post_name;
 			$exclude_membership = $this->is_membership_excluded( $book );
-			$requires_coder     = $this->requires_coder( $book );
 			$banner             = $this->render_purchase_banner( $book->post_title, $product_slug, $price, $exclude_membership, $requires_coder );
 			return $banner . $content;
 		}
@@ -98,6 +101,11 @@ final class BookPaywallService {
 				return $content;
 			}
 
+			$requires_coder = $this->requires_coder( $book );
+			if ( \is_user_logged_in() && ! $requires_coder ) {
+				return $content;
+			}
+
 			$price = $this->get_effective_price( $book );
 			if ( $price <= 0.0 ) {
 				return $content;
@@ -105,8 +113,7 @@ final class BookPaywallService {
 
 			$product_slug       = 'book-' . $book->post_name;
 			$exclude_membership = $this->is_membership_excluded( $book );
-			$requires_coder     = $this->requires_coder( $book );
-			$preview_html       = $this->truncate_preview_html( $content );
+			$preview_html       = $requires_coder ? '' : $this->truncate_preview_html( $content );
 			$lock_html          = $preview_html . $this->render_chapter_gate( $book->post_title, $product_slug, $price, $exclude_membership, $requires_coder );
 			$unlock_url         = \rest_url( 'mwp-publishing/v1/chapter/' . $chapter->ID . '/content' );
 
@@ -263,7 +270,10 @@ final class BookPaywallService {
 	 * @param \WP_Post          $post     Chapter post object.
 	 */
 	public function redact_rest_chapter_content( \WP_REST_Response $response, \WP_Post $post ): \WP_REST_Response {
-		if ( \current_user_can( 'edit_post', $post->ID ) ) {
+		$book_id        = (int) \get_post_meta( $post->ID, '_mwp_chapter_book_id', true );
+		$book           = $book_id > 0 ? \get_post( $book_id ) : null;
+		$requires_coder = $book instanceof \WP_Post ? $this->requires_coder( $book ) : false;
+		if ( ! $requires_coder && \current_user_can( 'edit_post', $post->ID ) ) {
 			return $response;
 		}
 		$required_slug = $this->get_required_slug_for_chapter( $post );
@@ -300,8 +310,10 @@ final class BookPaywallService {
 			}
 		}
 
-		$required_slug = $this->get_required_slug_for_chapter( $chapter );
-		if ( null !== $required_slug && ! \current_user_can( 'edit_post', $chapter->ID ) ) {
+		$book               = $book_id > 0 ? \get_post( $book_id ) : null;
+		$requires_coder     = $book instanceof \WP_Post ? $this->requires_coder( $book ) : false;
+		$required_slug      = $this->get_required_slug_for_chapter( $chapter );
+		if ( null !== $required_slug && ( $requires_coder || ! \current_user_can( 'edit_post', $chapter->ID ) ) ) {
 			$auth_header = (string) $request->get_header( 'authorization' );
 			if ( 0 !== strpos( $auth_header, 'Bearer ' ) ) {
 				return new \WP_Error( 'unauthorized', 'Sign in required.', array( 'status' => 401 ) );
@@ -316,9 +328,8 @@ final class BookPaywallService {
 				return new \WP_Error( 'unauthorized', 'Invalid or expired session.', array( 'status' => 401 ) );
 			}
 
-			$book               = $book_id > 0 ? \get_post( $book_id ) : null;
 			$exclude_membership = $book instanceof \WP_Post ? $this->is_membership_excluded( $book ) : false;
-			if ( ! $this->user_has_entitlement( $entitlement_data, $required_slug, $exclude_membership ) ) {
+			if ( ! $this->user_has_entitlement( $entitlement_data, $required_slug, $exclude_membership, $requires_coder ) ) {
 				return new \WP_Error( 'forbidden', 'Purchase required to read this chapter.', array( 'status' => 403 ) );
 			}
 		}
@@ -373,19 +384,24 @@ final class BookPaywallService {
 	/**
 	 * Check whether the verified entitlement payload grants access to a book slug.
 	 *
-	 * @param array<string, mixed> $entitlement_data Payload from getEntitlements.
-	 * @param string               $required_slug    Product slug (e.g. book-modern-flash).
+	 * @param array<string, mixed> $entitlement_data   Payload from getEntitlements.
+	 * @param string               $required_slug      Product slug (e.g. book-modern-flash).
 	 * @param bool                 $exclude_membership Whether Pro/Membership is excluded.
+	 * @param bool                 $requires_coder     Whether a Coder (GitHub) role is required.
 	 */
-	private function user_has_entitlement( array $entitlement_data, string $required_slug, bool $exclude_membership ): bool {
-		$role = isset( $entitlement_data['role'] ) ? (string) $entitlement_data['role'] : 'customer';
-		if ( in_array( $role, array( 'admin', 'superadmin' ), true ) ) {
-			return true;
-		}
-
+	private function user_has_entitlement( array $entitlement_data, string $required_slug, bool $exclude_membership, bool $requires_coder = false ): bool {
+		$role         = isset( $entitlement_data['role'] ) ? (string) $entitlement_data['role'] : 'customer';
 		$entitlements = isset( $entitlement_data['entitlements'] ) && is_array( $entitlement_data['entitlements'] )
 			? $entitlement_data['entitlements']
 			: array();
+
+		if ( $requires_coder ) {
+			return 'coder' === $role && ! empty( $entitlements[ $required_slug ] );
+		}
+
+		if ( in_array( $role, array( 'admin', 'superadmin' ), true ) ) {
+			return true;
+		}
 
 		if ( ! empty( $entitlements[ $required_slug ] ) ) {
 			return true;

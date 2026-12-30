@@ -3206,6 +3206,40 @@
     return pct !== null ? (pct + '% read') : 'Started';
   }
 
+  function syncCoverProgressIndicator(coverEl, pct) {
+    if (!coverEl) {
+      return;
+    }
+    var existing = coverEl.querySelector('.reads-cover-progress');
+    if (pct === null || typeof pct !== 'number' || pct <= 0) {
+      if (existing) {
+        existing.remove();
+      }
+      return;
+    }
+    var clamped = Math.max(1, Math.min(100, Math.round(pct)));
+    var isComplete = clamped === 100;
+    if (!existing) {
+      existing = document.createElement('div');
+      existing.innerHTML =
+        '<div class="reads-cover-progress__track" aria-hidden="true">' +
+        '<div class="reads-cover-progress__fill"></div>' +
+        '</div>' +
+        '<span class="reads-cover-progress__label"></span>';
+      coverEl.appendChild(existing);
+    }
+    existing.className = 'reads-cover-progress' + (isComplete ? ' reads-cover-progress--complete' : '');
+    existing.setAttribute('aria-label', clamped + '% read');
+    var labelEl = existing.querySelector('.reads-cover-progress__label');
+    if (labelEl && labelEl.textContent !== clamped + '%') {
+      labelEl.textContent = clamped + '%';
+    }
+    var fillEl = existing.querySelector('.reads-cover-progress__fill');
+    if (fillEl) {
+      fillEl.style.width = clamped + '%';
+    }
+  }
+
   function sortAndFlagBookLists(root) {
     var scope = root || document;
     var startedMap = loadStartedBooks();
@@ -3220,31 +3254,18 @@
       sorted.forEach(function (item) {
         var bookId = item.getAttribute('data-book-id') || '';
         var isStarted = Boolean(bookId && startedMap[bookId]);
-        var isComplete = isStarted && getBookProgressPercent(bookId) === 100;
+        var pct = isStarted ? getBookProgressPercent(bookId) : null;
+        var isComplete = isStarted && pct === 100;
         var chipLabel = isStarted ? getBookChipLabel(bookId) : '';
         item.classList.toggle('is-started', isStarted);
 
         var coverWrap = item.querySelector('.reads-shelf-item__cover-wrap');
         if (coverWrap) {
           var existingPill = coverWrap.querySelector('.reads-shelf-item__started');
-          if (isStarted && !existingPill) {
-            var pill = document.createElement('button');
-            pill.type = 'button';
-            pill.className = 'reads-shelf-item__started' + (isComplete ? ' reads-shelf-item__started--complete' : '');
-            pill.setAttribute('data-book-chip-btn', '1');
-            pill.setAttribute('data-book-id', bookId);
-            pill.setAttribute('aria-haspopup', 'menu');
-            pill.setAttribute('aria-expanded', 'false');
-            pill.textContent = chipLabel;
-            coverWrap.appendChild(pill);
-          } else if (isStarted && existingPill) {
-            if (existingPill.textContent !== chipLabel) {
-              existingPill.textContent = chipLabel;
-            }
-            existingPill.classList.toggle('reads-shelf-item__started--complete', isComplete);
-          } else if (!isStarted && existingPill) {
+          if (existingPill) {
             existingPill.remove();
           }
+          syncCoverProgressIndicator(coverWrap, pct);
         }
         strip.appendChild(item);
       });
@@ -3266,9 +3287,24 @@
       sortedCards.forEach(function (card) {
         var bookId = card.getAttribute('data-book-id') || '';
         var isStarted = Boolean(bookId && startedMap[bookId]);
-        var isComplete = isStarted && getBookProgressPercent(bookId) === 100;
+        var pct = isStarted ? getBookProgressPercent(bookId) : null;
+        var isComplete = isStarted && pct === 100;
         var chipLabel = isStarted ? getBookChipLabel(bookId) : '';
         card.classList.toggle('is-started', isStarted);
+
+        var cardCoverWrap = card.querySelector('.reads-book-card__cover-wrap');
+        if (!cardCoverWrap) {
+          var cardCoverImg = card.querySelector('img.reads-update__cover');
+          if (cardCoverImg && cardCoverImg.parentNode) {
+            cardCoverWrap = document.createElement('span');
+            cardCoverWrap.className = 'reads-book-card__cover-wrap';
+            cardCoverImg.parentNode.insertBefore(cardCoverWrap, cardCoverImg);
+            cardCoverWrap.appendChild(cardCoverImg);
+          }
+        }
+        if (cardCoverWrap) {
+          syncCoverProgressIndicator(cardCoverWrap, pct);
+        }
 
         var titleEl = card.querySelector('.reads-book-card__title');
         if (titleEl) {
@@ -3295,6 +3331,15 @@
         container.appendChild(card);
       });
     });
+
+    var dialog = document.getElementById('reads-cover-dialog');
+    var pageBookId = dialog ? dialog.getAttribute('data-book-id') : '';
+    if (pageBookId) {
+      var pagePct = startedMap[pageBookId] ? getBookProgressPercent(pageBookId) : null;
+      Array.prototype.slice.call(scope.querySelectorAll('.reads-chapter-cover')).forEach(function (coverEl) {
+        syncCoverProgressIndicator(coverEl, pagePct);
+      });
+    }
   }
 
   function initChapterScrollProgress() {
@@ -3349,10 +3394,10 @@
             showingCover: false,
             updatedAt: Date.now()
           }));
+          sortAndFlagBookLists(document);
         }
         if (finalPct >= 100) {
           handleBookCompletion(bookId, finalPct);
-          sortAndFlagBookLists(document);
         }
         if (pct > sentMaxPct) {
           sentMaxPct = pct;
@@ -3647,6 +3692,14 @@
     initLiveSearch();
     initAccountModal();
   }
+
+  window.addEventListener('mwp:book-unread', function () {
+    sortAndFlagBookLists(document);
+  });
+
+  window.addEventListener('mwp:telemetry-reset', function () {
+    sortAndFlagBookLists(document);
+  });
 
   window.addEventListener('pageshow', function (event) {
     if (event.persisted) {

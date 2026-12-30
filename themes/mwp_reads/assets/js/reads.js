@@ -236,6 +236,95 @@
       return container.innerHTML;
     }
 
+    function getCleanCustomiserValues() {
+      var clean = {};
+      if (!customiserValues || typeof customiserValues !== 'object') {
+        return clean;
+      }
+      var keys = Object.keys(customiserValues);
+      for (var i = 0; i < keys.length; i += 1) {
+        var k = keys[i];
+        var v = typeof customiserValues[k] === 'string' ? customiserValues[k].trim() : '';
+        if (v) {
+          clean[k] = v.slice(0, 120);
+        }
+      }
+      return clean;
+    }
+
+    function serializeCustomiserValues(clean) {
+      var keys = Object.keys(clean);
+      if (!keys.length) return '';
+      try {
+        var raw = JSON.stringify(clean);
+        if (raw.length <= 300) return raw;
+        var trimmed = {};
+        for (var i = 0; i < keys.length; i += 1) {
+          trimmed[keys[i]] = clean[keys[i]].slice(0, 60);
+          var candidate = JSON.stringify(trimmed);
+          if (candidate.length > 300) {
+            delete trimmed[keys[i]];
+            break;
+          }
+        }
+        return JSON.stringify(trimmed);
+      } catch (_e) {
+        return '';
+      }
+    }
+
+    var customiserTelemetryTimer = null;
+    var customiserTelemetryDirty = false;
+    var lastCustomiserTelemetryJson = serializeCustomiserValues(getCleanCustomiserValues());
+
+    function flushCustomisationTelemetry(useBeacon) {
+      if (customiserTelemetryTimer) {
+        clearTimeout(customiserTelemetryTimer);
+        customiserTelemetryTimer = null;
+      }
+      customiserTelemetryDirty = false;
+      if (!bookId && !bookSlug) return;
+      var clean = getCleanCustomiserValues();
+      var serialized = serializeCustomiserValues(clean);
+      if (serialized === lastCustomiserTelemetryJson) {
+        return;
+      }
+      lastCustomiserTelemetryJson = serialized;
+      var stateKey = 'book_customisation_' + (bookSlug || bookId).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 44);
+      var client = getMtsTelemetryClient();
+      if (client && typeof client.setState === 'function') {
+        try {
+          var patch = {};
+          patch[stateKey] = serialized || null;
+          client.setState(patch);
+        } catch (_e) {}
+      }
+      var fieldCount = Object.keys(clean).length;
+      trackMtsReadingEvent('book_customised', {
+        bookId: Number(bookId) || 0,
+        bookSlug: bookSlug,
+        bookTitle: bookTitle.slice(0, 200),
+        customisation: serialized,
+        fieldCount: fieldCount,
+        reset: fieldCount === 0
+      }, Boolean(useBeacon));
+    }
+
+    function scheduleCustomisationTelemetry(immediate) {
+      customiserTelemetryDirty = true;
+      if (customiserTelemetryTimer) {
+        clearTimeout(customiserTelemetryTimer);
+        customiserTelemetryTimer = null;
+      }
+      if (immediate) {
+        flushCustomisationTelemetry(false);
+        return;
+      }
+      customiserTelemetryTimer = setTimeout(function () {
+        flushCustomisationTelemetry(false);
+      }, 600);
+    }
+
     function syncCustomiserInputs() {
       if (!customiserConfig) return;
       if (customiserPanel) {
@@ -256,7 +345,17 @@
       });
     }
 
+    function syncPageTocTitles() {
+      document.querySelectorAll('[data-reads-chapter-title]').forEach(function (el) {
+        var rawTitle = el.getAttribute('data-reads-chapter-title') || '';
+        if (rawTitle) {
+          el.textContent = applyCustomiserToText(rawTitle);
+        }
+      });
+    }
+
     function refreshCustomisedView() {
+      syncPageTocTitles();
       if (!loaded || !sections.length) return;
       if (showingToc) {
         renderToc(tocTab);
@@ -392,6 +491,8 @@
       activeTelemetryAccumMs = 0;
       activeTelemetryStartedAt = 0;
       if (durationMs >= 250) {
+        var cleanCust = getCleanCustomiserValues();
+        var custJson = serializeCustomiserValues(cleanCust);
         trackMtsReadingEvent('book_page_read', {
           bookId: Number(bookId) || 0,
           bookSlug: bookSlug,
@@ -401,7 +502,9 @@
           pageIndex: finished.pageIndex,
           pageCount: finished.pageCount,
           percent: finished.percent,
-          durationMs: durationMs
+          durationMs: durationMs,
+          customised: Boolean(custJson),
+          customisation: custJson
         }, Boolean(shouldFlush));
       } else if (shouldFlush) {
         var client = getMtsTelemetryClient();
@@ -438,6 +541,7 @@
       };
       activeTelemetryAccumMs = 0;
       activeTelemetryStartedAt = (document.visibilityState !== 'hidden') ? Date.now() : 0;
+      var activeCustJson = serializeCustomiserValues(getCleanCustomiserValues());
       trackMtsReadingEvent('book_page_view', {
         bookId: Number(bookId) || 0,
         bookSlug: bookSlug,
@@ -446,7 +550,9 @@
         sectionTitle: sectionTitle,
         pageIndex: pageIndex,
         pageCount: pageCount,
-        percent: pct
+        percent: pct,
+        customised: Boolean(activeCustJson),
+        customisation: activeCustJson
       }, false);
     }
 
@@ -459,6 +565,9 @@
     });
 
     window.addEventListener('pagehide', function () {
+      if (customiserTelemetryDirty) {
+        flushCustomisationTelemetry(true);
+      }
       flushActivePageRead(true);
     });
 
@@ -1138,6 +1247,7 @@
       closePanels();
       if (willOpen) {
         syncCustomiserInputs();
+    syncPageTocTitles();
         customiserPanel.hidden = false;
         if (customiserToggleBtn) customiserToggleBtn.setAttribute('aria-expanded', 'true');
         var firstInput = customiserPanel.querySelector('[data-kindle-customiser-key]');
@@ -1471,7 +1581,12 @@
           customiserValues[k] = input.value;
           saveJsonStorage(customiserKey, customiserValues);
           syncCustomiserInputs();
+    syncPageTocTitles();
           refreshCustomisedView();
+          scheduleCustomisationTelemetry(false);
+        });
+        input.addEventListener('change', function () {
+          scheduleCustomisationTelemetry(true);
         });
       });
     }
@@ -1480,7 +1595,17 @@
         customiserValues = {};
         saveJsonStorage(customiserKey, customiserValues);
         syncCustomiserInputs();
+        syncPageTocTitles();
         refreshCustomisedView();
+        scheduleCustomisationTelemetry(true);
+      });
+    }
+    var customiserOkBtn = dialog.querySelector('[data-kindle-customiser-ok]');
+    if (customiserOkBtn) {
+      customiserOkBtn.addEventListener('click', function () {
+        if (customiserTelemetryDirty) {
+          flushCustomisationTelemetry(false);
+        }
       });
     }
     document.querySelectorAll('[data-reads-customiser][data-book-id="' + bookId + '"]').forEach(function (box) {
@@ -1491,7 +1616,12 @@
           customiserValues[k] = input.value;
           saveJsonStorage(customiserKey, customiserValues);
           syncCustomiserInputs();
+    syncPageTocTitles();
           refreshCustomisedView();
+          scheduleCustomisationTelemetry(false);
+        });
+        input.addEventListener('change', function () {
+          scheduleCustomisationTelemetry(true);
         });
       });
       var pageReset = box.querySelector('[data-customiser-reset]');
@@ -1500,11 +1630,22 @@
           customiserValues = {};
           saveJsonStorage(customiserKey, customiserValues);
           syncCustomiserInputs();
+    syncPageTocTitles();
           refreshCustomisedView();
+          scheduleCustomisationTelemetry(true);
+        });
+      }
+      var pageOk = box.querySelector('[data-customiser-ok]');
+      if (pageOk) {
+        pageOk.addEventListener('click', function () {
+          if (customiserTelemetryDirty) {
+            flushCustomisationTelemetry(false);
+          }
         });
       }
     });
     syncCustomiserInputs();
+    syncPageTocTitles();
     dialog.querySelectorAll('[data-kindle-panel-close]').forEach(function (btn) {
       btn.addEventListener('click', closePanels);
     });

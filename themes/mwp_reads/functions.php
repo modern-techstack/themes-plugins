@@ -652,6 +652,8 @@ add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
     if ($label === '') {
         if ($movie === 'membership-skyscraper') {
             $label = __('Membership Skyscraper', 'mwp_reads');
+        } elseif ($movie === 'reads-skyscraper') {
+            $label = __('Reads Skyscraper', 'mwp_reads');
         } elseif ($movie === 'techstack-skyscraper') {
             $label = __('Techstack Skyscraper', 'mwp_reads');
         } else {
@@ -1001,12 +1003,23 @@ function mwp_reads_get_book_customiser(int $book_id): ?array
  */
 function mwp_reads_customise_pill_html(int $book_id): string
 {
-    if (null === mwp_reads_get_book_customiser($book_id)) {
+    if ($book_id <= 0 || null === mwp_reads_get_book_customiser($book_id)) {
         return '';
     }
 
     return '<span class="reads-customise-pill">CUSTOMISE</span>';
 }
+
+add_shortcode('mwp_reads_customise_pill', static function (): string {
+    $book_id = 0;
+    if (is_singular('book')) {
+        $book_id = get_queried_object_id();
+    } elseif (is_singular('chapter')) {
+        $book_id = (int) get_post_meta(get_queried_object_id(), '_mwp_chapter_book_id', true);
+    }
+
+    return mwp_reads_customise_pill_html($book_id);
+});
 
 /**
  * Render the inline per-book customiser card on the book detail page.
@@ -1051,6 +1064,14 @@ function mwp_reads_book_customiser_html(int $book_id): string
           </label>
         <?php endforeach; ?>
       </div>
+      <?php if (mwp_reads_can_open_reader($book_id)) : ?>
+        <div class="reads-kindle-customiser-actions reads-customiser__actions">
+          <button type="button" class="reads-kindle-customiser-ok-btn" data-customiser-ok data-reads-open-reader>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>OK</span>
+          </button>
+        </div>
+      <?php endif; ?>
     </section>
     <?php
     return mwp_reads_clean_html((string) ob_get_clean());
@@ -1580,6 +1601,7 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
         <?php if ('' !== $cover_html) : ?>
           <div class="reads-chapter-cover reads-mobile-cover">
             <figure class="wp-block-post-featured-image"><?php echo $cover_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+            <?php echo mwp_reads_customise_pill_html($post_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
           </div>
         <?php endif; ?>
         <div class="reads-mobile-header__text">
@@ -1716,8 +1738,8 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
             $customiser_btn = '';
             $customiser_panel_html = '';
             if (null !== $customiser) {
-                $customiser_btn = '<button type="button" class="reads-kindle-frame__tool-btn" data-kindle-customiser-toggle aria-label="Personalise names" aria-expanded="false" title="Personalise names (C)">'
-                    . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>'
+                $customiser_btn = '<button type="button" class="reads-customise-pill reads-kindle-customise-banner" data-kindle-customiser-toggle aria-label="Customise story names" aria-expanded="false" title="Customise story names (C)">'
+                    . '<span>CUSTOMISE</span>'
                     . '</button>';
 
                 $fields_html = '';
@@ -1740,16 +1762,22 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                     . '</div>'
                     . $fields_html
                     . '<div class="reads-kindle-customiser-actions">'
-                    . '<button type="button" class="reads-kindle-seg__btn" data-kindle-customiser-reset>Reset</button>'
+                    . '<button type="button" class="reads-kindle-customiser-reset-btn" data-kindle-customiser-reset aria-label="Reset customisations" title="Reset">'
+                    . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>'
+                    . '</button>'
+                    . '<button type="button" class="reads-kindle-customiser-ok-btn" data-kindle-panel-close data-kindle-customiser-ok>'
+                    . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                    . '<span>OK</span>'
+                    . '</button>'
                     . '</div>'
                     . '</div>';
             }
 
-            $header_html = '<div class="reads-kindle-frame__actions">'
+            $header_html = $customiser_btn
+                . '<div class="reads-kindle-frame__actions">'
                 . '<button type="button" class="reads-kindle-frame__tool-btn" data-kindle-toc aria-label="Table of contents" title="Contents (T)">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
                 . '</button>'
-                . $customiser_btn
                 . '<button type="button" class="reads-kindle-frame__tool-btn" data-kindle-search-toggle aria-label="Search in book" aria-expanded="false" title="Search (/)">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
                 . '</button>'

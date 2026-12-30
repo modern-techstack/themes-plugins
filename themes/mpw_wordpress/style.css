@@ -341,8 +341,6 @@ body .mpw-nav-split--outline a.mpw-nav-split-link:visited {
 }
 
 .mpw-nav-item--cta .mpw-nav-submenu {
-  left: auto;
-  right: 0;
   min-width: 290px;
 }
 
@@ -2662,11 +2660,22 @@ body a.mpw-filter-pill--active,
 }
 
 .mpw-contact-status {
+  margin-bottom: 1.25rem;
   padding: 0.875rem 1rem;
   border-radius: 6px;
   font-size: 0.9375rem;
   line-height: 1.5;
   border: 1px solid transparent;
+}
+
+.mpw-contact-status:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mpw-contact-status-icon {
+  flex-shrink: 0;
 }
 
 .mpw-contact-status--success {
@@ -2837,7 +2846,7 @@ body.mpw-flash-intro-active .mpw-hero-flash-section {
 /* Get Started: Objections + Form Split */
 .mpw-get-started-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
   align-items: start;
   max-width: 100% !important;

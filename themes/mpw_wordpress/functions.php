@@ -544,6 +544,36 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
             && !($pathway instanceof \WP_Post && ($cat->slug === 'free' || $cat->slug === 'free-assessment' || $cat->slug === 'get-started' || $cat->slug === 'modernise-now' || $cat->slug === 'modernise-today' || $cat->slug === 'modernise-your-wordpress-site' || $cat->name === $pathway->post_title))
     ));
     $nav_items = [];
+    if ($pathway instanceof \WP_Post) {
+        $pathway_children_defs = [
+            'why-upgrading-beats-starting-from-scratch' => __('Why upgrading beats starting from scratch', 'mpw_wordpress'),
+            'modernise-in-4-steps'                      => __('Modernise in 4 steps', 'mpw_wordpress'),
+            'what-you-own-at-handover'                  => __('What you own at handover', 'mpw_wordpress'),
+        ];
+        $pathway_children = [];
+        $child_current    = false;
+        foreach ($pathway_children_defs as $child_slug => $child_fallback_label) {
+            $child_post  = get_page_by_path($child_slug);
+            $is_child    = $child_post instanceof \WP_Post && is_page($child_post->ID);
+            if ($is_child) {
+                $child_current = true;
+            }
+            $pathway_children[] = [
+                'label'   => $child_post instanceof \WP_Post ? $child_post->post_title : $child_fallback_label,
+                'url'     => $child_post instanceof \WP_Post ? (string) get_permalink($child_post->ID) : home_url('/' . $child_slug . '/'),
+                'current' => $is_child,
+            ];
+        }
+        $nav_items[] = [
+            'label'         => __('Free', 'mpw_wordpress'),
+            'url'           => (string) get_permalink($pathway->ID),
+            'current'       => is_page($pathway->ID),
+            'child_current' => $child_current,
+            'cta'           => true,
+            'outline'       => true,
+            'children'      => $pathway_children,
+        ];
+    }
     if ($examples instanceof \WP_Post) {
         $research_url = post_type_exists('research') ? get_post_type_archive_link('research') : '';
         $research_url = is_string($research_url) && $research_url !== '' ? $research_url : home_url('/research/');
@@ -588,36 +618,6 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
             'label'   => $pricing->post_title,
             'url'     => (string) get_permalink($pricing->ID),
             'current' => is_page($pricing->ID),
-        ];
-    }
-    if ($pathway instanceof \WP_Post) {
-        $pathway_children_defs = [
-            'why-upgrading-beats-starting-from-scratch' => __('Why upgrading beats starting from scratch', 'mpw_wordpress'),
-            'the-four-stage-modernisation-playbook'     => __('The four-stage modernisation playbook', 'mpw_wordpress'),
-            'what-you-own-at-handover'                  => __('What you own at handover', 'mpw_wordpress'),
-        ];
-        $pathway_children = [];
-        $child_current    = false;
-        foreach ($pathway_children_defs as $child_slug => $child_fallback_label) {
-            $child_post  = get_page_by_path($child_slug);
-            $is_child    = $child_post instanceof \WP_Post && is_page($child_post->ID);
-            if ($is_child) {
-                $child_current = true;
-            }
-            $pathway_children[] = [
-                'label'   => $child_post instanceof \WP_Post ? $child_post->post_title : $child_fallback_label,
-                'url'     => $child_post instanceof \WP_Post ? (string) get_permalink($child_post->ID) : home_url('/' . $child_slug . '/'),
-                'current' => $is_child,
-            ];
-        }
-        $nav_items[] = [
-            'label'         => $pathway->post_title,
-            'url'           => (string) get_permalink($pathway->ID),
-            'current'       => is_page($pathway->ID),
-            'child_current' => $child_current,
-            'cta'           => true,
-            'outline'       => true,
-            'children'      => $pathway_children,
         ];
     }
     if ($work instanceof \WP_Post) {
@@ -2380,6 +2380,8 @@ add_action('wp_footer', static function (): void {
 add_shortcode('mpw_wordpress_pricing', static function (): string {
     $pathway_page = mpw_wordpress_get_pathway_page();
     $pathway_url  = $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/free/');
+    $site_host    = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
+    $is_local     = in_array($site_host, ['localhost', '127.0.0.1'], true);
     $tiers        = [
         [
             'id'           => 'managed-migration',
@@ -2420,7 +2422,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
                 __('Zero Trust security, WCAG 2.2 AA & agentic discovery', 'mpw_wordpress'),
             ],
             'cta_label'   => __('Learn', 'mpw_wordpress'),
-            'cta_url'     => home_url('/buy-the-book/'),
+            'cta_url'     => $is_local ? 'http://localhost:8083/books/modern-wordpress' : 'https://modern-publishing.pro/books/modern-wordpress',
             'cta_icon'    => 'bag',
             'accordion'   => __('What\'s included', 'mpw_wordpress'),
             'external'    => false,
@@ -2574,10 +2576,6 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
 add_shortcode('mpw_wordpress_get_started_split', static function (): string {
     $objections = [
         [
-            'q' => __('"I\'ll just get spammed to death"', 'mpw_wordpress'),
-            'a' => __('Your details go straight to the engineer doing the assessment, not a CRM drip sequence or an outsourced sales desk. One reply with what we found, zero follow-up nagging if you pass.', 'mpw_wordpress'),
-        ],
-        [
             'q' => __('"Touching it will break our Google rankings"', 'mpw_wordpress'),
             'a' => __('Every live URL, redirect rule, taxonomy, and metadata field is mapped and parity-checked before a single template changes. You keep your domain, your permalinks, and your rankings.', 'mpw_wordpress'),
         ],
@@ -2646,6 +2644,8 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
             <div id="<?php echo esc_attr($uid . '-panel'); ?>" class="mpw-contact-panel" hidden>
         <?php endif; ?>
 
+        <div class="mpw-contact-status" role="status" aria-live="polite" hidden></div>
+
         <form
             class="mpw-contact-form"
             method="post"
@@ -2658,8 +2658,6 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
                 <label for="<?php echo esc_attr($uid . '-website'); ?>"><?php esc_html_e('Website', 'mpw_wordpress'); ?></label>
                 <input type="text" id="<?php echo esc_attr($uid . '-website'); ?>" name="website" tabindex="-1" autocomplete="off" value="" />
             </div>
-
-            <div class="mpw-contact-status" role="status" aria-live="polite" hidden></div>
 
             <div class="mpw-contact-field mpw-contact-field--email">
                 <label for="<?php echo esc_attr($uid . '-email'); ?>" class="mpw-contact-label">
@@ -2772,11 +2770,22 @@ add_action('wp_footer', static function (): void {
         forms.forEach((form) => {
             const emailInput = form.querySelector('[name="email"]');
             const submitBtn = form.querySelector('.mpw-contact-submit');
-            const statusBox = form.querySelector('.mpw-contact-status');
+            const section = form.closest('.mpw-contact-section');
+            const statusBox = section ? section.querySelector('.mpw-contact-status') : null;
             if (!emailInput || !submitBtn || !statusBox) return;
 
             const showStatus = (text, type, scrollTarget = null) => {
-                statusBox.textContent = text;
+                statusBox.textContent = '';
+                if (type === 'info') {
+                    const iconWrap = document.createElement('span');
+                    iconWrap.className = 'mpw-contact-status-icon';
+                    iconWrap.setAttribute('aria-hidden', 'true');
+                    iconWrap.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
+                    statusBox.appendChild(iconWrap);
+                }
+                const msg = document.createElement('span');
+                msg.textContent = text;
+                statusBox.appendChild(msg);
                 statusBox.className = 'mpw-contact-status mpw-contact-status--' + type;
                 statusBox.hidden = false;
                 if (type === 'error' || type === 'info') {

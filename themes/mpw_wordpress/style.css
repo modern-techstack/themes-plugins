@@ -1655,6 +1655,13 @@ body a.mpw-filter-pill--active,
   color: var(--wp--preset--color--charcoal-1, #1e1e1e);
 }
 
+.mpw-breadcrumbs-current > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .mpw-article-header-top {
   display: flex;
   align-items: center;

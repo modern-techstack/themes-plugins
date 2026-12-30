@@ -611,6 +611,7 @@ add_shortcode('mwp_reads_feed', static function (): string {
                 <?php if ($price > 0) : ?>
                   <span class="reads-shelf-item__price"><?php echo esc_html($price_label); ?></span>
                 <?php endif; ?>
+                <?php echo mwp_reads_customise_pill_html($book->ID); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
               </a>
               <a class="reads-shelf-item__title" href="<?php echo esc_url(get_permalink($book->ID)); ?>"><?php echo esc_html($book->post_title); ?></a>
               <div class="reads-shelf-item__meta"><span class="reads-shelf-item__author"><a href="<?php echo esc_url(mwp_reads_author_url($author)); ?>"><?php echo esc_html($author); ?></a></span></div>
@@ -651,6 +652,8 @@ add_shortcode('mwp_reads_sidebar_ads', static function ($atts = []): string {
     if ($label === '') {
         if ($movie === 'membership-skyscraper') {
             $label = __('Membership Skyscraper', 'mwp_reads');
+        } elseif ($movie === 'reads-skyscraper') {
+            $label = __('Reads Skyscraper', 'mwp_reads');
         } elseif ($movie === 'techstack-skyscraper') {
             $label = __('Techstack Skyscraper', 'mwp_reads');
         } else {
@@ -942,6 +945,139 @@ function mwp_reads_repo_button_html(string $repo): string
 }
 
 /**
+ * Return the per-book character customiser configuration if enabled.
+ *
+ * @return array{title: string, description: string, fields: array<int, array{key: string, label: string, defaultName: string, target: string, placeholder: string}>}|null
+ */
+function mwp_reads_get_book_customiser(int $book_id): ?array
+{
+    if ($book_id <= 0) {
+        return null;
+    }
+
+    $raw = (string) get_post_meta($book_id, '_mwp_book_customiser', true);
+    if ('' === trim($raw)) {
+        return null;
+    }
+
+    $decoded = json_decode($raw, true);
+    if (!is_array($decoded) || empty($decoded['enabled']) || empty($decoded['fields']) || !is_array($decoded['fields'])) {
+        return null;
+    }
+
+    $fields = [];
+    foreach ($decoded['fields'] as $field) {
+        if (!is_array($field)) {
+            continue;
+        }
+        $key         = sanitize_key((string) ($field['key'] ?? ''));
+        $label       = trim((string) ($field['label'] ?? 'Character name'));
+        $target      = trim((string) ($field['target'] ?? $field['defaultName'] ?? ''));
+        $defaultName = trim((string) ($field['defaultName'] ?? $target));
+        $placeholder = trim((string) ($field['placeholder'] ?? ''));
+        if ('' === $key || '' === $target) {
+            continue;
+        }
+        $fields[] = [
+            'key'         => $key,
+            'label'       => $label,
+            'defaultName' => $defaultName,
+            'target'      => $target,
+            'placeholder' => $placeholder,
+        ];
+    }
+
+    if (empty($fields)) {
+        return null;
+    }
+
+    return [
+        'title'       => trim((string) ($decoded['title'] ?? 'Personalise this story')),
+        'description' => trim((string) ($decoded['description'] ?? 'Change character names before you read.')),
+        'fields'      => $fields,
+    ];
+}
+
+/**
+ * Return the gold CUSTOMISE pill HTML for customisable book thumbnails.
+ */
+function mwp_reads_customise_pill_html(int $book_id): string
+{
+    if ($book_id <= 0 || null === mwp_reads_get_book_customiser($book_id)) {
+        return '';
+    }
+
+    return '<span class="reads-customise-pill">CUSTOMISE</span>';
+}
+
+add_shortcode('mwp_reads_customise_pill', static function (): string {
+    $book_id = 0;
+    if (is_singular('book')) {
+        $book_id = get_queried_object_id();
+    } elseif (is_singular('chapter')) {
+        $book_id = (int) get_post_meta(get_queried_object_id(), '_mwp_chapter_book_id', true);
+    }
+
+    return mwp_reads_customise_pill_html($book_id);
+});
+
+/**
+ * Render the inline per-book customiser card on the book detail page.
+ */
+function mwp_reads_book_customiser_html(int $book_id): string
+{
+    $customiser = mwp_reads_get_book_customiser($book_id);
+    if (null === $customiser) {
+        return '';
+    }
+
+    $config_json = (string) wp_json_encode($customiser);
+
+    ob_start();
+    ?>
+    <section class="reads-panel reads-panel--cream reads-customiser" data-reads-customiser data-book-id="<?php echo (int) $book_id; ?>" data-customiser-config="<?php echo esc_attr($config_json); ?>">
+      <div class="reads-customiser__head">
+        <div>
+          <h2 class="reads-section-title" style="margin:0 0 0.25rem;"><?php echo esc_html($customiser['title']); ?></h2>
+          <?php if ('' !== $customiser['description']) : ?>
+            <p class="reads-customiser__desc"><?php echo esc_html($customiser['description']); ?></p>
+          <?php endif; ?>
+        </div>
+        <button type="button" class="reads-btn reads-btn--secondary reads-customiser__reset" data-customiser-reset>Reset</button>
+      </div>
+      <div class="reads-customiser__fields">
+        <?php foreach ($customiser['fields'] as $field) :
+            $input_id = 'reads-customiser-' . $book_id . '-' . $field['key'];
+        ?>
+          <label class="reads-customiser__field" for="<?php echo esc_attr($input_id); ?>">
+            <span class="reads-customiser__label"><?php echo esc_html($field['label']); ?> <small>(replaces <?php echo esc_html($field['target']); ?>)</small></span>
+            <input
+              id="<?php echo esc_attr($input_id); ?>"
+              type="text"
+              class="reads-customiser__input"
+              data-customiser-key="<?php echo esc_attr($field['key']); ?>"
+              value=""
+              placeholder="<?php echo esc_attr('' !== $field['placeholder'] ? $field['placeholder'] : $field['defaultName']); ?>"
+              maxlength="60"
+              autocomplete="off"
+            />
+          </label>
+        <?php endforeach; ?>
+      </div>
+      <?php if (mwp_reads_can_open_reader($book_id)) : ?>
+        <div class="reads-kindle-customiser-actions reads-customiser__actions">
+          <button type="button" class="reads-kindle-customiser-ok-btn" data-customiser-ok data-reads-open-reader>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>OK</span>
+          </button>
+        </div>
+      <?php endif; ?>
+    </section>
+    <?php
+    return mwp_reads_clean_html((string) ob_get_clean());
+}
+
+/**
  * Render inline PDF and EPUB download buttons for a book.
  */
 function mwp_reads_download_buttons_html(int $book_id, bool $force_allow = false): string
@@ -1008,9 +1144,10 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
     $repo          = (string) get_post_meta($book_id, '_mwp_book_repo', true);
     $is_preview    = mwp_reads_is_book_preview($book_id);
     $can_read      = $force_allow || mwp_reads_can_open_reader($book_id);
+    $has_chapters  = !empty(mwp_reads_resolve_book_toc($book_id));
     $download_html = mwp_reads_download_buttons_html($book_id, $force_allow);
     $repo_html     = $can_read ? mwp_reads_repo_button_html($repo) : '';
-    if ((!$can_read || '' === $epub_url) && '' === $download_html && '' === $repo_html && '' === $amazon) {
+    if ((!$can_read || ('' === $epub_url && !$has_chapters)) && '' === $download_html && '' === $repo_html && '' === $amazon) {
         return '';
     }
 
@@ -1029,8 +1166,9 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
     $read_label = 'Read';
 
     ob_start();
-    if ($can_read && '' !== $epub_url) : ?>
+    if ($can_read && ('' !== $epub_url || $has_chapters)) : ?>
       <button type="button" class="reads-btn" data-reads-open-reader><?php echo $read_icon; ?> <?php echo esc_html($read_label); ?></button>
+      <button type="button" class="reads-btn reads-btn--secondary" data-reads-stop-reading data-book-id="<?php echo (int) $book_id; ?>" data-home-url="<?php echo esc_url(home_url('/')); ?>" hidden>Stop reading</button>
     <?php endif;
     echo $download_html;
     echo $repo_html;
@@ -1458,10 +1596,12 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
     ob_start();
     ?>
     <article class="reads-panel" style="padding:1.5rem;">
+      <?php echo mwp_reads_book_customiser_html($post_id); ?>
       <div class="reads-mobile-header">
         <?php if ('' !== $cover_html) : ?>
           <div class="reads-chapter-cover reads-mobile-cover">
             <figure class="wp-block-post-featured-image"><?php echo $cover_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+            <?php echo mwp_reads_customise_pill_html($post_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
           </div>
         <?php endif; ?>
         <div class="reads-mobile-header__text">
@@ -1541,6 +1681,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
     $book_version = sprintf('%d-%d', $epub_mtime, $post_mtime);
     $requires_auth = ((float) get_post_meta($book_id, '_mwp_book_price', true)) > 0.0;
     $cover_url    = (string) get_the_post_thumbnail_url($book_id, 'full');
+    $customiser   = mwp_reads_get_book_customiser($book_id);
     $rest_url     = rest_url('mwp-reads/v1/book/' . $book_id . '/epub');
     if (!$requires_auth) {
         $rest_url = add_query_arg('v', $book_version, $rest_url);
@@ -1549,7 +1690,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
     static $rendered = false;
     if (!$rendered) {
         $rendered = true;
-        add_action('wp_footer', static function () use ($book_id, $book_title, $rest_url, $epub_url, $cover_url, $chapter_title, $book_version, $requires_auth): void {
+        add_action('wp_footer', static function () use ($book_id, $book_title, $rest_url, $epub_url, $cover_url, $chapter_title, $book_version, $requires_auth, $customiser): void {
             $prev_btn = '<button type="button" class="reads-kindle-frame__nav-btn" data-kindle-prev aria-label="Previous page" title="Previous page">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
                 . '<polyline points="15 18 9 12 15 6"></polyline>'
@@ -1594,7 +1735,46 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 esc_attr(sprintf('Share: %s', $book_title))
             );
 
-            $header_html = '<div class="reads-kindle-frame__actions">'
+            $customiser_btn = '';
+            $customiser_panel_html = '';
+            if (null !== $customiser) {
+                $customiser_btn = '<button type="button" class="reads-customise-pill reads-kindle-customise-banner" data-kindle-customiser-toggle aria-label="Customise story names" aria-expanded="false" title="Customise story names (C)">'
+                    . '<span>CUSTOMISE</span>'
+                    . '</button>';
+
+                $fields_html = '';
+                foreach ($customiser['fields'] as $field) {
+                    $fields_html .= sprintf(
+                        '<div class="reads-kindle-setting-row reads-kindle-customiser-row">'
+                        . '<label class="reads-kindle-setting-label" for="kindle-cust-%1$s">%2$s</label>'
+                        . '<input id="kindle-cust-%1$s" type="text" class="reads-kindle-search-input reads-kindle-customiser-input" data-kindle-customiser-key="%1$s" placeholder="%3$s" maxlength="60" autocomplete="off" />'
+                        . '</div>',
+                        esc_attr($field['key']),
+                        esc_html($field['label']),
+                        esc_attr('' !== $field['placeholder'] ? $field['placeholder'] : $field['defaultName'])
+                    );
+                }
+
+                $customiser_panel_html = '<div class="reads-kindle-panel reads-kindle-customiser-panel" data-kindle-customiser-panel hidden role="dialog" aria-label="Personalise story names">'
+                    . '<div class="reads-kindle-panel__bar" style="justify-content:space-between;margin-bottom:0.5rem;">'
+                    . '<strong style="font-size:0.85rem;">' . esc_html($customiser['title']) . '</strong>'
+                    . '<button type="button" class="reads-kindle-panel__close" data-kindle-panel-close aria-label="Close">&times;</button>'
+                    . '</div>'
+                    . $fields_html
+                    . '<div class="reads-kindle-customiser-actions">'
+                    . '<button type="button" class="reads-kindle-customiser-reset-btn" data-kindle-customiser-reset aria-label="Reset customisations" title="Reset">'
+                    . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>'
+                    . '</button>'
+                    . '<button type="button" class="reads-kindle-customiser-ok-btn" data-kindle-panel-close data-kindle-customiser-ok>'
+                    . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                    . '<span>OK</span>'
+                    . '</button>'
+                    . '</div>'
+                    . '</div>';
+            }
+
+            $header_html = $customiser_btn
+                . '<div class="reads-kindle-frame__actions">'
                 . '<button type="button" class="reads-kindle-frame__tool-btn" data-kindle-toc aria-label="Table of contents" title="Contents (T)">'
                 . '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
                 . '</button>'
@@ -1640,16 +1820,20 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 . '<button type="button" class="reads-kindle-seg__btn" data-pref-val="normal">Normal</button>'
                 . '<button type="button" class="reads-kindle-seg__btn" data-pref-val="relaxed">Wide</button>'
                 . '</div></div>'
-                . '</div>';
+                . '</div>'
+                . $customiser_panel_html;
 
             $cover_attr = '' !== $cover_url
                 ? sprintf(' data-cover-url="%s"', esc_url($cover_url))
                 : '';
-            $version_attr = sprintf(' data-book-version="%s"', esc_attr($book_version));
-            $auth_attr    = $requires_auth ? ' data-book-requires-auth="1"' : '';
+            $version_attr    = sprintf(' data-book-version="%s"', esc_attr($book_version));
+            $auth_attr       = $requires_auth ? ' data-book-requires-auth="1"' : '';
+            $customiser_attr = null !== $customiser
+                ? sprintf(' data-customiser="%s"', esc_attr((string) wp_json_encode($customiser)))
+                : '';
 
             printf(
-                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-rest-nonce="%s" data-epub-url="%s"%s%s%s%s>'
+                '<dialog id="reads-cover-dialog" class="reads-cover-dialog" aria-label="%s" data-book-id="%d" data-rest-url="%s" data-rest-nonce="%s" data-epub-url="%s"%s%s%s%s%s>'
                 . '<div class="reads-kindle-frame">'
                 . '<header class="reads-kindle-frame__header">%s</header>'
                 . '<div class="reads-kindle-frame__body">'
@@ -1678,6 +1862,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
                 $cover_attr,
                 $version_attr,
                 $auth_attr,
+                $customiser_attr,
                 $header_html,
                 $prev_btn,
                 $panels_html,
@@ -2358,25 +2543,20 @@ add_shortcode('mwp_reads_footer', static function (): string {
         ],
     ];
 
-    $non_fiction_books = get_posts([
+    $footer_books = get_posts([
         'post_type'           => 'book',
         'post_status'         => 'publish',
-        'post_name__in'       => ['open-banking', 'modern-flash'],
-        'posts_per_page'      => 3,
-        'orderby'             => 'post_name__in',
-        'no_found_rows'       => true,
-        'ignore_sticky_posts' => true,
-    ]);
-
-    $fiction_books = get_posts([
-        'post_type'           => 'book',
-        'post_status'         => 'publish',
-        'category_name'       => 'fiction',
-        'posts_per_page'      => 3,
+        'posts_per_page'      => 5,
         'orderby'             => 'date',
         'order'               => 'DESC',
         'no_found_rows'       => true,
         'ignore_sticky_posts' => true,
+        'meta_query'          => [
+            [
+                'key'   => '_mwp_book_live',
+                'value' => '1',
+            ],
+        ],
     ]);
 
     ob_start();
@@ -2395,17 +2575,9 @@ add_shortcode('mwp_reads_footer', static function (): string {
           </ul>
         </div>
         <div>
-          <h2 class="reads-footer__heading">Non Fiction</h2>
+          <h2 class="reads-footer__heading">Books</h2>
           <ul class="reads-footer__links">
-            <?php foreach ($non_fiction_books as $nf_book) : ?>
-              <li><a href="<?php echo esc_url(get_permalink($nf_book->ID)); ?>"><?php echo esc_html(get_the_title($nf_book->ID)); ?></a></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-        <div>
-          <h2 class="reads-footer__heading">Fiction</h2>
-          <ul class="reads-footer__links">
-            <?php foreach ($fiction_books as $f_book) : ?>
+            <?php foreach ($footer_books as $f_book) : ?>
               <li><a href="<?php echo esc_url(get_permalink($f_book->ID)); ?>"><?php echo esc_html(get_the_title($f_book->ID)); ?></a></li>
             <?php endforeach; ?>
           </ul>

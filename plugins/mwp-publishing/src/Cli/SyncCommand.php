@@ -197,6 +197,12 @@ final class SyncCommand {
 				\delete_post_meta( $post_id, '_mwp_book_zero_code_blocks' );
 			}
 
+			if ( ! empty( $meta['customiser'] ) && is_array( $meta['customiser'] ) ) {
+				\update_post_meta( $post_id, '_mwp_book_customiser', (string) \wp_json_encode( $meta['customiser'] ) );
+			} else {
+				\delete_post_meta( $post_id, '_mwp_book_customiser' );
+			}
+
 			$toc = array();
 			if ( ! empty( $meta['chapters'] ) && is_array( $meta['chapters'] ) ) {
 				foreach ( $meta['chapters'] as $chapter_file ) {

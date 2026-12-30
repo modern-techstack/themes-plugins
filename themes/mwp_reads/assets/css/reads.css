@@ -2868,15 +2868,16 @@ article.reads-panel .reads-chapter-crumb {
 
 .reads-cover-progress {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0.45rem;
+  bottom: auto;
+  left: 0.45rem;
+  right: 0.45rem;
   z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  padding: 0 0 0.75rem;
-  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.25) 60%, rgba(15, 23, 42, 0) 100%);
+  padding: 0;
+  background: none;
   pointer-events: none;
 }
 
@@ -2902,7 +2903,8 @@ article.reads-panel .reads-chapter-crumb {
   width: 100%;
   height: 7px;
   background-color: #0F172A;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
   overflow: hidden;
 }
 
@@ -4224,4 +4226,197 @@ article.reads-panel .reads-chapter-crumb {
 .reads-pulse__cta:focus-visible {
   background-color: #2A46C7;
   color: #FFFFFF;
+}
+
+/* Per-book character name customiser */
+.reads-customiser {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.reads-customiser__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.reads-customiser__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--reads-muted, #475569);
+}
+
+.reads-customiser__reset {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.reads-customiser__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.reads-customiser__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.reads-customiser__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reads-customiser__label small {
+  font-weight: 400;
+  color: var(--reads-muted, #64748b);
+}
+
+.reads-customiser__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.92rem;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.reads-customiser__input:focus {
+  outline: 2px solid #0f172a;
+  outline-offset: 1px;
+}
+
+.reads-kindle-customiser-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.reads-kindle-customiser-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reads-kindle-customiser-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.reads-customiser__actions {
+  margin-top: 0.85rem;
+}
+
+.reads-kindle-customiser-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid #D8D5CC;
+  background: transparent;
+  color: #59524C;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.reads-kindle-customiser-reset-btn:hover {
+  background: #F1EFEA;
+  color: #0F172A;
+  border-color: #B8B2A6;
+}
+
+.reads-kindle-customiser-ok-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  border: 1px solid #1E293B;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.reads-kindle-customiser-ok-btn:hover {
+  background: #1E293B;
+}
+
+.reads-customise-pill {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 4px;
+  background: #FEF08A;
+  color: #451A03;
+  border: 1px solid rgba(69, 26, 3, 0.22);
+  box-shadow: none;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.reads-book-card__cover-wrap .reads-customise-pill {
+  bottom: 0.55rem;
+  padding: 0.14rem 0.45rem;
+  font-size: 0.52rem;
+}
+
+.reads-kindle-customise-banner {
+  position: static;
+  bottom: auto;
+  left: auto;
+  transform: translateY(2px);
+  margin-left: 0.9rem;
+  margin-right: auto;
+  padding: 0.24rem 0.7rem;
+  font-size: 0.66rem;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.reads-kindle-customise-banner:hover {
+  background: #FDE047;
+  border-color: rgba(69, 26, 3, 0.35);
+}
+
+.reads-kindle-customise-banner:focus-visible {
+  outline: 2px solid #451A03;
+  outline-offset: 2px;
+}
+
+.reads-kindle-customiser-panel {
+  right: auto;
+  width: min(320px, calc(100% - 1.3rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }

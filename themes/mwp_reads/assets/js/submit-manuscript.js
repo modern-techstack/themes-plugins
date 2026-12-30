@@ -1043,6 +1043,7 @@
     var progressMap = {};
     var chapterMap = {};
     var bookmarksMap = {};
+    var customiserMap = {};
     try {
       for (var i = 0; i < window.localStorage.length; i += 1) {
         var key = window.localStorage.key(i) || '';
@@ -1068,6 +1069,13 @@
           var bVal = bRaw ? JSON.parse(bRaw) : null;
           if (bBid && Array.isArray(bVal)) {
             bookmarksMap[bBid] = bVal.length;
+          }
+        } else if (key.indexOf('mwp_reads_customiser_') === 0) {
+          var custBid = key.slice('mwp_reads_customiser_'.length);
+          var custRaw = window.localStorage.getItem(key);
+          var custVal = custRaw ? JSON.parse(custRaw) : null;
+          if (custBid && custVal && typeof custVal === 'object' && !Array.isArray(custVal)) {
+            customiserMap[custBid] = custVal;
           }
         }
       }
@@ -1111,6 +1119,15 @@
           if (bmCount > 0) metaParts.push(bmCount + (bmCount === 1 ? ' bookmark' : ' bookmarks'));
           if (updatedLabel && updatedLabel !== '—') metaParts.push('Last read ' + updatedLabel);
 
+          var customValues = customiserMap[id] || null;
+          var customPairs = [];
+          if (customValues && typeof customValues === 'object') {
+            Object.keys(customValues).forEach(function (ck) {
+              var cv = typeof customValues[ck] === 'string' ? customValues[ck].trim() : '';
+              if (cv) customPairs.push(ck + ': ' + cv);
+            });
+          }
+
           var titleHtml = link
             ? '<a href="' + escapeHtml(link) + '" style="font-weight:600;color:#0F172A;text-decoration:none;">' + escapeHtml(title) + '</a>'
             : '<strong style="color:#0F172A;">' + escapeHtml(title) + '</strong>';
@@ -1137,6 +1154,9 @@
             '</div>' +
             (chapter
               ? '<div style="font-size:0.8125rem;color:#334155;">Current chapter: ' + escapeHtml(chapter) + '</div>'
+              : '') +
+            (customPairs.length
+              ? '<div style="font-size:0.8125rem;color:#92400E;">Customised: ' + escapeHtml(customPairs.join(' · ')) + '</div>'
               : '') +
             '<div style="font-size:0.75rem;color:#64748B;">' + escapeHtml(metaParts.join(' · ')) + '</div>' +
             '</div>'
@@ -1192,6 +1212,142 @@
       .catch(function () {});
   }
 
+  function renderAccountBookCustomisations(container, telemetryData) {
+    if (!container) return;
+    var entriesByKey = {};
+
+    // 1. Merge saved customisations from Firestore user telemetry doc.
+    var remoteCustomisations =
+      telemetryData && telemetryData.bookCustomisations && typeof telemetryData.bookCustomisations === 'object'
+        ? telemetryData.bookCustomisations
+        : {};
+    Object.keys(remoteCustomisations).forEach(function (k) {
+      var entry = remoteCustomisations[k];
+      if (!entry || typeof entry !== 'object' || entry.reset) return;
+      var vals = entry.values && typeof entry.values === 'object' ? entry.values : {};
+      var clean = {};
+      Object.keys(vals).forEach(function (vk) {
+        var vv = typeof vals[vk] === 'string' ? vals[vk].trim() : '';
+        if (vv) clean[vk] = vv;
+      });
+      if (!Object.keys(clean).length) return;
+      var keyId = entry.bookId ? String(entry.bookId) : k;
+      entriesByKey[keyId] = {
+        bookId: entry.bookId ? String(entry.bookId) : '',
+        bookSlug: entry.bookSlug || k,
+        bookTitle: entry.bookTitle || '',
+        values: clean,
+        updatedAt: entry.updatedAt || null,
+      };
+    });
+
+    // 2. Merge local browser customisations so immediate edits are also reflected.
+    try {
+      for (var i = 0; i < window.localStorage.length; i += 1) {
+        var lsKey = window.localStorage.key(i) || '';
+        if (lsKey.indexOf('mwp_reads_customiser_') !== 0) continue;
+        var bid = lsKey.slice('mwp_reads_customiser_'.length);
+        var raw = window.localStorage.getItem(lsKey);
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (!bid || !parsed || typeof parsed !== 'object' || Array.isArray(parsed)) continue;
+        var localClean = {};
+        Object.keys(parsed).forEach(function (pk) {
+          var pv = typeof parsed[pk] === 'string' ? parsed[pk].trim() : '';
+          if (pv) localClean[pk] = pv;
+        });
+        if (!Object.keys(localClean).length) continue;
+        var prev = entriesByKey[bid] || {};
+        entriesByKey[bid] = {
+          bookId: bid,
+          bookSlug: prev.bookSlug || '',
+          bookTitle: prev.bookTitle || '',
+          values: localClean,
+          updatedAt: prev.updatedAt || null,
+        };
+      }
+    } catch (_e) {}
+
+    var keys = Object.keys(entriesByKey);
+    if (!keys.length) {
+      container.innerHTML =
+        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Book customisations</h2>' +
+        '<p class="mwp-submit-muted" style="margin:0;">No customised books saved yet.</p>';
+      return;
+    }
+
+    var renderList = function (metaById) {
+      var rowsHtml = keys
+        .map(function (k) {
+          var item = entriesByKey[k];
+          var meta = (item.bookId && metaById[item.bookId]) || {};
+          var title = meta.title || item.bookTitle || (item.bookSlug ? item.bookSlug.replace(/-/g, ' ') : 'Book #' + k);
+          var link = meta.link || (item.bookSlug ? '/books/' + encodeURIComponent(item.bookSlug) + '/' : '');
+          var tagsHtml = Object.keys(item.values)
+            .map(function (fk) {
+              return (
+                '<span style="display:inline-flex;align-items:center;gap:0.25rem;padding:0.15rem 0.5rem;border-radius:999px;background:#FEF3C7;color:#78350F;font-size:0.75rem;font-weight:600;">' +
+                escapeHtml(fk) +
+                ': ' +
+                escapeHtml(item.values[fk]) +
+                '</span>'
+              );
+            })
+            .join('');
+          var updated = item.updatedAt ? formatTimestamp(item.updatedAt) : '';
+          var titleHtml = link
+            ? '<a href="' + escapeHtml(link) + '" style="font-weight:600;color:#0F172A;text-decoration:none;">' + escapeHtml(title) + '</a>'
+            : '<strong style="color:#0F172A;">' + escapeHtml(title) + '</strong>';
+
+          return (
+            '<div class="mwp-account-details__row" style="grid-template-columns:1fr;gap:0.45rem;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
+            titleHtml +
+            (updated && updated !== '—'
+              ? '<span style="font-size:0.75rem;color:#64748B;">Saved ' + escapeHtml(updated) + '</span>'
+              : '') +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;">' +
+            tagsHtml +
+            '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+
+      container.innerHTML =
+        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Book customisations</h2>' +
+        '<div class="mwp-account-details" style="margin-top:0;">' +
+        rowsHtml +
+        '</div>';
+    };
+
+    var metaCache = {};
+    renderList(metaCache);
+
+    var missingIds = keys
+      .map(function (k) { return entriesByKey[k].bookId; })
+      .filter(function (id) { return /^\d+$/.test(id); });
+    if (!missingIds.length) return;
+
+    fetch('/wp-json/wp/v2/book?include=' + encodeURIComponent(missingIds.join(',')) + '&per_page=100&_fields=id,title,link', {
+      credentials: 'same-origin',
+    })
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (books) {
+        if (!Array.isArray(books) || !books.length) return;
+        books.forEach(function (b) {
+          if (b && b.id) {
+            metaCache[String(b.id)] = {
+              title: decodeHtmlText(b.title && b.title.rendered ? b.title.rendered : ''),
+              link: b.link || '',
+            };
+          }
+        });
+        renderList(metaCache);
+      })
+      .catch(function () {});
+  }
+
   function renderAccountPage(firebase, user) {
     var db = firebase.firestore();
     db.collection('mts_users')
@@ -1231,9 +1387,17 @@
           '<div id="mwp-account-reading-progress" style="margin:1.25rem 0 0;">' +
           '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
           '<p class="mwp-submit-muted">Loading reading progress…</p>' +
+          '</div>' +
+          '<div id="mwp-account-book-customisations" style="margin:1.25rem 0 0;">' +
+          '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Book customisations</h2>' +
+          '<p class="mwp-submit-muted">Loading book customisations…</p>' +
           '</div>';
 
         renderAccountReadingProgress(document.getElementById('mwp-account-reading-progress'));
+        renderAccountBookCustomisations(
+          document.getElementById('mwp-account-book-customisations'),
+          data && data.telemetry ? data.telemetry : null
+        );
 
         var avatarBtn = document.getElementById('mwp-account-avatar-btn');
         var avatarEditBtn = document.getElementById('mwp-account-avatar-edit-btn');

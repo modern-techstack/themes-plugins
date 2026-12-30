@@ -1,8 +1,26 @@
 {
-  "generatedAt": "2026-12-29T16:26:11.778Z",
+  "generatedAt": "2026-12-30T06:56:40.024Z",
   "source": "http://localhost:8080",
   "count": 10,
   "posts": [
+    {
+      "id": 722,
+      "slug": "301-redirects-and-permalink-hygiene",
+      "title": "301 Redirects and Permalink Hygiene",
+      "path": "/301-redirects-and-permalink-hygiene/",
+      "link": "/301-redirects-and-permalink-hygiene/",
+      "modified": "2026-12-29T18:38:21",
+      "excerpt": "Why clean /post-name/ permalinks and edge-level 301 redirect maps remain essential whenever you rename or modernise WordPress URLs."
+    },
+    {
+      "id": 721,
+      "slug": "canonical-urls-and-stopping-duplicate-content",
+      "title": "Canonical URLs and Trailing Slashes",
+      "path": "/canonical-urls-and-stopping-duplicate-content/",
+      "link": "/canonical-urls-and-stopping-duplicate-content/",
+      "modified": "2026-12-29T18:37:44",
+      "excerpt": "How WordPress accidentally creates duplicate URLs and how rel=canonical consolidates ranking signals onto one authoritative address."
+    },
     {
       "id": 688,
       "slug": "what-are-the-security-risks-of-uploading-svg-files",
@@ -74,24 +92,6 @@
       "link": "/image-seo-in-wordpress/",
       "modified": "2026-12-29T09:41:44",
       "excerpt": "Practical image SEO habits for WordPress: meaningful filenames, accurate alt text, explicit dimensions, and fast WebP delivery."
-    },
-    {
-      "id": 695,
-      "slug": "what-is-a-php-version-upgrade",
-      "title": "What Is a PHP Version Upgrade?",
-      "path": "/what-is-a-php-version-upgrade/",
-      "link": "/what-is-a-php-version-upgrade/",
-      "modified": "2026-12-29T09:39:54",
-      "excerpt": "Plain English explanation of PHP upgrades in WordPress: why old plugins break on PHP 8.2+ and how to upgrade safely."
-    },
-    {
-      "id": 698,
-      "slug": "what-are-shortcodes-in-wordpress",
-      "title": "What Are Shortcodes?",
-      "path": "/what-are-shortcodes-in-wordpress/",
-      "link": "/what-are-shortcodes-in-wordpress/",
-      "modified": "2026-12-29T09:35:58",
-      "excerpt": "Plain English explanation of WordPress shortcodes, why older sites are full of square-bracket tags, and how blocks replace them."
     }
   ]
 }

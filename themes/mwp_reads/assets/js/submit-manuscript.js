@@ -948,7 +948,88 @@
     return txt.value;
   }
 
-  function renderAccountReadingProgress(container) {
+  function clearBookReadingTelemetry(bookId) {
+    var id = String(bookId || '').trim();
+    if (!id) return;
+
+    try {
+      var rawStarted = window.localStorage.getItem('mwp_reads_started_books');
+      var parsedStarted = rawStarted ? JSON.parse(rawStarted) : null;
+      if (parsedStarted && typeof parsedStarted === 'object' && !Array.isArray(parsedStarted)) {
+        if (Object.prototype.hasOwnProperty.call(parsedStarted, id)) {
+          delete parsedStarted[id];
+          window.localStorage.setItem('mwp_reads_started_books', JSON.stringify(parsedStarted));
+        }
+      }
+    } catch (_e) {}
+
+    try {
+      window.localStorage.removeItem('mwp_reads_kindle_progress_' + id);
+      window.localStorage.removeItem('mwp_reads_kindle_chapter_' + id);
+      window.localStorage.removeItem('mwp_reads_kindle_bookmarks_' + id);
+      window.localStorage.removeItem('mwp_reads_completed_' + id);
+    } catch (_e) {}
+
+    try {
+      window.dispatchEvent(new CustomEvent('mwp:book-unread', { detail: { bookId: id } }));
+    } catch (_e) {}
+  }
+
+  function openRemoveTelemetryConfirm(title, onConfirm) {
+    var existing = document.getElementById('mwp-book-telemetry-confirm-backdrop');
+    if (existing) existing.remove();
+
+    var backdrop = document.createElement('div');
+    backdrop.id = 'mwp-book-telemetry-confirm-backdrop';
+    backdrop.className = 'mwp-confirm-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'mwp-book-telemetry-confirm-title');
+    backdrop.innerHTML =
+      '<div class="mwp-confirm-dialog">' +
+      '<h2 id="mwp-book-telemetry-confirm-title" class="mwp-confirm-title--warning">Remove reading data for &ldquo;' +
+      escapeHtml(title || 'this book') +
+      '&rdquo;?</h2>' +
+      '<p>Your local reading progress, current chapter, and bookmarks for this book will be removed.</p>' +
+      '<div class="mwp-confirm-dialog__actions">' +
+      '<button type="button" id="mwp-book-telemetry-cancel" class="mwp-confirm-cancel">Cancel</button>' +
+      '<button type="button" id="mwp-book-telemetry-confirm" class="mwp-confirm-danger">' +
+      TRASH_SVG +
+      '<span>Remove</span></button>' +
+      '</div>' +
+      '</div>';
+
+    document.body.appendChild(backdrop);
+
+    var cancelBtn = document.getElementById('mwp-book-telemetry-cancel');
+    var confirmBtn = document.getElementById('mwp-book-telemetry-confirm');
+
+    function close() {
+      document.removeEventListener('keydown', onKeyDown);
+      backdrop.remove();
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') close();
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', close);
+      cancelBtn.focus();
+    }
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) close();
+    });
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function () {
+        close();
+        if (typeof onConfirm === 'function') onConfirm();
+      });
+    }
+  }
+
+  function renderAccountReadingProgress(container, cachedMetaById) {
     if (!container) return;
     var startedMap = {};
     try {
@@ -1007,6 +1088,8 @@
       return;
     }
 
+    var metaCache = cachedMetaById || {};
+
     var renderRows = function (bookMetaById) {
       var itemsHtml = bookIds
         .map(function (id) {
@@ -1034,9 +1117,20 @@
 
           return (
             '<div class="mwp-account-details__row" style="grid-template-columns:1fr;gap:0.4rem;">' +
-            '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
             titleHtml +
+            '<div style="display:inline-flex;align-items:center;gap:0.5rem;">' +
             '<span style="font-size:0.8125rem;font-weight:600;color:#3858E9;">' + pct + '%</span>' +
+            '<button type="button" class="mwp-submission-delete-btn" data-remove-book-telemetry="' +
+            escapeHtml(id) +
+            '" data-book-title="' +
+            escapeHtml(title) +
+            '" aria-label="Remove reading telemetry for ' +
+            escapeHtml(title) +
+            '" title="Remove reading telemetry">' +
+            TRASH_SVG +
+            '</button>' +
+            '</div>' +
             '</div>' +
             '<div style="width:100%;height:6px;background:#E2E8F0;border-radius:999px;overflow:hidden;">' +
             '<div style="width:' + pct + '%;height:100%;background:#3858E9;border-radius:999px;"></div>' +
@@ -1055,11 +1149,29 @@
         '<div class="mwp-account-details" style="margin-top:0;">' +
         itemsHtml +
         '</div>';
+
+      container.querySelectorAll('[data-remove-book-telemetry]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var removeId = btn.getAttribute('data-remove-book-telemetry');
+          var removeTitle = btn.getAttribute('data-book-title') || ('Book #' + removeId);
+          openRemoveTelemetryConfirm(removeTitle, function () {
+            clearBookReadingTelemetry(removeId);
+            renderAccountReadingProgress(container, metaCache);
+          });
+        });
+      });
     };
 
-    renderRows({});
+    renderRows(metaCache);
 
-    fetch('/wp-json/wp/v2/book?include=' + encodeURIComponent(bookIds.join(',')) + '&per_page=100&_fields=id,title,link', {
+    var missingIds = bookIds.filter(function (id) {
+      return !metaCache[id];
+    });
+    if (!missingIds.length) {
+      return;
+    }
+
+    fetch('/wp-json/wp/v2/book?include=' + encodeURIComponent(missingIds.join(',')) + '&per_page=100&_fields=id,title,link', {
       credentials: 'same-origin',
     })
       .then(function (res) {
@@ -1067,16 +1179,15 @@
       })
       .then(function (books) {
         if (!Array.isArray(books) || !books.length) return;
-        var byId = {};
         books.forEach(function (b) {
           if (b && b.id) {
-            byId[String(b.id)] = {
+            metaCache[String(b.id)] = {
               title: decodeHtmlText(b.title && b.title.rendered ? b.title.rendered : ''),
               link: b.link || '',
             };
           }
         });
-        renderRows(byId);
+        renderRows(metaCache);
       })
       .catch(function () {});
   }

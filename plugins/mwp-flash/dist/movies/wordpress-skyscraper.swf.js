@@ -1,8 +1,8 @@
-const h = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!h)
+const R = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!R)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-var v;
-const e = ((v = h.React) == null ? void 0 : v.default) ?? h.React;
+var T;
+const e = ((T = R.React) == null ? void 0 : T.default) ?? R.React;
 e.Children;
 e.Component;
 e.Fragment;
@@ -25,7 +25,7 @@ e.useCallback;
 e.useContext;
 e.useDebugValue;
 e.useDeferredValue;
-const N = e.useEffect, P = e.useId;
+const O = e.useEffect, I = e.useId;
 e.useImperativeHandle;
 e.useInsertionEffect;
 e.useLayoutEffect;
@@ -37,21 +37,21 @@ e.useState;
 e.useSyncExternalStore;
 e.useTransition;
 e.version;
-const w = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!w)
+const v = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!v)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-var L;
-const M = ((L = w.ReactDOMClient) == null ? void 0 : L.default) ?? w.ReactDOMClient, j = M.createRoot;
-M.hydrateRoot;
-const C = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!C)
+var j;
+const P = ((j = v.ReactDOMClient) == null ? void 0 : j.default) ?? v.ReactDOMClient, G = P.createRoot;
+P.hydrateRoot;
+const D = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!D)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const b = C.ReactJSXRuntime;
-b.Fragment;
-const a = b.jsx, c = b.jsxs, S = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!S)
+const M = D.ReactJSXRuntime;
+M.Fragment;
+const n = M.jsx, f = M.jsxs, A = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!A)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const p = S.gsap, D = {
+const p = A.gsap, H = {
   position: "relative",
   display: "block",
   width: "100%",
@@ -67,91 +67,128 @@ const p = S.gsap, D = {
   textDecoration: "none",
   cursor: "pointer",
   fontFamily: 'Georgia, "Charter", serif'
-}, z = ({
+}, U = ({
   autoPlay: s = !0,
-  loop: u = !0,
-  speed: d = 1,
-  headline: r = "Modern WordPress",
-  tagline: o = "Themes, plugins, Zero Trust.",
-  ctaLabel: n = "Get started",
-  href: T = "/get-started/",
-  target: k = "_self",
+  loop: y = !0,
+  speed: c = 1,
+  headline: r = "Modernise your site",
+  tagline: o = "",
+  ctaLabel: a = "Get started",
+  href: z = "/get-started/",
+  target: $ = "_self",
   onComplete: i
 }) => {
-  const t = P().replace(/:/g, ""), f = l(null), y = l(null), g = l(null), x = l(null), _ = l(null), F = l(null);
-  return N(() => {
-    var R;
-    if (!f.current) return;
-    if (typeof window < "u" && ((R = window.matchMedia) == null ? void 0 : R.call(window, "(prefers-reduced-motion: reduce)").matches) || !s) {
+  const t = I().replace(/:/g, ""), w = l(null), m = l(null), h = l(null), k = l(null), b = l(null), L = l(null), S = l(null), C = r.split(" ");
+  return O(() => {
+    var g;
+    if (!w.current) return;
+    if (typeof window < "u" && ((g = window.matchMedia) == null ? void 0 : g.call(window, "(prefers-reduced-motion: reduce)").matches) || !s) {
       if (!s) return;
       i == null || i();
       return;
     }
-    const $ = p.context(() => {
-      const E = p.timeline({
+    const F = p.context(() => {
+      const d = k.current ? Array.from(k.current.querySelectorAll(".wpsky-char")) : [], u = p.timeline({
         onComplete: () => {
           i == null || i();
         }
       });
-      E.fromTo(
-        y.current,
+      if (u.fromTo(
+        m.current,
         { y: 18, opacity: 0, scale: 0.9 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }
-      ).fromTo(
-        x.current,
-        { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
-        "-=0.35"
-      ).fromTo(
-        _.current,
+        { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" }
+      ), d.length > 0 && u.fromTo(
+        d,
+        { y: 14, opacity: 0, scale: 0.88 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.48,
+          ease: "back.out(1.5)",
+          stagger: 0.032
+        },
+        "-=0.3"
+      ), b.current && u.fromTo(
+        b.current,
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+        "-=0.25"
+      ), u.fromTo(
+        L.current,
         { scale: 0.94, opacity: 0 },
         { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.4)" },
-        "-=0.3"
-      ), u && (p.to(y.current, {
-        y: -5,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: !0,
-        ease: "sine.inOut"
-      }), g.current && p.fromTo(
-        g.current,
-        { scale: 0.95, opacity: 0.45 },
-        {
-          scale: 1.32,
-          opacity: 0,
-          duration: 2.2,
+        "-=0.25"
+      ), y) {
+        if (p.to(m.current, {
+          y: -5,
+          duration: 2.8,
           repeat: -1,
-          repeatDelay: 1.1,
-          ease: "power2.out"
+          yoyo: !0,
+          ease: "sine.inOut"
+        }), d.length > 0) {
+          const N = p.timeline({
+            repeat: -1,
+            repeatDelay: 3.2,
+            delay: 1.4
+          });
+          N.to(d, {
+            y: -6,
+            duration: 0.26,
+            ease: "sine.out",
+            stagger: 0.045
+          }).to(
+            d,
+            {
+              y: 0,
+              duration: 0.32,
+              ease: "sine.inOut",
+              stagger: 0.045
+            },
+            0.26
+          ), N.timeScale(c);
         }
-      ), p.fromTo(
-        F.current,
-        { yPercent: -140, opacity: 0 },
-        {
-          yPercent: 280,
-          opacity: 0.5,
-          duration: 1.3,
-          ease: "power2.inOut",
-          repeat: -1,
-          repeatDelay: 3.6
-        }
-      )), E.timeScale(d);
-    }, f);
+        h.current && p.fromTo(
+          h.current,
+          { scale: 0.95, opacity: 0.45 },
+          {
+            scale: 1.32,
+            opacity: 0,
+            duration: 2.2,
+            repeat: -1,
+            repeatDelay: 1.1,
+            ease: "power2.out"
+          }
+        ), p.fromTo(
+          S.current,
+          { yPercent: -140, opacity: 0 },
+          {
+            yPercent: 280,
+            opacity: 0.5,
+            duration: 1.3,
+            ease: "power2.inOut",
+            repeat: -1,
+            repeatDelay: 3.6
+          }
+        );
+      }
+      u.timeScale(c);
+    }, w);
     return () => {
-      $.revert();
+      F.revert();
     };
-  }, [s, u, d, i]), /* @__PURE__ */ c(
+  }, [s, y, c, i]), /* @__PURE__ */ f(
     "a",
     {
-      ref: f,
+      ref: w,
       className: `wpsky-stage wpsky-stage--${t}`,
-      href: T,
-      target: k,
-      rel: k === "_blank" ? "noopener noreferrer" : void 0,
-      "aria-label": `${r} — ${n}`,
-      style: D,
+      href: z,
+      target: $,
+      rel: $ === "_blank" ? "noopener noreferrer" : void 0,
+      "aria-label": `${r} — ${a}`,
+      style: H,
       children: [
-        /* @__PURE__ */ a("style", { children: `
+        /* @__PURE__ */ n("style", { children: `
         .wpsky-stage--${t} {
           transition: border-color 180ms ease, box-shadow 180ms ease;
         }
@@ -206,16 +243,16 @@ const p = S.gsap, D = {
         }
         .wpsky-stage--${t} .wpsky-glow-ring {
           position: absolute;
-          width: 118px;
-          height: 118px;
-          border-radius: 28px;
-          border: 2px solid rgba(56, 88, 233, 0.35);
+          width: 124px;
+          height: 124px;
+          border-radius: 9999px;
+          border: 1.5px solid rgba(15, 23, 42, 0.14);
           pointer-events: none;
         }
         .wpsky-stage--${t} .wpsky-icon {
-          width: 116px;
-          height: 116px;
-          filter: drop-shadow(0 10px 20px rgba(56, 88, 233, 0.18));
+          width: 108px;
+          height: 72px;
+          filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.12));
         }
         .wpsky-stage--${t} .wpsky-copy {
           display: flex;
@@ -225,11 +262,24 @@ const p = S.gsap, D = {
         }
         .wpsky-stage--${t} .wpsky-headline {
           margin: 0;
-          font-size: 1.55rem;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          column-gap: 0.3em;
+          row-gap: 0.1em;
+          font-size: clamp(1.3rem, 8.2cqi, 1.55rem);
           font-weight: 700;
-          line-height: 1.15;
+          line-height: 1.2;
           letter-spacing: -0.01em;
           color: #0F172A;
+        }
+        .wpsky-stage--${t} .wpsky-word {
+          display: inline-flex;
+          white-space: nowrap;
+        }
+        .wpsky-stage--${t} .wpsky-char {
+          display: inline-block;
+          will-change: transform, opacity;
         }
         .wpsky-stage--${t} .wpsky-tagline {
           margin: 0;
@@ -261,52 +311,43 @@ const p = S.gsap, D = {
           transform: translateY(-1px);
         }
       ` }),
-        /* @__PURE__ */ a("div", { className: "wpsky-bg", "aria-hidden": "true" }),
-        /* @__PURE__ */ a("div", { ref: F, className: "wpsky-sheen", "aria-hidden": "true" }),
-        /* @__PURE__ */ c("div", { className: "wpsky-inner", children: [
-          /* @__PURE__ */ c("div", { ref: y, className: "wpsky-emblem-wrap", children: [
-            /* @__PURE__ */ a("span", { ref: g, className: "wpsky-glow-ring", "aria-hidden": "true" }),
-            /* @__PURE__ */ c(
+        /* @__PURE__ */ n("div", { className: "wpsky-bg", "aria-hidden": "true" }),
+        /* @__PURE__ */ n("div", { ref: S, className: "wpsky-sheen", "aria-hidden": "true" }),
+        /* @__PURE__ */ f("div", { className: "wpsky-inner", children: [
+          /* @__PURE__ */ f("div", { ref: m, className: "wpsky-emblem-wrap", children: [
+            /* @__PURE__ */ n("span", { ref: h, className: "wpsky-glow-ring", "aria-hidden": "true" }),
+            /* @__PURE__ */ n(
               "svg",
               {
                 className: "wpsky-icon",
-                viewBox: "0 0 512 512",
+                viewBox: "66 113 384 257",
                 fill: "none",
                 xmlns: "http://www.w3.org/2000/svg",
                 "aria-hidden": "true",
-                children: [
-                  /* @__PURE__ */ a(
-                    "path",
-                    {
-                      d: "M182.4,0 L329.6,0 C393.445986,0 425.368979,0 449.754917,12.4252562 C471.205396,23.354821 488.645179,40.7946044 499.574744,62.245083 C512,86.6310215 512,118.554014 512,182.4 L512,329.6 C512,393.445986 512,425.368979 499.574744,449.754917 C488.645179,471.205396 471.205396,488.645179 449.754917,499.574744 C425.368979,512 393.445986,512 329.6,512 L182.4,512 C118.554014,512 86.6310215,512 62.245083,499.574744 C40.7946044,488.645179 23.354821,471.205396 12.4252562,449.754917 C0,425.368979 0,393.445986 0,329.6 L0,182.4 C0,118.554014 0,86.6310215 12.4252562,62.245083 C23.354821,40.7946044 40.7946044,23.354821 62.245083,12.4252562 C86.6310215,0 118.554014,0 182.4,0 Z",
-                      fill: "#3858E9"
-                    }
-                  ),
-                  /* @__PURE__ */ a(
-                    "path",
-                    {
-                      d: "M130,145.333333 L418,145.333333 L418,113.333333 L130,113.333333 C112.4,113.333333 98,127.733333 98,145.333333 L98,321.333333 L66,321.333333 L66,369.333333 L290,369.333333 L290,321.333333 L130,321.333333 L130,145.333333 Z M434,177.333333 L338,177.333333 C329.2,177.333333 322,184.533333 322,193.333333 L322,353.333333 C322,362.133333 329.2,369.333333 338,369.333333 L434,369.333333 C442.8,369.333333 450,362.133333 450,353.333333 L450,193.333333 C450,184.533333 442.8,177.333333 434,177.333333 Z M418,321.333333 L354,321.333333 L354,209.333333 L418,209.333333 L418,321.333333 Z",
-                      fill: "#FFFFFF"
-                    }
-                  )
-                ]
+                children: /* @__PURE__ */ n(
+                  "path",
+                  {
+                    d: "M130,145.333333 L418,145.333333 L418,113.333333 L130,113.333333 C112.4,113.333333 98,127.733333 98,145.333333 L98,321.333333 L66,321.333333 L66,369.333333 L290,369.333333 L290,321.333333 L130,321.333333 L130,145.333333 Z M434,177.333333 L338,177.333333 C329.2,177.333333 322,184.533333 322,193.333333 L322,353.333333 C322,362.133333 329.2,369.333333 338,369.333333 L434,369.333333 C442.8,369.333333 450,362.133333 450,353.333333 L450,193.333333 C450,184.533333 442.8,177.333333 434,177.333333 Z M418,321.333333 L354,321.333333 L354,209.333333 L418,209.333333 L418,321.333333 Z",
+                    fill: "#0F172A"
+                  }
+                )
               }
             )
           ] }),
-          /* @__PURE__ */ c("div", { ref: x, className: "wpsky-copy", children: [
-            /* @__PURE__ */ a("h2", { className: "wpsky-headline", children: r }),
-            /* @__PURE__ */ a("p", { className: "wpsky-tagline", children: o })
+          /* @__PURE__ */ f("div", { className: "wpsky-copy", children: [
+            /* @__PURE__ */ n("h2", { ref: k, className: "wpsky-headline", "aria-label": r, children: C.map((x, _) => /* @__PURE__ */ n("span", { className: "wpsky-word", "aria-hidden": "true", children: Array.from(x).map((F, g) => /* @__PURE__ */ n("span", { className: "wpsky-char", children: F }, `${_}-${g}`)) }, `${x}-${_}`)) }),
+            o ? /* @__PURE__ */ n("p", { ref: b, className: "wpsky-tagline", children: o }) : null
           ] }),
-          /* @__PURE__ */ c("span", { ref: _, className: "wpsky-cta", children: [
-            n,
+          /* @__PURE__ */ f("span", { ref: L, className: "wpsky-cta", children: [
+            a,
             " ",
-            /* @__PURE__ */ a("span", { "aria-hidden": "true", children: "→" })
+            /* @__PURE__ */ n("span", { "aria-hidden": "true", children: "→" })
           ] })
         ] })
       ]
     }
   );
-}, m = {
+}, E = {
   id: "wordpress-skyscraper",
   name: "WordPress Skyscraper",
   version: "1.0.0",
@@ -328,18 +369,18 @@ const p = S.gsap, D = {
     target: "_self"
   }
 };
-function A(s) {
-  const u = s.container, d = j(u);
+function W(s) {
+  const y = s.container, c = G(y);
   let r = {
-    ...m.defaultProps,
+    ...E.defaultProps,
     ...s.props,
     onComplete: () => {
-      var n;
-      (n = s.onComplete) == null || n.call(s), s.dispatchEvent("flash:complete", { id: m.id });
+      var a;
+      (a = s.onComplete) == null || a.call(s), s.dispatchEvent("flash:complete", { id: E.id });
     }
   };
-  const o = (n) => {
-    d.render(e.createElement(z, n));
+  const o = (a) => {
+    c.render(e.createElement(U, a));
   };
   return o(r), {
     play: () => {
@@ -353,29 +394,29 @@ function A(s) {
     },
     destroy: () => {
       try {
-        d.unmount();
-      } catch (n) {
-        console.warn("[WordpressSkyscraperMovie] Error during root unmount:", n);
+        c.unmount();
+      } catch (a) {
+        console.warn("[WordpressSkyscraperMovie] Error during root unmount:", a);
       }
     },
-    setProps(n) {
+    setProps(a) {
       r = {
         ...r,
-        ...n
+        ...a
       }, o(r);
     }
   };
 }
-const I = {
-  manifest: m,
-  mount: A
+const B = {
+  manifest: E,
+  mount: W
 };
 if (typeof window < "u") {
   const s = window;
-  s.FlashPlayer && typeof s.FlashPlayer.registerMovie == "function" && s.FlashPlayer.registerMovie(I);
+  s.FlashPlayer && typeof s.FlashPlayer.registerMovie == "function" && s.FlashPlayer.registerMovie(B);
 }
 export {
-  I as definition,
-  m as manifest,
-  A as mount
+  B as definition,
+  E as manifest,
+  W as mount
 };

@@ -8507,9 +8507,10 @@ function Ti({
   className: i,
   style: r,
   ariaLabel: n = "Time Machine",
-  decorative: s = !1
+  decorative: s = !1,
+  showMan: c = !0
 }) {
-  const c = F0().replace(/:/g, ""), m = `${c}-metal`, l = `${c}-word`, d = `${c}-emerald`;
+  const m = F0().replace(/:/g, ""), l = `${m}-metal`, d = `${m}-word`, p = `${m}-emerald`;
   return /* @__PURE__ */ o(
     "div",
     {
@@ -8519,7 +8520,7 @@ function Ti({
         display: "inline-block",
         width: t,
         height: e === "auto" ? void 0 : e,
-        aspectRatio: "480 / 132",
+        aspectRatio: c ? "480 / 132" : "300 / 132",
         overflow: "visible",
         ...r
       },
@@ -8529,25 +8530,25 @@ function Ti({
       children: /* @__PURE__ */ u(
         "svg",
         {
-          viewBox: "0 -14 480 132",
+          viewBox: c ? "0 -14 480 132" : "0 -14 300 132",
           width: "100%",
           height: "100%",
           style: { display: "block", overflow: "visible", pointerEvents: "none" },
           "aria-hidden": "true",
           children: [
             /* @__PURE__ */ u("defs", { children: [
-              /* @__PURE__ */ u("linearGradient", { id: m, x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: l, x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [
                 /* @__PURE__ */ o("stop", { offset: "0%", stopColor: "#E2E8F0" }),
                 /* @__PURE__ */ o("stop", { offset: "35%", stopColor: "#94A3B8" }),
                 /* @__PURE__ */ o("stop", { offset: "70%", stopColor: "#475569" }),
                 /* @__PURE__ */ o("stop", { offset: "100%", stopColor: "#F8FAFC" })
               ] }),
-              /* @__PURE__ */ u("linearGradient", { id: l, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: d, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                 /* @__PURE__ */ o("stop", { offset: "0%", stopColor: "#FFFFFF" }),
                 /* @__PURE__ */ o("stop", { offset: "45%", stopColor: "#A7F3D0" }),
                 /* @__PURE__ */ o("stop", { offset: "100%", stopColor: "#22C55E" })
               ] }),
-              /* @__PURE__ */ u("linearGradient", { id: d, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+              /* @__PURE__ */ u("linearGradient", { id: p, x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
                 /* @__PURE__ */ o("stop", { offset: "0%", stopColor: "#22C55E" }),
                 /* @__PURE__ */ o("stop", { offset: "55%", stopColor: "#15803D" }),
                 /* @__PURE__ */ o("stop", { offset: "100%", stopColor: "#14532D" })
@@ -8578,7 +8579,7 @@ function Ti({
                   x: "150",
                   y: "53",
                   textAnchor: "middle",
-                  fill: `url(#${l})`,
+                  fill: `url(#${d})`,
                   stroke: "#050811",
                   strokeWidth: "5",
                   strokeLinejoin: "round",
@@ -8615,8 +8616,8 @@ function Ti({
                   width: "280",
                   height: "40",
                   rx: "10",
-                  fill: `url(#${d})`,
-                  stroke: `url(#${m})`,
+                  fill: `url(#${p})`,
+                  stroke: `url(#${l})`,
                   strokeWidth: "1.8"
                 }
               ),
@@ -8655,7 +8656,7 @@ function Ti({
                 }
               )
             ] }),
-            /* @__PURE__ */ o("g", { transform: "translate(306, -14) scale(1.5)", fillRule: "evenodd", children: /* @__PURE__ */ u("g", { transform: "translate(-103.3272, -96.4605)", children: [
+            c ? /* @__PURE__ */ o("g", { transform: "translate(306, -14) scale(1.5)", fillRule: "evenodd", children: /* @__PURE__ */ u("g", { transform: "translate(-103.3272, -96.4605)", children: [
               /* @__PURE__ */ u("g", { transform: "translate(161.3299, 134.6341) rotate(-20) translate(-161.3299, -134.6341) translate(123.0195, 108.2441)", children: [
                 /* @__PURE__ */ o(
                   "path",
@@ -8725,7 +8726,7 @@ function Ti({
                   }
                 )
               ] })
-            ] }) })
+            ] }) }) : null
           ]
         }
       )
@@ -9664,7 +9665,7 @@ const Ni = ({
             property: l,
             mode: "dark",
             color: "var(--mpw-color-charcoal-1, #1e1e1e)",
-            size: 36
+            size: 32
           }
         )
       }
@@ -10291,8 +10292,8 @@ const Ni = ({
                                 height: "60px",
                                 padding: "0.5rem 0.75rem",
                                 borderRadius: "10px",
-                                backgroundColor: oe ? "rgba(15, 23, 42, 0.96)" : "rgba(30, 30, 30, 0.85)",
-                                border: oe ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.2)",
+                                backgroundColor: oe ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+                                border: oe ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.16)",
                                 cursor: "pointer",
                                 textDecoration: "none",
                                 boxSizing: "border-box",
@@ -10328,8 +10329,8 @@ const Ni = ({
                                 height: "60px",
                                 padding: "0.5rem 0.75rem",
                                 borderRadius: "10px",
-                                backgroundColor: ce ? "rgba(15, 23, 42, 0.96)" : "rgba(30, 30, 30, 0.85)",
-                                border: ce ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.2)",
+                                backgroundColor: ce ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+                                border: ce ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.16)",
                                 cursor: "pointer",
                                 textDecoration: "none",
                                 boxSizing: "border-box",
@@ -10365,8 +10366,8 @@ const Ni = ({
                                 height: "60px",
                                 padding: "0.5rem 0.75rem",
                                 borderRadius: "10px",
-                                backgroundColor: O ? "rgba(15, 23, 42, 0.96)" : "rgba(30, 30, 30, 0.85)",
-                                border: O ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.2)",
+                                backgroundColor: O ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+                                border: O ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.16)",
                                 cursor: "pointer",
                                 textDecoration: "none",
                                 boxSizing: "border-box",
@@ -10377,6 +10378,7 @@ const Ni = ({
                                 {
                                   width: "min(140px, 40vw)",
                                   height: "auto",
+                                  showMan: !1,
                                   decorative: !0,
                                   animated: !1
                                 }

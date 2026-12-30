@@ -1135,6 +1135,54 @@ function mpw_wordpress_breadcrumbs_html(array $items): string {
 }
 
 /**
+ * Render a Lighthouse-style circular percentage gauge for research scores.
+ *
+ * @param int $score Integer percentage 0–100.
+ * @param int $size  Outer SVG width/height in pixels.
+ * @return string Escaped HTML markup.
+ */
+function mpw_wordpress_render_score_gauge(int $score, int $size = 64): string
+{
+    $clamped = max(0, min(100, $score));
+    $radius = 48;
+    $circumference = 2 * M_PI * $radius;
+    $offset = $circumference * (1 - ($clamped / 100));
+
+    if ($clamped >= 90) {
+        $stroke = '#0cce6b';
+        $text_color = '#065f46';
+        $bg_fill = 'rgba(12, 206, 107, 0.10)';
+    } elseif ($clamped >= 50) {
+        $stroke = '#ffa400';
+        $text_color = '#92400e';
+        $bg_fill = 'rgba(255, 164, 0, 0.12)';
+    } else {
+        $stroke = '#ff4e42';
+        $text_color = '#991b1b';
+        $bg_fill = 'rgba(255, 78, 66, 0.10)';
+    }
+
+    return sprintf(
+        '<span class="mpw-score-gauge" role="img" aria-label="%1$s" style="display:inline-flex;align-items:center;justify-content:center;width:%2$dpx;height:%2$dpx;flex-shrink:0;">'
+        . '<svg width="%2$d" height="%2$d" viewBox="0 0 120 120" aria-hidden="true">'
+        . '<circle cx="60" cy="60" r="%3$d" fill="%4$s" stroke="rgba(0,0,0,0.08)" stroke-width="8"/>'
+        . '<circle cx="60" cy="60" r="%3$d" fill="none" stroke="%5$s" stroke-width="8" stroke-linecap="round" stroke-dasharray="%6$.2f" stroke-dashoffset="%7$.2f" transform="rotate(-90 60 60)"/>'
+        . '<text x="60" y="60" text-anchor="middle" dominant-baseline="central" fill="%8$s" font-size="28" font-weight="700" font-family="inherit">%9$d%%</text>'
+        . '</svg>'
+        . '</span>',
+        esc_attr($clamped . '%'),
+        $size,
+        $radius,
+        esc_attr($bg_fill),
+        esc_attr($stroke),
+        $circumference,
+        $offset,
+        esc_attr($text_color),
+        $clamped
+    );
+}
+
+/**
  * Shortcode: Single Post / Page Header with Breadcrumbs.
  */
 add_shortcode('mpw_wordpress_post_header', static function (): string {
@@ -1193,23 +1241,21 @@ add_shortcode('mpw_wordpress_post_header', static function (): string {
                 </div>
             <?php endif; ?>
 
-            <?php if (get_post_type($post_id) === 'research') :
-                $raw_score = trim((string) get_post_meta($post_id, '_mwp_research_score', true));
-                $score_val = $raw_score !== '' ? rtrim($raw_score, '%') . '%' : '';
-                $claim_url = add_query_arg('claim', (string) get_post_field('post_name', $post_id), home_url('/pricing/')) . '#pricing-contact';
+            <?php
+            $research_score_num = -1;
+            if (get_post_type($post_id) === 'research') {
+                $raw_score          = trim((string) get_post_meta($post_id, '_mwp_research_score', true));
+                $research_score_num = $raw_score !== '' ? (int) rtrim($raw_score, '%') : -1;
+            }
+            if ($research_score_num >= 0) :
                 ?>
-                <div class="mpw-research-top-bar" style="display:flex;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
-                    <?php if ($score_val !== '') : ?>
-                        <span class="mpw-research-score" style="display:inline-flex;align-items:center;padding:0.3rem 0.75rem;border-radius:999px;background:var(--mpw-color-charcoal-1, #1e1e1e);color:#ffffff;font-weight:700;font-size:0.95rem;letter-spacing:0.02em;"><?php echo esc_html($score_val); ?></span>
-                    <?php endif; ?>
-                    <a class="mpw-research-claim-btn" href="<?php echo esc_url($claim_url); ?>" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.3rem 0.75rem;border-radius:999px;border:1px solid rgba(0,0,0,0.2);background:rgba(255,255,255,0.85);color:inherit;font-size:0.85rem;font-weight:600;text-decoration:none;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-                        <span><?php esc_html_e('Claim this business', 'mpw_wordpress'); ?></span>
-                    </a>
+                <div class="mpw-research-top-bar" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.25rem;margin:0.75rem 0 1rem;">
+                    <h1 class="mpw-article-title" style="margin:0;flex:1;min-width:0;"><?php echo esc_html(get_the_title($post_id)); ?></h1>
+                    <?php echo mpw_wordpress_render_score_gauge($research_score_num, 108); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 </div>
+            <?php else : ?>
+                <h1 class="mpw-article-title"><?php echo esc_html(get_the_title($post_id)); ?></h1>
             <?php endif; ?>
-
-            <h1 class="mpw-article-title"><?php echo esc_html(get_the_title($post_id)); ?></h1>
         </div>
     </header>
     <?php
@@ -1725,59 +1771,22 @@ add_shortcode('mpw_wordpress_archive_grid', static function (): string {
                     $sa = (int) rtrim((string) get_post_meta($a->ID, '_mwp_research_score', true), '%');
                     $sb = (int) rtrim((string) get_post_meta($b->ID, '_mwp_research_score', true), '%');
                     if ($sa !== $sb) {
-                        return $sb <=> $sa;
+                        return $sa <=> $sb;
                     }
                     return strcmp((string) $b->post_date_gmt, (string) $a->post_date_gmt);
                 });
                 ?>
                 <?php if (!empty($research_items)) : ?>
                     <div id="mpw-research-directory">
-                        <div class="mpw-research-controls" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding:1rem 1.25rem;background:var(--wp--preset--color--light-grey-2, #f6f6f6);border:1px solid var(--wp--preset--color--light-grey-1, #d9d9d9);">
-                            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;flex:1 1 280px;">
-                                <label class="skip-link" for="mpw-research-filter-input"><?php esc_html_e('Filter research sites', 'mpw_wordpress'); ?></label>
-                                <input
-                                    id="mpw-research-filter-input"
-                                    type="search"
-                                    placeholder="<?php esc_attr_e('Filter research sites...', 'mpw_wordpress'); ?>"
-                                    autocomplete="off"
-                                    style="flex:1 1 200px;min-width:180px;padding:0.5rem 0.75rem;border:1px solid #c5c5c5;background:#ffffff;font:inherit;font-size:0.95rem;"
-                                />
-                                <div class="mpw-research-band-pills" role="group" aria-label="<?php esc_attr_e('Filter by score', 'mpw_wordpress'); ?>" style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                                    <button type="button" class="mpw-filter-pill mpw-filter-pill--active" data-band="all"><?php esc_html_e('All', 'mpw_wordpress'); ?></button>
-                                    <button type="button" class="mpw-filter-pill" data-band="high"><?php esc_html_e('75%+', 'mpw_wordpress'); ?></button>
-                                    <button type="button" class="mpw-filter-pill" data-band="mid"><?php esc_html_e('50–74%', 'mpw_wordpress'); ?></button>
-                                    <button type="button" class="mpw-filter-pill" data-band="low"><?php esc_html_e('Under 50%', 'mpw_wordpress'); ?></button>
-                                </div>
-                            </div>
-                            <div style="display:flex;align-items:center;gap:0.75rem;">
-                                <label for="mpw-research-sort" style="font-size:0.875rem;font-weight:600;"><?php esc_html_e('Sort', 'mpw_wordpress'); ?></label>
-                                <select id="mpw-research-sort" style="padding:0.45rem 0.7rem;border:1px solid #c5c5c5;background:#ffffff;font:inherit;font-size:0.9rem;">
-                                    <option value="score-desc"><?php esc_html_e('Highest % first', 'mpw_wordpress'); ?></option>
-                                    <option value="score-asc"><?php esc_html_e('Lowest % first', 'mpw_wordpress'); ?></option>
-                                    <option value="date-desc"><?php esc_html_e('Newest first', 'mpw_wordpress'); ?></option>
-                                    <option value="title-asc"><?php esc_html_e('Name A–Z', 'mpw_wordpress'); ?></option>
-                                </select>
-                                <span id="mpw-research-count" style="font-size:0.875rem;opacity:0.75;white-space:nowrap;">
-                                    <?php echo esc_html(sprintf(__('%d sites', 'mpw_wordpress'), count($research_items))); ?>
-                                </span>
-                            </div>
-                        </div>
-
                         <div id="mpw-research-list" style="display:flex;flex-direction:column;gap:1rem;">
                             <?php foreach ($research_items as $item) :
-                                $raw_score  = trim((string) get_post_meta($item->ID, '_mwp_research_score', true));
-                                $score_num  = $raw_score !== '' ? (int) rtrim($raw_score, '%') : -1;
-                                $score_text = $score_num >= 0 ? ($score_num . '%') : '—';
-                                $permalink  = (string) get_permalink($item->ID);
-                                $excerpt    = mpw_wordpress_excerpt($item->ID, 32);
-                                $search_hay = strtolower(trim($item->post_title . ' ' . $item->post_name . ' ' . $excerpt));
+                                $raw_score = trim((string) get_post_meta($item->ID, '_mwp_research_score', true));
+                                $score_num = $raw_score !== '' ? (int) rtrim($raw_score, '%') : -1;
+                                $permalink = (string) get_permalink($item->ID);
+                                $excerpt   = mpw_wordpress_excerpt($item->ID, 32);
                                 ?>
                                 <article
                                     class="mpw-card mpw-research-row"
-                                    data-score="<?php echo esc_attr((string) $score_num); ?>"
-                                    data-date="<?php echo esc_attr((string) strtotime((string) $item->post_date_gmt)); ?>"
-                                    data-title="<?php echo esc_attr(strtolower($item->post_title)); ?>"
-                                    data-search="<?php echo esc_attr($search_hay); ?>"
                                     style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:1.5rem;width:100%;"
                                 >
                                     <div style="flex:1 1 auto;min-width:0;">
@@ -1788,89 +1797,15 @@ add_shortcode('mpw_wordpress_archive_grid', static function (): string {
                                             <?php echo esc_html($excerpt); ?>
                                         </p>
                                     </div>
-                                    <div style="display:flex;align-items:center;gap:1rem;flex-shrink:0;">
-                                        <?php if ($score_num >= 0) : ?>
-                                            <span class="mpw-research-score" style="display:inline-flex;align-items:center;justify-content:center;min-width:3.5rem;padding:0.35rem 0.85rem;border-radius:999px;background:var(--mpw-color-charcoal-1, #1e1e1e);color:#ffffff;font-weight:700;font-size:1rem;">
-                                                <?php echo esc_html($score_text); ?>
-                                            </span>
-                                        <?php endif; ?>
-                                        <a class="mpw-card-arrow" href="<?php echo esc_url($permalink); ?>" aria-label="<?php echo esc_attr(sprintf('Read %s', $item->post_title)); ?>">
-                                            <span aria-hidden="true">&#8594;</span>
-                                        </a>
-                                    </div>
+                                    <?php if ($score_num >= 0) : ?>
+                                        <div style="display:flex;align-items:center;flex-shrink:0;">
+                                            <?php echo mpw_wordpress_render_score_gauge($score_num, 64); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                                        </div>
+                                    <?php endif; ?>
                                 </article>
                             <?php endforeach; ?>
                         </div>
-
-                        <p id="mpw-research-empty" hidden style="margin-top:1.5rem;"><?php esc_html_e('No research sites match the current filter.', 'mpw_wordpress'); ?></p>
                     </div>
-                    <script>
-                    (function(){
-                        var root = document.getElementById('mpw-research-directory');
-                        if (!root) return;
-                        var list = document.getElementById('mpw-research-list');
-                        var input = document.getElementById('mpw-research-filter-input');
-                        var sortSel = document.getElementById('mpw-research-sort');
-                        var countEl = document.getElementById('mpw-research-count');
-                        var emptyEl = document.getElementById('mpw-research-empty');
-                        var pills = root.querySelectorAll('.mpw-research-band-pills [data-band]');
-                        var rows = Array.prototype.slice.call(list.querySelectorAll('.mpw-research-row'));
-                        var activeBand = 'all';
-
-                        function matchesBand(score, band) {
-                            if (band === 'all') return true;
-                            if (score < 0) return false;
-                            if (band === 'high') return score >= 75;
-                            if (band === 'mid') return score >= 50 && score < 75;
-                            if (band === 'low') return score < 50;
-                            return true;
-                        }
-
-                        function apply() {
-                            var q = (input.value || '').trim().toLowerCase();
-                            var mode = sortSel.value;
-
-                            rows.sort(function(a, b) {
-                                var sa = parseInt(a.getAttribute('data-score') || '-1', 10);
-                                var sb = parseInt(b.getAttribute('data-score') || '-1', 10);
-                                var da = parseInt(a.getAttribute('data-date') || '0', 10);
-                                var db = parseInt(b.getAttribute('data-date') || '0', 10);
-                                var ta = a.getAttribute('data-title') || '';
-                                var tb = b.getAttribute('data-title') || '';
-                                if (mode === 'score-desc') return sb - sa || db - da;
-                                if (mode === 'score-asc') return sa - sb || db - da;
-                                if (mode === 'date-desc') return db - da;
-                                if (mode === 'title-asc') return ta.localeCompare(tb);
-                                return 0;
-                            });
-
-                            var visible = 0;
-                            rows.forEach(function(row) {
-                                list.appendChild(row);
-                                var score = parseInt(row.getAttribute('data-score') || '-1', 10);
-                                var hay = row.getAttribute('data-search') || '';
-                                var show = (!q || hay.indexOf(q) !== -1) && matchesBand(score, activeBand);
-                                row.style.display = show ? 'flex' : 'none';
-                                if (show) visible++;
-                            });
-
-                            if (countEl) countEl.textContent = visible + (visible === 1 ? ' site' : ' sites');
-                            if (emptyEl) emptyEl.hidden = visible > 0;
-                        }
-
-                        input.addEventListener('input', apply);
-                        sortSel.addEventListener('change', apply);
-                        pills.forEach(function(pill) {
-                            pill.addEventListener('click', function() {
-                                activeBand = pill.getAttribute('data-band') || 'all';
-                                pills.forEach(function(p) {
-                                    p.classList.toggle('mpw-filter-pill--active', p === pill);
-                                });
-                                apply();
-                            });
-                        });
-                    })();
-                    </script>
                 <?php else : ?>
                     <p><?php esc_html_e('No research items published yet.', 'mpw_wordpress'); ?></p>
                 <?php endif; ?>

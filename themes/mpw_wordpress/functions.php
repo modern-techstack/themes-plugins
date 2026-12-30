@@ -2409,7 +2409,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
         [
             'id'          => 'buy-the-book',
             'badge'       => __('The Manual', 'mpw_wordpress'),
-            'title'       => __('Read', 'mpw_wordpress'),
+            'title'       => __('Learn', 'mpw_wordpress'),
             'price'       => __('£25', 'mpw_wordpress'),
             'period'      => __('One-time purchase', 'mpw_wordpress'),
             'description' => __('Using the book you can actually use the free code to create something you really want. It costs £25. Consider the value that represents.', 'mpw_wordpress'),
@@ -2419,7 +2419,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
                 __('Full Site Editing & theme.json v3 architecture', 'mpw_wordpress'),
                 __('Zero Trust security, WCAG 2.2 AA & agentic discovery', 'mpw_wordpress'),
             ],
-            'cta_label'   => __('Read', 'mpw_wordpress'),
+            'cta_label'   => __('Learn', 'mpw_wordpress'),
             'cta_url'     => home_url('/buy-the-book/'),
             'cta_icon'    => 'bag',
             'accordion'   => __('What\'s included', 'mpw_wordpress'),

@@ -227,7 +227,7 @@ function C1({
   className: s,
   style: c
 }) {
-  const m = st[t] ?? st.techstack, l = i ?? m.label, d = l.trim().split(/\s+/), p = d.length > 1 ? d[0] : "", a = d.length > 1 ? d.slice(1).join(" ") : d[0] || "", h = e === "light", C = h ? "#FFFFFF" : "var(--mpw-color-charcoal-1, #1e1e1e)", w = r ?? (h ? "#FFFFFF" : "var(--mpw-color-blueberry-1, #3858e9)"), b = Math.round(n * 2.1), g = Math.max(18, Math.round(n * 0.46)), J = Math.max(28, Math.round(n * 0.82));
+  const m = st[t] ?? st.techstack, l = i ?? m.label, d = l.trim().split(/\s+/), p = d.length > 1 ? d[0] : "", a = d.length > 1 ? d.slice(1).join(" ") : d[0] || "", h = e === "light", C = h ? "#FFFFFF" : "var(--mpw-color-charcoal-1, #1e1e1e)", k = r ?? (h ? "#FFFFFF" : "var(--mpw-color-blueberry-1, #3858e9)"), b = Math.round(n * 2.1), g = Math.max(18, Math.round(n * 0.46)), J = Math.max(28, Math.round(n * 0.82));
   return /* @__PURE__ */ u(
     "div",
     {
@@ -259,7 +259,7 @@ function C1({
               flexShrink: 0,
               display: "block",
               overflow: "visible",
-              color: w,
+              color: k,
               filter: h ? "drop-shadow(0 10px 28px rgba(15, 23, 42, 0.28))" : void 0
             },
             children: m.renderGraphic()
@@ -365,9 +365,9 @@ const M1 = "M258.878016,41.1855427 L249.0453,75.8135012 L239,79 L251.824278,39.0
   trailingIcon: a,
   selected: h = !1,
   onMouseEnter: C,
-  onMouseLeave: w
+  onMouseLeave: k
 }, b) {
-  const [g, J] = M(!1), [I, k] = M(!1), [q, A] = M(!1), z = j(null), oe = j(h), H = le(
+  const [g, J] = M(!1), [I, w] = M(!1), [A, $] = M(!1), z = j(null), oe = j(h), H = le(
     (V) => {
       z.current = V, typeof b == "function" ? b(V) : b && (b.current = V);
     },
@@ -412,9 +412,9 @@ const M1 = "M258.878016,41.1855427 L249.0453,75.8135012 L239,79 L251.824278,39.0
       letterSpacing: "-0.024em",
       gap: "12px"
     }
-  }, P = X[i] ?? X.fat, { palette: G, shadows: _ } = K, N = h || g || I;
-  let Y = G.primary, ie = G.secondary, se = "1px solid rgba(255, 255, 255, 0.16)", ce = `0 3px 12px ${G.primaryGlow}, ${_.insetBevel}`;
-  e === "primary" ? l ? (Y = "rgba(56, 88, 233, 0.3)", ie = "rgba(255, 255, 255, 0.5)", se = "1px solid rgba(255, 255, 255, 0.08)", ce = "none") : N ? (Y = G.secondary, ie = G.textPrimary, ce = `${_.glow}, ${_.insetBevel}`) : Y = `linear-gradient(180deg, ${G.primaryHover} 0%, ${G.primary} 100%)` : e === "secondary" ? (ie = G.textPrimary, Y = N ? G.secondaryHover : G.secondary, se = `1px solid ${G.borderLight}`, ce = N ? _.glow : _.subtle) : e === "frosted" ? (Y = N ? "rgba(255, 255, 255, 0.24)" : G.surfaceFrosted, se = `1px solid ${G.border}`, ce = _.elevated) : e === "outline" && (Y = N ? G.secondary : "transparent", ie = N ? G.textPrimary : G.secondary, se = `2px solid ${G.primary}`, ce = "none"), q && !l && (ce = `${ce ? `${ce}, ` : ""}0 0 0 4px ${K.palette.focusRing}`);
+  }, P = X[i] ?? X.fat, { palette: G, shadows: q } = K, N = h || g || I;
+  let Y = G.primary, ie = G.secondary, se = "1px solid rgba(255, 255, 255, 0.16)", ce = `0 3px 12px ${G.primaryGlow}, ${q.insetBevel}`;
+  e === "primary" ? l ? (Y = "rgba(56, 88, 233, 0.3)", ie = "rgba(255, 255, 255, 0.5)", se = "1px solid rgba(255, 255, 255, 0.08)", ce = "none") : N ? (Y = G.secondary, ie = G.textPrimary, ce = `${q.glow}, ${q.insetBevel}`) : Y = `linear-gradient(180deg, ${G.primaryHover} 0%, ${G.primary} 100%)` : e === "secondary" ? (ie = G.textPrimary, Y = N ? G.secondaryHover : G.secondary, se = `1px solid ${G.borderLight}`, ce = N ? q.glow : q.subtle) : e === "frosted" ? (Y = N ? "rgba(255, 255, 255, 0.24)" : G.surfaceFrosted, se = `1px solid ${G.border}`, ce = q.elevated) : e === "outline" && (Y = N ? G.secondary : "transparent", ie = N ? G.textPrimary : G.secondary, se = `2px solid ${G.primary}`, ce = "none"), A && !l && (ce = `${ce ? `${ce}, ` : ""}0 0 0 4px ${K.palette.focusRing}`);
   const ye = {
     position: "relative",
     display: "inline-flex",
@@ -462,22 +462,22 @@ const M1 = "M258.878016,41.1855427 L249.0453,75.8135012 L239,79 L251.824278,39.0
         l || (J(!0), F0(z.current)), C == null || C(V);
       },
       onMouseLeave: (V) => {
-        J(!1), k(!1), !l && !h && C0(z.current), w == null || w(V);
+        J(!1), w(!1), !l && !h && C0(z.current), k == null || k(V);
       },
       onMouseDown: () => {
-        l || (k(!0), X0(z.current));
+        l || (w(!0), X0(z.current));
       },
       onMouseUp: () => {
-        l || k(!1);
+        l || w(!1);
       },
       onKeyDown: (V) => {
-        !l && (V.key === "Enter" || V.key === " ") && (k(!0), X0(z.current));
+        !l && (V.key === "Enter" || V.key === " ") && (w(!0), X0(z.current));
       },
       onKeyUp: (V) => {
-        !l && (V.key === "Enter" || V.key === " ") && k(!1);
+        !l && (V.key === "Enter" || V.key === " ") && w(!1);
       },
-      onFocus: (V) => A(!0),
-      onBlur: () => A(!1),
+      onFocus: (V) => $(!0),
+      onBlur: () => $(!1),
       disabled: l,
       role: h !== void 0 ? "menuitem" : void 0,
       "aria-selected": h,
@@ -577,7 +577,7 @@ function L1(t) {
   return e === 0 ? { x: 0, y: 0, z: -1 } : { x: t.x / e, y: t.y / e, z: t.z / e };
 }
 function k0(t, e) {
-  const i = e.rx * H0, r = e.ry * H0, n = e.rz * H0, s = Math.cos(i), c = Math.sin(i), m = Math.cos(r), l = Math.sin(r), d = Math.cos(n), p = Math.sin(n), a = t.y * s - t.z * c, h = t.y * c + t.z * s, C = t.x, w = C * m + h * l, b = -C * l + h * m, g = a, J = w * d - g * p, I = w * p + g * d;
+  const i = e.rx * H0, r = e.ry * H0, n = e.rz * H0, s = Math.cos(i), c = Math.sin(i), m = Math.cos(r), l = Math.sin(r), d = Math.cos(n), p = Math.sin(n), a = t.y * s - t.z * c, h = t.y * c + t.z * s, C = t.x, k = C * m + h * l, b = -C * l + h * m, g = a, J = k * d - g * p, I = k * p + g * d;
   return { x: J, y: I, z: b };
 }
 function a0(t, e) {
@@ -642,14 +642,14 @@ function E1(t, e = 0.14) {
       const [m, l] = c, d = [m.inPt, m.outPt], p = [l.inPt, l.outPt];
       let a = 0, h = 0, C = 1 / 0;
       for (let I = 0; I < 2; I++)
-        for (let k = 0; k < 2; k++) {
-          const q = pt(d[I], p[k]);
-          q < C && (C = q, a = I, h = k);
+        for (let w = 0; w < 2; w++) {
+          const A = pt(d[I], p[w]);
+          A < C && (C = A, a = I, h = w);
         }
-      const w = d[a], b = d[1 - a], g = p[1 - h], J = m.curr;
+      const k = d[a], b = d[1 - a], g = p[1 - h], J = m.curr;
       n.push({
         key: `bevel-2-${s}`,
-        path: `M${b.x.toFixed(2)},${b.y.toFixed(2)} Q${J.x.toFixed(2)},${J.y.toFixed(2)} ${g.x.toFixed(2)},${g.y.toFixed(2)} L${w.x.toFixed(2)},${w.y.toFixed(2)} Z`,
+        path: `M${b.x.toFixed(2)},${b.y.toFixed(2)} Q${J.x.toFixed(2)},${J.y.toFixed(2)} ${g.x.toFixed(2)},${g.y.toFixed(2)} L${k.x.toFixed(2)},${k.y.toFixed(2)} Z`,
         lightIntensity: (m.face.lightIntensity + l.face.lightIntensity) / 2,
         primaryFaceId: l.face.id
       });
@@ -686,7 +686,7 @@ function J1({
     ), C = y0(c, h);
     if (!(dt(d, C) > 0))
       continue;
-    const b = P0(p, t), g = P0(a, t), J = y0(y0(h, b), g), I = y0(n0(h, b), g), k = n0(n0(h, b), g), q = n0(y0(h, b), g), A = a0(J, i), z = a0(I, i), oe = a0(k, i), H = a0(q, i), X = a0(h, i), P = a0(n0(h, b), i), G = a0(n0(h, g), i), _ = (P.x - X.x) / 50, N = (P.y - X.y) / 50, Y = (G.x - X.x) / 50, ie = (G.y - X.y) / 50, se = X.x - 50 * _ - 50 * Y, ce = X.y - 50 * N - 50 * ie, ye = `matrix(${_.toFixed(4)}, ${N.toFixed(4)}, ${Y.toFixed(4)}, ${ie.toFixed(4)}, ${se.toFixed(2)}, ${ce.toFixed(2)})`, V = `${A.x.toFixed(2)},${A.y.toFixed(2)} ${z.x.toFixed(2)},${z.y.toFixed(2)} ${oe.x.toFixed(2)},${oe.y.toFixed(2)} ${H.x.toFixed(2)},${H.y.toFixed(2)}`, ze = [A, z, oe, H], Ge = S1(ze, s), e0 = dt(d, r), Ye = Math.max(0.84, Math.min(1, 0.9 + e0 * 0.14));
+    const b = P0(p, t), g = P0(a, t), J = y0(y0(h, b), g), I = y0(n0(h, b), g), w = n0(n0(h, b), g), A = n0(y0(h, b), g), $ = a0(J, i), z = a0(I, i), oe = a0(w, i), H = a0(A, i), X = a0(h, i), P = a0(n0(h, b), i), G = a0(n0(h, g), i), q = (P.x - X.x) / 50, N = (P.y - X.y) / 50, Y = (G.x - X.x) / 50, ie = (G.y - X.y) / 50, se = X.x - 50 * q - 50 * Y, ce = X.y - 50 * N - 50 * ie, ye = `matrix(${q.toFixed(4)}, ${N.toFixed(4)}, ${Y.toFixed(4)}, ${ie.toFixed(4)}, ${se.toFixed(2)}, ${ce.toFixed(2)})`, V = `${$.x.toFixed(2)},${$.y.toFixed(2)} ${z.x.toFixed(2)},${z.y.toFixed(2)} ${oe.x.toFixed(2)},${oe.y.toFixed(2)} ${H.x.toFixed(2)},${H.y.toFixed(2)}`, ze = [$, z, oe, H], Ge = S1(ze, s), e0 = dt(d, r), Ye = Math.max(0.84, Math.min(1, 0.9 + e0 * 0.14));
     m.push({
       id: l.id,
       corners: ze,
@@ -1053,7 +1053,7 @@ function tt({
   interactiveDice: c = !0,
   showDice: m = !0
 }) {
-  const l = j0().replace(/:/g, ""), d = `${l}-gold`, p = `${l}-word-gold`, a = `${l}-crimson`, h = j(null), C = j(null), w = [
+  const l = j0().replace(/:/g, ""), d = `${l}-gold`, p = `${l}-word-gold`, a = `${l}-crimson`, h = j(null), C = j(null), k = [
     {
       key: "left",
       ref: h,
@@ -1165,7 +1165,7 @@ function tt({
             ]
           }
         ),
-        m && w.map((b) => {
+        m && k.map((b) => {
           const g = {
             position: "absolute",
             top: "50%",
@@ -3994,10 +3994,10 @@ const gt = [
   return Q(() => {
     if (!t) {
       n.current !== null && (cancelAnimationFrame(n.current), n.current = null);
-      const w = r.current;
-      if (w) {
-        const b = w.getContext("2d");
-        b && b.clearRect(0, 0, w.width, w.height);
+      const k = r.current;
+      if (k) {
+        const b = k.getContext("2d");
+        b && b.clearRect(0, 0, k.width, k.height);
       }
       return;
     }
@@ -4008,12 +4008,12 @@ const gt = [
     const m = window.devicePixelRatio || 1, l = s.getBoundingClientRect(), d = l.width || window.innerWidth, p = l.height || window.innerHeight;
     s.width = d * m, s.height = p * m, c.scale(m, m);
     const a = performance.now(), h = Array.from({ length: e }, () => {
-      const w = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, b = 6 + Math.random() * 14, g = Math.random(), J = g < 0.6 ? "rect" : g < 0.85 ? "ribbon" : "circle";
+      const k = Math.PI * 0.15 + Math.random() * Math.PI * 0.7, b = 6 + Math.random() * 14, g = Math.random(), J = g < 0.6 ? "rect" : g < 0.85 ? "ribbon" : "circle";
       return {
         x: d * 0.5 + (Math.random() - 0.5) * (d * 0.4),
         y: p * 0.25 + (Math.random() - 0.5) * 60,
-        vx: (Math.random() - 0.5) * 12 + Math.cos(w) * b * 0.4,
-        vy: -Math.sin(w) * b,
+        vx: (Math.random() - 0.5) * 12 + Math.cos(k) * b * 0.4,
+        vy: -Math.sin(k) * b,
         w: J === "ribbon" ? 6 + Math.random() * 6 : 8 + Math.random() * 6,
         h: J === "ribbon" ? 14 + Math.random() * 12 : 8 + Math.random() * 6,
         colour: gt[Math.floor(Math.random() * gt.length)],
@@ -4026,16 +4026,16 @@ const gt = [
         opacity: 1,
         shape: J
       };
-    }), C = (w) => {
-      const b = w - a, g = Math.min(1, b / i);
+    }), C = (k) => {
+      const b = k - a, g = Math.min(1, b / i);
       c.clearRect(0, 0, d, p);
       let J = 0;
       for (let I = 0; I < h.length; I += 1) {
-        const k = h[I];
-        if (k.x += k.vx, k.y += k.vy, k.vy += 0.32, k.vx *= 0.985, k.vy *= 0.99, k.rotationX += k.vRotX, k.rotationY += k.vRotY, k.rotationZ += k.vRotZ, g > 0.65 && (k.opacity = Math.max(0, 1 - (g - 0.65) / 0.35)), k.y < p + 40 && k.opacity > 0.01) {
-          J += 1, c.save(), c.translate(k.x, k.y), c.rotate(k.rotationZ);
-          const q = Math.cos(k.rotationY), A = Math.cos(k.rotationX);
-          c.scale(q, A), c.globalAlpha = k.opacity, c.fillStyle = k.colour, k.shape === "circle" ? (c.beginPath(), c.arc(0, 0, k.w * 0.5, 0, Math.PI * 2), c.fill()) : c.fillRect(-k.w * 0.5, -k.h * 0.5, k.w, k.h), c.restore();
+        const w = h[I];
+        if (w.x += w.vx, w.y += w.vy, w.vy += 0.32, w.vx *= 0.985, w.vy *= 0.99, w.rotationX += w.vRotX, w.rotationY += w.vRotY, w.rotationZ += w.vRotZ, g > 0.65 && (w.opacity = Math.max(0, 1 - (g - 0.65) / 0.35)), w.y < p + 40 && w.opacity > 0.01) {
+          J += 1, c.save(), c.translate(w.x, w.y), c.rotate(w.rotationZ);
+          const A = Math.cos(w.rotationY), $ = Math.cos(w.rotationX);
+          c.scale(A, $), c.globalAlpha = w.opacity, c.fillStyle = w.colour, w.shape === "circle" ? (c.beginPath(), c.arc(0, 0, w.w * 0.5, 0, Math.PI * 2), c.fill()) : c.fillRect(-w.w * 0.5, -w.h * 0.5, w.w, w.h), c.restore();
         }
       }
       J > 0 && g < 1 ? n.current = requestAnimationFrame(C) : (c.clearRect(0, 0, d, p), n.current = null);
@@ -4634,14 +4634,14 @@ function O1({
   onExitToSplash: i,
   onHomeFocusChange: r
 }) {
-  const n = j(null), s = j([]), c = j([null, null, null, null, null]), m = j([null, null, null, null, null]), l = j([null, null, null, null, null]), d = j([null, null, null, null, null]), p = j(null), [a, h] = M("p1-ready"), [C, w] = M(1), [b, g] = M(0), [J, I] = M(0), [k, q] = M(null), [A, z] = M(0), [oe, H] = M(!1), [X, P] = M(null), G = j(A);
-  G.current = A;
-  const [_, N] = M(W1), [Y, ie] = M([!1, !1, !1, !1, !1]), [se, ce] = M(0), [ye, V] = M(!1), [ze, Ge] = M(Q1), [e0, Ye] = M([!1, !1, !1, !1, !1]), [Le, fe] = M(0), [Se, De] = M(!1), [D, Ee] = M("roll"), [Je, je] = M(null), He = j(null), Ce = j(null), Ie = j(null), Ue = j(_);
-  Ue.current = _;
+  const n = j(null), s = j([]), c = j([null, null, null, null, null]), m = j([null, null, null, null, null]), l = j([null, null, null, null, null]), d = j([null, null, null, null, null]), p = j(null), [a, h] = M("p1-ready"), [C, k] = M(1), [b, g] = M(0), [J, I] = M(0), [w, A] = M(null), [$, z] = M(0), [oe, H] = M(!1), [X, P] = M(null), G = j($);
+  G.current = $;
+  const [q, N] = M(W1), [Y, ie] = M([!1, !1, !1, !1, !1]), [se, ce] = M(0), [ye, V] = M(!1), [ze, Ge] = M(Q1), [e0, Ye] = M([!1, !1, !1, !1, !1]), [Le, fe] = M(0), [Se, De] = M(!1), [D, Ee] = M("roll"), [Je, je] = M(null), He = j(null), Ce = j(null), Ie = j(null), Ue = j(q);
+  Ue.current = q;
   const Fe = j(ze);
   Fe.current = ze;
-  const $ = j(se);
-  $.current = se;
+  const _ = j(se);
+  _.current = se;
   const ke = j(Le);
   ke.current = Le;
   const U = j(ye);
@@ -4667,7 +4667,7 @@ function O1({
       };
     }
   }, [a]);
-  const Pe = l0(() => se === 0 ? null : b0(_.map((L) => g0[L])), [_, se]), Te = l0(() => Le === 0 ? null : b0(ze.map((L) => g0[L])), [ze, Le]), me = le(
+  const Pe = l0(() => se === 0 ? null : b0(q.map((L) => g0[L])), [q, se]), Te = l0(() => Le === 0 ? null : b0(ze.map((L) => g0[L])), [ze, Le]), me = le(
     (L, R, S, W) => {
       te(), be("ui/hover-01", { volume: 0.28 });
       const y = L === "p1" ? [...Ue.current] : [...Fe.current], x = L === "p1" ? c.current : m.current, F = [...y];
@@ -4696,7 +4696,7 @@ function O1({
         return;
       }
       const v = window.setTimeout(() => {
-        L === "p1" ? ($.current = S, N([...F]), ce(S)) : (ke.current = S, Ge([...F]), fe(S)), W(F);
+        L === "p1" ? (_.current = S, N([...F]), ce(S)) : (ke.current = S, Ge([...F]), fe(S)), W(F);
       }, Z + 50);
       s.current.push(v);
     },
@@ -4758,11 +4758,11 @@ function O1({
             f[v] = !0;
           }), f;
         });
-      q(x), h("showdown");
+      A(x), h("showdown");
     },
     []
   ), t0 = le(() => {
-    const L = ke.current, R = U.current || $.current >= $e;
+    const L = ke.current, R = U.current || _.current >= $e;
     if (xe.current || L >= $e) {
       R ? Xe(Ue.current, Fe.current) : h("p1-decision");
       return;
@@ -4771,26 +4771,26 @@ function O1({
     const W = window.setTimeout(() => {
       const y = Fe.current.map((F) => g0[F]), x = U1(y);
       if (Ye(x), x.every(Boolean)) {
-        De(!0), xe.current = !0, be("ui/confirm-01", { volume: 0.3 }), U.current || $.current >= $e ? Xe(Ue.current, Fe.current) : h("p1-decision");
+        De(!0), xe.current = !0, be("ui/confirm-01", { volume: 0.3 }), U.current || _.current >= $e ? Xe(Ue.current, Fe.current) : h("p1-decision");
         return;
       }
       h("p2-rolling"), me("p2", x, L + 1, (F) => {
         const Z = L + 1;
         ke.current = Z;
-        const f = U.current || $.current >= $e, v = xe.current || Z >= $e || x.every(Boolean);
+        const f = U.current || _.current >= $e, v = xe.current || Z >= $e || x.every(Boolean);
         f && v ? Xe(Ue.current, F) : f ? t0() : h("p1-decision");
       });
     }, 650);
     s.current.push(W);
   }, [me, Xe]), Ve = le(() => {
-    const L = U.current || $.current >= $e, R = xe.current || ke.current >= $e;
+    const L = U.current || _.current >= $e, R = xe.current || ke.current >= $e;
     if (L && R) {
       Xe(Ue.current, Fe.current);
       return;
     }
     t0();
   }, [Xe, t0]), Ke = le(() => {
-    te(), q(null), ie([!1, !1, !1, !1, !1]), Ye([!1, !1, !1, !1, !1]), ce(0), fe(0), $.current = 0, ke.current = 0, V(!1), De(!1), U.current = !1, xe.current = !1, be("jingles/start", { volume: 0.45 });
+    te(), A(null), ie([!1, !1, !1, !1, !1]), Ye([!1, !1, !1, !1, !1]), ce(0), fe(0), _.current = 0, ke.current = 0, V(!1), De(!1), U.current = !1, xe.current = !1, be("jingles/start", { volume: 0.45 });
     const L = ["front", "back", "right", "left", "top", "bottom"], R = () => L[Math.floor(Math.random() * L.length)], S = Array.from({ length: s0 }, () => R()), W = Array.from({ length: s0 }, () => R());
     N(S), Ge(W), Ue.current = S, Fe.current = W, h("p1-ready");
   }, [te]), o0 = le(() => {
@@ -4831,7 +4831,7 @@ function O1({
       V(!0), U.current = !0, be("ui/confirm-01", { volume: 0.3 }), Ve();
       return;
     }
-    const L = $.current;
+    const L = _.current;
     if (L >= $e) {
       V(!0), U.current = !0, Ve();
       return;
@@ -4880,7 +4880,7 @@ function O1({
           break;
         case " ":
         case "Enter":
-          R.preventDefault(), a === "p1-ready" ? D === "exit" ? ve() : o0() : a === "p1-decision" ? Je !== null ? i0(Je) : D === "exit" ? ve() : D === "stand" ? qe() : r0() : a === "showdown" && (oe ? (z(0), H(!1), P(null), w(1)) : w((S) => S + 1), Ke());
+          R.preventDefault(), a === "p1-ready" ? D === "exit" ? ve() : o0() : a === "p1-decision" ? Je !== null ? i0(Je) : D === "exit" ? ve() : D === "stand" ? qe() : r0() : a === "showdown" && (oe ? (z(0), H(!1), P(null), k(1)) : k((S) => S + 1), Ke());
           break;
         case "s":
         case "S":
@@ -4929,18 +4929,18 @@ function O1({
       },
       children: [
         /* @__PURE__ */ o(Gt, {}),
-        a === "showdown" && k && /* @__PURE__ */ o(
+        a === "showdown" && w && /* @__PURE__ */ o(
           N1,
           {
-            outcome: k,
+            outcome: w,
             isKnockout: oe,
             onExit: ve,
             onNextRound: () => {
-              oe ? (z(0), H(!1), P(null), w(1)) : w((L) => L + 1), Ke();
+              oe ? (z(0), H(!1), P(null), k(1)) : k((L) => L + 1), Ke();
             }
           }
         ),
-        /* @__PURE__ */ o(K1, { active: a === "showdown" && (k === "p1" || X === "p1") }),
+        /* @__PURE__ */ o(K1, { active: a === "showdown" && (w === "p1" || X === "p1") }),
         /* @__PURE__ */ o(
           "header",
           {
@@ -5002,7 +5002,7 @@ function O1({
                     padding: "6px",
                     borderRadius: K.radii.lg,
                     background: _e ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
-                    border: _e ? `1.5px solid ${K.palette.primary}` : k === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
+                    border: _e ? `1.5px solid ${K.palette.primary}` : w === "p1" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
                     WebkitBackdropFilter: "blur(10px)",
                     boxSizing: "border-box",
@@ -5083,7 +5083,7 @@ function O1({
                           gap: "4px"
                         },
                         children: Array.from({ length: s0 }).map((L, R) => {
-                          const S = Y[R], W = a === "showdown" && (k === "p1" || k === "tie") && ((Pe == null ? void 0 : Pe.matchingIndices.includes(R)) ?? !1), y = S || W, x = a === "p1-decision", F = x && Je === R;
+                          const S = Y[R], W = a === "showdown" && (w === "p1" || w === "tie") && ((Pe == null ? void 0 : Pe.matchingIndices.includes(R)) ?? !1), y = S || W, x = a === "p1-decision", F = x && Je === R;
                           return /* @__PURE__ */ o(
                             "button",
                             {
@@ -5171,7 +5171,7 @@ function O1({
                     padding: "6px",
                     borderRadius: K.radii.lg,
                     background: Ae ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0.18)",
-                    border: Ae ? "1.5px solid #38BDF8" : k === "p2" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
+                    border: Ae ? "1.5px solid #38BDF8" : w === "p2" ? "1.5px solid #22C55E" : "1px solid rgba(255, 255, 255, 0.1)",
                     backdropFilter: "blur(10px)",
                     WebkitBackdropFilter: "blur(10px)",
                     boxSizing: "border-box",
@@ -5252,7 +5252,7 @@ function O1({
                           gap: "4px"
                         },
                         children: Array.from({ length: s0 }).map((L, R) => {
-                          const S = e0[R], W = a === "showdown" && (k === "p2" || k === "tie") && ((Te == null ? void 0 : Te.matchingIndices.includes(R)) ?? !1), y = S || W;
+                          const S = e0[R], W = a === "showdown" && (w === "p2" || w === "tie") && ((Te == null ? void 0 : Te.matchingIndices.includes(R)) ?? !1), y = S || W;
                           return /* @__PURE__ */ o(
                             "div",
                             {
@@ -5496,7 +5496,7 @@ function O1({
             children: /* @__PURE__ */ o(
               B1,
               {
-                momentum: A,
+                momentum: $,
                 isKnockout: oe,
                 winner: X,
                 p1Wins: b,
@@ -5653,22 +5653,22 @@ function _1() {
         if (p.enabled) {
           var a = p, h = +/* @__PURE__ */ new Date(), C = h - (i || h);
           a.diff = C, a.prev = i, a.curr = h, i = h;
-          for (var w = new Array(arguments.length), b = 0; b < w.length; b++)
-            w[b] = arguments[b];
-          w[0] = e.coerce(w[0]), typeof w[0] != "string" && w.unshift("%O");
+          for (var k = new Array(arguments.length), b = 0; b < k.length; b++)
+            k[b] = arguments[b];
+          k[0] = e.coerce(k[0]), typeof k[0] != "string" && k.unshift("%O");
           var g = 0;
-          w[0] = w[0].replace(/%([a-zA-Z%])/g, function(I, k) {
+          k[0] = k[0].replace(/%([a-zA-Z%])/g, function(I, w) {
             if (I === "%%") return I;
             g++;
-            var q = e.formatters[k];
-            if (typeof q == "function") {
-              var A = w[g];
-              I = q.call(a, A), w.splice(g, 1), g--;
+            var A = e.formatters[w];
+            if (typeof A == "function") {
+              var $ = k[g];
+              I = A.call(a, $), k.splice(g, 1), g--;
             }
             return I;
-          }), e.formatArgs.call(a, w);
+          }), e.formatArgs.call(a, k);
           var J = p.log || e.log || console.log.bind(console);
-          J.apply(a, w);
+          J.apply(a, k);
         }
       }
       return p.namespace = d, p.enabled = e.enabled(d), p.useColors = e.useColors(), p.color = r(d), typeof e.init == "function" && e.init(p), p;
@@ -5769,12 +5769,12 @@ function eo() {
   }
   function r(n, s, c) {
     typeof s == "function" && (c = s, s = {}), s || (s = {});
-    var m = s.prefix || "__jp", l = s.name || m + e++, d = s.param || "callback", p = s.timeout != null ? s.timeout : 6e4, a = encodeURIComponent, h = document.getElementsByTagName("script")[0] || document.head, C, w;
-    p && (w = setTimeout(function() {
+    var m = s.prefix || "__jp", l = s.name || m + e++, d = s.param || "callback", p = s.timeout != null ? s.timeout : 6e4, a = encodeURIComponent, h = document.getElementsByTagName("script")[0] || document.head, C, k;
+    p && (k = setTimeout(function() {
       b(), c && c(new Error("Timeout"));
     }, p));
     function b() {
-      C.parentNode && C.parentNode.removeChild(C), window[l] = i, w && clearTimeout(w);
+      C.parentNode && C.parentNode.removeChild(C), window[l] = i, k && clearTimeout(k);
     }
     function g() {
       window[l] && b();
@@ -5944,14 +5944,14 @@ function he(t) {
     networkLink: a,
     networkName: h,
     onClick: C,
-    onShareWindowClose: w,
+    onShareWindowClose: k,
     openShareDialogOnClick: b = !0,
     opts: g,
     resetButtonStyle: J = !0,
     style: I,
-    title: k,
-    type: q = "button",
-    url: A,
+    title: w,
+    type: A = "button",
+    url: $,
     windowHeight: z = 400,
     windowPosition: oe = "windowCenter",
     windowWidth: H = 550
@@ -5983,10 +5983,10 @@ function he(t) {
     "windowPosition",
     "windowWidth"
   ]);
-  const P = uo(s), G = !i && !r && !Bt(s) ? lo[h] : void 0, _ = async (ie) => {
+  const P = uo(s), G = !i && !r && !Bt(s) ? lo[h] : void 0, q = async (ie) => {
     if (m)
       return;
-    const se = a(A, g);
+    const se = a($, g);
     if (ie.preventDefault(), n) {
       const ce = n();
       co(ce) && await ce;
@@ -5996,7 +5996,7 @@ function he(t) {
         height: z,
         width: H
       }, oe === "windowCenter" ? po(H, z) : mo(H, z));
-      ho(se, ce, w);
+      ho(se, ce, k);
     }
     C && C(ie, se);
   }, N = Ht(
@@ -6024,11 +6024,11 @@ function he(t) {
       "aria-labelledby": r,
       className: N,
       disabled: m,
-      onClick: _,
+      onClick: q,
       ref: d,
       style: Y,
       title: p,
-      type: q,
+      type: A,
       children: s
     })
   );
@@ -7139,7 +7139,7 @@ function m1({
     copiedBadgeText: "#5eead4",
     copiedBadgeBg: "rgba(21, 134, 143, 0.25)",
     copiedBadgeBorder: "rgba(21, 134, 143, 0.45)"
-  }, [h, C] = M(!1), [w, b] = M(!1), g = j(null), J = g1(wi, bi, Ci), I = i || J || it, k = typeof document < "u" && ((X = document.querySelector('meta[property="og:image"]')) == null ? void 0 : X.getAttribute("content")) || void 0, q = s || k || ki, A = Li(q, I), z = (() => {
+  }, [h, C] = M(!1), [k, b] = M(!1), g = j(null), J = g1(wi, bi, Ci), I = i || J || it, w = typeof document < "u" && ((X = document.querySelector('meta[property="og:image"]')) == null ? void 0 : X.getAttribute("content")) || void 0, A = s || w || ki, $ = Li(A, I), z = (() => {
     try {
       return new URL(I).hostname.replace(/^www\./, "");
     } catch {
@@ -7165,8 +7165,8 @@ function m1({
       }, 2e3);
     } catch {
     }
-  }, H = ({ name: P, Button: G, Icon: _, getProps: N }) => {
-    const Y = N(I, r, n, A);
+  }, H = ({ name: P, Button: G, Icon: q, getProps: N }) => {
+    const Y = N(I, r, n, $);
     return /* @__PURE__ */ o(
       G,
       {
@@ -7180,7 +7180,7 @@ function m1({
             "aria-label": `Share to ${P}`,
             className: "pd-share-network-row",
             children: [
-              /* @__PURE__ */ o(_, { size: 20, round: !0, style: { flexShrink: 0 } }),
+              /* @__PURE__ */ o(q, { size: 20, round: !0, style: { flexShrink: 0 } }),
               /* @__PURE__ */ o("span", { style: { fontSize: "13px", fontWeight: 700 }, children: P })
             ]
           }
@@ -7418,7 +7418,7 @@ function m1({
                             /* @__PURE__ */ o(
                               "img",
                               {
-                                src: q,
+                                src: A,
                                 alt: r,
                                 style: {
                                   width: "100%",
@@ -7563,10 +7563,10 @@ function m1({
                   {
                     type: "button",
                     onClick: () => b((P) => !P),
-                    "aria-expanded": w,
+                    "aria-expanded": k,
                     className: "pd-share-more-btn",
                     children: [
-                      /* @__PURE__ */ o("span", { children: w ? "Fewer platforms" : "More platforms" }),
+                      /* @__PURE__ */ o("span", { children: k ? "Fewer platforms" : "More platforms" }),
                       /* @__PURE__ */ o(
                         "svg",
                         {
@@ -7580,7 +7580,7 @@ function m1({
                           strokeLinejoin: "round",
                           "aria-hidden": "true",
                           style: {
-                            transform: w ? "rotate(180deg)" : "rotate(0deg)",
+                            transform: k ? "rotate(180deg)" : "rotate(0deg)",
                             transition: "transform 0.2s ease"
                           },
                           children: /* @__PURE__ */ o("polyline", { points: "6 9 12 15 18 9" })
@@ -7589,7 +7589,7 @@ function m1({
                     ]
                   }
                 ),
-                w && /* @__PURE__ */ o("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: Ri.map(H) })
+                k && /* @__PURE__ */ o("div", { style: { display: "flex", flexDirection: "column", gap: "8px" }, children: Ri.map(H) })
               ] })
             ] })
           ] })
@@ -7641,8 +7641,8 @@ const Lt = {
   image: a,
   tone: h = "light",
   dialogTheme: C = "default"
-}, w) {
-  const [b, g] = M(!1), [J, I] = M(!1), [k, q] = M(!1), [A, z] = M(!1), oe = Lt[e] ?? Lt.md, H = b || J, X = h === "dark" ? "#0F172A" : "#FFFFFF", P = h === "dark" ? "#0F172A" : "#FFFFFF", G = {
+}, k) {
+  const [b, g] = M(!1), [J, I] = M(!1), [w, A] = M(!1), [$, z] = M(!1), oe = Lt[e] ?? Lt.md, H = b || J, X = h === "dark" ? "#0F172A" : "#FFFFFF", P = h === "dark" ? "#0F172A" : "#FFFFFF", G = {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -7660,14 +7660,14 @@ const Lt = {
     transition: "background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease",
     cursor: n ? "not-allowed" : "pointer",
     opacity: n ? 0.4 : 1,
-    outline: k ? `2px solid ${P}` : "none",
+    outline: w ? `2px solid ${P}` : "none",
     outlineOffset: "2px",
     userSelect: "none",
     WebkitTapHighlightColor: "transparent",
     boxSizing: "border-box",
     flexShrink: 0,
     ...c
-  }, _ = () => {
+  }, q = () => {
     if (!n && (g(!0), m))
       try {
         be("ui/hover-02", { volume: 0.16 });
@@ -7687,7 +7687,7 @@ const Lt = {
     /* @__PURE__ */ o(
       "button",
       {
-        ref: w,
+        ref: k,
         type: "button",
         "aria-label": r,
         title: r,
@@ -7695,15 +7695,15 @@ const Lt = {
         className: `flash-share-btn ${s ?? ""}`.trim(),
         style: G,
         onClick: n ? void 0 : N,
-        onMouseEnter: _,
+        onMouseEnter: q,
         onMouseLeave: () => {
           g(!1), I(!1);
         },
         onMouseDown: () => !n && I(!0),
         onMouseUp: () => !n && I(!1),
-        onFocus: () => q(!0),
+        onFocus: () => A(!0),
         onBlur: () => {
-          q(!1), I(!1);
+          A(!1), I(!1);
         },
         children: /* @__PURE__ */ o(u1, { size: oe.iconSize })
       }
@@ -7711,7 +7711,7 @@ const Lt = {
     !i && /* @__PURE__ */ o(
       m1,
       {
-        isOpen: A,
+        isOpen: $,
         onClose: () => z(!1),
         url: l,
         title: d,
@@ -7757,19 +7757,19 @@ const Lt = {
     initialRotation: a,
     rotation: h,
     focalLength: C = V0.focalLength,
-    cameraDistance: w = V0.distance,
+    cameraDistance: k = V0.distance,
     autoSpin: b = !0,
     autoSpinSpeed: g,
     interactive: J = !0,
     showControls: I = !0,
-    shareRightOffset: k,
-    onRollComplete: q,
-    onFaceChange: A,
+    shareRightOffset: w,
+    onRollComplete: A,
+    onFaceChange: $,
     onHomeFocusChange: z,
     onPlay: oe,
     onComplete: H
   }, X) {
-    const [P, G] = M("poker"), [_, N] = M(b), [Y, ie] = M(!1), [se, ce] = M(!1), [ye, V] = M("settings"), [ze, Ge] = M(!1), [e0, Ye] = M(0), [Le, fe] = M(I ? "splash" : "showcase"), Se = `pokerDiceFloorShadow-${j0().replace(/:/g, "")}`, De = j(null), D = j(null), Ee = j(null), Je = j(null), je = j(null), He = l0(() => ({ ...P === "poker" ? Ji : Ii, ...p }), [P, p]), Ce = j({
+    const [P, G] = M("poker"), [q, N] = M(b), [Y, ie] = M(!1), [se, ce] = M(!1), [ye, V] = M("settings"), [ze, Ge] = M(!1), [e0, Ye] = M(0), [Le, fe] = M(I ? "splash" : "showcase"), Se = `pokerDiceFloorShadow-${j0().replace(/:/g, "")}`, De = j(null), D = j(null), Ee = j(null), Je = j(null), je = j(null), He = l0(() => ({ ...P === "poker" ? Ji : Ii, ...p }), [P, p]), Ce = j({
       rx: (a == null ? void 0 : a.rx) ?? -24,
       ry: (a == null ? void 0 : a.ry) ?? 34,
       rz: (a == null ? void 0 : a.rz) ?? 0,
@@ -7777,7 +7777,7 @@ const Lt = {
       scale: 1
     }), [Ie, Ue] = M(() => ({
       ...Ce.current
-    })), Fe = j(null), $ = j({
+    })), Fe = j(null), _ = j({
       active: !1,
       pointerId: -1,
       lastX: 0,
@@ -7788,8 +7788,8 @@ const Lt = {
       const y = { ...Ce.current };
       Ue(y);
       const x = K0(y);
-      x !== ke.current && (ke.current = x, A == null || A(x));
-    }, [A]), xe = le(() => {
+      x !== ke.current && (ke.current = x, $ == null || $(x));
+    }, [$]), xe = le(() => {
       Fe.current && (Fe.current.kill(), Fe.current = null);
     }, []), te = le(
       (y, x = 0.75) => {
@@ -7826,7 +7826,7 @@ const Lt = {
         const F = (x == null ? void 0 : x.duration) ?? 1.15, Z = (x == null ? void 0 : x.spins) ?? 2, f = ct[y], v = Ce.current, ee = Math.round(v.rx / 360), Me = Math.round(v.ry / 360), ue = Math.round(v.rz / 360), de = ((rt = x == null ? void 0 : x.tilt) == null ? void 0 : rt.rx) ?? 0, Re = ((nt = x == null ? void 0 : x.tilt) == null ? void 0 : nt.ry) ?? 0, we = ((at = x == null ? void 0 : x.tilt) == null ? void 0 : at.rz) ?? 0, m0 = (ee + Z) * 360 + f.rx + de, G0 = (Me + Z) * 360 + f.ry + Re, R0 = (ue + (Z > 0 ? 1 : 0)) * 360 + f.rz + we, Y0 = O.timeline({
           onUpdate: U,
           onComplete: () => {
-            q == null || q(y, He[y]);
+            A == null || A(y, He[y]);
           }
         });
         Y0.to(
@@ -7859,7 +7859,7 @@ const Lt = {
           F * 0.42
         ), Fe.current = Y0;
       },
-      [He, q, xe, U]
+      [He, A, xe, U]
     ), me = le(
       (y) => {
         const x = W0[Math.floor(Math.random() * W0.length)];
@@ -7891,7 +7891,7 @@ const Lt = {
     }, [h == null ? void 0 : h.rx, h == null ? void 0 : h.ry, h == null ? void 0 : h.rz, te]);
     const Ve = (g == null ? void 0 : g.rx) ?? 32, Ke = (g == null ? void 0 : g.ry) ?? 48, o0 = (g == null ? void 0 : g.rz) ?? 18;
     Q(() => {
-      if (!_)
+      if (!q)
         return;
       xe();
       const y = (x, F) => {
@@ -7901,7 +7901,7 @@ const Lt = {
       return O.ticker.add(y), () => {
         O.ticker.remove(y);
       };
-    }, [_, Ve, Ke, o0, xe, U]), Q(() => () => {
+    }, [q, Ve, Ke, o0, xe, U]), Q(() => () => {
       xe();
     }, [xe]), Q(() => {
       Ee.current && O.to(Ee.current, {
@@ -7967,33 +7967,33 @@ const Lt = {
       };
     }, [Y]);
     const i0 = (y) => {
-      J && (xe(), N(!1), y.currentTarget.setPointerCapture(y.pointerId), $.current = {
+      J && (xe(), N(!1), y.currentTarget.setPointerCapture(y.pointerId), _.current = {
         active: !0,
         pointerId: y.pointerId,
         lastX: y.clientX,
         lastY: y.clientY
       });
     }, r0 = (y) => {
-      if (!$.current.active)
+      if (!_.current.active)
         return;
-      const x = y.clientX - $.current.lastX, F = y.clientY - $.current.lastY;
-      $.current.lastX = y.clientX, $.current.lastY = y.clientY, y.shiftKey ? Ce.current.rz += x * 0.7 : (Ce.current.ry -= x * 0.65, Ce.current.rx += F * 0.65), U();
+      const x = y.clientX - _.current.lastX, F = y.clientY - _.current.lastY;
+      _.current.lastX = y.clientX, _.current.lastY = y.clientY, y.shiftKey ? Ce.current.rz += x * 0.7 : (Ce.current.ry -= x * 0.65, Ce.current.rx += F * 0.65), U();
     }, qe = (y) => {
-      $.current.active && $.current.pointerId === y.pointerId && ($.current.active = !1, y.currentTarget.hasPointerCapture(y.pointerId) && y.currentTarget.releasePointerCapture(y.pointerId));
+      _.current.active && _.current.pointerId === y.pointerId && (_.current.active = !1, y.currentTarget.hasPointerCapture(y.pointerId) && y.currentTarget.releasePointerCapture(y.pointerId));
     }, ve = Math.max(0, Math.min(0.28, d / 12 * 0.14)), _e = l0(
       () => J1({
         halfSize: Fi * Ie.scale,
         rotation: Ie,
         camera: {
           focalLength: C,
-          distance: w,
+          distance: k,
           cx: u0 / 2,
           cy: u0 / 2 - 12
         },
         offset: { x: 0, y: Ie.liftY, z: 0 },
         cornerRatio: ve
       }),
-      [w, ve, C, Ie]
+      [k, ve, C, Ie]
     ), Ae = l0(
       () => E1(_e, ve),
       [_e, ve]
@@ -8041,7 +8041,7 @@ const Lt = {
               style: {
                 position: "absolute",
                 bottom: "clamp(12px, 2vh, 20px)",
-                right: k ?? "clamp(12px, 2vw, 24px)",
+                right: w ?? "clamp(12px, 2vw, 24px)",
                 zIndex: 36,
                 display: "flex",
                 justifyContent: "flex-end"
@@ -8311,9 +8311,9 @@ const Lt = {
                           /* @__PURE__ */ o(
                             Ne,
                             {
-                              variant: _ ? "primary" : "secondary",
+                              variant: q ? "primary" : "secondary",
                               size: "sm",
-                              label: _ ? "Stop Spin" : "Auto Spin",
+                              label: q ? "Stop Spin" : "Auto Spin",
                               onClick: () => N((y) => !y)
                             }
                           ),
@@ -8703,7 +8703,7 @@ function Zi({
   decorative: c = !1,
   showTv: m = !0
 }) {
-  const l = j0().replace(/:/g, ""), d = `${l}-word`, p = `${l}-wood`, a = `${l}-pill`, h = `${l}-pill-border`, C = `${l}-the-pill`, w = `${l}-scanlines`, b = `${l}-crt-clip`, g = `${l}-nose-clip`, J = i === "dark";
+  const l = j0().replace(/:/g, ""), d = `${l}-word`, p = `${l}-wood`, a = `${l}-pill`, h = `${l}-pill-border`, C = `${l}-the-pill`, k = `${l}-scanlines`, b = `${l}-crt-clip`, g = `${l}-nose-clip`, J = i === "dark";
   return /* @__PURE__ */ o(
     "div",
     {
@@ -8756,7 +8756,7 @@ function Zi({
               ] }),
               /* @__PURE__ */ o("clipPath", { id: b, children: /* @__PURE__ */ o("rect", { x: "10", y: "26", width: "40", height: "36", rx: "4.5" }) }),
               /* @__PURE__ */ o("clipPath", { id: g, children: /* @__PURE__ */ o("ellipse", { cx: "52.5", cy: "46.2", rx: "6.5", ry: "4.4" }) }),
-              /* @__PURE__ */ o("pattern", { id: w, width: "4", height: "3", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ o("rect", { x: "0", y: "0", width: "4", height: "1.2", fill: "#000000", fillOpacity: "0.38" }) })
+              /* @__PURE__ */ o("pattern", { id: k, width: "4", height: "3", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ o("rect", { x: "0", y: "0", width: "4", height: "1.2", fill: "#000000", fillOpacity: "0.38" }) })
             ] }),
             m ? /* @__PURE__ */ u("g", { transform: "translate(0, 1) scale(1.2)", children: [
               /* @__PURE__ */ o(
@@ -8822,7 +8822,7 @@ function Zi({
                     preserveAspectRatio: "xMidYMid slice"
                   }
                 ),
-                /* @__PURE__ */ o("rect", { x: "10", y: "26", width: "40", height: "36", fill: `url(#${w})`, opacity: "0.4" }),
+                /* @__PURE__ */ o("rect", { x: "10", y: "26", width: "40", height: "36", fill: `url(#${k})`, opacity: "0.4" }),
                 /* @__PURE__ */ o(
                   "path",
                   {
@@ -9015,14 +9015,14 @@ const vi = ({
   signInLabel: i = "Sign in",
   checkingLabel: r = "Checking auth…"
 }) => {
-  var I, k;
+  var I, w;
   const [n, s] = M(!1), [c, m] = M(!1), l = j(null), d = l0(() => ji(t), [t]), p = d === "checking", a = d && typeof d == "object" ? d : null;
   if (Q(() => {
     m(!1);
   }, [a == null ? void 0 : a.photoURL]), Q(() => {
     var z;
     if (!p || !l.current || typeof window < "u" && ((z = window.matchMedia) == null ? void 0 : z.call(window, "(prefers-reduced-motion: reduce)").matches)) return;
-    const A = Oe.to(l.current, {
+    const $ = Oe.to(l.current, {
       rotation: 360,
       duration: 0.9,
       repeat: -1,
@@ -9030,11 +9030,11 @@ const vi = ({
       transformOrigin: "50% 50%"
     });
     return () => {
-      A.kill();
+      $.kill();
     };
   }, [p]), d === void 0)
     return null;
-  const h = !!(a && (a.email || a.displayName || a.photoURL)), C = ((I = a == null ? void 0 : a.displayName) == null ? void 0 : I.trim()) || "", w = ((k = a == null ? void 0 : a.email) == null ? void 0 : k.trim()) || "", b = p ? r : h ? C || w || "Account" : i, g = h && C && w ? w : "", J = (C[0] || w[0] || "U").toUpperCase();
+  const h = !!(a && (a.email || a.displayName || a.photoURL)), C = ((I = a == null ? void 0 : a.displayName) == null ? void 0 : I.trim()) || "", k = ((w = a == null ? void 0 : a.email) == null ? void 0 : w.trim()) || "", b = p ? r : h ? C || k || "Account" : i, g = h && C && k ? k : "", J = (C[0] || k[0] || "U").toUpperCase();
   return /* @__PURE__ */ u(
     "button",
     {
@@ -9269,7 +9269,7 @@ const Bi = ({
   onNavigate: m
 }) => {
   var Z;
-  const l = t ?? Ki(), d = j(null), p = j(null), a = j(null), h = j(null), C = j(null), w = j(!1), [b, g] = M(!1), [J, I] = M(!1), [k, q] = M(!1), [A, z] = M(!1), [oe, H] = M(!1), [X, P] = M(!1), [G, _] = M(!1), [N, Y] = M(!1), [ie, se] = M(!1), [ce, ye] = M(!1), [V, ze] = M(!1), [Ge, e0] = M(!1), [Ye, Le] = M(!1), [fe, Se] = M(!1), [De, D] = M(null), [Ee, Je] = M(null), [je, He] = M([]), [Ce, Ie] = M(!1), [Ue, Fe] = M(!1), [$, ke] = M("root"), [U, xe] = M(() => {
+  const l = t ?? Ki(), d = j(null), p = j(null), a = j(null), h = j(null), C = j(null), k = j(!1), [b, g] = M(!1), [J, I] = M(!1), [w, A] = M(!1), [$, z] = M(!1), [oe, H] = M(!1), [X, P] = M(!1), [G, q] = M(!1), [N, Y] = M(!1), [ie, se] = M(!1), [ce, ye] = M(!1), [V, ze] = M(!1), [Ge, e0] = M(!1), [Ye, Le] = M(!1), [fe, Se] = M(!1), [De, D] = M(null), [Ee, Je] = M(null), [je, He] = M([]), [Ce, Ie] = M(!1), [Ue, Fe] = M(!1), [_, ke] = M("root"), [U, xe] = M(() => {
     if (typeof window > "u") return "idle";
     try {
       return window.localStorage.getItem(
@@ -9326,11 +9326,11 @@ const Bi = ({
   const S = le(() => {
     U !== "idle" || te || Te("menu");
   }, [U, te, Te]), W = le(() => {
-    s == null || s(), !(w.current || te) && (w.current = !0, Te("menu"));
+    s == null || s(), !(k.current || te) && (k.current = !0, Te("menu"));
   }, [te, s, Te]);
   Q(() => {
     var Me;
-    if (!e || U !== "idle" || te || w.current)
+    if (!e || U !== "idle" || te || k.current)
       return;
     const f = p.current;
     if (!f) return;
@@ -9454,7 +9454,7 @@ const Bi = ({
     if (!f || typeof window < "u" && ((Me = window.matchMedia) == null ? void 0 : Me.call(window, "(prefers-reduced-motion: reduce)").matches)) return;
     const ee = Oe.context(() => {
       const ue = Oe.timeline();
-      if (ue.timeScale(r > 0 ? r : 1), $ === "root") {
+      if (ue.timeScale(r > 0 ? r : 1), _ === "root") {
         const de = f.querySelectorAll(
           "[data-hero-auth], [data-menu-techstack], [data-menu-dashboard], [data-menu-share], [data-hero-explore]"
         ), Re = f.querySelector("[data-menu-nested-wrap]"), we = f.querySelectorAll("[data-menu-nested-item]");
@@ -9520,7 +9520,7 @@ const Bi = ({
     return () => {
       ee.revert();
     };
-  }, [te, U, r, $]);
+  }, [te, U, r, _]);
   const y = le(
     (f) => {
       (m == null ? void 0 : m(f)) !== !0 && typeof window < "u" && window.location.assign(f);
@@ -9579,10 +9579,10 @@ const Bi = ({
   return Q(() => {
     if (U !== "menu" || te) return;
     const f = (v) => {
-      v.key === "Escape" && (v.preventDefault(), $ !== "root" ? ke("root") : F());
+      v.key === "Escape" && (v.preventDefault(), _ !== "root" ? ke("root") : F());
     };
     return window.addEventListener("keydown", f), () => window.removeEventListener("keydown", f);
-  }, [F, te, U, $]), /* @__PURE__ */ u("div", { ref: d, style: Pi, children: [
+  }, [F, te, U, _]), /* @__PURE__ */ u("div", { ref: d, style: Pi, children: [
     /* @__PURE__ */ o(
       "div",
       {
@@ -9624,7 +9624,7 @@ const Bi = ({
       {
         role: "presentation",
         onClick: () => {
-          $ !== "root" ? ke("root") : Te("idle");
+          _ !== "root" ? ke("root") : Te("idle");
         },
         style: {
           position: "absolute",
@@ -9641,7 +9641,7 @@ const Bi = ({
           {
             ref: a,
             role: "menu",
-            "aria-label": $ === "flash" ? "Modern Flash Menu" : $ === "wordpress" ? "Modern WordPress Menu" : $ === "publishing" ? "Modern Publishing Menu" : "Modern Techstack Menu",
+            "aria-label": _ === "flash" ? "Modern Flash Menu" : _ === "wordpress" ? "Modern WordPress Menu" : _ === "publishing" ? "Modern Publishing Menu" : "Modern Techstack Menu",
             onClick: (f) => f.stopPropagation(),
             style: {
               display: "flex",
@@ -9665,7 +9665,7 @@ const Bi = ({
                   onClick: (f) => y(f ? o0 : i0)
                 }
               ),
-              $ === "root" ? /* @__PURE__ */ o(
+              _ === "root" ? /* @__PURE__ */ o(
                 "div",
                 {
                   style: {
@@ -9766,7 +9766,7 @@ const Bi = ({
                     }
                   )
                 }
-              ) : $ === "techstack" ? /* @__PURE__ */ u(
+              ) : _ === "techstack" ? /* @__PURE__ */ u(
                 "div",
                 {
                   style: {
@@ -9955,10 +9955,10 @@ const Bi = ({
                               "aria-haspopup": "menu",
                               "aria-expanded": !1,
                               "data-menu-sub-item": "",
-                              onMouseEnter: () => _(!0),
-                              onMouseLeave: () => _(!1),
+                              onMouseEnter: () => q(!0),
+                              onMouseLeave: () => q(!1),
                               onClick: () => {
-                                _(!1), ke("wordpress");
+                                q(!1), ke("wordpress");
                               },
                               style: {
                                 display: "flex",
@@ -10215,7 +10215,7 @@ const Bi = ({
                     )
                   ]
                 }
-              ) : $ === "flash" ? /* @__PURE__ */ u(
+              ) : _ === "flash" ? /* @__PURE__ */ u(
                 "div",
                 {
                   style: {
@@ -10752,7 +10752,7 @@ const Bi = ({
                     )
                   ]
                 }
-              ) : $ === "publishing" ? /* @__PURE__ */ u(
+              ) : _ === "publishing" ? /* @__PURE__ */ u(
                 "div",
                 {
                   style: {
@@ -11115,8 +11115,8 @@ const Bi = ({
                             {
                               type: "button",
                               role: "menuitem",
-                              onMouseEnter: () => _(!0),
-                              onMouseLeave: () => _(!1),
+                              onMouseEnter: () => q(!0),
+                              onMouseLeave: () => q(!1),
                               onClick: () => y(qe),
                               style: {
                                 display: "flex",
@@ -11210,10 +11210,8 @@ const Bi = ({
                           display: "flex",
                           flexDirection: "column",
                           gap: "0.35rem",
-                          marginLeft: "0.25rem",
-                          paddingLeft: "0.55rem",
                           boxSizing: "border-box",
-                          width: "calc(100% - 0.25rem)"
+                          width: "100%"
                         },
                         children: /* @__PURE__ */ u(
                           "a",
@@ -11231,10 +11229,10 @@ const Bi = ({
                               justifyContent: "space-between",
                               gap: "0.55rem",
                               width: "100%",
-                              padding: "0.5rem 0.75rem",
+                              padding: "0.55rem 0.85rem",
                               borderRadius: "10px",
                               backgroundColor: De === "govmint" ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
-                              border: De === "govmint" ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.14)",
+                              border: De === "govmint" ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.16)",
                               color: De === "govmint" ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
                               fontFamily: "inherit",
                               textDecoration: "none",
@@ -11250,16 +11248,16 @@ const Bi = ({
                                   style: {
                                     display: "inline-flex",
                                     alignItems: "center",
-                                    gap: "0.45rem",
+                                    gap: "0.5rem",
                                     fontWeight: 600,
-                                    fontSize: "0.82rem",
-                                    lineHeight: 1.25,
+                                    fontSize: "0.88rem",
+                                    lineHeight: 1.3,
                                     overflow: "hidden",
                                     textOverflow: "ellipsis",
                                     whiteSpace: "nowrap"
                                   },
                                   children: [
-                                    /* @__PURE__ */ o(w1, { size: 15, color: "currentColor" }),
+                                    /* @__PURE__ */ o(w1, { size: 22, color: "currentColor" }),
                                     /* @__PURE__ */ o("span", { children: "Govmint" })
                                   ]
                                 }
@@ -11267,8 +11265,8 @@ const Bi = ({
                               /* @__PURE__ */ o(
                                 "svg",
                                 {
-                                  width: "13",
-                                  height: "13",
+                                  width: "14",
+                                  height: "14",
                                   viewBox: "0 0 24 24",
                                   fill: "none",
                                   stroke: "currentColor",
@@ -11320,18 +11318,18 @@ const Bi = ({
                           justifyContent: "center",
                           padding: "0.6rem",
                           borderRadius: "10px",
-                          backgroundColor: A ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
-                          border: A ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.16)",
-                          color: A ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
-                          boxShadow: A ? "0 6px 16px rgba(0, 0, 0, 0.18)" : "0 2px 8px rgba(0, 0, 0, 0.08)",
+                          backgroundColor: $ ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+                          border: "none",
+                          color: $ ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
+                          boxShadow: "none",
                           cursor: "pointer",
                           boxSizing: "border-box",
-                          transition: "background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease"
+                          transition: "background-color 0.15s ease, color 0.15s ease"
                         },
                         children: /* @__PURE__ */ o(u1, { size: 19 })
                       }
                     ),
-                    /* @__PURE__ */ u(
+                    /* @__PURE__ */ o(
                       "button",
                       {
                         type: "button",
@@ -11345,42 +11343,22 @@ const Bi = ({
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          gap: "0.55rem",
                           width: "auto",
                           whiteSpace: "nowrap",
                           padding: "0.6rem 1.05rem",
                           borderRadius: "10px",
                           backgroundColor: b ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
-                          border: b ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.16)",
+                          border: "none",
                           color: b ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
                           fontWeight: 600,
                           fontSize: "0.92rem",
                           lineHeight: 1.3,
-                          boxShadow: b ? "0 6px 16px rgba(0, 0, 0, 0.18)" : "0 2px 8px rgba(0, 0, 0, 0.08)",
+                          boxShadow: "none",
                           cursor: "pointer",
                           boxSizing: "border-box",
-                          transition: "background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease"
+                          transition: "background-color 0.15s ease, color 0.15s ease"
                         },
-                        children: [
-                          /* @__PURE__ */ o(
-                            "svg",
-                            {
-                              width: "17",
-                              height: "17",
-                              viewBox: "0 0 24 24",
-                              fill: "currentColor",
-                              "aria-hidden": "true",
-                              style: {
-                                flexShrink: 0,
-                                display: "block",
-                                color: b ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
-                                transition: "color 0.15s ease"
-                              },
-                              children: /* @__PURE__ */ o("path", { d: "M13 5h-2v9.17l-4.59-4.58L5 11l7 7 7-7-1.41-1.41L13 14.17V5z" })
-                            }
-                          ),
-                          /* @__PURE__ */ o("span", { children: "Skip intro" })
-                        ]
+                        children: /* @__PURE__ */ o("span", { children: "Skip intro" })
                       }
                     ),
                     /* @__PURE__ */ o(
@@ -11388,8 +11366,8 @@ const Bi = ({
                       {
                         type: "button",
                         "data-menu-dashboard": "",
-                        onMouseEnter: () => q(!0),
-                        onMouseLeave: () => q(!1),
+                        onMouseEnter: () => A(!0),
+                        onMouseLeave: () => A(!1),
                         onClick: () => y(Ve),
                         "aria-label": "Dashboard",
                         title: "Dashboard",
@@ -11399,13 +11377,13 @@ const Bi = ({
                           justifyContent: "center",
                           padding: "0.6rem",
                           borderRadius: "10px",
-                          backgroundColor: k ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
-                          border: k ? "1px solid rgba(30, 30, 30, 0.9)" : "1px solid rgba(30, 30, 30, 0.16)",
-                          color: k ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
-                          boxShadow: k ? "0 6px 16px rgba(0, 0, 0, 0.18)" : "0 2px 8px rgba(0, 0, 0, 0.08)",
+                          backgroundColor: w ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+                          border: "none",
+                          color: w ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
+                          boxShadow: "none",
                           cursor: "pointer",
                           boxSizing: "border-box",
-                          transition: "background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease"
+                          transition: "background-color 0.15s ease, color 0.15s ease"
                         },
                         children: /* @__PURE__ */ u(
                           "svg",
@@ -11421,7 +11399,7 @@ const Bi = ({
                             "aria-hidden": "true",
                             style: {
                               display: "block",
-                              color: k ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
+                              color: w ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
                               transition: "color 0.15s ease"
                             },
                             children: [

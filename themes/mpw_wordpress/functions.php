@@ -113,7 +113,7 @@ add_action('wp_enqueue_scripts', static function (): void {
         );
         wp_add_inline_script(
             'mpw-flash-player',
-            '(function(){var section=document.getElementById("mpw-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("mpw-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id",document.getElementById("intro")?"intro":"main-content");player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("mpw-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("mpw-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("mpw-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
+            '(function(){var section=document.getElementById("mpw-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("mpw-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id",document.getElementById("intro")?"intro":"main-content");var authUser=section.getAttribute("data-auth-user");if(authUser!==null){player.setAttribute("data-auth-user",authUser);}player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncAuth(state){var loading=Boolean(state&&state.loading);var user=state&&state.user?state.user:null;var payload=loading?"checking":user?{uid:user.uid||"",email:user.email||"",displayName:user.displayName||"",photoURL:user.photoURL||""}:null;var serialized=JSON.stringify(payload);section.setAttribute("data-auth-user",serialized);var player=section.querySelector("flash-player");if(player){player.setAttribute("data-auth-user",serialized);}}if(window.mtsAccount&&window.mtsAccount.onChange){window.mtsAccount.onChange(syncAuth);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("mpw-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("mpw-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("mpw-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
         );
     }
 });
@@ -651,13 +651,6 @@ add_shortcode('mpw_wordpress_header', static function (): string {
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                     </svg>
                 </button>
-                <?php echo mpw_wordpress_share_icon_btn_html('mpw-nav-share'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                <a class="mpw-nav-search" href="<?php echo esc_url(home_url('/?s=')); ?>" aria-label="<?php esc_attr_e('Search guides', 'mpw_wordpress'); ?>">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                </a>
                 <?php if ($work instanceof \WP_Post) : ?>
                     <a class="mpw-nav-cta" href="<?php echo esc_url((string) get_permalink($work->ID)); ?>">
                         <?php echo esc_html($work->post_title); ?>
@@ -947,7 +940,6 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
     $pub_posts   = isset($post_counts->publish) ? (int) $post_counts->publish : count($recent);
     $pathway      = mpw_wordpress_get_pathway_page();
     $toolkit      = get_page_by_path('the-open-source-toolkit');
-    $example_page = get_page_by_path('example') ?? get_page_by_path('examples');
     $work         = get_page_by_path('work-with-us');
 
     ob_start();
@@ -997,42 +989,6 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
             </div>
         </div>
     </section>
-
-    <?php if ($example_page instanceof \WP_Post && $example_page->post_status === 'publish') :
-        $example_url       = (string) get_permalink($example_page->ID);
-        $example_thumb_id  = (int) get_post_thumbnail_id($example_page->ID);
-        $example_thumb_alt = $example_thumb_id > 0
-            ? trim((string) get_post_meta($example_thumb_id, '_wp_attachment_image_alt', true))
-            : '';
-        $example_heading = $example_thumb_alt !== '' ? $example_thumb_alt : $example_page->post_title;
-        $example_summary = trim((string) get_post_field('post_excerpt', $example_page->ID));
-        if ($example_summary === '') {
-            $plain = trim(wp_strip_all_tags(strip_shortcodes((string) $example_page->post_content)));
-            $plain = (string) preg_replace('/^Government Standard\s+/i', '', $plain);
-            $decoded_heading = html_entity_decode($example_heading, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-            foreach ([$decoded_heading, $example_heading, (string) $example_page->post_title] as $prefix) {
-                if ($prefix !== '' && stripos($plain, $prefix) === 0) {
-                    $plain = ltrim(substr($plain, strlen($prefix)));
-                }
-            }
-            if (preg_match('/^(.+?[.!?])(?:\s|$)/', $plain, $sentence_match) && str_word_count($sentence_match[1]) >= 12) {
-                $example_summary = $sentence_match[1];
-            } else {
-                $example_summary = wp_trim_words($plain, 24, '...');
-            }
-        }
-        ?>
-        <section id="featured-example" class="mpw-section mpw-section--slate" aria-labelledby="mpw-example-heading">
-            <div class="mpw-container">
-                <div class="mpw-example-grid">
-                    <div class="mpw-example-body"><span class="mpw-section-eyebrow"><?php echo esc_html($example_page->post_title); ?></span><h2 id="mpw-example-heading" class="mpw-section-title mpw-example-title"><?php echo esc_html($example_heading); ?></h2><?php if ($example_summary !== '') : ?><p class="mpw-section-lead mpw-example-lead"><?php echo esc_html($example_summary); ?></p><?php endif; ?><div class="mpw-example-actions"><a class="mpw-btn mpw-btn--primary" href="<?php echo esc_url($example_url); ?>"><span><?php esc_html_e('Explore live example', 'mpw_wordpress'); ?></span><span aria-hidden="true">&#8594;</span></a></div></div>
-                    <?php if ($example_thumb_id > 0) : ?>
-                        <div class="mpw-example-media-wrap"><a class="mpw-example-media" href="<?php echo esc_url($example_url); ?>" aria-label="<?php echo esc_attr($example_heading); ?>"><?php echo wp_get_attachment_image($example_thumb_id, 'large', false, ['class' => 'mpw-example-img', 'loading' => 'eager']); ?></a></div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
 
     <section id="latest-guides" class="mpw-section mpw-section--light" aria-labelledby="mpw-guides-heading">
         <div class="mpw-container">
@@ -3051,3 +3007,38 @@ add_action('wp_footer', static function (): void {
     </script>
     <?php
 }, 20);
+
+add_action('init', static function (): void {
+    add_rewrite_rule('^account/?$', 'index.php?mpw_account=1', 'top');
+});
+
+add_filter('query_vars', static function (array $vars): array {
+    $vars[] = 'mpw_account';
+    return $vars;
+});
+
+add_filter('request', static function (array $query_vars): array {
+    $request_path = isset($_SERVER['REQUEST_URI']) ? (string) wp_parse_url((string) $_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
+    if ('account' === trim($request_path, '/')) {
+        return ['mpw_account' => '1'];
+    }
+    return $query_vars;
+});
+
+add_filter('document_title_parts', static function (array $parts): array {
+    if ('1' === (string) get_query_var('mpw_account')) {
+        $parts['title'] = 'Account';
+    }
+    return $parts;
+});
+
+add_filter('template_include', static function (string $template): string {
+    if ('1' === (string) get_query_var('mpw_account')) {
+        $account_template = get_theme_file_path('templates/account.php');
+        if (is_readable($account_template)) {
+            status_header(200);
+            return $account_template;
+        }
+    }
+    return $template;
+}, 99);

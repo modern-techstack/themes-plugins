@@ -2868,16 +2868,16 @@ article.reads-panel .reads-chapter-crumb {
 
 .reads-cover-progress {
   position: absolute;
-  top: auto;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  top: 0.45rem;
+  bottom: auto;
+  left: 0.45rem;
+  right: 0.45rem;
   z-index: 3;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   gap: 0.3rem;
-  padding: 0.75rem 0 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.25) 60%, rgba(15, 23, 42, 0) 100%);
+  padding: 0;
+  background: none;
   pointer-events: none;
 }
 
@@ -2903,7 +2903,8 @@ article.reads-panel .reads-chapter-crumb {
   width: 100%;
   height: 7px;
   background-color: #0F172A;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
   overflow: hidden;
 }
 
@@ -4312,7 +4313,7 @@ article.reads-panel .reads-chapter-crumb {
 
 .reads-customise-pill {
   position: absolute;
-  bottom: 0.45rem;
+  bottom: 0.85rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
@@ -4334,12 +4335,7 @@ article.reads-panel .reads-chapter-crumb {
 }
 
 .reads-book-card__cover-wrap .reads-customise-pill {
-  bottom: 0.3rem;
+  bottom: 0.55rem;
   padding: 0.14rem 0.45rem;
   font-size: 0.52rem;
-}
-
-.reads-shelf-item__cover-wrap:has(.reads-cover-progress) .reads-customise-pill,
-.reads-book-card__cover-wrap:has(.reads-cover-progress) .reads-customise-pill {
-  bottom: 2.15rem;
 }

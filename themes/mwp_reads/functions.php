@@ -1147,6 +1147,7 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
     ob_start();
     if ($can_read && ('' !== $epub_url || $has_chapters)) : ?>
       <button type="button" class="reads-btn" data-reads-open-reader><?php echo $read_icon; ?> <?php echo esc_html($read_label); ?></button>
+      <button type="button" class="reads-btn reads-btn--secondary" data-reads-stop-reading data-book-id="<?php echo (int) $book_id; ?>" data-home-url="<?php echo esc_url(home_url('/')); ?>" hidden>Stop reading</button>
     <?php endif;
     echo $download_html;
     echo $repo_html;
@@ -2514,25 +2515,20 @@ add_shortcode('mwp_reads_footer', static function (): string {
         ],
     ];
 
-    $non_fiction_books = get_posts([
+    $footer_books = get_posts([
         'post_type'           => 'book',
         'post_status'         => 'publish',
-        'post_name__in'       => ['open-banking', 'modern-flash'],
-        'posts_per_page'      => 3,
-        'orderby'             => 'post_name__in',
-        'no_found_rows'       => true,
-        'ignore_sticky_posts' => true,
-    ]);
-
-    $fiction_books = get_posts([
-        'post_type'           => 'book',
-        'post_status'         => 'publish',
-        'category_name'       => 'fiction',
-        'posts_per_page'      => 3,
+        'posts_per_page'      => 5,
         'orderby'             => 'date',
         'order'               => 'DESC',
         'no_found_rows'       => true,
         'ignore_sticky_posts' => true,
+        'meta_query'          => [
+            [
+                'key'   => '_mwp_book_live',
+                'value' => '1',
+            ],
+        ],
     ]);
 
     ob_start();
@@ -2551,17 +2547,9 @@ add_shortcode('mwp_reads_footer', static function (): string {
           </ul>
         </div>
         <div>
-          <h2 class="reads-footer__heading">Non Fiction</h2>
+          <h2 class="reads-footer__heading">Books</h2>
           <ul class="reads-footer__links">
-            <?php foreach ($non_fiction_books as $nf_book) : ?>
-              <li><a href="<?php echo esc_url(get_permalink($nf_book->ID)); ?>"><?php echo esc_html(get_the_title($nf_book->ID)); ?></a></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-        <div>
-          <h2 class="reads-footer__heading">Fiction</h2>
-          <ul class="reads-footer__links">
-            <?php foreach ($fiction_books as $f_book) : ?>
+            <?php foreach ($footer_books as $f_book) : ?>
               <li><a href="<?php echo esc_url(get_permalink($f_book->ID)); ?>"><?php echo esc_html(get_the_title($f_book->ID)); ?></a></li>
             <?php endforeach; ?>
           </ul>

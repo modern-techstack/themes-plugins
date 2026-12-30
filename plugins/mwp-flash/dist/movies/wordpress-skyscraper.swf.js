@@ -41,17 +41,17 @@ const v = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!v)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
 var j;
-const P = ((j = v.ReactDOMClient) == null ? void 0 : j.default) ?? v.ReactDOMClient, G = P.createRoot;
-P.hydrateRoot;
-const D = globalThis.__MODERN_FLASH_RUNTIME__;
+const A = ((j = v.ReactDOMClient) == null ? void 0 : j.default) ?? v.ReactDOMClient, H = A.createRoot;
+A.hydrateRoot;
+const P = globalThis.__MODERN_FLASH_RUNTIME__;
+if (!P)
+  throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
+const M = P.ReactJSXRuntime;
+M.Fragment;
+const n = M.jsx, f = M.jsxs, D = globalThis.__MODERN_FLASH_RUNTIME__;
 if (!D)
   throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const M = D.ReactJSXRuntime;
-M.Fragment;
-const n = M.jsx, f = M.jsxs, A = globalThis.__MODERN_FLASH_RUNTIME__;
-if (!A)
-  throw new Error("Modern Flash runtime not found: load flash-player.js before loading .swf.js movies.");
-const p = A.gsap, H = {
+const p = D.gsap, G = {
   position: "relative",
   display: "block",
   width: "100%",
@@ -68,22 +68,22 @@ const p = A.gsap, H = {
   cursor: "pointer",
   fontFamily: 'Georgia, "Charter", serif'
 }, U = ({
-  autoPlay: s = !0,
+  autoPlay: t = !0,
   loop: y = !0,
   speed: c = 1,
   headline: r = "Modernise your site",
   tagline: o = "",
-  ctaLabel: a = "Get started",
-  href: z = "/get-started/",
+  ctaLabel: a = "Free Assessment",
+  href: z = "/free/",
   target: $ = "_self",
   onComplete: i
 }) => {
-  const t = I().replace(/:/g, ""), w = l(null), m = l(null), h = l(null), k = l(null), b = l(null), L = l(null), S = l(null), C = r.split(" ");
+  const s = I().replace(/:/g, ""), w = l(null), m = l(null), h = l(null), k = l(null), b = l(null), L = l(null), S = l(null), C = r.split(" ");
   return O(() => {
     var g;
     if (!w.current) return;
-    if (typeof window < "u" && ((g = window.matchMedia) == null ? void 0 : g.call(window, "(prefers-reduced-motion: reduce)").matches) || !s) {
-      if (!s) return;
+    if (typeof window < "u" && ((g = window.matchMedia) == null ? void 0 : g.call(window, "(prefers-reduced-motion: reduce)").matches) || !t) {
+      if (!t) return;
       i == null || i();
       return;
     }
@@ -177,30 +177,30 @@ const p = A.gsap, H = {
     return () => {
       F.revert();
     };
-  }, [s, y, c, i]), /* @__PURE__ */ f(
+  }, [t, y, c, i]), /* @__PURE__ */ f(
     "a",
     {
       ref: w,
-      className: `wpsky-stage wpsky-stage--${t}`,
+      className: `wpsky-stage wpsky-stage--${s}`,
       href: z,
       target: $,
       rel: $ === "_blank" ? "noopener noreferrer" : void 0,
       "aria-label": `${r} — ${a}`,
-      style: H,
+      style: G,
       children: [
         /* @__PURE__ */ n("style", { children: `
-        .wpsky-stage--${t} {
+        .wpsky-stage--${s} {
           transition: border-color 180ms ease, box-shadow 180ms ease;
         }
-        .wpsky-stage--${t}:hover {
+        .wpsky-stage--${s}:hover {
           border-color: #CBD5E1;
           box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
         }
-        .wpsky-stage--${t}:focus-visible {
+        .wpsky-stage--${s}:focus-visible {
           outline: 2px solid #3858E9;
           outline-offset: 2px;
         }
-        .wpsky-stage--${t} .wpsky-inner {
+        .wpsky-stage--${s} .wpsky-inner {
           position: relative;
           z-index: 2;
           width: 100%;
@@ -214,7 +214,7 @@ const p = A.gsap, H = {
           box-sizing: border-box;
           gap: 1.75rem;
         }
-        .wpsky-stage--${t} .wpsky-bg {
+        .wpsky-stage--${s} .wpsky-bg {
           position: absolute;
           inset: 0;
           background-image:
@@ -222,7 +222,7 @@ const p = A.gsap, H = {
           pointer-events: none;
           z-index: 0;
         }
-        .wpsky-stage--${t} .wpsky-sheen {
+        .wpsky-stage--${s} .wpsky-sheen {
           position: absolute;
           left: -25%;
           right: -25%;
@@ -232,7 +232,7 @@ const p = A.gsap, H = {
           pointer-events: none;
           z-index: 1;
         }
-        .wpsky-stage--${t} .wpsky-emblem-wrap {
+        .wpsky-stage--${s} .wpsky-emblem-wrap {
           position: relative;
           display: flex;
           align-items: center;
@@ -241,7 +241,7 @@ const p = A.gsap, H = {
           height: 136px;
           flex-shrink: 0;
         }
-        .wpsky-stage--${t} .wpsky-glow-ring {
+        .wpsky-stage--${s} .wpsky-glow-ring {
           position: absolute;
           width: 124px;
           height: 124px;
@@ -249,18 +249,18 @@ const p = A.gsap, H = {
           border: 1.5px solid rgba(15, 23, 42, 0.14);
           pointer-events: none;
         }
-        .wpsky-stage--${t} .wpsky-icon {
+        .wpsky-stage--${s} .wpsky-icon {
           width: 108px;
           height: 72px;
           filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.12));
         }
-        .wpsky-stage--${t} .wpsky-copy {
+        .wpsky-stage--${s} .wpsky-copy {
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 0.6rem;
         }
-        .wpsky-stage--${t} .wpsky-headline {
+        .wpsky-stage--${s} .wpsky-headline {
           margin: 0;
           display: flex;
           flex-wrap: wrap;
@@ -273,22 +273,22 @@ const p = A.gsap, H = {
           letter-spacing: -0.01em;
           color: #0F172A;
         }
-        .wpsky-stage--${t} .wpsky-word {
+        .wpsky-stage--${s} .wpsky-word {
           display: inline-flex;
           white-space: nowrap;
         }
-        .wpsky-stage--${t} .wpsky-char {
+        .wpsky-stage--${s} .wpsky-char {
           display: inline-block;
           will-change: transform, opacity;
         }
-        .wpsky-stage--${t} .wpsky-tagline {
+        .wpsky-stage--${s} .wpsky-tagline {
           margin: 0;
           font-family: system-ui, -apple-system, sans-serif;
           font-size: 0.9rem;
           line-height: 1.45;
           color: #475569;
         }
-        .wpsky-stage--${t} .wpsky-cta {
+        .wpsky-stage--${s} .wpsky-cta {
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -306,7 +306,7 @@ const p = A.gsap, H = {
           box-sizing: border-box;
           transition: background 150ms ease, transform 150ms ease;
         }
-        .wpsky-stage--${t}:hover .wpsky-cta {
+        .wpsky-stage--${s}:hover .wpsky-cta {
           background: #2544D2;
           transform: translateY(-1px);
         }
@@ -364,19 +364,19 @@ const p = A.gsap, H = {
     autoPlay: !0,
     loop: !0,
     speed: 1,
-    ctaLabel: "Get started",
-    href: "/get-started/",
+    ctaLabel: "Free Assessment",
+    href: "/free/",
     target: "_self"
   }
 };
-function W(s) {
-  const y = s.container, c = G(y);
+function W(t) {
+  const y = t.container, c = H(y);
   let r = {
     ...E.defaultProps,
-    ...s.props,
+    ...t.props,
     onComplete: () => {
       var a;
-      (a = s.onComplete) == null || a.call(s), s.dispatchEvent("flash:complete", { id: E.id });
+      (a = t.onComplete) == null || a.call(t), t.dispatchEvent("flash:complete", { id: E.id });
     }
   };
   const o = (a) => {
@@ -412,8 +412,8 @@ const B = {
   mount: W
 };
 if (typeof window < "u") {
-  const s = window;
-  s.FlashPlayer && typeof s.FlashPlayer.registerMovie == "function" && s.FlashPlayer.registerMovie(B);
+  const t = window;
+  t.FlashPlayer && typeof t.FlashPlayer.registerMovie == "function" && t.FlashPlayer.registerMovie(B);
 }
 export {
   B as definition,

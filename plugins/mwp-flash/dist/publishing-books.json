@@ -1,23 +1,31 @@
 {
-  "generatedAt": "2026-12-30T08:20:09.713Z",
+  "generatedAt": "2026-12-30T14:49:59.354Z",
   "source": "http://localhost:8083",
   "count": 5,
   "books": [
     {
-      "id": 2381,
-      "slug": "what-will-happen-in-2027",
-      "title": "What Will Happen in 2027",
-      "path": "/books/what-will-happen-in-2027/",
-      "link": "/books/what-will-happen-in-2027/",
-      "modified": "2026-12-29T18:16:12"
+      "id": 2437,
+      "slug": "peter-pan",
+      "title": "Peter Pan’s Bloomsbury Adventure",
+      "path": "/books/peter-pan/",
+      "link": "/books/peter-pan/",
+      "modified": "2026-12-30T13:53:13"
     },
     {
-      "id": 2365,
-      "slug": "dickensian",
-      "title": "Dickensian",
-      "path": "/books/dickensian/",
-      "link": "/books/dickensian/",
-      "modified": "2026-12-29T17:00:25"
+      "id": 2423,
+      "slug": "hansel-and-gretel",
+      "title": "Hansel and Gretel",
+      "path": "/books/hansel-and-gretel/",
+      "link": "/books/hansel-and-gretel/",
+      "modified": "2026-12-30T13:02:31"
+    },
+    {
+      "id": 2399,
+      "slug": "jack-and-the-beanstalk",
+      "title": "Jack and the Beanstalk",
+      "path": "/books/jack-and-the-beanstalk/",
+      "link": "/books/jack-and-the-beanstalk/",
+      "modified": "2026-12-30T13:02:29"
     },
     {
       "id": 2319,
@@ -25,23 +33,15 @@
       "title": "Cognitive Bias",
       "path": "/books/cognitive-bias/",
       "link": "/books/cognitive-bias/",
-      "modified": "2026-12-29T12:58:06"
+      "modified": "2026-12-30T12:19:00"
     },
     {
-      "id": 338,
-      "slug": "modern-flash",
-      "title": "Modern Flash",
-      "path": "/books/modern-flash/",
-      "link": "/books/modern-flash/",
-      "modified": "2026-12-29T12:54:13"
-    },
-    {
-      "id": 71,
-      "slug": "dementia",
-      "title": "Dementia for People Who Don’t Have It",
-      "path": "/books/dementia/",
-      "link": "/books/dementia/",
-      "modified": "2026-12-27T14:05:28"
+      "id": 939,
+      "slug": "tommy-one-leg",
+      "title": "Tommy One Leg",
+      "path": "/books/tommy-one-leg/",
+      "link": "/books/tommy-one-leg/",
+      "modified": "2026-12-30T12:05:25"
     }
   ]
 }

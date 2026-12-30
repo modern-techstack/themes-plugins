@@ -513,7 +513,7 @@ function mpw_wordpress_gov_banner_html(): string {
  * @return \WP_Post|null
  */
 function mpw_wordpress_get_pathway_page(): ?\WP_Post {
-    foreach (['get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'] as $slug) {
+    foreach (['free', 'free-assessment', 'get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'] as $slug) {
         $page = get_page_by_path($slug);
         if ($page instanceof \WP_Post && $page->post_status === 'publish') {
             return $page;
@@ -541,7 +541,7 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
     $nav_cats = array_values(array_filter(
         $cats,
         static fn (\WP_Term $cat): bool => !in_array($cat->slug, $excluded_slugs, true)
-            && !($pathway instanceof \WP_Post && ($cat->slug === 'get-started' || $cat->slug === 'modernise-now' || $cat->slug === 'modernise-today' || $cat->slug === 'modernise-your-wordpress-site' || $cat->name === $pathway->post_title))
+            && !($pathway instanceof \WP_Post && ($cat->slug === 'free' || $cat->slug === 'free-assessment' || $cat->slug === 'get-started' || $cat->slug === 'modernise-now' || $cat->slug === 'modernise-today' || $cat->slug === 'modernise-your-wordpress-site' || $cat->name === $pathway->post_title))
     ));
     $nav_items = [];
     if ($examples instanceof \WP_Post) {
@@ -1002,7 +1002,7 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
     $start_here_links = [
         [
             'label' => __('Update your WordPress site', 'mpw_wordpress'),
-            'url'   => $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/get-started/'),
+            'url'   => $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/free/'),
         ],
     ];
     $start_here_slugs = [
@@ -1164,7 +1164,7 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
                     <?php if ($pathway instanceof \WP_Post) : ?>
                         <a class="mpw-btn mpw-btn--primary" href="<?php echo esc_url((string) get_permalink($pathway->ID)); ?>">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-                            <span><?php esc_html_e('Modernise Your Site', 'mpw_wordpress'); ?></span>
+                            <span><?php esc_html_e('Quick, Free Assessment', 'mpw_wordpress'); ?></span>
                         </a>
                     <?php else : ?>
                         <a class="mpw-btn mpw-btn--primary" href="#latest-guides">
@@ -1259,7 +1259,7 @@ add_shortcode('mpw_wordpress_front_page', static function (): string {
         <div class="mpw-container">
             <?php $cta_target = ($work instanceof \WP_Post) ? (string) get_permalink($work->ID) : (($pathway instanceof \WP_Post) ? (string) get_permalink($pathway->ID) : home_url('/?s=')); ?>
             <a id="mpw-cta-heading" class="mpw-cta-giant" href="<?php echo esc_url($cta_target); ?>">
-                <span><?php esc_html_e('Get started', 'mpw_wordpress'); ?></span>
+                <span><?php esc_html_e('Free Assessment', 'mpw_wordpress'); ?></span>
                 <span class="mpw-cta-giant-arrow" aria-hidden="true">&#8594;</span>
             </a>
             <p class="mpw-cta-sub">
@@ -1502,7 +1502,7 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
     $thumb_link_url  = '';
 
     $is_get_started = $post_obj->post_type === 'page'
-        && in_array($post_obj->post_name, ['get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'], true);
+        && in_array($post_obj->post_name, ['free', 'free-assessment', 'get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'], true);
     $swf_src        = '';
     if (!$is_get_started) {
         $swf_rel  = 'dist/movies/wordpress-skyscraper.swf.js';
@@ -2379,7 +2379,7 @@ add_action('wp_footer', static function (): void {
  */
 add_shortcode('mpw_wordpress_pricing', static function (): string {
     $pathway_page = mpw_wordpress_get_pathway_page();
-    $pathway_url  = $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/get-started/');
+    $pathway_url  = $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/free/');
     $tiers        = [
         [
             'id'           => 'managed-migration',
@@ -2633,7 +2633,7 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
 
     ob_start();
     ?>
-    <section class="<?php echo esc_attr($section_class); ?>"<?php echo $compact ? ' aria-label="' . esc_attr__('Quick enquiry', 'mpw_wordpress') . '"' : ' aria-labelledby="' . esc_attr($uid . '-heading') . '"'; ?>>
+    <section class="<?php echo esc_attr($section_class); ?>" aria-label="<?php echo esc_attr($compact ? __('Quick enquiry', 'mpw_wordpress') : __('Quick Assessment', 'mpw_wordpress')); ?>">
         <?php if ($compact) : ?>
             <button
                 type="button"
@@ -2644,10 +2644,6 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
                 <?php esc_html_e('Contact Us', 'mpw_wordpress'); ?>
             </button>
             <div id="<?php echo esc_attr($uid . '-panel'); ?>" class="mpw-contact-panel" hidden>
-        <?php else : ?>
-            <h2 id="<?php echo esc_attr($uid . '-heading'); ?>" class="mpw-contact-heading">
-                <?php esc_html_e('Quick Assessment', 'mpw_wordpress'); ?>
-            </h2>
         <?php endif; ?>
 
         <form
@@ -2669,7 +2665,6 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
                 <label for="<?php echo esc_attr($uid . '-email'); ?>" class="mpw-contact-label">
                     <?php esc_html_e('Email', 'mpw_wordpress'); ?>
                     <span class="mpw-contact-required" aria-hidden="true">*</span>
-                    <span class="mpw-contact-required-text"><?php esc_html_e('(required)', 'mpw_wordpress'); ?></span>
                 </label>
                 <input
                     type="email"
@@ -2684,7 +2679,7 @@ function mpw_wordpress_render_contact_form(bool $compact = false): string
             </div>
 
             <?php if (!$compact) : ?>
-                <div class="mpw-contact-field">
+                <div class="mpw-contact-field mpw-contact-field--site">
                     <label for="<?php echo esc_attr($uid . '-site'); ?>" class="mpw-contact-label">
                         <?php esc_html_e('WordPress URL', 'mpw_wordpress'); ?>
                     </label>
@@ -2784,7 +2779,7 @@ add_action('wp_footer', static function (): void {
                 statusBox.textContent = text;
                 statusBox.className = 'mpw-contact-status mpw-contact-status--' + type;
                 statusBox.hidden = false;
-                if (type === 'error') {
+                if (type === 'error' || type === 'info') {
                     const target = scrollTarget || statusBox;
                     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
@@ -2820,7 +2815,7 @@ add_action('wp_footer', static function (): void {
 
                 if (firstInvalid) {
                     firstInvalid.setAttribute('aria-invalid', 'true');
-                    showStatus(errorMessage, 'error', firstInvalid);
+                    showStatus(errorMessage, 'info', firstInvalid);
                     firstInvalid.focus({ preventScroll: true });
                     return;
                 }
@@ -2873,7 +2868,7 @@ add_action('wp_footer', static function (): void {
 add_filter('mwp_agentic_browsing_llms_content', static function (string $markdown): string {
     $pathway_page = mpw_wordpress_get_pathway_page();
     $pages        = [
-        'get-started'                   => ['Modernise your WordPress site', 'Four-stage engineering playbook for upgrading legacy WordPress sites without losing SEO.'],
+        'free'                          => ['Modernise your WordPress site', 'Four-stage engineering playbook for upgrading legacy WordPress sites without losing SEO.'],
         'managed-modernisation-service' => ['Our managed service', 'End-to-end fixed-scope WordPress modernisation with zero downtime.'],
         'pricing'                       => ['Pricing', 'Plans and fixed-scope modernisation options.'],
         'buy-the-book'                  => ['Read', 'Agentic Engineering for WordPress.'],
@@ -2883,7 +2878,7 @@ add_filter('mwp_agentic_browsing_llms_content', static function (string $markdow
 
     $lines = ['', '## Key Platform Pages', ''];
     foreach ($pages as $slug => $meta) {
-        $pg  = $slug === 'get-started' ? $pathway_page : get_page_by_path($slug);
+        $pg  = $slug === 'free' ? $pathway_page : get_page_by_path($slug);
         $url = $pg instanceof \WP_Post ? (string) get_permalink($pg->ID) : home_url('/' . $slug . '/');
         $lines[] = '- [' . $meta[0] . '](' . $url . '): ' . $meta[1];
     }

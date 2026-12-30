@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T08:20:09.550Z",
+  "generatedAt": "2026-12-30T14:49:58.948Z",
   "source": "http://localhost:8080",
   "count": 4,
   "items": [
@@ -22,9 +22,9 @@
       "cta": false
     },
     {
-      "label": "Get started",
-      "path": "/get-started/",
-      "url": "/get-started/",
+      "label": "Free Assessment",
+      "path": "/free/",
+      "url": "/free/",
       "cta": true
     }
   ]

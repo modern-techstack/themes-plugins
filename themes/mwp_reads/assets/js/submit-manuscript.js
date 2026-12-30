@@ -975,7 +975,7 @@
     } catch (_e) {}
   }
 
-  function openRemoveTelemetryConfirm(title, onConfirm) {
+  function openStopReadingConfirm(opts) {
     var existing = document.getElementById('mwp-book-telemetry-confirm-backdrop');
     if (existing) existing.remove();
 
@@ -987,15 +987,18 @@
     backdrop.setAttribute('aria-labelledby', 'mwp-book-telemetry-confirm-title');
     backdrop.innerHTML =
       '<div class="mwp-confirm-dialog">' +
-      '<h2 id="mwp-book-telemetry-confirm-title" class="mwp-confirm-title--warning">Remove reading data for &ldquo;' +
-      escapeHtml(title || 'this book') +
-      '&rdquo;?</h2>' +
-      '<p>Your local reading progress, current chapter, and bookmarks for this book will be removed.</p>' +
+      '<h2 id="mwp-book-telemetry-confirm-title" class="mwp-confirm-title--warning">' +
+      escapeHtml(opts.heading || 'Stop reading?') +
+      '</h2>' +
+      '<p>' +
+      escapeHtml(opts.message || '') +
+      '</p>' +
       '<div class="mwp-confirm-dialog__actions">' +
       '<button type="button" id="mwp-book-telemetry-cancel" class="mwp-confirm-cancel">Cancel</button>' +
       '<button type="button" id="mwp-book-telemetry-confirm" class="mwp-confirm-danger">' +
-      TRASH_SVG +
-      '<span>Remove</span></button>' +
+      '<span>' +
+      escapeHtml(opts.confirmLabel || 'Stop reading') +
+      '</span></button>' +
       '</div>' +
       '</div>';
 
@@ -1024,7 +1027,7 @@
     if (confirmBtn) {
       confirmBtn.addEventListener('click', function () {
         close();
-        if (typeof onConfirm === 'function') onConfirm();
+        if (typeof opts.onConfirm === 'function') opts.onConfirm();
       });
     }
   }
@@ -1138,15 +1141,13 @@
             titleHtml +
             '<div style="display:inline-flex;align-items:center;gap:0.5rem;">' +
             '<span style="font-size:0.8125rem;font-weight:600;color:#3858E9;">' + pct + '%</span>' +
-            '<button type="button" class="mwp-submission-delete-btn" data-remove-book-telemetry="' +
+            '<button type="button" class="reads-btn reads-btn--secondary" data-remove-book-telemetry="' +
             escapeHtml(id) +
             '" data-book-title="' +
             escapeHtml(title) +
-            '" aria-label="Remove reading telemetry for ' +
+            '" aria-label="Stop reading ' +
             escapeHtml(title) +
-            '" title="Remove reading telemetry">' +
-            TRASH_SVG +
-            '</button>' +
+            '" title="Stop reading" style="padding:0.25rem 0.6rem;font-size:0.75rem;">Stop reading</button>' +
             '</div>' +
             '</div>' +
             '<div style="width:100%;height:6px;background:#E2E8F0;border-radius:999px;overflow:hidden;">' +
@@ -1165,18 +1166,43 @@
         .join('');
 
       container.innerHTML =
-        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin:0 0 0.5rem;">' +
+        '<h2 class="reads-section-title" style="margin:0;font-size:1.05rem;">Reading progress</h2>' +
+        '<button type="button" class="reads-btn reads-btn--secondary" data-stop-reading-all style="padding:0.3rem 0.7rem;font-size:0.75rem;">Stop reading all</button>' +
+        '</div>' +
         '<div class="mwp-account-details" style="margin-top:0;">' +
         itemsHtml +
         '</div>';
+
+      var stopAllBtn = container.querySelector('[data-stop-reading-all]');
+      if (stopAllBtn) {
+        stopAllBtn.addEventListener('click', function () {
+          openStopReadingConfirm({
+            heading: 'Stop reading all books?',
+            message: 'Your local reading progress, current chapters, and bookmarks for all started books will be removed.',
+            confirmLabel: 'Stop reading all',
+            onConfirm: function () {
+              bookIds.forEach(function (bid) {
+                clearBookReadingTelemetry(bid);
+              });
+              renderAccountReadingProgress(container, metaCache);
+            },
+          });
+        });
+      }
 
       container.querySelectorAll('[data-remove-book-telemetry]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var removeId = btn.getAttribute('data-remove-book-telemetry');
           var removeTitle = btn.getAttribute('data-book-title') || ('Book #' + removeId);
-          openRemoveTelemetryConfirm(removeTitle, function () {
-            clearBookReadingTelemetry(removeId);
-            renderAccountReadingProgress(container, metaCache);
+          openStopReadingConfirm({
+            heading: 'Stop reading \u201c' + removeTitle + '\u201d?',
+            message: 'Your local reading progress, current chapter, and bookmarks for this book will be removed.',
+            confirmLabel: 'Stop reading',
+            onConfirm: function () {
+              clearBookReadingTelemetry(removeId);
+              renderAccountReadingProgress(container, metaCache);
+            },
           });
         });
       });
@@ -1212,7 +1238,62 @@
       .catch(function () {});
   }
 
-  function renderAccountBookCustomisations(container, telemetryData) {
+  function clearBookCustomisation(item, telemetryData) {
+    if (!item) return;
+    var bid = item.bookId ? String(item.bookId).trim() : '';
+    var slug = item.bookSlug ? String(item.bookSlug).trim() : '';
+
+    if (bid) {
+      try {
+        window.localStorage.removeItem('mwp_reads_customiser_' + bid);
+      } catch (_e) {}
+    }
+
+    var remoteCustomisations =
+      telemetryData && telemetryData.bookCustomisations && typeof telemetryData.bookCustomisations === 'object'
+        ? telemetryData.bookCustomisations
+        : null;
+    if (remoteCustomisations) {
+      Object.keys(remoteCustomisations).forEach(function (rk) {
+        var entry = remoteCustomisations[rk];
+        if (!entry || typeof entry !== 'object') return;
+        var entryBid = entry.bookId ? String(entry.bookId).trim() : '';
+        var entrySlug = entry.bookSlug ? String(entry.bookSlug).trim() : rk;
+        if ((bid && entryBid === bid) || (slug && entrySlug === slug) || rk === item.key) {
+          remoteCustomisations[rk] = Object.assign({}, entry, { reset: true, values: {} });
+        }
+      });
+    }
+
+    var client = typeof window !== 'undefined' ? window.__MTS_TELEMETRY_CLIENT__ : null;
+    var stateSlug = (slug || bid).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 44);
+    if (client) {
+      if (stateSlug && typeof client.setState === 'function') {
+        try {
+          var patch = {};
+          patch['book_customisation_' + stateSlug] = null;
+          client.setState(patch);
+        } catch (_e) {}
+      }
+      if (typeof client.track === 'function') {
+        try {
+          client.track('book_customised', {
+            bookId: Number(bid) || 0,
+            bookSlug: slug,
+            bookTitle: String(item.bookTitle || '').slice(0, 200),
+            customisation: '',
+            fieldCount: 0,
+            reset: true,
+          });
+          if (typeof client.flush === 'function') {
+            client.flush();
+          }
+        } catch (_e) {}
+      }
+    }
+  }
+
+  function renderAccountBookCustomisations(container, telemetryData, cachedMetaById) {
     if (!container) return;
     var entriesByKey = {};
 
@@ -1302,9 +1383,20 @@
             '<div class="mwp-account-details__row" style="grid-template-columns:1fr;gap:0.45rem;">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
             titleHtml +
+            '<div style="display:inline-flex;align-items:center;gap:0.5rem;">' +
             (updated && updated !== '—'
               ? '<span style="font-size:0.75rem;color:#64748B;">Saved ' + escapeHtml(updated) + '</span>'
               : '') +
+            '<button type="button" class="mwp-submission-delete-btn" data-delete-customisation="' +
+            escapeHtml(k) +
+            '" data-book-title="' +
+            escapeHtml(title) +
+            '" aria-label="Delete customisations for ' +
+            escapeHtml(title) +
+            '" title="Delete customisations">' +
+            TRASH_SVG +
+            '</button>' +
+            '</div>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;">' +
             tagsHtml +
@@ -1315,18 +1407,78 @@
         .join('');
 
       container.innerHTML =
-        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Book customisations</h2>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin:0 0 0.5rem;">' +
+        '<h2 class="reads-section-title" style="margin:0;font-size:1.05rem;">Book customisations</h2>' +
+        '<button type="button" class="reads-btn reads-btn--secondary" data-delete-all-customisations style="padding:0.3rem 0.7rem;font-size:0.75rem;">Delete all</button>' +
+        '</div>' +
         '<div class="mwp-account-details" style="margin-top:0;">' +
         rowsHtml +
         '</div>';
+
+      var deleteAllBtn = container.querySelector('[data-delete-all-customisations]');
+      if (deleteAllBtn) {
+        deleteAllBtn.addEventListener('click', function () {
+          openStopReadingConfirm({
+            heading: 'Delete all book customisations?',
+            message: 'Your saved customisations for all books will be removed.',
+            confirmLabel: 'Delete all',
+            onConfirm: function () {
+              keys.forEach(function (k) {
+                var item = entriesByKey[k];
+                var meta = (item.bookId && metaCache[item.bookId]) || {};
+                clearBookCustomisation(
+                  {
+                    key: k,
+                    bookId: item.bookId,
+                    bookSlug: item.bookSlug,
+                    bookTitle: meta.title || item.bookTitle || '',
+                  },
+                  telemetryData
+                );
+              });
+              renderAccountBookCustomisations(container, telemetryData, metaCache);
+              var progEl = document.getElementById('mwp-account-reading-progress');
+              if (progEl) renderAccountReadingProgress(progEl);
+            },
+          });
+        });
+      }
+
+      container.querySelectorAll('[data-delete-customisation]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-delete-customisation');
+          var item = key ? entriesByKey[key] : null;
+          var title = btn.getAttribute('data-book-title') || 'this book';
+          if (!item) return;
+          openStopReadingConfirm({
+            heading: 'Delete customisations for \u201c' + title + '\u201d?',
+            message: 'Your saved customisations for this book will be removed.',
+            confirmLabel: 'Delete',
+            onConfirm: function () {
+              clearBookCustomisation(
+                {
+                  key: key,
+                  bookId: item.bookId,
+                  bookSlug: item.bookSlug,
+                  bookTitle: title,
+                },
+                telemetryData
+              );
+              renderAccountBookCustomisations(container, telemetryData, metaCache);
+              var progEl = document.getElementById('mwp-account-reading-progress');
+              if (progEl) renderAccountReadingProgress(progEl);
+            },
+          });
+        });
+      });
     };
 
-    var metaCache = {};
+    var metaCache = cachedMetaById || {};
     renderList(metaCache);
 
     var missingIds = keys
       .map(function (k) { return entriesByKey[k].bookId; })
-      .filter(function (id) { return /^\d+$/.test(id); });
+      .filter(function (id) { return /^\d+$/.test(id) && !metaCache[id]; });
     if (!missingIds.length) return;
 
     fetch('/wp-json/wp/v2/book?include=' + encodeURIComponent(missingIds.join(',')) + '&per_page=100&_fields=id,title,link', {
@@ -1374,10 +1526,7 @@
           '<div class="mwp-account-profile__meta">' +
           '<strong>' + escapeHtml(displayName) + '</strong>' +
           '<span>' + escapeHtml(email) + '</span>' +
-          '<div class="mwp-account-avatar-controls">' +
-          '<button type="button" class="reads-btn reads-btn--ghost mwp-account-avatar-edit-btn" id="mwp-account-avatar-edit-btn">Edit avatar</button>' +
           '<input type="file" id="mwp-account-avatar-input" accept="image/*" hidden />' +
-          '</div>' +
           '</div>' +
           '</div>' +
           '<p class="mwp-account-avatar-status" id="mwp-account-avatar-status" role="status" hidden></p>';
@@ -1400,7 +1549,6 @@
         );
 
         var avatarBtn = document.getElementById('mwp-account-avatar-btn');
-        var avatarEditBtn = document.getElementById('mwp-account-avatar-edit-btn');
         var avatarInput = document.getElementById('mwp-account-avatar-input');
         var avatarStatus = document.getElementById('mwp-account-avatar-status');
         var avatarBusy = false;
@@ -1426,9 +1574,6 @@
         if (avatarBtn) {
           avatarBtn.addEventListener('click', triggerAvatarPicker);
         }
-        if (avatarEditBtn) {
-          avatarEditBtn.addEventListener('click', triggerAvatarPicker);
-        }
         if (avatarInput) {
           avatarInput.addEventListener('change', function () {
             var file = avatarInput.files && avatarInput.files[0];
@@ -1437,10 +1582,6 @@
 
             avatarBusy = true;
             if (avatarBtn) avatarBtn.disabled = true;
-            if (avatarEditBtn) {
-              avatarEditBtn.disabled = true;
-              avatarEditBtn.textContent = 'Uploading…';
-            }
             setAvatarStatus('', 'Uploading avatar…');
 
             processAvatarImageFile(file)
@@ -1500,10 +1641,6 @@
               .finally(function () {
                 avatarBusy = false;
                 if (avatarBtn) avatarBtn.disabled = false;
-                if (avatarEditBtn) {
-                  avatarEditBtn.disabled = false;
-                  avatarEditBtn.textContent = 'Edit avatar';
-                }
               });
           });
         }

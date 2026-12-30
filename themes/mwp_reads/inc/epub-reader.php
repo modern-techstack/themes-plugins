@@ -306,27 +306,83 @@ add_action('rest_api_init', static function (): void {
                 return new WP_Error('mwp_reads_book_not_found', 'Book not found.', ['status' => 404]);
             }
 
-            $book_price = (float) get_post_meta($book_id, '_mwp_book_price', true);
+            $book_price = function_exists('mwp_reads_book_price')
+                ? mwp_reads_book_price($book_id)
+                : (float) get_post_meta($book_id, '_mwp_book_price', true);
             if ($book_price <= 0.0 && function_exists('mwp_reads_can_open_reader') && !mwp_reads_can_open_reader($book_id)) {
                 return new WP_Error('mwp_reads_reader_unavailable', 'Reader is not available for this book.', ['status' => 403]);
             }
 
-            if ($book_price > 0.0 && !current_user_can('edit_post', $book_id)) {
+            $requires_coder = function_exists('mwp_reads_book_requires_coder') && mwp_reads_book_requires_coder($book_id);
+            if ($book_price > 0.0 && ($requires_coder || !current_user_can('edit_post', $book_id))) {
                 $auth_header = (string) $request->get_header('authorization');
                 $token       = (0 === strpos($auth_header, 'Bearer ')) ? trim(substr($auth_header, 7)) : '';
-                if ('' === $token) {
-                    return new WP_Error('mwp_reads_unauthorized', 'Sign in required to read this book.', ['status' => 401]);
+                $ent_data    = null;
+
+                if ('' !== $token) {
+                    $cache_key = 'mwp_ent_' . md5($token);
+                    $ent_data  = get_transient($cache_key);
+                    if (!is_array($ent_data)) {
+                        $ent_url  = (string) apply_filters('mwp_entitlements_url', 'https://us-central1-goldlabel-pr0.cloudfunctions.net/getEntitlements');
+                        $ent_resp = wp_remote_get($ent_url, [
+                            'timeout' => 8,
+                            'headers' => ['Authorization' => 'Bearer ' . $token],
+                        ]);
+                        $ent_data = (!is_wp_error($ent_resp) && 200 === (int) wp_remote_retrieve_response_code($ent_resp))
+                            ? json_decode((string) wp_remote_retrieve_body($ent_resp), true)
+                            : null;
+                        if (is_array($ent_data) && !empty($ent_data['uid'])) {
+                            set_transient($cache_key, $ent_data, 60);
+                        }
+                    }
                 }
-                $ent_url  = (string) apply_filters('mwp_entitlements_url', 'https://us-central1-goldlabel-pr0.cloudfunctions.net/getEntitlements');
-                $ent_resp = wp_remote_get($ent_url, [
-                    'timeout' => 8,
-                    'headers' => ['Authorization' => 'Bearer ' . $token],
-                ]);
-                $ent_data = (!is_wp_error($ent_resp) && 200 === (int) wp_remote_retrieve_response_code($ent_resp))
-                    ? json_decode((string) wp_remote_retrieve_body($ent_resp), true)
-                    : null;
-                if (!is_array($ent_data) || empty($ent_data['uid'])) {
-                    return new WP_Error('mwp_reads_unauthorized', 'Invalid or expired session.', ['status' => 401]);
+
+                $has_access = is_array($ent_data)
+                    && !empty($ent_data['uid'])
+                    && (!function_exists('mwp_reads_entitlement_grants_book') || mwp_reads_entitlement_grants_book($ent_data, $book_id));
+
+                if (!$has_access) {
+                    $book_title         = (string) get_the_title($book_id);
+                    $book_slug          = (string) get_post_field('post_name', $book_id);
+                    $product_slug       = '' !== $book_slug ? 'book-' . $book_slug : 'pro';
+                    $currency           = function_exists('mwp_reads_book_currency') ? mwp_reads_book_currency($book_id) : 'GBP';
+                    $price_label        = function_exists('mwp_reads_format_price') ? mwp_reads_format_price($book_price, $currency) : ('£' . number_format($book_price, 2));
+                    $exclude_membership = function_exists('mwp_reads_book_excludes_membership') && mwp_reads_book_excludes_membership($book_id);
+                    $requires_coder     = function_exists('mwp_reads_book_requires_coder') && mwp_reads_book_requires_coder($book_id);
+
+                    $cta_copy = $requires_coder
+                        ? 'Sign in to Modern Techstack with a Coder (GitHub) account and purchase this course book on Stripe to unlock all chapters.'
+                        : 'Purchase this book on Stripe to unlock all chapters and downloads.';
+
+                    $cta_html = sprintf(
+                        '<div class="reads-kindle-paywall" style="padding:2rem 1.25rem;text-align:center;max-width:30rem;margin:2rem auto;">'
+                        . '<h2 style="margin-top:0;">%s</h2>'
+                        . '<p style="opacity:0.8;line-height:1.5;">%s</p>'
+                        . '<div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem;">'
+                        . '<button type="button" class="reads-btn" data-mts-buy="%s" data-mts-book="%s"%s%s style="padding:0.75rem 1.4rem;border:none;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer;">Buy Now &middot; %s</button>'
+                        . '</div></div>',
+                        esc_html($book_title),
+                        esc_html($cta_copy),
+                        esc_attr($product_slug),
+                        esc_attr($product_slug),
+                        $exclude_membership ? ' data-mts-exclude-membership="1"' : '',
+                        $requires_coder ? ' data-mts-requires-coder="1"' : '',
+                        esc_html($price_label)
+                    );
+
+                    $locked_res = new WP_REST_Response([
+                        'locked'   => true,
+                        'sections' => [
+                            [
+                                'id'    => 'buy-now',
+                                'title' => 'Buy Now',
+                                'html'  => $cta_html,
+                            ],
+                        ],
+                    ], 200);
+                    $locked_res->header('Cache-Control', 'private, no-store');
+                    $locked_res->header('Vary', 'Authorization');
+                    return $locked_res;
                 }
             }
 

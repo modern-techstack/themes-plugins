@@ -28,9 +28,66 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
           </div>
         </div>
 
-        <div data-mpw-account-signed-out hidden class="mpw-account-auth-wrap">
+        <div data-mpw-account-signed-out hidden class="mpw-account-signed-out-grid">
+          <div class="mpw-account-overview">
+            <div>
+              <p class="mpw-account-eyebrow">Modern Account</p>
+              <h1 class="mpw-account-overview__title">One account across Modern WordPress, Publishing, and Techstack</h1>
+              <p class="mpw-account-overview__lead">
+                Create a free account or sign in to manage your WordPress API keys, unlocked books, course repositories, and Stripe billing from one place.
+              </p>
+            </div>
+
+            <ul class="mpw-account-benefits">
+              <li class="mpw-account-benefit">
+                <span class="mpw-account-benefit__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777Zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                </span>
+                <div>
+                  <h2 class="mpw-account-benefit__title">Free WordPress API Key</h2>
+                  <p class="mpw-account-benefit__desc">Issue, rotate, and revoke keys to authenticate Modern WordPress plugins and CLI tools.</p>
+                </div>
+              </li>
+
+              <li class="mpw-account-benefit">
+                <span class="mpw-account-benefit__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </span>
+                <div>
+                  <h2 class="mpw-account-benefit__title">Books &amp; Entitlements</h2>
+                  <p class="mpw-account-benefit__desc">Access purchased titles, memberships, and unlocked technical guides across all Modern sites.</p>
+                </div>
+              </li>
+
+              <li class="mpw-account-benefit">
+                <span class="mpw-account-benefit__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <div>
+                  <h2 class="mpw-account-benefit__title">Coder Access via GitHub</h2>
+                  <p class="mpw-account-benefit__desc">Continue with GitHub to activate the Coder role for deeper guides and repository access.</p>
+                </div>
+              </li>
+
+              <li class="mpw-account-benefit">
+                <span class="mpw-account-benefit__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                </span>
+                <div>
+                  <h2 class="mpw-account-benefit__title">Billing &amp; Receipts</h2>
+                  <p class="mpw-account-benefit__desc">Review order history and open the Stripe billing portal whenever you need an invoice.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="mpw-account-overview__links">
+              <a class="mpw-account-overview__link" href="<?php echo esc_url(home_url('/free/')); ?>">See what&#8217;s free &rarr;</a>
+              <a class="mpw-account-overview__link" href="<?php echo esc_url(home_url('/pricing/')); ?>">View plans &rarr;</a>
+            </div>
+          </div>
+
           <div class="mpw-account-auth-card">
-            <h1 style="margin:0 0 0.4rem;font-size:1.5rem;" data-mpw-auth-title>Sign in</h1>
+            <h2 style="margin:0 0 0.4rem;font-size:1.5rem;" data-mpw-auth-title>Sign in</h2>
             <p style="margin:0 0 1.25rem;color:#50575e;font-size:0.95rem;" data-mpw-auth-copy>Sign in with your Modern account.</p>
 
             <form data-mpw-email-form style="display:flex;flex-direction:column;gap:0.75rem;">
@@ -38,29 +95,35 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
                 <label for="mpw-auth-email" style="display:block;font-size:0.875rem;font-weight:600;margin-bottom:0.25rem;">Email</label>
                 <input id="mpw-auth-email" type="email" name="email" required autocomplete="email" style="width:100%;padding:0.55rem 0.75rem;border:1px solid #8c8f94;border-radius:6px;font-size:0.95rem;box-sizing:border-box;" />
               </div>
-              <div>
-                <label for="mpw-auth-password" style="display:block;font-size:0.875rem;font-weight:600;margin-bottom:0.25rem;">Password</label>
+              <div data-mpw-password-wrap>
+                <div class="mpw-account-auth-label-row">
+                  <label for="mpw-auth-password" style="font-size:0.875rem;font-weight:600;">Password</label>
+                  <button type="button" class="mpw-account-auth-link-btn" data-mpw-forgot-btn>Forgot password?</button>
+                </div>
                 <input id="mpw-auth-password" type="password" name="password" required minlength="6" autocomplete="current-password" style="width:100%;padding:0.55rem 0.75rem;border:1px solid #8c8f94;border-radius:6px;font-size:0.95rem;box-sizing:border-box;" />
               </div>
-              <p data-mpw-auth-error hidden style="margin:0;color:#b32d2e;font-size:0.875rem;font-weight:500;"></p>
+              <p data-mpw-auth-error hidden class="mpw-account-auth-feedback mpw-account-auth-feedback--error"></p>
+              <p data-mpw-auth-success hidden class="mpw-account-auth-feedback mpw-account-auth-feedback--success"></p>
               <button type="submit" class="mpw-btn mpw-btn--primary" style="width:100%;justify-content:center;" data-mpw-email-submit>Sign in</button>
             </form>
 
-            <div style="display:flex;align-items:center;gap:0.75rem;margin:1.15rem 0;color:#646970;font-size:0.8125rem;">
-              <span style="flex:1;height:1px;background:#dcdcde;"></span>
-              <span>or</span>
-              <span style="flex:1;height:1px;background:#dcdcde;"></span>
-            </div>
+            <div data-mpw-oauth-wrap>
+              <div style="display:flex;align-items:center;gap:0.75rem;margin:1.15rem 0;color:#646970;font-size:0.8125rem;">
+                <span style="flex:1;height:1px;background:#dcdcde;"></span>
+                <span>or</span>
+                <span style="flex:1;height:1px;background:#dcdcde;"></span>
+              </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.6rem;">
-              <button type="button" class="mpw-btn mpw-btn--outline-dark" style="width:100%;justify-content:center;gap:0.5rem;" data-mpw-google-btn>
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-                <span>Continue with Google</span>
-              </button>
-              <button type="button" class="mpw-btn mpw-btn--outline-dark" style="width:100%;justify-content:center;gap:0.5rem;" data-mpw-github-btn>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
-                <span>Continue with GitHub</span>
-              </button>
+              <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                <button type="button" class="mpw-btn mpw-btn--outline-dark" style="width:100%;justify-content:center;gap:0.5rem;" data-mpw-google-btn>
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                  <span>Continue with Google</span>
+                </button>
+                <button type="button" class="mpw-btn mpw-btn--outline-dark" style="width:100%;justify-content:center;gap:0.5rem;" data-mpw-github-btn>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+                  <span>Continue with GitHub</span>
+                </button>
+              </div>
             </div>
 
             <p style="margin:1.15rem 0 0;text-align:center;font-size:0.875rem;color:#50575e;">
@@ -205,6 +268,7 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
 
   <?php echo $footer_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 </div>
+<?php wp_footer(); ?>
 <script>
 (function () {
   var root = document.getElementById('mpw-account-root');
@@ -220,9 +284,13 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
   var copyEl = root.querySelector('[data-mpw-auth-copy]');
   var formEl = root.querySelector('[data-mpw-email-form]');
   var emailInput = formEl ? formEl.querySelector('input[name="email"]') : null;
+  var passWrap = root.querySelector('[data-mpw-password-wrap]');
   var passInput = formEl ? formEl.querySelector('input[name="password"]') : null;
+  var forgotBtn = root.querySelector('[data-mpw-forgot-btn]');
+  var oauthWrap = root.querySelector('[data-mpw-oauth-wrap]');
   var submitBtn = root.querySelector('[data-mpw-email-submit]');
   var errorEl = root.querySelector('[data-mpw-auth-error]');
+  var successEl = root.querySelector('[data-mpw-auth-success]');
   var googleBtn = root.querySelector('[data-mpw-google-btn]');
   var githubBtn = root.querySelector('[data-mpw-github-btn]');
   var modePrompt = root.querySelector('[data-mpw-mode-prompt]');
@@ -278,6 +346,21 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
     }
   }
 
+  function formatAuthError(err, fallback) {
+    var code = err && err.code ? String(err.code) : '';
+    switch (code) {
+      case 'auth/invalid-email': return 'Enter a valid email address.';
+      case 'auth/invalid-credential':
+      case 'auth/wrong-password':
+      case 'auth/user-not-found': return 'Incorrect email or password.';
+      case 'auth/email-already-in-use': return 'An account with that email already exists. Try signing in instead.';
+      case 'auth/weak-password': return 'Password must be at least 6 characters.';
+      case 'auth/too-many-requests': return 'Too many attempts. Wait a moment and try again.';
+      case 'auth/popup-closed-by-user': return 'Sign-in window was closed before completing.';
+      default: return (err && err.message) ? err.message : fallback;
+    }
+  }
+
   function setError(msg) {
     if (!errorEl) return;
     if (!msg) {
@@ -289,15 +372,51 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
     }
   }
 
+  function setSuccess(msg) {
+    if (!successEl) return;
+    if (!msg) {
+      successEl.hidden = true;
+      successEl.textContent = '';
+    } else {
+      successEl.hidden = false;
+      successEl.textContent = msg;
+    }
+  }
+
   function setMode(next) {
-    mode = next === 'signup' ? 'signup' : 'signin';
-    if (titleEl) titleEl.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
-    if (copyEl) copyEl.textContent = mode === 'signup' ? 'One account for all Modern sites.' : 'Sign in with your Modern account.';
-    if (submitBtn) submitBtn.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
-    if (passInput) passInput.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
-    if (modePrompt) modePrompt.textContent = mode === 'signup' ? 'Already have an account?' : 'New to Modern WordPress?';
-    if (modeToggle) modeToggle.textContent = mode === 'signup' ? 'Sign in' : 'Create an account';
+    mode = (next === 'signup' || next === 'reset') ? next : 'signin';
+    var isReset = mode === 'reset';
+    var isSignup = mode === 'signup';
+    if (titleEl) {
+      titleEl.textContent = isReset ? 'Reset password' : (isSignup ? 'Create account' : 'Sign in');
+    }
+    if (copyEl) {
+      copyEl.textContent = isReset
+        ? 'Enter your account email and we\u2019ll send a password reset link.'
+        : (isSignup ? 'One account for all Modern sites.' : 'Sign in with your Modern account.');
+    }
+    if (submitBtn) {
+      submitBtn.textContent = isReset ? 'Send reset link' : (isSignup ? 'Create account' : 'Sign in');
+    }
+    if (passWrap) passWrap.hidden = isReset;
+    if (passInput) {
+      passInput.required = !isReset;
+      passInput.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+    }
+    if (forgotBtn) forgotBtn.hidden = isSignup || isReset;
+    if (oauthWrap) oauthWrap.hidden = isReset;
+    if (modePrompt) {
+      modePrompt.textContent = isReset
+        ? 'Remembered your password?'
+        : (isSignup ? 'Already have an account?' : 'New to Modern WordPress?');
+    }
+    if (modeToggle) {
+      modeToggle.textContent = isReset
+        ? 'Back to sign in'
+        : (isSignup ? 'Sign in' : 'Create an account');
+    }
     setError('');
+    setSuccess('');
   }
 
   function setBusy(busy) {
@@ -485,7 +604,18 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
 
   if (modeToggle) {
     modeToggle.addEventListener('click', function () {
-      setMode(mode === 'signup' ? 'signin' : 'signup');
+      if (mode === 'reset') {
+        setMode('signin');
+      } else {
+        setMode(mode === 'signup' ? 'signin' : 'signup');
+      }
+    });
+  }
+
+  if (forgotBtn) {
+    forgotBtn.addEventListener('click', function () {
+      setMode('reset');
+      if (emailInput) emailInput.focus();
     });
   }
 
@@ -498,20 +628,37 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
       }
       var email = emailInput ? emailInput.value.trim() : '';
       var pass = passInput ? passInput.value : '';
-      if (!email || !pass) return;
+      if (!email) return;
+      if (mode !== 'reset' && !pass) return;
       setError('');
+      setSuccess('');
       setBusy(true);
-      if (submitBtn) submitBtn.textContent = mode === 'signup' ? 'Creating account\u2026' : 'Signing in\u2026';
-      var action = mode === 'signup' && window.mtsAccount.signUpWithEmail
-        ? window.mtsAccount.signUpWithEmail(email, pass)
-        : window.mtsAccount.signInWithEmail(email, pass);
+      if (submitBtn) {
+        submitBtn.textContent = mode === 'reset'
+          ? 'Sending reset link\u2026'
+          : (mode === 'signup' ? 'Creating account\u2026' : 'Signing in\u2026');
+      }
+      var action = mode === 'reset'
+        ? (window.mtsAccount.resetPassword ? window.mtsAccount.resetPassword(email) : Promise.reject(new Error('Password reset is unavailable.')))
+        : (mode === 'signup' && window.mtsAccount.signUpWithEmail
+          ? window.mtsAccount.signUpWithEmail(email, pass)
+          : window.mtsAccount.signInWithEmail(email, pass));
       action
+        .then(function () {
+          if (mode === 'reset') {
+            setSuccess('Password reset email sent to ' + email + '. Check your inbox.');
+          }
+        })
         .catch(function (err) {
-          setError(err && err.message ? err.message : 'Authentication failed.');
+          setError(formatAuthError(err, mode === 'reset' ? 'Unable to send reset email.' : 'Authentication failed.'));
         })
         .finally(function () {
           setBusy(false);
-          if (submitBtn) submitBtn.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+          if (submitBtn) {
+            submitBtn.textContent = mode === 'reset'
+              ? 'Send reset link'
+              : (mode === 'signup' ? 'Create account' : 'Sign in');
+          }
         });
     });
   }
@@ -726,13 +873,29 @@ $footer_html = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"div"
     loadUserDetails(user.uid);
   }
 
-  if (window.mtsAccount && window.mtsAccount.onChange) {
-    window.mtsAccount.onChange(sync);
-  } else {
-    sync({ loading: false, user: null });
+  var bound = false;
+  function bindAccount() {
+    if (bound) return true;
+    if (window.mtsAccount && window.mtsAccount.onChange) {
+      bound = true;
+      window.mtsAccount.onChange(sync);
+      return true;
+    }
+    return false;
+  }
+
+  if (!bindAccount()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!bindAccount()) {
+          sync({ loading: false, user: null });
+        }
+      }, { once: true });
+    } else {
+      sync({ loading: false, user: null });
+    }
   }
 })();
 </script>
-<?php wp_footer(); ?>
 </body>
 </html>

@@ -1,8 +1,14 @@
 {
-  "generatedAt": "2026-12-30T15:27:10.089Z",
+  "generatedAt": "2026-12-30T19:16:17.964Z",
   "source": "http://localhost:8080",
-  "count": 4,
+  "count": 3,
   "items": [
+    {
+      "label": "Free",
+      "path": "/free/",
+      "url": "/free/",
+      "cta": true
+    },
     {
       "label": "Example",
       "path": "/example/",
@@ -10,22 +16,10 @@
       "cta": false
     },
     {
-      "label": "Plain English",
-      "path": "/category/plain-english/",
-      "url": "/category/plain-english/",
-      "cta": false
-    },
-    {
       "label": "Pricing",
       "path": "/pricing/",
       "url": "/pricing/",
       "cta": false
-    },
-    {
-      "label": "Quick, Free Assessment",
-      "path": "/free/",
-      "url": "/free/",
-      "cta": true
     }
   ]
 }

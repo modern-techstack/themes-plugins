@@ -87,21 +87,28 @@ add_action('wp_enqueue_scripts', static function (): void {
         : content_url('plugins/mwp-flash/dist/flash-player.min.js');
 
     if (is_readable($flash_player_path)) {
-        wp_enqueue_script(
-            'mwp-reads-flash-player',
-            $flash_player_url,
-            [],
-            (string) filemtime($flash_player_path),
-            [
-                'in_footer' => true,
-                'strategy'  => 'defer',
-            ]
-        );
+        $flash_player_src = add_query_arg('ver', (string) filemtime($flash_player_path), $flash_player_url);
+        $loader_script    = '(function(){'
+            . 'var src=' . wp_json_encode($flash_player_src) . ';'
+            . 'var loaded=false;'
+            . 'function loadFlashPlayer(){if(loaded||!src)return;loaded=true;var s=document.createElement("script");s.src=src;s.async=true;document.head.appendChild(s);}'
+            . 'function scheduleIdle(fn){if("requestIdleCallback"in window){window.requestIdleCallback(fn,{timeout:3500});}else{window.setTimeout(fn,1500);}}'
+            . 'function hasVisiblePlayer(){var els=document.querySelectorAll("flash-player");for(var i=0;i<els.length;i++){var el=els[i];if(!el.closest("[hidden]")&&el.offsetParent!==null){return true;}}return false;}'
+            . 'var section=document.getElementById("reads-hero-flash-section");'
+            . 'var toggleBtn=document.getElementById("reads-header-flash-btn");'
+            . 'var isOpen=section&&section.getAttribute("data-default-open")==="true";'
+            . 'var closeTimer=null;'
+            . 'function mountHeroPlayer(){if(!section||section.querySelector("flash-player"))return;var swfSrc=section.getAttribute("data-swf-src")||"";if(!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id","main-content");var authUser=section.getAttribute("data-auth-user");if(authUser!==null){player.setAttribute("data-auth-user",authUser);}player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}'
+            . 'function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}'
+            . 'function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("reads-flash-intro-active",Boolean(open));}'
+            . 'function openHero(){if(!section)return;if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("reads-hero-flash-section--collapsing");loadFlashPlayer();mountHeroPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}'
+            . 'function closeHero(){if(!section||(!isOpen&&section.hidden))return;isOpen=false;section.classList.add("reads-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}'
+            . 'if(section){syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);}'
+            . 'if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}'
+            . 'if(isOpen){loadFlashPlayer();}else if(document.readyState==="complete"){if(hasVisiblePlayer())scheduleIdle(loadFlashPlayer);}else{window.addEventListener("load",function(){if(hasVisiblePlayer())scheduleIdle(loadFlashPlayer);},{once:true});}'
+            . '})();';
 
-        wp_add_inline_script(
-            'mwp-reads-flash-player',
-            '(function(){var section=document.getElementById("reads-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("reads-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id","main-content");var authUser=section.getAttribute("data-auth-user");if(authUser!==null){player.setAttribute("data-auth-user",authUser);}player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("reads-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("reads-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("reads-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
-        );
+        wp_add_inline_script('mwp-reads-app', $loader_script);
     }
 });
 
@@ -599,7 +606,7 @@ add_shortcode('mwp_reads_feed', static function (): string {
         <?php else : ?>
         <div class="reads-shelf-strip" data-responsive-library="1" data-current-page="<?php echo esc_attr((string) $current_page); ?>">
           <?php foreach ($books as $book) :
-              $cover       = get_the_post_thumbnail_url($book->ID, 'large') ?: mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
+              $cover       = get_the_post_thumbnail_url($book->ID, 'medium') ?: mwp_reads_asset_url('images/milky-avatar-helmet.jpg');
               $author      = (string) get_post_meta($book->ID, '_mwp_book_author', true) ?: 'Modern Publishing';
               $price       = mwp_reads_book_price($book->ID);
               $currency    = mwp_reads_book_currency($book->ID);
@@ -607,7 +614,7 @@ add_shortcode('mwp_reads_feed', static function (): string {
               ?>
             <article class="reads-shelf-item" data-book-id="<?php echo esc_attr((string) $book->ID); ?>">
               <a class="reads-shelf-item__cover-wrap" href="<?php echo esc_url(get_permalink($book->ID)); ?>">
-                <img class="reads-shelf-item__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($book->post_title . ' cover'); ?>" loading="lazy" />
+                <img class="reads-shelf-item__cover" src="<?php echo esc_url($cover); ?>" alt="<?php echo esc_attr($book->post_title . ' cover'); ?>" loading="lazy" decoding="async" />
                 <?php if ($price > 0) : ?>
                   <span class="reads-shelf-item__price"><?php echo esc_html($price_label); ?></span>
                 <?php endif; ?>
@@ -1190,17 +1197,25 @@ function mwp_reads_book_action_row_html(int $book_id): string {
     $can_open_reader = mwp_reads_can_open_reader($book_id);
 
     if ($price > 0 && !$can_open_reader) {
-        $book_slug    = (string) get_post_field('post_name', $book_id);
-        $product_slug = '' !== $book_slug ? 'book-' . $book_slug : 'pro';
-        $unlock_url   = rest_url('mwp-reads/v1/book/' . $book_id . '/actions');
-        $currency     = mwp_reads_book_currency($book_id);
-        $buy_label    = sprintf('Buy for %s', mwp_reads_format_price($price, $currency));
+        $book_slug          = (string) get_post_field('post_name', $book_id);
+        $product_slug       = '' !== $book_slug ? 'book-' . $book_slug : 'pro';
+        $unlock_url         = rest_url('mwp-reads/v1/book/' . $book_id . '/actions');
+        $currency           = mwp_reads_book_currency($book_id);
+        $buy_label          = sprintf('Buy for %s', mwp_reads_format_price($price, $currency));
+        $exclude_membership = mwp_reads_book_excludes_membership($book_id);
+        $requires_coder     = mwp_reads_book_requires_coder($book_id);
+
+        $read_icon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            . '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>'
+            . '<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>'
+            . '</svg>';
 
         ob_start();
         ?>
-        <div class="reads-book-actions" data-mts-gate="<?php echo esc_attr($product_slug); ?>" data-mts-unlock-url="<?php echo esc_url($unlock_url); ?>" style="margin-bottom:1rem;">
+        <div class="reads-book-actions" data-mts-gate="<?php echo esc_attr($product_slug); ?>" data-mts-unlock-url="<?php echo esc_url($unlock_url); ?>"<?php echo $exclude_membership ? ' data-mts-exclude-membership="1"' : ''; ?><?php echo $requires_coder ? ' data-mts-requires-coder="1"' : ''; ?> style="margin-bottom:1rem;">
           <div data-mts-lock style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
-            <button type="button" class="reads-btn" data-mts-buy="<?php echo esc_attr($product_slug); ?>" data-mts-book="<?php echo esc_attr($product_slug); ?>" data-mts-owned-label="Unlocked"><?php echo esc_html($buy_label); ?></button>
+            <button type="button" class="reads-btn" data-reads-open-reader><?php echo $read_icon; ?> Read</button>
+            <button type="button" class="reads-btn reads-btn--secondary" data-mts-buy="<?php echo esc_attr($product_slug); ?>" data-mts-book="<?php echo esc_attr($product_slug); ?>"<?php echo $exclude_membership ? ' data-mts-exclude-membership="1"' : ''; ?><?php echo $requires_coder ? ' data-mts-requires-coder="1"' : ''; ?> data-mts-owned-label="Unlocked"><?php echo esc_html($buy_label); ?></button>
           </div>
           <div data-mts-unlocked hidden style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;"></div>
         </div>
@@ -1419,8 +1434,9 @@ add_action('rest_api_init', static function (): void {
                 return new WP_Error('mwp_reads_book_not_found', 'Book not found.', ['status' => 404]);
             }
 
-            $book_price = mwp_reads_book_price($book_id);
-            if ($book_price > 0.0 && !current_user_can('edit_post', $book_id)) {
+            $book_price     = mwp_reads_book_price($book_id);
+            $requires_coder = mwp_reads_book_requires_coder($book_id);
+            if ($book_price > 0.0 && ($requires_coder || !current_user_can('edit_post', $book_id))) {
                 $auth_header = (string) $request->get_header('authorization');
                 $token       = (0 === strpos($auth_header, 'Bearer ')) ? trim(substr($auth_header, 7)) : '';
                 if ('' === $token) {
@@ -1445,6 +1461,10 @@ add_action('rest_api_init', static function (): void {
 
                 if (!is_array($ent_data) || empty($ent_data['uid'])) {
                     return new WP_Error('mwp_reads_unauthorized', 'Invalid or expired session.', ['status' => 401]);
+                }
+
+                if (!mwp_reads_entitlement_grants_book($ent_data, $book_id)) {
+                    return new WP_Error('mwp_reads_forbidden', 'Coder account and book entitlement required.', ['status' => 403]);
                 }
             }
 
@@ -1679,7 +1699,7 @@ add_shortcode('mwp_reads_cover_dialog', static function (): string {
     $epub_mtime   = ('' !== $epub_path && file_exists($epub_path)) ? (int) filemtime($epub_path) : 0;
     $post_mtime   = (int) get_post_modified_time('U', true, $book_id);
     $book_version = sprintf('%d-%d', $epub_mtime, $post_mtime);
-    $requires_auth = ((float) get_post_meta($book_id, '_mwp_book_price', true)) > 0.0;
+    $requires_auth = mwp_reads_book_price($book_id) > 0.0;
     $cover_url    = (string) get_the_post_thumbnail_url($book_id, 'full');
     $customiser   = mwp_reads_get_book_customiser($book_id);
     $rest_url     = rest_url('mwp-reads/v1/book/' . $book_id . '/epub');
@@ -2341,6 +2361,68 @@ add_filter('template_include', static function (string $template): string {
     return $template;
 });
 
+function mwp_reads_is_course_book(int $book_id): bool {
+    if ($book_id <= 0) {
+        return false;
+    }
+    $slug = (string) get_post_field('post_name', $book_id);
+    return in_array($slug, ['modern-flash', 'modern-wordpress'], true);
+}
+
+function mwp_reads_book_excludes_membership(int $book_id): bool {
+    if ($book_id <= 0) {
+        return false;
+    }
+    if (mwp_reads_is_course_book($book_id)) {
+        return true;
+    }
+    return (bool) filter_var(get_post_meta($book_id, '_mwp_book_exclude_membership', true), FILTER_VALIDATE_BOOLEAN);
+}
+
+function mwp_reads_book_requires_coder(int $book_id): bool {
+    if ($book_id <= 0) {
+        return false;
+    }
+    if (mwp_reads_is_course_book($book_id)) {
+        return true;
+    }
+    return (bool) filter_var(get_post_meta($book_id, '_mwp_book_requires_coder', true), FILTER_VALIDATE_BOOLEAN);
+}
+
+function mwp_reads_entitlement_grants_book(array $ent_data, int $book_id): bool {
+    $role           = isset($ent_data['role']) ? (string) $ent_data['role'] : 'customer';
+    $requires_coder = mwp_reads_book_requires_coder($book_id);
+    $entitlements   = isset($ent_data['entitlements']) && is_array($ent_data['entitlements'])
+        ? $ent_data['entitlements']
+        : [];
+    $book_slug      = (string) get_post_field('post_name', $book_id);
+    $product_slug   = '' !== $book_slug ? 'book-' . $book_slug : '';
+
+    if ($requires_coder) {
+        return 'coder' === $role && '' !== $product_slug && !empty($entitlements[$product_slug]);
+    }
+
+    if (in_array($role, ['admin', 'superadmin'], true)) {
+        return true;
+    }
+
+    $exclude_membership = mwp_reads_book_excludes_membership($book_id);
+    if ('' !== $product_slug && !empty($entitlements[$product_slug])) {
+        return true;
+    }
+
+    if (!$exclude_membership) {
+        if (in_array($role, ['pro', 'member', 'viewer'], true)) {
+            return true;
+        }
+        if (!empty($entitlements['pro']) || !empty($entitlements['membership'])) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 /**
  * Book pricing, preview mode, and paywall helpers.
  */
@@ -2348,7 +2430,11 @@ function mwp_reads_book_price(int $book_id): float {
     if ($book_id <= 0) {
         return 0.0;
     }
-    return max(0.0, (float) get_post_meta($book_id, '_mwp_book_price', true));
+    $price = max(0.0, (float) get_post_meta($book_id, '_mwp_book_price', true));
+    if ($price <= 0.0 && mwp_reads_is_course_book($book_id)) {
+        return 25.0;
+    }
+    return $price;
 }
 
 function mwp_reads_book_currency(int $book_id): string {
@@ -2422,7 +2508,7 @@ function mwp_reads_user_has_book_access(int $book_id): bool {
         return true;
     }
 
-    if (is_user_logged_in()) {
+    if (is_user_logged_in() && !mwp_reads_book_requires_coder($book_id)) {
         return true;
     }
 
@@ -2438,7 +2524,7 @@ function mwp_reads_can_open_reader(int $book_id): bool {
         return false;
     }
 
-    if (is_user_logged_in()) {
+    if (is_user_logged_in() && !mwp_reads_book_requires_coder($book_id)) {
         return true;
     }
 
@@ -2484,14 +2570,20 @@ function mwp_reads_truncate_html_words(string $html, int $max_words = 560): stri
 }
 
 function mwp_reads_paywall_cta_html(int $book_id): string {
-    $book_title = get_the_title($book_id);
-    $price      = mwp_reads_book_price($book_id);
-    $currency   = mwp_reads_book_currency($book_id);
-    $price_text = mwp_reads_format_price($price, $currency);
-    $is_preview = mwp_reads_is_book_preview($book_id);
-    $copy       = $is_preview
-        ? 'This book is currently in preview while it is being written. Buy access now to read all available chapters and receive every future chapter automatically.'
-        : 'Buy single-book access to read every chapter online and download the EPUB and PDF editions.';
+    $book_title         = get_the_title($book_id);
+    $price              = mwp_reads_book_price($book_id);
+    $currency           = mwp_reads_book_currency($book_id);
+    $price_text         = mwp_reads_format_price($price, $currency);
+    $is_preview         = mwp_reads_is_book_preview($book_id);
+    $exclude_membership = mwp_reads_book_excludes_membership($book_id);
+    $requires_coder     = mwp_reads_book_requires_coder($book_id);
+    if ($requires_coder) {
+        $copy = 'This course book requires signing in to Modern Techstack with a Coder (GitHub) account and purchasing entitlement via Stripe.';
+    } elseif ($is_preview) {
+        $copy = 'This book is currently in preview while it is being written. Buy access now to read all available chapters and receive every future chapter automatically.';
+    } else {
+        $copy = 'Buy single-book access to read every chapter online and download the EPUB and PDF editions.';
+    }
 
     ob_start();
     ?>
@@ -2503,7 +2595,9 @@ function mwp_reads_paywall_cta_html(int $book_id): string {
       <p class="reads-paywall-cta__copy"><?php echo esc_html($copy); ?></p>
       <div class="reads-paywall-cta__actions">
         <a class="reads-btn" href="<?php echo esc_url(mwp_reads_checkout_url($book_id)); ?>">Buy this book · <?php echo esc_html($price_text); ?></a>
-        <a class="reads-btn reads-btn--secondary" href="<?php echo esc_url(mwp_reads_pro_url($book_id)); ?>">Unlock all books with Membership</a>
+        <?php if (!$exclude_membership) : ?>
+          <a class="reads-btn reads-btn--secondary" href="<?php echo esc_url(mwp_reads_pro_url($book_id)); ?>">Unlock all books with Membership</a>
+        <?php endif; ?>
       </div>
     </section>
     <?php
@@ -2519,6 +2613,10 @@ add_filter('the_content', static function (string $content): string {
     $book_id    = (int) get_post_meta($chapter_id, '_mwp_chapter_book_id', true);
     if ($book_id <= 0 || mwp_reads_user_has_book_access($book_id)) {
         return $content;
+    }
+
+    if (mwp_reads_book_requires_coder($book_id) || mwp_reads_book_excludes_membership($book_id)) {
+        return mwp_reads_paywall_cta_html($book_id);
     }
 
     $excerpt = mwp_reads_truncate_html_words($content, 560);

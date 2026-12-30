@@ -84,7 +84,10 @@ final class TelemetryService {
 			\plugins_url( 'assets/js/telemetry.min.js', $plugin_file ),
 			array(),
 			Plugin::get_version(),
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 		\wp_add_inline_script(
 			'mwp-telemetry',

@@ -287,12 +287,39 @@ function mpw_wordpress_pick_defining_tag(int $post_id, string $title, string $ex
     return $candidates[0];
 }
 
-function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): string
+function mpw_wordpress_research_industry_label(\WP_Post $item): string
+{
+    $custom = trim((string) get_post_meta((int) $item->ID, '_mwp_research_industry', true));
+    if ($custom !== '') {
+        return $custom;
+    }
+
+    $slug  = strtolower((string) $item->post_name);
+    $title = strtolower((string) $item->post_title);
+    $hay   = $slug . ' ' . $title;
+
+    $map = [
+        'dive'      => 'Diving',
+        'powerboat' => 'Marine',
+        'art'       => 'Art',
+        'bakery'    => 'Bakery',
+    ];
+
+    foreach ($map as $needle => $label) {
+        if (str_contains($hay, $needle)) {
+            return $label;
+        }
+    }
+
+    return __('Research', 'mpw_wordpress');
+}
+
+function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true, bool $show_excerpt = true, bool $show_footer = true): string
 {
     $post_id   = (int) $item->ID;
     $permalink = (string) get_permalink($post_id);
     $title     = get_the_title($post_id);
-    $excerpt   = mpw_wordpress_excerpt($post_id, 22);
+    $excerpt   = $show_excerpt ? mpw_wordpress_excerpt($post_id, 22) : '';
     $cats      = get_the_category($post_id);
     $badge     = '';
 
@@ -322,7 +349,7 @@ function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): stri
     } elseif ($badge === '' && $item->post_type === 'page') {
         $badge = '<span class="mpw-badge">' . esc_html__('Core Guide', 'mpw_wordpress') . '</span>';
     } elseif ($badge === '' && $item->post_type === 'research') {
-        $badge = '<span class="mpw-badge">' . esc_html__('Research', 'mpw_wordpress') . '</span>';
+        $badge = '<span class="mpw-badge">' . esc_html(mpw_wordpress_research_industry_label($item)) . '</span>';
     }
 
     ob_start();
@@ -337,16 +364,20 @@ function mpw_wordpress_render_card(\WP_Post $item, bool $show_date = true): stri
             <h3 class="mpw-card-title" style="margin-top: 0.75rem;">
                 <a href="<?php echo esc_url($permalink); ?>"><?php echo esc_html($title); ?></a>
             </h3>
-            <p class="mpw-card-excerpt" style="margin-top: 0.5rem;">
-                <?php echo esc_html($excerpt); ?>
-            </p>
+            <?php if ($show_excerpt && $excerpt !== '') : ?>
+                <p class="mpw-card-excerpt" style="margin-top: 0.5rem;">
+                    <?php echo esc_html($excerpt); ?>
+                </p>
+            <?php endif; ?>
         </div>
-        <div class="mpw-card-footer">
-            <span></span>
-            <a class="mpw-card-arrow" href="<?php echo esc_url($permalink); ?>" aria-label="<?php echo esc_attr(sprintf('Read %s', $title)); ?>">
-                <span aria-hidden="true">&#8594;</span>
-            </a>
-        </div>
+        <?php if ($show_footer) : ?>
+            <div class="mpw-card-footer">
+                <span></span>
+                <a class="mpw-card-arrow" href="<?php echo esc_url($permalink); ?>" aria-label="<?php echo esc_attr(sprintf('Read %s', $title)); ?>">
+                    <span aria-hidden="true">&#8594;</span>
+                </a>
+            </div>
+        <?php endif; ?>
     </article>
     <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
@@ -537,7 +568,7 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
     $pricing  = get_page_by_path('pricing');
     $work     = $include_work ? get_page_by_path('work-with-us') : null;
 
-    $excluded_slugs = ['architecture', 'seo', 'modernise', 'government'];
+    $excluded_slugs = ['architecture', 'seo', 'modernise', 'government', 'plain-english'];
     $nav_cats = array_values(array_filter(
         $cats,
         static fn (\WP_Term $cat): bool => !in_array($cat->slug, $excluded_slugs, true)
@@ -578,23 +609,16 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
         $research_url = post_type_exists('research') ? get_post_type_archive_link('research') : '';
         $research_url = is_string($research_url) && $research_url !== '' ? $research_url : home_url('/research/');
         $is_research  = is_post_type_archive('research') || is_singular('research');
-        $gpx_page     = get_page_by_path('gpx-route');
-        $is_gpx       = $gpx_page instanceof \WP_Post && is_page($gpx_page->ID);
         $nav_items[]  = [
             'label'         => $examples->post_title,
             'url'           => (string) get_permalink($examples->ID),
             'current'       => is_page($examples->ID),
-            'child_current' => $is_research || $is_gpx,
+            'child_current' => $is_research,
             'children'      => [
                 [
                     'label'   => __('Research', 'mpw_wordpress'),
                     'url'     => $research_url,
                     'current' => $is_research,
-                ],
-                [
-                    'label'   => $gpx_page instanceof \WP_Post ? $gpx_page->post_title : __('GPX Route', 'mpw_wordpress'),
-                    'url'     => $gpx_page instanceof \WP_Post ? (string) get_permalink($gpx_page->ID) : home_url('/gpx-route/'),
-                    'current' => $is_gpx,
                 ],
             ],
         ];
@@ -999,26 +1023,31 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
     $cats      = mpw_wordpress_get_active_categories(4);
 
     $pathway_page     = mpw_wordpress_get_pathway_page();
+    $plain_english    = get_category_by_slug('plain-english');
     $start_here_links = [
         [
-            'label' => __('Update your WordPress site', 'mpw_wordpress'),
+            'label' => __('Free', 'mpw_wordpress'),
             'url'   => $pathway_page instanceof \WP_Post ? (string) get_permalink($pathway_page->ID) : home_url('/free/'),
         ],
     ];
     $start_here_slugs = [
-        'managed-modernisation-service' => __('Our managed service', 'mpw_wordpress'),
+        'managed-modernisation-service' => __('Managed service', 'mpw_wordpress'),
         'pricing'                       => __('Pricing', 'mpw_wordpress'),
-        'buy-the-book'                  => __('Read', 'mpw_wordpress'),
     ];
     foreach ($start_here_slugs as $slug => $fallback_label) {
         $pg = get_page_by_path($slug);
+        if (!($pg instanceof \WP_Post)) {
+            continue;
+        }
         $start_here_links[] = [
-            'label' => $slug === 'managed-modernisation-service'
-                ? $fallback_label
-                : ($pg instanceof \WP_Post ? $pg->post_title : $fallback_label),
-            'url'   => $pg instanceof \WP_Post ? (string) get_permalink($pg->ID) : home_url('/' . $slug . '/'),
+            'label' => $slug === 'managed-modernisation-service' ? $fallback_label : $pg->post_title,
+            'url'   => (string) get_permalink($pg->ID),
         ];
     }
+    $start_here_links[] = [
+        'label' => $plain_english instanceof \WP_Term ? $plain_english->name : __('Plain English', 'mpw_wordpress'),
+        'url'   => $plain_english instanceof \WP_Term ? (string) get_category_link($plain_english->term_id) : home_url('/category/plain-english/'),
+    ];
 
     $audit_page = get_page_by_path('government-standard-audit');
     $audit_url  = $audit_page instanceof \WP_Post
@@ -1398,11 +1427,6 @@ add_shortcode('mpw_wordpress_post_header', static function (): string {
             'label' => __('Research', 'mpw_wordpress'),
             'url'   => is_string($research_url) && $research_url !== '' ? $research_url : home_url('/research/'),
         ];
-    } elseif (!empty($cats) && $cats[0] instanceof \WP_Term) {
-        $crumbs[] = [
-            'label' => $cats[0]->name,
-            'url'   => (string) get_category_link($cats[0]->term_id),
-        ];
     } elseif (is_page()) {
         $ancestors = array_reverse(get_post_ancestors($post_id));
         foreach ($ancestors as $ancestor_id) {
@@ -1751,7 +1775,7 @@ add_shortcode('mpw_wordpress_research_grid', static function (): string {
             <?php
             foreach ($items as $item) {
                 if ($item instanceof \WP_Post) {
-                    echo mpw_wordpress_render_card($item, true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo mpw_wordpress_render_card($item, true, false, false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                 }
             }
             ?>
@@ -1789,15 +1813,7 @@ add_shortcode('mpw_wordpress_archive_bar', static function (): string {
             'url'   => home_url('/'),
         ],
     ];
-    if ($is_research_archive) {
-        $example_page = get_page_by_path('example') ?? get_page_by_path('examples');
-        if ($example_page instanceof \WP_Post && $example_page->post_status === 'publish') {
-            $crumbs[] = [
-                'label' => $example_page->post_title,
-                'url'   => (string) get_permalink($example_page->ID),
-            ];
-        }
-    } elseif (is_category()) {
+    if (is_category()) {
         $crumbs[] = [
             'label' => __('Categories', 'mpw_wordpress'),
             'url'   => home_url('/categories/'),

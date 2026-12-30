@@ -197,6 +197,18 @@ final class SyncCommand {
 				\delete_post_meta( $post_id, '_mwp_book_zero_code_blocks' );
 			}
 
+			if ( ! empty( $meta['excludeFromMembership'] ) || ! empty( $entry['excludeFromMembership'] ) ) {
+				\update_post_meta( $post_id, '_mwp_book_exclude_membership', true );
+			} else {
+				\delete_post_meta( $post_id, '_mwp_book_exclude_membership' );
+			}
+
+			if ( ! empty( $meta['requiresCoder'] ) || ! empty( $entry['requiresCoder'] ) ) {
+				\update_post_meta( $post_id, '_mwp_book_requires_coder', true );
+			} else {
+				\delete_post_meta( $post_id, '_mwp_book_requires_coder' );
+			}
+
 			if ( ! empty( $meta['customiser'] ) && is_array( $meta['customiser'] ) ) {
 				\update_post_meta( $post_id, '_mwp_book_customiser', (string) \wp_json_encode( $meta['customiser'] ) );
 			} else {

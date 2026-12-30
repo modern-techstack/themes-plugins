@@ -73,32 +73,47 @@
     applyDomGates();
   }
 
-  function hasEntitlement(slug) {
+  var COURSE_BOOK_SLUGS = {
+    'book-modern-flash': true,
+    'book-modern-wordpress': true,
+  };
+
+  function hasEntitlement(slug, excludeMembership, requiresCoder) {
     if (!slug) return false;
-    if (state.user) {
+    var isExcluded = Boolean(excludeMembership) || Boolean(COURSE_BOOK_SLUGS[slug]);
+    var needsCoder = Boolean(requiresCoder) || Boolean(COURSE_BOOK_SLUGS[slug]);
+    if (needsCoder) {
+      return state.role === 'coder' && Boolean(state.entitlements && state.entitlements[slug] === true);
+    }
+    if (state.role === 'admin' || state.role === 'superadmin') {
       return true;
+    }
+    if (state.entitlements && state.entitlements[slug] === true) {
+      return true;
+    }
+    if (isExcluded) {
+      return false;
     }
     if (
       state.role === 'pro' ||
-      state.role === 'admin' ||
-      state.role === 'superadmin'
+      state.role === 'member' ||
+      state.role === 'viewer'
     ) {
       return true;
     }
-    if (slug === 'pro') {
-      return Boolean(state.entitlements && state.entitlements.pro === true);
-    }
-    if (state.role === 'member' || state.role === 'viewer') {
-      return true;
-    }
-    return Boolean(state.entitlements && state.entitlements[slug] === true);
+    return Boolean(
+      state.entitlements &&
+        (state.entitlements.pro === true || state.entitlements.membership === true)
+    );
   }
 
   function applyDomGates() {
     var gated = document.querySelectorAll('[data-mts-gate]');
     gated.forEach(function (el) {
       var slug = el.getAttribute('data-mts-gate');
-      var unlocked = hasEntitlement(slug);
+      var excludeMembership = el.getAttribute('data-mts-exclude-membership') === '1';
+      var requiresCoder = el.getAttribute('data-mts-requires-coder') === '1';
+      var unlocked = hasEntitlement(slug, excludeMembership, requiresCoder);
       var lockEl = el.querySelector('[data-mts-lock]');
       var bodyEl = el.querySelector('[data-mts-unlocked]');
       var unlockUrl = el.getAttribute('data-mts-unlock-url');
@@ -165,11 +180,13 @@
     var buyButtons = document.querySelectorAll('[data-mts-buy]');
     buyButtons.forEach(function (btn) {
       var slug = btn.getAttribute('data-mts-buy');
-      var owned = hasEntitlement(slug);
+      var excludeMembership = btn.getAttribute('data-mts-exclude-membership') === '1';
+      var requiresCoder = btn.getAttribute('data-mts-requires-coder') === '1';
+      var owned = hasEntitlement(slug, excludeMembership, requiresCoder);
       btn.hidden = owned;
       btn.style.display = owned ? 'none' : '';
       var bar = btn.closest ? btn.closest('.mwp-book-purchase-bar') : null;
-      if (bar) {
+      if (bar && slug !== 'pro') {
         bar.hidden = owned;
         bar.style.display = owned ? 'none' : '';
       }
@@ -417,6 +434,15 @@
     return firebaseAuth.signOut();
   }
 
+  function resetPassword(email) {
+    return ensureAuth().then(function (auth) {
+      if (!auth) {
+        return Promise.reject(new Error('Firebase Auth is not configured.'));
+      }
+      return auth.sendPasswordResetEmail(email);
+    });
+  }
+
   function buyProduct(productSlug, opts) {
     opts = opts || {};
     var currentUrl = window.location.href.split('#')[0];
@@ -498,6 +524,7 @@
     signInWithGithub: signInWithGithub,
     signInWithEmail: signInWithEmail,
     signUpWithEmail: signUpWithEmail,
+    resetPassword: resetPassword,
     signOut: signOut,
     buyProduct: buyProduct,
     openBillingPortal: openBillingPortal,

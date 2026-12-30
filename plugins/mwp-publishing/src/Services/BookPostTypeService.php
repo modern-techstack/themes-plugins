@@ -504,6 +504,32 @@ final class BookPostTypeService {
 
 		\register_post_meta(
 			self::POST_TYPE,
+			'_mwp_book_exclude_membership',
+			array(
+				'type'              => 'boolean',
+				'single'            => true,
+				'default'           => false,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'rest_sanitize_boolean',
+				'auth_callback'     => static fn(): bool => \current_user_can( 'edit_posts' ),
+			)
+		);
+
+		\register_post_meta(
+			self::POST_TYPE,
+			'_mwp_book_requires_coder',
+			array(
+				'type'              => 'boolean',
+				'single'            => true,
+				'default'           => false,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'rest_sanitize_boolean',
+				'auth_callback'     => static fn(): bool => \current_user_can( 'edit_posts' ),
+			)
+		);
+
+		\register_post_meta(
+			self::POST_TYPE,
 			self::META_LIVE,
 			array(
 				'type'              => 'boolean',

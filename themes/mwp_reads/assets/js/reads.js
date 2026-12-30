@@ -1089,7 +1089,7 @@
           }
 
           return parsePromise.then(function (data) {
-            if (data && Array.isArray(data.sections) && data.sections.length) {
+            if (data && !data.locked && Array.isArray(data.sections) && data.sections.length) {
               writeCachedBook(bookIdKey, bookVersion, responseEtag, data);
             }
             return data;
@@ -1103,6 +1103,15 @@
           if (!sections.length) {
             if (track) {
               track.innerHTML = '<p class="reads-kindle-status">No readable content available.</p>';
+            }
+            return;
+          }
+          if (data && data.locked) {
+            sectionIndex = 0;
+            if (coverUrl) {
+              renderCover();
+            } else {
+              renderSection(0, false);
             }
             return;
           }
@@ -1646,6 +1655,53 @@
     });
     syncCustomiserInputs();
     syncPageTocTitles();
+
+    (function resolveGiftCustomisation() {
+      var giftToken = '';
+      try {
+        giftToken = (new URLSearchParams(window.location.search).get('gift') || '').trim();
+      } catch (_e) {
+        giftToken = '';
+      }
+      if (!giftToken || !/^[A-Za-z0-9_-]{6,32}$/.test(giftToken) || !customiserConfig) {
+        return;
+      }
+      var endpoint = 'https://us-central1-goldlabel-pr0.cloudfunctions.net/resolveBookGift?token=' + encodeURIComponent(giftToken);
+      fetch(endpoint, { method: 'GET', mode: 'cors' })
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (data) {
+          if (!data || !data.ok || !data.values || typeof data.values !== 'object') {
+            return;
+          }
+          var nextValues = {};
+          Object.keys(data.values).forEach(function (k) {
+            if (typeof data.values[k] === 'string' && data.values[k].trim()) {
+              nextValues[k] = data.values[k].trim().slice(0, 60);
+            }
+          });
+          if (Object.keys(nextValues).length > 0) {
+            customiserValues = nextValues;
+            if (customiserKey) {
+              saveJsonStorage(customiserKey, customiserValues);
+            }
+            syncCustomiserInputs();
+            syncPageTocTitles();
+            refreshCustomisedView();
+            scheduleCustomisationTelemetry(true);
+          }
+          trackMtsReadingEvent('book_gift_opened', {
+            bookId: Number(bookId) || 0,
+            bookSlug: bookSlug,
+            bookTitle: bookTitle.slice(0, 200),
+            recipientName: String(data.recipientName || '').slice(0, 120),
+            customisation: serializeCustomiserValues(getCleanCustomiserValues())
+          }, false);
+        })
+        .catch(function () {});
+    }());
+
     dialog.querySelectorAll('[data-kindle-panel-close]').forEach(function (btn) {
       btn.addEventListener('click', closePanels);
     });
@@ -2609,12 +2665,26 @@
 
     window.mwpReadsConfirmSignOut = confirmSignOut;
 
+    function performSignOut(onBeforeRedirect) {
+      var signOutReq =
+        window.mtsAccount && typeof window.mtsAccount.signOut === 'function'
+          ? Promise.resolve(window.mtsAccount.signOut()).catch(function () {
+              return null;
+            })
+          : Promise.resolve(null);
+
+      return Promise.all([signOutReq, resetReadingTelemetry()]).finally(function () {
+        if (typeof onBeforeRedirect === 'function') {
+          onBeforeRedirect();
+        }
+        window.location.href = '/';
+      });
+    }
+
     if (signoutBtn) {
       signoutBtn.addEventListener('click', function () {
         confirmSignOut(function () {
-          if (window.mtsAccount && window.mtsAccount.signOut) {
-            window.mtsAccount.signOut().then(closeDialog);
-          }
+          performSignOut(closeDialog);
         });
       });
     }
@@ -2890,9 +2960,7 @@
       addBookSignout.addEventListener('click', function () {
         closeAddBookMenu();
         confirmSignOut(function () {
-          if (window.mtsAccount && window.mtsAccount.signOut) {
-            window.mtsAccount.signOut();
-          }
+          performSignOut();
         });
       });
     }
@@ -2954,6 +3022,30 @@
       }
     }
 
+    function resetReadingTelemetry() {
+      var snapshot = collectReadingTelemetry();
+      // Export JSON backup disabled for now.
+      // downloadTelemetryBackup(snapshot);
+
+      var resetReq = window.fetch
+        ? window
+            .fetch('/wp-json/mwp-reads/v1/telemetry/reset', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'same-origin',
+              body: JSON.stringify({ client: snapshot }),
+            })
+            .catch(function () {
+              return null;
+            })
+        : Promise.resolve(null);
+
+      return resetReq.finally(function () {
+        clearReadingTelemetry();
+        window.dispatchEvent(new CustomEvent('mwp:telemetry-reset'));
+      });
+    }
+
     function confirmResetTelemetry() {
       var existing = document.getElementById('mwp-telemetry-confirm-backdrop');
       if (existing) existing.remove();
@@ -3002,27 +3094,8 @@
         confirmBtn.addEventListener('click', function () {
           confirmBtn.disabled = true;
           confirmBtn.textContent = 'Resetting…';
-          var snapshot = collectReadingTelemetry();
-          // Export JSON backup disabled for now.
-          // downloadTelemetryBackup(snapshot);
-
-          var resetReq = window.fetch
-            ? window
-                .fetch('/wp-json/mwp-reads/v1/telemetry/reset', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  credentials: 'same-origin',
-                  body: JSON.stringify({ client: snapshot }),
-                })
-                .catch(function () {
-                  return null;
-                })
-            : Promise.resolve(null);
-
-          resetReq.finally(function () {
-            clearReadingTelemetry();
+          resetReadingTelemetry().finally(function () {
             cleanup();
-            window.dispatchEvent(new CustomEvent('mwp:telemetry-reset'));
             window.location.reload();
           });
         });
@@ -3176,9 +3249,7 @@
         if (signoutInline) {
           signoutInline.addEventListener('click', function () {
             confirmSignOut(function () {
-              if (window.mtsAccount && window.mtsAccount.signOut) {
-                window.mtsAccount.signOut();
-              }
+              performSignOut();
             });
           });
         }

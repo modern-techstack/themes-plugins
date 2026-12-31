@@ -539,6 +539,26 @@ function mpw_wordpress_gov_banner_html(): string {
 }
 
 /**
+ * Resolve a published page by path or leaf slug (works for hierarchical child pages).
+ */
+function mpw_wordpress_get_page_by_slug(string $slug): ?\WP_Post {
+    $page = get_page_by_path($slug);
+    if ($page instanceof \WP_Post && $page->post_status === 'publish') {
+        return $page;
+    }
+
+    $matches = get_posts([
+        'name'           => sanitize_title($slug),
+        'post_type'      => 'page',
+        'post_status'    => 'publish',
+        'posts_per_page' => 1,
+        'no_found_rows'  => true,
+    ]);
+
+    return !empty($matches) && $matches[0] instanceof \WP_Post ? $matches[0] : null;
+}
+
+/**
  * Resolve the primary modernisation pathway page across historical slugs.
  *
  * @return \WP_Post|null
@@ -562,13 +582,12 @@ function mpw_wordpress_get_pathway_page(): ?\WP_Post {
  */
 function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
     $cats     = mpw_wordpress_get_active_categories(4);
-    $examples = get_page_by_path('example') ?? get_page_by_path('examples');
     $glossary = get_page_by_path('plain-english-glossary');
     $pathway  = mpw_wordpress_get_pathway_page();
     $pricing  = get_page_by_path('pricing');
     $work     = $include_work ? get_page_by_path('work-with-us') : null;
 
-    $excluded_slugs = ['architecture', 'seo', 'modernise', 'government', 'plain-english'];
+    $excluded_slugs = ['architecture', 'seo', 'modernise', 'government', 'plain-english', 'wordpress'];
     $nav_cats = array_values(array_filter(
         $cats,
         static fn (\WP_Term $cat): bool => !in_array($cat->slug, $excluded_slugs, true)
@@ -576,51 +595,38 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
     ));
     $nav_items = [];
     if ($pathway instanceof \WP_Post) {
-        $pathway_children_defs = [
-            'why-upgrading-beats-starting-from-scratch' => __('Why upgrading beats starting from scratch', 'mpw_wordpress'),
-            'modernise-in-4-steps'                      => __('Modernise in 4 steps', 'mpw_wordpress'),
-            'what-you-own-at-handover'                  => __('What you own at handover', 'mpw_wordpress'),
+        $pathway_url          = (string) get_permalink($pathway->ID);
+        $is_pathway           = is_page($pathway->ID);
+        $about_children       = [
+            [
+                'label'   => __('Free Assessment', 'mpw_wordpress'),
+                'url'     => $pathway_url,
+                'current' => $is_pathway,
+            ],
         ];
-        $pathway_children = [];
-        $child_current    = false;
-        foreach ($pathway_children_defs as $child_slug => $child_fallback_label) {
-            $child_post  = get_page_by_path($child_slug);
-            $is_child    = $child_post instanceof \WP_Post && is_page($child_post->ID);
+        $about_children_defs = [
+            'modernise-in-4-steps'     => __('Modernise in 4 steps', 'mpw_wordpress'),
+            'what-you-own-at-handover' => __('What you own at handover', 'mpw_wordpress'),
+        ];
+        $child_current = false;
+        foreach ($about_children_defs as $child_slug => $child_fallback_label) {
+            $child_post = mpw_wordpress_get_page_by_slug($child_slug);
+            $is_child   = $child_post instanceof \WP_Post && is_page($child_post->ID);
             if ($is_child) {
                 $child_current = true;
             }
-            $pathway_children[] = [
+            $about_children[] = [
                 'label'   => $child_post instanceof \WP_Post ? $child_post->post_title : $child_fallback_label,
                 'url'     => $child_post instanceof \WP_Post ? (string) get_permalink($child_post->ID) : home_url('/' . $child_slug . '/'),
                 'current' => $is_child,
             ];
         }
         $nav_items[] = [
-            'label'         => __('Free', 'mpw_wordpress'),
-            'url'           => (string) get_permalink($pathway->ID),
-            'current'       => is_page($pathway->ID),
+            'label'         => __('About', 'mpw_wordpress'),
+            'url'           => $pathway_url,
+            'current'       => $is_pathway,
             'child_current' => $child_current,
-            'cta'           => true,
-            'outline'       => true,
-            'children'      => $pathway_children,
-        ];
-    }
-    if ($examples instanceof \WP_Post) {
-        $research_url = post_type_exists('research') ? get_post_type_archive_link('research') : '';
-        $research_url = is_string($research_url) && $research_url !== '' ? $research_url : home_url('/research/');
-        $is_research  = is_post_type_archive('research') || is_singular('research');
-        $nav_items[]  = [
-            'label'         => $examples->post_title,
-            'url'           => (string) get_permalink($examples->ID),
-            'current'       => is_page($examples->ID),
-            'child_current' => $is_research,
-            'children'      => [
-                [
-                    'label'   => __('Research', 'mpw_wordpress'),
-                    'url'     => $research_url,
-                    'current' => $is_research,
-                ],
-            ],
+            'children'      => $about_children,
         ];
     }
     foreach (array_slice($nav_cats, 0, 3) as $cat) {
@@ -1035,7 +1041,7 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
         'pricing'                       => __('Pricing', 'mpw_wordpress'),
     ];
     foreach ($start_here_slugs as $slug => $fallback_label) {
-        $pg = get_page_by_path($slug);
+        $pg = mpw_wordpress_get_page_by_slug($slug);
         if (!($pg instanceof \WP_Post)) {
             continue;
         }
@@ -1049,7 +1055,7 @@ add_shortcode('mpw_wordpress_footer', static function (): string {
         'url'   => $plain_english instanceof \WP_Term ? (string) get_category_link($plain_english->term_id) : home_url('/category/plain-english/'),
     ];
 
-    $audit_page = get_page_by_path('government-standard-audit');
+    $audit_page = mpw_wordpress_get_page_by_slug('government-standard-audit');
     $audit_url  = $audit_page instanceof \WP_Post
         ? (string) get_permalink($audit_page->ID)
         : home_url('/government-standard-audit/');
@@ -1527,7 +1533,38 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
 
     $is_get_started = $post_obj->post_type === 'page'
         && in_array($post_obj->post_name, ['free', 'free-assessment', 'get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'], true);
-    $swf_src        = '';
+
+    $child_pages   = [];
+    $sibling_pages = [];
+    $parent_post   = null;
+    if ($post_obj->post_type === 'page') {
+        $child_pages = get_pages([
+            'parent'      => $post_id,
+            'sort_column' => 'menu_order,post_title',
+            'post_status' => 'publish',
+        ]);
+        if (!is_array($child_pages)) {
+            $child_pages = [];
+        }
+
+        if ($post_obj->post_parent > 0) {
+            $parent_candidate = get_post((int) $post_obj->post_parent);
+            if ($parent_candidate instanceof \WP_Post && $parent_candidate->post_status === 'publish') {
+                $parent_post = $parent_candidate;
+            }
+            $raw_siblings = get_pages([
+                'parent'      => (int) $post_obj->post_parent,
+                'sort_column' => 'menu_order,post_title',
+                'post_status' => 'publish',
+            ]);
+            if (is_array($raw_siblings) && count($raw_siblings) > 1) {
+                $sibling_pages = $raw_siblings;
+            }
+        }
+    }
+    $has_page_nav = !empty($child_pages) || !empty($sibling_pages);
+
+    $swf_src = '';
     if (!$is_get_started) {
         $swf_rel  = 'dist/movies/wordpress-skyscraper.swf.js';
         $swf_path = defined('MODERN_FLASH_DIR')
@@ -1566,6 +1603,51 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
                 <figcaption class="mpw-sidebar-featured-caption"><?php echo esc_html($thumb_alt); ?></figcaption>
             <?php endif; ?>
         </figure>
+    <?php endif; ?>
+    <?php if ($has_page_nav) : ?>
+        <nav class="mpw-sidebar-pages" aria-label="<?php esc_attr_e('Related pages', 'mpw_wordpress'); ?>">
+            <?php if (!empty($child_pages)) : ?>
+                <div class="mpw-sidebar-pages__group">
+                    <h2 class="mpw-sidebar-pages__heading"><?php esc_html_e('In this section', 'mpw_wordpress'); ?></h2>
+                    <ul class="mpw-sidebar-pages__list">
+                        <?php foreach ($child_pages as $child_page) : ?>
+                            <li>
+                                <a class="mpw-sidebar-pages__link" href="<?php echo esc_url((string) get_permalink($child_page->ID)); ?>">
+                                    <?php echo esc_html($child_page->post_title); ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+            <?php if (!empty($sibling_pages)) : ?>
+                <div class="mpw-sidebar-pages__group">
+                    <?php if ($parent_post instanceof \WP_Post) : ?>
+                        <h2 class="mpw-sidebar-pages__heading">
+                            <a class="mpw-sidebar-pages__parent-link" href="<?php echo esc_url((string) get_permalink($parent_post->ID)); ?>">
+                                <?php echo esc_html($parent_post->post_title); ?>
+                            </a>
+                        </h2>
+                    <?php else : ?>
+                        <h2 class="mpw-sidebar-pages__heading"><?php esc_html_e('Related pages', 'mpw_wordpress'); ?></h2>
+                    <?php endif; ?>
+                    <ul class="mpw-sidebar-pages__list">
+                        <?php foreach ($sibling_pages as $sibling_page) : ?>
+                            <?php $is_current_sibling = ((int) $sibling_page->ID === $post_id); ?>
+                            <li>
+                                <a
+                                    class="mpw-sidebar-pages__link<?php echo $is_current_sibling ? ' is-current' : ''; ?>"
+                                    href="<?php echo esc_url((string) get_permalink($sibling_page->ID)); ?>"
+                                    <?php echo $is_current_sibling ? 'aria-current="page"' : ''; ?>
+                                >
+                                    <?php echo esc_html($sibling_page->post_title); ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+        </nav>
     <?php endif; ?>
     <?php if ($swf_src !== '') : ?>
         <div class="mpw-flash-skyscraper">
@@ -2903,7 +2985,7 @@ add_filter('mwp_agentic_browsing_llms_content', static function (string $markdow
 
     $lines = ['', '## Key Platform Pages', ''];
     foreach ($pages as $slug => $meta) {
-        $pg  = $slug === 'free' ? $pathway_page : get_page_by_path($slug);
+        $pg  = $slug === 'free' ? $pathway_page : mpw_wordpress_get_page_by_slug($slug);
         $url = $pg instanceof \WP_Post ? (string) get_permalink($pg->ID) : home_url('/' . $slug . '/');
         $lines[] = '- [' . $meta[0] . '](' . $url . '): ' . $meta[1];
     }

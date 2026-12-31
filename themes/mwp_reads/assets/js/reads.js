@@ -1894,19 +1894,34 @@
     });
 
     var openBtns = document.querySelectorAll('[data-reads-open-reader]');
+    var buyBtn = document.querySelector('.reads-book-actions [data-mts-buy]');
 
     var coverTriggers = document.querySelectorAll('.reads-chapter-cover');
-    if (openBtns.length && coverTriggers.length) {
+    if (coverTriggers.length && (openBtns.length || buyBtn)) {
+      var triggerCoverAction = function (e) {
+        if (document.querySelector('[data-reads-open-reader]')) {
+          openDialog(e);
+          return;
+        }
+        var currentBuyBtn = document.querySelector('.reads-book-actions [data-mts-buy]');
+        if (currentBuyBtn) {
+          currentBuyBtn.click();
+        }
+      };
+      var coverLabel = openBtns.length
+        ? 'Open reader'
+        : ((buyBtn && buyBtn.textContent ? buyBtn.textContent.trim() : '') || 'Buy book');
+
       coverTriggers.forEach(function (coverEl) {
         coverEl.classList.add('is-clickable');
         coverEl.setAttribute('role', 'button');
         coverEl.setAttribute('tabindex', '0');
-        coverEl.setAttribute('aria-label', 'Open reader');
-        coverEl.addEventListener('click', openDialog);
+        coverEl.setAttribute('aria-label', coverLabel);
+        coverEl.addEventListener('click', triggerCoverAction);
         coverEl.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openDialog();
+            triggerCoverAction(e);
           }
         });
       });
@@ -3638,37 +3653,13 @@
     return pct !== null ? (pct + '% read') : 'Started';
   }
 
-  function syncCoverProgressIndicator(coverEl, pct) {
+  function syncCoverProgressIndicator(coverEl) {
     if (!coverEl) {
       return;
     }
     var existing = coverEl.querySelector('.reads-cover-progress');
-    if (pct === null || typeof pct !== 'number' || pct <= 0) {
-      if (existing) {
-        existing.remove();
-      }
-      return;
-    }
-    var clamped = Math.max(1, Math.min(100, Math.round(pct)));
-    var isComplete = clamped === 100;
-    if (!existing) {
-      existing = document.createElement('div');
-      existing.innerHTML =
-        '<div class="reads-cover-progress__track" aria-hidden="true">' +
-        '<div class="reads-cover-progress__fill"></div>' +
-        '</div>' +
-        '<span class="reads-cover-progress__label"></span>';
-      coverEl.appendChild(existing);
-    }
-    existing.className = 'reads-cover-progress' + (isComplete ? ' reads-cover-progress--complete' : '');
-    existing.setAttribute('aria-label', clamped + '% read');
-    var labelEl = existing.querySelector('.reads-cover-progress__label');
-    if (labelEl && labelEl.textContent !== clamped + '%') {
-      labelEl.textContent = clamped + '%';
-    }
-    var fillEl = existing.querySelector('.reads-cover-progress__fill');
-    if (fillEl) {
-      fillEl.style.width = clamped + '%';
+    if (existing) {
+      existing.remove();
     }
   }
 

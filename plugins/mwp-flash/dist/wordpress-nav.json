@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-30T19:16:17.964Z",
+  "generatedAt": "2026-12-31T08:10:19.097Z",
   "source": "http://localhost:8080",
   "count": 3,
   "items": [
     {
-      "label": "Free",
+      "label": "About",
       "path": "/free/",
       "url": "/free/",
-      "cta": true
+      "cta": false
     },
     {
-      "label": "Example",
-      "path": "/example/",
-      "url": "/example/",
+      "label": "Examples",
+      "path": "/category/examples/",
+      "url": "/category/examples/",
       "cta": false
     },
     {

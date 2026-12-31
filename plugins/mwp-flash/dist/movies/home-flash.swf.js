@@ -9099,8 +9099,8 @@ const vi = ({
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: r ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
-              color: r ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+              backgroundColor: "#ffffff",
+              color: "var(--mpw-color-charcoal-1, #1e1e1e)",
               fontSize: "1.05rem",
               fontWeight: 700,
               transition: "background-color 0.15s ease, color 0.15s ease"
@@ -11130,7 +11130,7 @@ const Bi = ({
                   style: {
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
+                    justifyContent: "flex-start",
                     gap: "0.5rem",
                     width: "100%",
                     marginTop: "0.3rem"
@@ -11140,27 +11140,49 @@ const Bi = ({
                       "button",
                       {
                         type: "button",
-                        "data-menu-share": "",
-                        onMouseEnter: () => v(!0),
-                        onMouseLeave: () => v(!1),
-                        onClick: () => G(!0),
-                        "aria-label": "Share",
-                        title: "Share",
+                        "data-hero-explore": !0,
+                        onMouseEnter: () => g(!0),
+                        onMouseLeave: () => g(!1),
+                        onClick: T,
+                        "aria-label": "Skip intro",
+                        title: "Skip intro",
                         style: {
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
                           padding: "0.6rem",
                           borderRadius: "10px",
-                          backgroundColor: $ ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+                          backgroundColor: b ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
                           border: "none",
-                          color: $ ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
+                          color: b ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
                           boxShadow: "none",
                           cursor: "pointer",
                           boxSizing: "border-box",
                           transition: "background-color 0.15s ease, color 0.15s ease"
                         },
-                        children: /* @__PURE__ */ o(u1, { size: 19 })
+                        children: /* @__PURE__ */ u(
+                          "svg",
+                          {
+                            width: "19",
+                            height: "19",
+                            viewBox: "0 0 24 24",
+                            fill: "none",
+                            stroke: "currentColor",
+                            strokeWidth: "2",
+                            strokeLinecap: "round",
+                            strokeLinejoin: "round",
+                            "aria-hidden": "true",
+                            style: {
+                              display: "block",
+                              color: b ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
+                              transition: "color 0.15s ease"
+                            },
+                            children: [
+                              /* @__PURE__ */ o("line", { x1: "18", y1: "6", x2: "6", y2: "18" }),
+                              /* @__PURE__ */ o("line", { x1: "6", y1: "6", x2: "18", y2: "18" })
+                            ]
+                          }
+                        )
                       }
                     ),
                     /* @__PURE__ */ o(
@@ -11216,49 +11238,27 @@ const Bi = ({
                       "button",
                       {
                         type: "button",
-                        "data-hero-explore": !0,
-                        onMouseEnter: () => g(!0),
-                        onMouseLeave: () => g(!1),
-                        onClick: T,
-                        "aria-label": "Skip intro",
-                        title: "Skip intro",
+                        "data-menu-share": "",
+                        onMouseEnter: () => v(!0),
+                        onMouseLeave: () => v(!1),
+                        onClick: () => G(!0),
+                        "aria-label": "Share",
+                        title: "Share",
                         style: {
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
                           padding: "0.6rem",
                           borderRadius: "10px",
-                          backgroundColor: b ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
+                          backgroundColor: $ ? "var(--mpw-color-charcoal-1, #1e1e1e)" : "#ffffff",
                           border: "none",
-                          color: b ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
+                          color: $ ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
                           boxShadow: "none",
                           cursor: "pointer",
                           boxSizing: "border-box",
                           transition: "background-color 0.15s ease, color 0.15s ease"
                         },
-                        children: /* @__PURE__ */ u(
-                          "svg",
-                          {
-                            width: "19",
-                            height: "19",
-                            viewBox: "0 0 24 24",
-                            fill: "none",
-                            stroke: "currentColor",
-                            strokeWidth: "2",
-                            strokeLinecap: "round",
-                            strokeLinejoin: "round",
-                            "aria-hidden": "true",
-                            style: {
-                              display: "block",
-                              color: b ? "#ffffff" : "var(--mpw-color-charcoal-1, #1e1e1e)",
-                              transition: "color 0.15s ease"
-                            },
-                            children: [
-                              /* @__PURE__ */ o("line", { x1: "18", y1: "6", x2: "6", y2: "18" }),
-                              /* @__PURE__ */ o("line", { x1: "6", y1: "6", x2: "18", y2: "18" })
-                            ]
-                          }
-                        )
+                        children: /* @__PURE__ */ o(u1, { size: 19 })
                       }
                     )
                   ]

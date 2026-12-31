@@ -2525,8 +2525,8 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
                 __('Full Site Editing & theme.json v3 architecture', 'mpw_wordpress'),
                 __('Zero Trust security, WCAG 2.2 AA & agentic discovery', 'mpw_wordpress'),
             ],
-            'cta_label'   => __('Learn', 'mpw_wordpress'),
-            'cta_url'     => $is_local ? 'http://localhost:8083/books/modern-wordpress' : 'https://modern-publishing.pro/books/modern-wordpress',
+            'cta_label'   => __('Checkout', 'mpw_wordpress'),
+            'cta_url'     => $is_local ? 'http://localhost:3840/checkout?product=book-modern-wordpress' : 'https://modern-techstack.pro/checkout?product=book-modern-wordpress',
             'cta_icon'    => 'bag',
             'accordion'   => __('What\'s included', 'mpw_wordpress'),
             'external'    => false,
@@ -2680,19 +2680,23 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
 add_shortcode('mpw_wordpress_get_started_split', static function (): string {
     $objections = [
         [
-            'q' => __('"Touching it will break our Google rankings"', 'mpw_wordpress'),
+            'q' => __('"It\'ll break our live site"', 'mpw_wordpress'),
+            'a' => __('Nothing is touched on your live server until the new build passes automated checks and side-by-side testing in staging. Your existing site stays online with zero downtime during the work, and the cutover is clean and reversible.', 'mpw_wordpress'),
+        ],
+        [
+            'q' => __('"We\'ll lose our Google rankings"', 'mpw_wordpress'),
             'a' => __('Every live URL, redirect rule, taxonomy, and metadata field is mapped and parity-checked before a single template changes. You keep your domain, your permalinks, and your rankings.', 'mpw_wordpress'),
         ],
         [
-            'q' => __('"Our editors will have to relearn a new CMS"', 'mpw_wordpress'),
+            'q' => __('"We\'ll have to relearn the CMS"', 'mpw_wordpress'),
             'a' => __('They keep the exact WordPress dashboard and editor they already know. The tidy-up happens underneath in the theme, plugins, and PHP runtime.', 'mpw_wordpress'),
         ],
         [
-            'q' => __('"It\'ll drag on for six months and blow the budget"', 'mpw_wordpress'),
+            'q' => __('"It\'ll drag on and blow the budget"', 'mpw_wordpress'),
             'a' => __('Managed Modernisation is a fixed-scope upgrade, built in an isolated Docker staging environment whilst your live site keeps running.', 'mpw_wordpress'),
         ],
         [
-            'q' => __('"We\'ll just be locked into another agency"', 'mpw_wordpress'),
+            'q' => __('"We\'ll be locked into another agency"', 'mpw_wordpress'),
             'a' => __('Everything ships in your own Git repository and portable Docker containers. Host it where you like, hand it to any PHP engineer, zero proprietary lock-in.', 'mpw_wordpress'),
         ],
     ];

@@ -1205,17 +1205,11 @@ function mwp_reads_book_action_row_html(int $book_id): string {
         $exclude_membership = mwp_reads_book_excludes_membership($book_id);
         $requires_coder     = mwp_reads_book_requires_coder($book_id);
 
-        $read_icon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            . '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>'
-            . '<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>'
-            . '</svg>';
-
         ob_start();
         ?>
         <div class="reads-book-actions" data-mts-gate="<?php echo esc_attr($product_slug); ?>" data-mts-unlock-url="<?php echo esc_url($unlock_url); ?>"<?php echo $exclude_membership ? ' data-mts-exclude-membership="1"' : ''; ?><?php echo $requires_coder ? ' data-mts-requires-coder="1"' : ''; ?> style="margin-bottom:1rem;">
           <div data-mts-lock style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
-            <button type="button" class="reads-btn" data-reads-open-reader><?php echo $read_icon; ?> Read</button>
-            <button type="button" class="reads-btn reads-btn--secondary" data-mts-buy="<?php echo esc_attr($product_slug); ?>" data-mts-book="<?php echo esc_attr($product_slug); ?>"<?php echo $exclude_membership ? ' data-mts-exclude-membership="1"' : ''; ?><?php echo $requires_coder ? ' data-mts-requires-coder="1"' : ''; ?> data-mts-owned-label="Unlocked"><?php echo esc_html($buy_label); ?></button>
+            <button type="button" class="reads-btn" data-mts-buy="<?php echo esc_attr($product_slug); ?>" data-mts-book="<?php echo esc_attr($product_slug); ?>"<?php echo $exclude_membership ? ' data-mts-exclude-membership="1"' : ''; ?><?php echo $requires_coder ? ' data-mts-requires-coder="1"' : ''; ?> data-mts-owned-label="Unlocked"><?php echo esc_html($buy_label); ?></button>
           </div>
           <div data-mts-unlocked hidden style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;"></div>
         </div>
@@ -1607,8 +1601,9 @@ add_shortcode('mwp_reads_book_detail', static function (): string {
     $subtitle     = (string) get_post_meta($post_id, '_mwp_book_subtitle', true);
     $author       = (string) get_post_meta($post_id, '_mwp_book_author', true) ?: 'Modern Publishing';
     $year         = (string) get_post_meta($post_id, '_mwp_book_year', true) ?: '2026';
-    $actions_html = mwp_reads_book_action_row_html($post_id);
-    $toc_chapters = mwp_reads_resolve_book_toc($post_id);
+    $actions_html        = mwp_reads_book_action_row_html($post_id);
+    $is_locked_paid_book = mwp_reads_book_price($post_id) > 0 && !mwp_reads_can_open_reader($post_id);
+    $toc_chapters        = $is_locked_paid_book ? [] : mwp_reads_resolve_book_toc($post_id);
     $cover_html   = has_post_thumbnail($post_id)
         ? get_the_post_thumbnail($post_id, 'medium', ['alt' => $title . ' cover'])
         : '';

@@ -832,6 +832,40 @@ body.reads-flash-intro-active .reads-hero-flash-section {
   margin-top: 1rem;
 }
 
+#mwp-account-sidebar-profile .mwp-account-profile {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+#mwp-account-sidebar-profile .mwp-account-avatar {
+  width: 160px;
+  height: 160px;
+}
+
+#mwp-account-sidebar-profile .mwp-account-avatar--initial {
+  font-size: 3.75rem;
+}
+
+#mwp-account-sidebar-profile .mwp-account-profile__meta {
+  align-items: center;
+  width: 100%;
+}
+
+#mwp-account-sidebar-profile .mwp-account-profile__meta strong {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+#mwp-account-sidebar-profile .mwp-account-name-row {
+  justify-content: center;
+}
+
 .mwp-account-avatar {
   width: 112px;
   height: 112px;
@@ -932,6 +966,90 @@ body.reads-flash-intro-active .reads-hero-flash-section {
   font-size: 0.875rem;
   color: #64748B;
   word-break: break-word;
+}
+
+.mwp-account-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mwp-account-name-edit-btn {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+}
+
+.mwp-account-name-icon-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mwp-account-name-icon-btn:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.mwp-account-name-icon-btn:focus-visible {
+  outline: 2px solid #3858E9;
+  outline-offset: 2px;
+}
+
+.mwp-account-name-form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.mwp-account-name-input {
+  min-width: 180px;
+  max-width: 100%;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: #0F172A;
+  background: #FFFFFF;
+}
+
+.mwp-account-name-input:focus-visible {
+  outline: 2px solid #3858E9;
+  outline-offset: 1px;
+}
+
+.mwp-account-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mwp-account-badge--pro {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+
+.mwp-account-badge--free {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
 }
 
 .mwp-account-accordion {
@@ -1691,7 +1809,7 @@ article.reads-panel .reads-chapter-crumb {
 
 .reads-progress__bar {
   height: 100%;
-  background-color: #3858E9;
+  background-color: #22C55E;
 }
 
 /* Compact Book Rows in Left Sidebar */

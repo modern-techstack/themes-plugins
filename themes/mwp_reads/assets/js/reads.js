@@ -3653,13 +3653,53 @@
     return pct !== null ? (pct + '% read') : 'Started';
   }
 
-  function syncCoverProgressIndicator(coverEl) {
+  function isSpecialCourseBook(el) {
+    if (!el) {
+      return false;
+    }
+    var slug = String(el.getAttribute('data-book-slug') || '').trim().toLowerCase();
+    if (slug === 'modern-flash' || slug === 'modern-wordpress') {
+      return true;
+    }
+    var href = el.getAttribute('href') || '';
+    if (!href && el.querySelector) {
+      var link = el.querySelector('a[href]');
+      href = link ? (link.getAttribute('href') || '') : '';
+    }
+    return /\/book\/(modern-flash|modern-wordpress)(?:\/|$)/i.test(href);
+  }
+
+  function syncCoverProgressIndicator(coverEl, pct) {
     if (!coverEl) {
       return;
     }
     var existing = coverEl.querySelector('.reads-cover-progress');
-    if (existing) {
-      existing.remove();
+    if (pct === null || typeof pct !== 'number' || pct <= 0) {
+      if (existing) {
+        existing.remove();
+      }
+      return;
+    }
+    var clamped = Math.max(1, Math.min(100, Math.round(pct)));
+    var isComplete = clamped === 100;
+    if (!existing) {
+      existing = document.createElement('div');
+      existing.innerHTML =
+        '<div class="reads-cover-progress__track" aria-hidden="true">' +
+        '<div class="reads-cover-progress__fill"></div>' +
+        '</div>' +
+        '<span class="reads-cover-progress__label"></span>';
+      coverEl.appendChild(existing);
+    }
+    existing.className = 'reads-cover-progress' + (isComplete ? ' reads-cover-progress--complete' : '');
+    existing.setAttribute('aria-label', clamped + '% read');
+    var labelEl = existing.querySelector('.reads-cover-progress__label');
+    if (labelEl && labelEl.textContent !== clamped + '%') {
+      labelEl.textContent = clamped + '%';
+    }
+    var fillEl = existing.querySelector('.reads-cover-progress__fill');
+    if (fillEl) {
+      fillEl.style.width = clamped + '%';
     }
   }
 
@@ -3688,7 +3728,7 @@
           if (existingPill) {
             existingPill.remove();
           }
-          syncCoverProgressIndicator(coverWrap, pct);
+          syncCoverProgressIndicator(coverWrap, isSpecialCourseBook(item) ? null : pct);
         }
         strip.appendChild(item);
       });
@@ -3726,7 +3766,7 @@
           }
         }
         if (cardCoverWrap) {
-          syncCoverProgressIndicator(cardCoverWrap, pct);
+          syncCoverProgressIndicator(cardCoverWrap, isSpecialCourseBook(card) ? null : pct);
         }
 
         var titleEl = card.querySelector('.reads-book-card__title');
@@ -3758,7 +3798,8 @@
     var dialog = document.getElementById('reads-cover-dialog');
     var pageBookId = dialog ? dialog.getAttribute('data-book-id') : '';
     if (pageBookId) {
-      var pagePct = startedMap[pageBookId] ? getBookProgressPercent(pageBookId) : null;
+      var isSpecialPage = isSpecialCourseBook(dialog) || /\/book\/(modern-flash|modern-wordpress)(?:\/|$)/i.test(window.location.pathname);
+      var pagePct = !isSpecialPage && startedMap[pageBookId] ? getBookProgressPercent(pageBookId) : null;
       Array.prototype.slice.call(scope.querySelectorAll('.reads-chapter-cover')).forEach(function (coverEl) {
         syncCoverProgressIndicator(coverEl, pagePct);
       });

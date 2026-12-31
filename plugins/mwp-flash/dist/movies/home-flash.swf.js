@@ -9091,17 +9091,17 @@ const vi = ({
           "span",
           {
             style: {
-              width: "40px",
-              height: "40px",
+              width: "80px",
+              height: "80px",
               borderRadius: "50%",
               overflow: "hidden",
               flexShrink: 0,
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: "#ffffff",
-              color: "var(--mpw-color-charcoal-1, #1e1e1e)",
-              fontSize: "1.05rem",
+              backgroundColor: "transparent",
+              color: "inherit",
+              fontSize: "2rem",
               fontWeight: 700,
               transition: "background-color 0.15s ease, color 0.15s ease"
             },

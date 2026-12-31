@@ -734,8 +734,8 @@ add_shortcode('mwp_reads_inline_signin_panel', static function (): string {
         </div>
 
         <div data-mts-inline-signed-in hidden>
-          <h2 class="reads-section-title" style="margin:0 0 0.5rem;">Author Account</h2>
-          <p class="reads-signin-dialog__copy" style="margin:0 0 0.9rem;">Signed in as <strong data-mts-inline-email></strong></p>
+          <div id="mwp-account-sidebar-profile"></div>
+          <div id="mwp-account-sidebar-role" style="margin:0 0 1rem;"></div>
           <div style="display:flex;flex-direction:column;gap:0.55rem;">
             <a class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" href="<?php echo esc_url(home_url('/account/')); ?>">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -743,11 +743,7 @@ add_shortcode('mwp_reads_inline_signin_panel', static function (): string {
             </a>
             <a class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" href="<?php echo esc_url(home_url('/upload/')); ?>">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span>Upload</span>
-            </a>
-            <a class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" href="<?php echo esc_url(home_url('/submissions/')); ?>">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span>Submissions</span>
+              <span>Upload Book</span>
             </a>
             <button type="button" class="reads-btn reads-btn--ghost" style="width:100%;justify-content:flex-start;" data-mts-inline-signout>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -1175,12 +1171,12 @@ function mwp_reads_book_unlocked_actions_html(int $book_id, bool $force_allow = 
     ob_start();
     if ($can_read && ('' !== $epub_url || $has_chapters)) : ?>
       <button type="button" class="reads-btn" data-reads-open-reader><?php echo $read_icon; ?> <?php echo esc_html($read_label); ?></button>
-      <button type="button" class="reads-btn reads-btn--secondary" data-reads-stop-reading data-book-id="<?php echo (int) $book_id; ?>" data-home-url="<?php echo esc_url(home_url('/')); ?>" hidden>Stop reading</button>
+      <button type="button" class="reads-btn reads-btn--secondary" data-reads-stop-reading data-book-id="<?php echo (int) $book_id; ?>" data-home-url="<?php echo esc_url(home_url('/')); ?>" aria-label="Stop reading" title="Stop reading" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button>
     <?php endif;
     echo $download_html;
     echo $repo_html;
     if ('' !== $amazon) : ?>
-      <a class="reads-btn reads-btn--secondary" style="margin-left:0.35rem;" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Buy</a>
+      <a class="reads-btn reads-btn--secondary" style="margin-left:0.35rem;" href="<?php echo esc_url($amazon); ?>" target="_blank" rel="noopener noreferrer"><?php echo $amazon_icon; ?> Amazon</a>
     <?php endif;
     return mwp_reads_clean_html((string) ob_get_clean());
 }

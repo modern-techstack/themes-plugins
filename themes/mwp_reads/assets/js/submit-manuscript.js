@@ -133,6 +133,14 @@
     '</svg>';
 
   function renderSignedOutGate() {
+    var sidebarProfileRoot = document.getElementById('mwp-account-sidebar-profile');
+    if (sidebarProfileRoot) {
+      sidebarProfileRoot.innerHTML = '';
+    }
+    var sidebarRoleRoot = document.getElementById('mwp-account-sidebar-role');
+    if (sidebarRoleRoot) {
+      sidebarRoleRoot.innerHTML = '';
+    }
     if (document.querySelector('[data-mwp-inline-signin-panel]')) {
       var contextMsg = submissionsRoot
         ? 'Sign in with your Modern account using the Author Account panel to view your submissions.'
@@ -457,7 +465,7 @@
       '<div id="mwp-sub-feedback" class="mwp-submit-banner" role="status" aria-live="polite" hidden></div>' +
       '<div class="mwp-submit-actions">' +
       '<button type="submit" id="mwp-sub-btn" class="mwp-submit-btn">Upload manuscript</button>' +
-      '<a class="mwp-submit-link" href="/submissions/">Submissions</a>' +
+      '<a class="mwp-submit-link" href="/account/">Account &amp; submissions</a>' +
       '</div>' +
       '</form>';
 
@@ -726,7 +734,7 @@
           docRef
             .set(payload)
             .then(function () {
-              window.location.assign('/submissions/?submitted=1');
+              window.location.assign('/account/?submitted=1');
             })
             .catch(function (err) {
               submitBtn.disabled = false;
@@ -740,7 +748,8 @@
     });
   }
 
-  function renderSubmissionsPage(firebase, user) {
+  function mountSubmissionsSection(container, firebase, user, includeHeading) {
+    if (!container) return;
     var params = new URLSearchParams(window.location.search);
     var justSubmitted = params.get('submitted') === '1';
     var bannerHtml = justSubmitted
@@ -752,14 +761,18 @@
         '</div>' +
         '</div>'
       : '';
+    var headingHtml = includeHeading
+      ? '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Submissions</h2>'
+      : '';
 
-    submissionsRoot.innerHTML =
+    container.innerHTML =
+      headingHtml +
       bannerHtml +
       '<div id="mwp-sub-delete-feedback" class="mwp-submit-banner" role="status" aria-live="polite" hidden></div>' +
       '<div id="mwp-sub-list"><p class="mwp-submit-muted">Loading your submissions\u2026</p></div>';
 
-    var listEl = document.getElementById('mwp-sub-list');
-    var deleteFeedback = document.getElementById('mwp-sub-delete-feedback');
+    var listEl = container.querySelector('#mwp-sub-list');
+    var deleteFeedback = container.querySelector('#mwp-sub-delete-feedback');
     var db = firebase.firestore();
     var deleteCallable = firebase.functions().httpsCallable('deleteManuscriptSubmission');
 
@@ -815,6 +828,9 @@
             var bMs = bTs && typeof bTs.toMillis === 'function' ? bTs.toMillis() : Number.MAX_SAFE_INTEGER;
             return bMs - aMs;
           });
+          if (includeHeading) {
+            container.hidden = !docs.length;
+          }
           renderSubmissionsList(listEl, docs, handleDeleteSubmission);
         },
         function (err) {
@@ -825,6 +841,10 @@
             '<p class="mwp-submit-muted">Unable to load your submissions right now.</p>';
         },
       );
+  }
+
+  function renderSubmissionsPage(firebase, user) {
+    mountSubmissionsSection(submissionsRoot, firebase, user, false);
   }
 
   function formatTimestamp(ts) {
@@ -1093,11 +1113,11 @@
       });
 
     if (!bookIds.length) {
-      container.innerHTML =
-        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
-        '<p class="mwp-submit-muted" style="margin:0;">No books started yet.</p>';
+      container.hidden = true;
+      container.innerHTML = '';
       return;
     }
+    container.hidden = false;
 
     var metaCache = cachedMetaById || {};
 
@@ -1140,18 +1160,20 @@
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
             titleHtml +
             '<div style="display:inline-flex;align-items:center;gap:0.5rem;">' +
-            '<span style="font-size:0.8125rem;font-weight:600;color:#3858E9;">' + pct + '%</span>' +
+            '<span style="font-size:0.8125rem;font-weight:600;color:#15803D;">' + pct + '%</span>' +
             '<button type="button" class="reads-btn reads-btn--secondary" data-remove-book-telemetry="' +
             escapeHtml(id) +
             '" data-book-title="' +
             escapeHtml(title) +
             '" aria-label="Stop reading ' +
             escapeHtml(title) +
-            '" title="Stop reading" style="padding:0.25rem 0.6rem;font-size:0.75rem;">Stop reading</button>' +
+            '" title="Stop reading" style="padding:0.25rem 0.45rem;display:inline-flex;align-items:center;justify-content:center;">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>' +
+            '</button>' +
             '</div>' +
             '</div>' +
             '<div style="width:100%;height:6px;background:#E2E8F0;border-radius:999px;overflow:hidden;">' +
-            '<div style="width:' + pct + '%;height:100%;background:#3858E9;border-radius:999px;"></div>' +
+            '<div style="width:' + pct + '%;height:100%;background:#22C55E;border-radius:999px;"></div>' +
             '</div>' +
             (chapter
               ? '<div style="font-size:0.8125rem;color:#334155;">Current chapter: ' + escapeHtml(chapter) + '</div>'
@@ -1167,8 +1189,11 @@
 
       container.innerHTML =
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin:0 0 0.5rem;">' +
-        '<h2 class="reads-section-title" style="margin:0;font-size:1.05rem;">Reading progress</h2>' +
-        '<button type="button" class="reads-btn reads-btn--secondary" data-stop-reading-all style="padding:0.3rem 0.7rem;font-size:0.75rem;">Stop reading all</button>' +
+        '<h2 class="reads-section-title" style="margin:0;font-size:1.05rem;">Reading</h2>' +
+        '<button type="button" class="reads-btn reads-btn--secondary" data-stop-reading-all aria-label="Stop reading all" title="Stop reading all" style="padding:0.3rem 0.6rem;font-size:0.75rem;display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>' +
+        '<span>All</span>' +
+        '</button>' +
         '</div>' +
         '<div class="mwp-account-details" style="margin-top:0;">' +
         itemsHtml +
@@ -1350,11 +1375,11 @@
 
     var keys = Object.keys(entriesByKey);
     if (!keys.length) {
-      container.innerHTML =
-        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Book customisations</h2>' +
-        '<p class="mwp-submit-muted" style="margin:0;">No customised books saved yet.</p>';
+      container.hidden = true;
+      container.innerHTML = '';
       return;
     }
+    container.hidden = false;
 
     var renderList = function (metaById) {
       var rowsHtml = keys
@@ -1500,6 +1525,106 @@
       .catch(function () {});
   }
 
+  function formatBookSlugTitle(slug) {
+    return String(slug || '')
+      .split('-')
+      .filter(Boolean)
+      .map(function (part) {
+        return part.charAt(0).toUpperCase() + part.slice(1);
+      })
+      .join(' ');
+  }
+
+  function renderAccountMembership(container, userData, fallbackEmail) {
+    if (!container) return;
+    var data = userData && typeof userData === 'object' ? userData : {};
+    var role = typeof data.role === 'string' ? data.role.trim().toLowerCase() : '';
+    var emailText =
+      (typeof data.email === 'string' && data.email.trim()) ||
+      (typeof fallbackEmail === 'string' && fallbackEmail.trim()) ||
+      'Not set';
+    var entitlements = data.entitlements && typeof data.entitlements === 'object' ? data.entitlements : {};
+    var hasProEntitlement = entitlements.pro === true || entitlements.membership === true;
+    var effectiveRole = role || (hasProEntitlement ? 'pro' : 'customer');
+
+    var isElevated = effectiveRole !== 'customer';
+    var badgeClass = isElevated ? 'mwp-account-badge mwp-account-badge--pro' : 'mwp-account-badge mwp-account-badge--free';
+    var badgeText = effectiveRole.charAt(0).toUpperCase() + effectiveRole.slice(1);
+
+    container.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
+      '<span style="font-size:0.875rem;color:#334155;word-break:break-word;">' + escapeHtml(emailText) + '</span>' +
+      '<span class="' + badgeClass + '">' + escapeHtml(badgeText) + '</span>' +
+      '</div>';
+  }
+
+  function renderAccountBoughtBooks(container, userData) {
+    if (!container) return;
+    var data = userData && typeof userData === 'object' ? userData : {};
+    var entitlements = data.entitlements && typeof data.entitlements === 'object' ? data.entitlements : {};
+    var boughtSlugs = Object.keys(entitlements)
+      .filter(function (k) {
+        return entitlements[k] === true && k.indexOf('book-') === 0 && k.length > 5;
+      })
+      .map(function (k) {
+        return k.slice('book-'.length);
+      });
+
+    if (!boughtSlugs.length) {
+      container.hidden = true;
+      container.innerHTML = '';
+      return;
+    }
+    container.hidden = false;
+
+    var renderList = function (metaBySlug) {
+      var rowsHtml = boughtSlugs
+        .map(function (slug) {
+          var meta = metaBySlug[slug] || {};
+          var title = meta.title || formatBookSlugTitle(slug) || slug;
+          var link = meta.link || ('/book/' + encodeURIComponent(slug) + '/');
+          return (
+            '<div class="mwp-account-details__row" style="grid-template-columns:1fr;gap:0.35rem;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">' +
+            '<a href="' + escapeHtml(link) + '" style="font-weight:600;color:#0F172A;text-decoration:none;">' + escapeHtml(title) + '</a>' +
+            '<span class="mwp-account-badge mwp-account-badge--pro">Owned</span>' +
+            '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+
+      container.innerHTML =
+        '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Bought books</h2>' +
+        '<div class="mwp-account-details" style="margin-top:0;">' +
+        rowsHtml +
+        '</div>';
+    };
+
+    var metaCache = {};
+    renderList(metaCache);
+
+    fetch('/wp-json/wp/v2/book?slug=' + encodeURIComponent(boughtSlugs.join(',')) + '&per_page=100&_fields=id,slug,title,link', {
+      credentials: 'same-origin',
+    })
+      .then(function (res) {
+        return res.ok ? res.json() : [];
+      })
+      .then(function (books) {
+        if (!Array.isArray(books) || !books.length) return;
+        books.forEach(function (b) {
+          if (b && b.slug) {
+            metaCache[String(b.slug)] = {
+              title: decodeHtmlText(b.title && b.title.rendered ? b.title.rendered : ''),
+              link: b.link || '',
+            };
+          }
+        });
+        renderList(metaCache);
+      })
+      .catch(function () {});
+  }
+
   function renderAccountPage(firebase, user) {
     var db = firebase.firestore();
     db.collection('mts_users')
@@ -1524,34 +1649,57 @@
           '</span>' +
           '</button>' +
           '<div class="mwp-account-profile__meta">' +
-          '<strong>' + escapeHtml(displayName) + '</strong>' +
-          '<span>' + escapeHtml(email) + '</span>' +
+          '<div class="mwp-account-name-row" id="mwp-account-name-row">' +
+          '<strong id="mwp-account-display-name">' + escapeHtml(displayName) + '</strong>' +
+          '<button type="button" class="mwp-account-name-icon-btn" id="mwp-account-name-edit-btn" aria-label="Edit display name" title="Edit display name">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
+          '</button>' +
+          '</div>' +
+          '<form class="mwp-account-name-form" id="mwp-account-name-form" hidden>' +
+          '<label class="screen-reader-text" for="mwp-account-name-input">Display name</label>' +
+          '<input type="text" class="mwp-account-name-input" id="mwp-account-name-input" maxlength="80" autocomplete="name" value="' + escapeHtml(displayName === 'Not set' ? '' : displayName) + '" />' +
+          '<button type="submit" class="reads-btn mwp-account-name-edit-btn" id="mwp-account-name-save-btn">Save</button>' +
+          '<button type="button" class="reads-btn reads-btn--secondary mwp-account-name-edit-btn" id="mwp-account-name-cancel-btn">Cancel</button>' +
+          '</form>' +
           '<input type="file" id="mwp-account-avatar-input" accept="image/*" hidden />' +
           '</div>' +
           '</div>' +
           '<p class="mwp-account-avatar-status" id="mwp-account-avatar-status" role="status" hidden></p>';
 
+        var sidebarProfileRoot = document.getElementById('mwp-account-sidebar-profile');
+        var sidebarRoleRoot = document.getElementById('mwp-account-sidebar-role');
+        if (sidebarProfileRoot) {
+          sidebarProfileRoot.innerHTML = avatarHtml;
+        }
         accountRoot.innerHTML =
-          avatarHtml +
-          '<div id="mwp-account-reading-progress" style="margin:1.25rem 0 0;">' +
-          '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Reading progress</h2>' +
-          '<p class="mwp-submit-muted">Loading reading progress…</p>' +
-          '</div>' +
-          '<div id="mwp-account-book-customisations" style="margin:1.25rem 0 0;">' +
-          '<h2 class="reads-section-title" style="margin:0 0 0.5rem;font-size:1.05rem;">Book customisations</h2>' +
-          '<p class="mwp-submit-muted">Loading book customisations…</p>' +
-          '</div>';
+          (sidebarProfileRoot ? '' : avatarHtml) +
+          (sidebarRoleRoot ? '' : '<div id="mwp-account-membership"' + (sidebarProfileRoot ? '' : ' style="margin:1.25rem 0 0;"') + '></div>') +
+          '<div id="mwp-account-bought-books"' + (sidebarRoleRoot ? '' : ' style="margin:1.25rem 0 0;"') + ' hidden></div>' +
+          '<div id="mwp-account-reading-progress" style="margin:1.25rem 0 0;" hidden></div>' +
+          '<div id="mwp-account-book-customisations" style="margin:1.25rem 0 0;" hidden></div>' +
+          '<div id="mwp-account-submissions" style="margin:1.25rem 0 0;" hidden></div>';
 
+        renderAccountMembership(sidebarRoleRoot || document.getElementById('mwp-account-membership'), data, user.email || '');
+        renderAccountBoughtBooks(document.getElementById('mwp-account-bought-books'), data);
         renderAccountReadingProgress(document.getElementById('mwp-account-reading-progress'));
         renderAccountBookCustomisations(
           document.getElementById('mwp-account-book-customisations'),
           data && data.telemetry ? data.telemetry : null
         );
+        mountSubmissionsSection(document.getElementById('mwp-account-submissions'), firebase, user, true);
 
         var avatarBtn = document.getElementById('mwp-account-avatar-btn');
         var avatarInput = document.getElementById('mwp-account-avatar-input');
         var avatarStatus = document.getElementById('mwp-account-avatar-status');
+        var nameRow = document.getElementById('mwp-account-name-row');
+        var nameTextEl = document.getElementById('mwp-account-display-name');
+        var nameEditBtn = document.getElementById('mwp-account-name-edit-btn');
+        var nameForm = document.getElementById('mwp-account-name-form');
+        var nameInput = document.getElementById('mwp-account-name-input');
+        var nameSaveBtn = document.getElementById('mwp-account-name-save-btn');
+        var nameCancelBtn = document.getElementById('mwp-account-name-cancel-btn');
         var avatarBusy = false;
+        var nameBusy = false;
 
         function setAvatarStatus(kind, message) {
           if (!avatarStatus) return;
@@ -1564,6 +1712,87 @@
           avatarStatus.hidden = false;
           avatarStatus.textContent = message;
           avatarStatus.className = 'mwp-account-avatar-status' + (kind === 'error' ? ' is-error' : kind === 'success' ? ' is-success' : '');
+        }
+
+        function setNameEditing(editing) {
+          if (!nameRow || !nameForm) return;
+          nameRow.hidden = editing;
+          nameForm.hidden = !editing;
+          if (editing && nameInput) {
+            nameInput.value = displayName === 'Not set' ? '' : displayName;
+            nameInput.focus();
+            nameInput.select();
+          }
+        }
+
+        if (nameEditBtn) {
+          nameEditBtn.addEventListener('click', function () {
+            if (nameBusy) return;
+            setAvatarStatus('', '');
+            setNameEditing(true);
+          });
+        }
+        if (nameCancelBtn) {
+          nameCancelBtn.addEventListener('click', function () {
+            if (nameBusy) return;
+            setNameEditing(false);
+          });
+        }
+        if (nameForm) {
+          nameForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (nameBusy || !nameInput) return;
+            var nextName = nameInput.value.trim();
+            if (!nextName) {
+              setAvatarStatus('error', 'Display name cannot be empty.');
+              nameInput.focus();
+              return;
+            }
+            if (nextName === displayName) {
+              setNameEditing(false);
+              return;
+            }
+
+            nameBusy = true;
+            if (nameInput) nameInput.disabled = true;
+            if (nameSaveBtn) nameSaveBtn.disabled = true;
+            if (nameCancelBtn) nameCancelBtn.disabled = true;
+            setAvatarStatus('', 'Saving display name…');
+
+            user
+              .updateProfile({ displayName: nextName })
+              .then(function () {
+                return db
+                  .collection('mts_users')
+                  .doc(user.uid)
+                  .set(
+                    {
+                      displayName: nextName,
+                      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    },
+                    { merge: true }
+                  );
+              })
+              .then(function () {
+                displayName = nextName;
+                if (nameTextEl) nameTextEl.textContent = nextName;
+                var imgEl = document.getElementById('mwp-account-avatar-img');
+                if (imgEl) imgEl.setAttribute('alt', nextName);
+                var initEl = document.getElementById('mwp-account-avatar-initial');
+                if (initEl) initEl.textContent = nextName.charAt(0).toUpperCase() || 'U';
+                setNameEditing(false);
+                setAvatarStatus('success', 'Display name updated.');
+              })
+              .catch(function (err) {
+                setAvatarStatus('error', err && err.message ? err.message : 'Unable to update display name.');
+              })
+              .finally(function () {
+                nameBusy = false;
+                if (nameInput) nameInput.disabled = false;
+                if (nameSaveBtn) nameSaveBtn.disabled = false;
+                if (nameCancelBtn) nameCancelBtn.disabled = false;
+              });
+          });
         }
 
         function triggerAvatarPicker() {

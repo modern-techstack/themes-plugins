@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:10:19.097Z",
+  "generatedAt": "2026-12-31T13:00:00.295Z",
   "source": "http://localhost:8080",
   "count": 3,
   "items": [
@@ -10,9 +10,9 @@
       "cta": false
     },
     {
-      "label": "Examples",
-      "path": "/category/examples/",
-      "url": "/category/examples/",
+      "label": "Example",
+      "path": "/example/",
+      "url": "/example/",
       "cta": false
     },
     {

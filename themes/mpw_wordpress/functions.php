@@ -587,7 +587,7 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
     $pricing  = get_page_by_path('pricing');
     $work     = $include_work ? get_page_by_path('work-with-us') : null;
 
-    $excluded_slugs = ['architecture', 'seo', 'modernise', 'government', 'plain-english', 'wordpress'];
+    $excluded_slugs = ['architecture', 'seo', 'modernise', 'government', 'plain-english', 'wordpress', 'examples'];
     $nav_cats = array_values(array_filter(
         $cats,
         static fn (\WP_Term $cat): bool => !in_array($cat->slug, $excluded_slugs, true)
@@ -636,6 +636,12 @@ function mpw_wordpress_get_header_nav_items(bool $include_work = false): array {
             'current' => is_category($cat->term_id),
         ];
     }
+    $example_page = get_page_by_path('example');
+    $nav_items[]  = [
+        'label'   => __('Example', 'mpw_wordpress'),
+        'url'     => $example_page instanceof \WP_Post ? (string) get_permalink($example_page->ID) : home_url('/example/'),
+        'current' => $example_page instanceof \WP_Post && is_page($example_page->ID),
+    ];
     if ($glossary instanceof \WP_Post) {
         $nav_items[] = [
             'label'   => __('Glossary', 'mpw_wordpress'),

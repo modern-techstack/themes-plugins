@@ -2506,9 +2506,10 @@ body a.mpw-filter-pill--active,
 
 .mpw-pricing-period {
   margin: 0.45rem 0 0;
-  font-family: var(--wp--preset--font-family--monospace, 'IBM Plex Mono', monospace);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  font-family: var(--wp--preset--font-family--inter, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--wp--preset--color--charcoal-3, #40464d);
 }
 

@@ -1518,6 +1518,114 @@ add_shortcode('mpw_wordpress_post_header', static function (): string {
 });
 
 /**
+ * Render child and sibling page navigation for a page post.
+ */
+function mpw_wordpress_render_page_nav(\WP_Post $post_obj): string {
+    if ($post_obj->post_type !== 'page') {
+        return '';
+    }
+
+    $post_id     = (int) $post_obj->ID;
+    $child_pages = get_pages([
+        'parent'      => $post_id,
+        'sort_column' => 'menu_order,post_title',
+        'post_status' => 'publish',
+    ]);
+    if (!is_array($child_pages)) {
+        $child_pages = [];
+    }
+
+    $sibling_pages = [];
+    $parent_post   = null;
+    if ($post_obj->post_parent > 0) {
+        $parent_candidate = get_post((int) $post_obj->post_parent);
+        if ($parent_candidate instanceof \WP_Post && $parent_candidate->post_status === 'publish') {
+            $parent_post = $parent_candidate;
+        }
+        $raw_siblings = get_pages([
+            'parent'      => (int) $post_obj->post_parent,
+            'sort_column' => 'menu_order,post_title',
+            'post_status' => 'publish',
+        ]);
+        if (is_array($raw_siblings) && count($raw_siblings) > 1) {
+            $sibling_pages = $raw_siblings;
+        }
+    }
+
+    if (empty($child_pages) && empty($sibling_pages)) {
+        return '';
+    }
+
+    ob_start();
+    ?>
+    <nav class="mpw-sidebar-pages" aria-label="<?php esc_attr_e('Related pages', 'mpw_wordpress'); ?>">
+        <?php if (!empty($child_pages)) : ?>
+            <div class="mpw-sidebar-pages__group">
+                <h2 class="mpw-sidebar-pages__heading"><?php esc_html_e('In this section', 'mpw_wordpress'); ?></h2>
+                <ul class="mpw-sidebar-pages__list">
+                    <?php foreach ($child_pages as $child_page) : ?>
+                        <li>
+                            <a class="mpw-sidebar-pages__link" href="<?php echo esc_url((string) get_permalink($child_page->ID)); ?>">
+                                <?php echo esc_html($child_page->post_title); ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+        <?php if (!empty($sibling_pages)) : ?>
+            <div class="mpw-sidebar-pages__group">
+                <?php if ($parent_post instanceof \WP_Post) : ?>
+                    <h2 class="mpw-sidebar-pages__heading">
+                        <a class="mpw-sidebar-pages__parent-link" href="<?php echo esc_url((string) get_permalink($parent_post->ID)); ?>">
+                            <?php echo esc_html($parent_post->post_title); ?>
+                        </a>
+                    </h2>
+                <?php else : ?>
+                    <h2 class="mpw-sidebar-pages__heading"><?php esc_html_e('Related pages', 'mpw_wordpress'); ?></h2>
+                <?php endif; ?>
+                <ul class="mpw-sidebar-pages__list">
+                    <?php foreach ($sibling_pages as $sibling_page) : ?>
+                        <?php $is_current_sibling = ((int) $sibling_page->ID === $post_id); ?>
+                        <li>
+                            <a
+                                class="mpw-sidebar-pages__link<?php echo $is_current_sibling ? ' is-current' : ''; ?>"
+                                href="<?php echo esc_url((string) get_permalink($sibling_page->ID)); ?>"
+                                <?php echo $is_current_sibling ? 'aria-current="page"' : ''; ?>
+                            >
+                                <?php echo esc_html($sibling_page->post_title); ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+    </nav>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/**
+ * Shortcode: Child & Sibling Page Navigation.
+ */
+add_shortcode('mpw_wordpress_page_nav', static function (): string {
+    $post_id = (int) get_the_ID();
+    if ($post_id <= 0) {
+        $post_id = get_queried_object_id();
+    }
+    if ($post_id <= 0) {
+        return '';
+    }
+
+    $post_obj = get_post($post_id);
+    if (!$post_obj instanceof \WP_Post) {
+        return '';
+    }
+
+    return mpw_wordpress_render_page_nav($post_obj);
+});
+
+/**
  * Shortcode: Left Metadata Sidebar for Single Posts & Pages.
  */
 add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
@@ -1540,35 +1648,7 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
     $is_get_started = $post_obj->post_type === 'page'
         && in_array($post_obj->post_name, ['free', 'free-assessment', 'get-started', 'modernise-now', 'modernise-your-wordpress-site', 'modernise-today', 'modernise'], true);
 
-    $child_pages   = [];
-    $sibling_pages = [];
-    $parent_post   = null;
-    if ($post_obj->post_type === 'page') {
-        $child_pages = get_pages([
-            'parent'      => $post_id,
-            'sort_column' => 'menu_order,post_title',
-            'post_status' => 'publish',
-        ]);
-        if (!is_array($child_pages)) {
-            $child_pages = [];
-        }
-
-        if ($post_obj->post_parent > 0) {
-            $parent_candidate = get_post((int) $post_obj->post_parent);
-            if ($parent_candidate instanceof \WP_Post && $parent_candidate->post_status === 'publish') {
-                $parent_post = $parent_candidate;
-            }
-            $raw_siblings = get_pages([
-                'parent'      => (int) $post_obj->post_parent,
-                'sort_column' => 'menu_order,post_title',
-                'post_status' => 'publish',
-            ]);
-            if (is_array($raw_siblings) && count($raw_siblings) > 1) {
-                $sibling_pages = $raw_siblings;
-            }
-        }
-    }
-    $has_page_nav = !empty($child_pages) || !empty($sibling_pages);
+    $page_nav_html = mpw_wordpress_render_page_nav($post_obj);
 
     $swf_src = '';
     if (!$is_get_started) {
@@ -1610,51 +1690,7 @@ add_shortcode('mpw_wordpress_post_sidebar', static function (): string {
             <?php endif; ?>
         </figure>
     <?php endif; ?>
-    <?php if ($has_page_nav) : ?>
-        <nav class="mpw-sidebar-pages" aria-label="<?php esc_attr_e('Related pages', 'mpw_wordpress'); ?>">
-            <?php if (!empty($child_pages)) : ?>
-                <div class="mpw-sidebar-pages__group">
-                    <h2 class="mpw-sidebar-pages__heading"><?php esc_html_e('In this section', 'mpw_wordpress'); ?></h2>
-                    <ul class="mpw-sidebar-pages__list">
-                        <?php foreach ($child_pages as $child_page) : ?>
-                            <li>
-                                <a class="mpw-sidebar-pages__link" href="<?php echo esc_url((string) get_permalink($child_page->ID)); ?>">
-                                    <?php echo esc_html($child_page->post_title); ?>
-                                </a>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
-            <?php if (!empty($sibling_pages)) : ?>
-                <div class="mpw-sidebar-pages__group">
-                    <?php if ($parent_post instanceof \WP_Post) : ?>
-                        <h2 class="mpw-sidebar-pages__heading">
-                            <a class="mpw-sidebar-pages__parent-link" href="<?php echo esc_url((string) get_permalink($parent_post->ID)); ?>">
-                                <?php echo esc_html($parent_post->post_title); ?>
-                            </a>
-                        </h2>
-                    <?php else : ?>
-                        <h2 class="mpw-sidebar-pages__heading"><?php esc_html_e('Related pages', 'mpw_wordpress'); ?></h2>
-                    <?php endif; ?>
-                    <ul class="mpw-sidebar-pages__list">
-                        <?php foreach ($sibling_pages as $sibling_page) : ?>
-                            <?php $is_current_sibling = ((int) $sibling_page->ID === $post_id); ?>
-                            <li>
-                                <a
-                                    class="mpw-sidebar-pages__link<?php echo $is_current_sibling ? ' is-current' : ''; ?>"
-                                    href="<?php echo esc_url((string) get_permalink($sibling_page->ID)); ?>"
-                                    <?php echo $is_current_sibling ? 'aria-current="page"' : ''; ?>
-                                >
-                                    <?php echo esc_html($sibling_page->post_title); ?>
-                                </a>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
-        </nav>
-    <?php endif; ?>
+    <?php echo $page_nav_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
     <?php if ($swf_src !== '') : ?>
         <div class="mpw-flash-skyscraper">
             <flash-player
@@ -2308,7 +2344,7 @@ add_action('rest_api_init', static function (): void {
             if ($email === '' || !is_email($email)) {
                 return new \WP_Error(
                     'invalid_email',
-                    __('Please enter a valid email address.', 'mpw_wordpress'),
+                    __('Please enter an email address.', 'mpw_wordpress'),
                     ['status' => 400]
                 );
             }
@@ -2489,7 +2525,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
     $tiers        = [
         [
             'id'           => 'managed-migration',
-            'badge'        => __('Limited-Time Launch Offer', 'mpw_wordpress'),
+            'badge'        => __('January 2027 Launch Offer', 'mpw_wordpress'),
             'title'        => __('Managed Modernisation', 'mpw_wordpress'),
             'price'        => __('£2,450', 'mpw_wordpress'),
             'was_price'    => __('£4,950', 'mpw_wordpress'),
@@ -2507,14 +2543,14 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
                 __('Editorial team keeps the familiar WordPress CMS', 'mpw_wordpress'),
             ],
             'cta_label'    => __('Quick Assessment', 'mpw_wordpress'),
-            'cta_url'      => '#pricing-contact',
+            'cta_url'      => $pathway_url,
             'accordion'    => __('What\'s included', 'mpw_wordpress'),
             'external'     => false,
             'featured'     => true,
         ],
         [
             'id'          => 'buy-the-book',
-            'badge'       => __('The Manual', 'mpw_wordpress'),
+            'badge'       => __('Accelerated Learning', 'mpw_wordpress'),
             'title'       => __('Learn', 'mpw_wordpress'),
             'price'       => __('£25', 'mpw_wordpress'),
             'period'      => __('One-time purchase', 'mpw_wordpress'),
@@ -2534,9 +2570,9 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
         ],
         [
             'id'          => 'open-source',
-            'badge'       => __('Do it yourself', 'mpw_wordpress'),
-            'title'       => __('Open Source', 'mpw_wordpress'),
-            'price'       => __('£0', 'mpw_wordpress'),
+            'badge'       => __('Open Source', 'mpw_wordpress'),
+            'title'       => __('Do it yourself', 'mpw_wordpress'),
+            'price'       => '',
             'period'      => __('Free forever', 'mpw_wordpress'),
             'description' => __('Code is free, portable, and available on GitHub for you to use yourself as you wish.', 'mpw_wordpress'),
             'features'    => [
@@ -2561,10 +2597,6 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
     ob_start();
     ?>
     <section class="mpw-pricing-section" aria-label="<?php esc_attr_e('Pricing tiers', 'mpw_wordpress'); ?>">
-        <p class="mpw-pricing-intro">
-            <?php esc_html_e('Take the open-source code and build it yourself, pick up the £25 engineering manual to master the architecture, or let our engineers deliver your modernisation end-to-end.', 'mpw_wordpress'); ?>
-        </p>
-
         <div class="mpw-pricing-grid">
             <?php foreach ($tiers as $tier) : ?>
                 <?php
@@ -2582,17 +2614,19 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
                         <h2 class="mpw-pricing-title"><?php echo esc_html($tier['title']); ?></h2>
 
                         <div class="mpw-pricing-price-block">
-                            <?php if (!empty($tier['was_price'])) : ?>
-                                <div class="mpw-pricing-price-row">
-                                    <s class="mpw-pricing-was" aria-label="<?php echo esc_attr(sprintf(__('Original price %s', 'mpw_wordpress'), $tier['was_price'])); ?>">
-                                        <?php echo esc_html($tier['was_price']); ?>
-                                    </s>
-                                    <span class="mpw-pricing-price"><?php echo esc_html($tier['price']); ?></span>
-                                </div>
-                            <?php else : ?>
-                                <div class="mpw-pricing-price-row">
-                                    <span class="mpw-pricing-price"><?php echo esc_html($tier['price']); ?></span>
-                                </div>
+                            <?php if (!empty($tier['price'])) : ?>
+                                <?php if (!empty($tier['was_price'])) : ?>
+                                    <div class="mpw-pricing-price-row">
+                                        <s class="mpw-pricing-was" aria-label="<?php echo esc_attr(sprintf(__('Original price %s', 'mpw_wordpress'), $tier['was_price'])); ?>">
+                                            <?php echo esc_html($tier['was_price']); ?>
+                                        </s>
+                                        <span class="mpw-pricing-price"><?php echo esc_html($tier['price']); ?></span>
+                                    </div>
+                                <?php else : ?>
+                                    <div class="mpw-pricing-price-row">
+                                        <span class="mpw-pricing-price"><?php echo esc_html($tier['price']); ?></span>
+                                    </div>
+                                <?php endif; ?>
                             <?php endif; ?>
                             <p class="mpw-pricing-period"><?php echo esc_html($tier['period']); ?></p>
                         </div>
@@ -2656,9 +2690,9 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
             <?php endforeach; ?>
         </div>
 
-        <div id="pricing-contact" class="mpw-pricing-contact">
-            <?php echo do_shortcode('[mpw_wordpress_contact_form]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-        </div>
+        <p class="mpw-pricing-intro">
+            <?php esc_html_e('Take the open-source code and build it yourself, pick up the £25 engineering manual to master the architecture, or let our engineers deliver your modernisation end-to-end.', 'mpw_wordpress'); ?>
+        </p>
 
         <p class="mpw-pricing-footnote">
             <?php
@@ -2675,7 +2709,7 @@ add_shortcode('mpw_wordpress_pricing', static function (): string {
 });
 
 /**
- * Shortcode: Get Started Objections (left) + Contact Form (right).
+ * Shortcode: Contact Form (left) + Get Started Objections (right).
  */
 add_shortcode('mpw_wordpress_get_started_split', static function (): string {
     $objections = [
@@ -2704,6 +2738,9 @@ add_shortcode('mpw_wordpress_get_started_split', static function (): string {
     ob_start();
     ?>
     <div class="mpw-get-started-split">
+        <div id="modernise-assessment" class="mpw-get-started-form-col">
+            <?php echo mpw_wordpress_render_contact_form(false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+        </div>
         <div class="mpw-objections" aria-label="<?php esc_attr_e('Common objections', 'mpw_wordpress'); ?>">
             <?php foreach ($objections as $item) : ?>
                 <details class="mpw-objection-item">
@@ -2718,9 +2755,6 @@ add_shortcode('mpw_wordpress_get_started_split', static function (): string {
                     </div>
                 </details>
             <?php endforeach; ?>
-        </div>
-        <div id="modernise-assessment" class="mpw-get-started-form-col">
-            <?php echo mpw_wordpress_render_contact_form(false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
         </div>
     </div>
     <?php
@@ -2921,7 +2955,7 @@ add_action('wp_footer', static function (): void {
 
                 if (!emailVal || !emailInput.checkValidity()) {
                     firstInvalid = emailInput;
-                    errorMessage = 'Please enter a valid email address.';
+                    errorMessage = 'Please enter an email address.';
                 } else {
                     const fallbackInvalid = form.querySelector(':invalid');
                     if (fallbackInvalid) {

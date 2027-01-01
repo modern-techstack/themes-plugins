@@ -6150,10 +6150,10 @@ const r1 = ({
                         },
                         children: [
                           {
-                            id: "dickensien",
-                            title: "Dickensien",
+                            id: "dickensian",
+                            title: "Dickensian",
                             subtitle: "Beat sheet, archetypes & runtime text",
-                            path: "/dickensien",
+                            path: "/dickensian",
                             color: "#d97706",
                             icon: /* @__PURE__ */ p(ie, { children: [
                               /* @__PURE__ */ a("path", { d: "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" }),

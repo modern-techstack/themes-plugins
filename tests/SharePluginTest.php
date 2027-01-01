@@ -222,7 +222,7 @@ final class SharePluginTest extends TestCase
         $barMarkup = $shareService->render_share_bar();
         $this->assertStringContainsString('mwp-share-container', $barMarkup);
         $this->assertStringContainsString('mwp-share-trigger-btn', $barMarkup);
-        $this->assertStringContainsString('mwp-share-quick-copy-btn', $barMarkup);
+        $this->assertStringNotContainsString('mwp-share-quick-copy-btn', $barMarkup);
     }
 
     public function test_block_service_shortcode_and_filter(): void

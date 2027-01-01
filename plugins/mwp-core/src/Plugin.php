@@ -17,6 +17,7 @@ use ModernWordPress\Core\Services\AdminBarService;
 use ModernWordPress\Core\Services\ApiKeyService;
 use ModernWordPress\Core\Services\ClassicEditorService;
 use ModernWordPress\Core\Services\FeaturedImageService;
+use ModernWordPress\Core\Services\LocalHmrService;
 use ModernWordPress\Core\Services\MailService;
 use ModernWordPress\Core\Services\PageTaxonomyService;
 use ModernWordPress\Core\Services\PingService;
@@ -105,9 +106,10 @@ final class Plugin {
 		PageTaxonomyService::get_instance()->register();
 		AdminBarService::get_instance()->register();
 		PingService::get_instance()->register();
-		ResearchPostTypeService::get_instance()->register();
+		// ResearchPostTypeService::get_instance()->register();
 		TelemetryService::get_instance()->register();
 		AccountService::get_instance()->register();
+		LocalHmrService::get_instance()->register();
 
 		if ( function_exists( 'add_filter' ) ) {
 			\add_filter( 'login_message', array( $this, 'render_local_login_notice' ) );

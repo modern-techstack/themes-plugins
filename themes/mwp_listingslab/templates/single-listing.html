@@ -4,19 +4,19 @@
 <main id="main-content" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)">
 	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50","top":"var:preset|spacing|40"}}}} -->
 	<div class="wp-block-columns alignwide">
-		<!-- wp:column {"width":"66.66%"} -->
-		<div class="wp-block-column" style="flex-basis:66.66%">
-			<!-- wp:post-title {"level":1,"fontSize":"xx-large"} /-->
-			<!-- wp:post-featured-image {"aspectRatio":"40/21","style":{"spacing":{"margin":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|40"}},"border":{"radius":"8px"}}} /-->
-			<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
-			<!-- wp:shortcode -->[listingslab_listing_details]<!-- /wp:shortcode -->
-			<!-- wp:shortcode -->[mwp_share]<!-- /wp:shortcode -->
-		</div>
-		<!-- /wp:column -->
-
 		<!-- wp:column {"width":"33.33%"} -->
 		<div class="wp-block-column" style="flex-basis:33.33%">
 			<!-- wp:template-part {"slug":"sidebar","theme":"mwp_listingslab"} /-->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"66.66%"} -->
+		<div class="wp-block-column" style="flex-basis:66.66%">
+			<!-- wp:post-title {"level":1,"fontSize":"xx-large"} /-->
+			<!-- wp:shortcode -->[listingslab_breadcrumbs]<!-- /wp:shortcode -->
+			<!-- wp:post-featured-image {"aspectRatio":"40/21","style":{"spacing":{"margin":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|40"}},"border":{"radius":"8px"}}} /-->
+			<!-- wp:shortcode -->[listingslab_meta_description]<!-- /wp:shortcode -->
+			<!-- wp:shortcode -->[listingslab_listing_details]<!-- /wp:shortcode -->
 		</div>
 		<!-- /wp:column -->
 	</div>

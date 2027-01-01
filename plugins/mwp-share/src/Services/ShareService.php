@@ -291,16 +291,6 @@ final class ShareService {
 		$output .= '<span class="mwp-share-btn-text">' . esc_html( $button_label ) . '</span>';
 		$output .= '</button>';
 
-		// Direct quick copy link trigger button.
-		$output .= sprintf(
-			'<button type="button" class="mwp-share-quick-copy-btn" data-url="%1$s" aria-label="%2$s" title="%2$s">',
-			esc_url( $post_url ),
-			esc_attr__( 'Copy link to clipboard', 'mwp-share' )
-		);
-		$output .= '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
-		$output .= '<span class="mwp-share-quick-copy-feedback" aria-live="polite"></span>';
-		$output .= '</button>';
-
 		$output .= '</div>'; // .mwp-share-bar
 		$output .= '</div>'; // .mwp-share-container
 

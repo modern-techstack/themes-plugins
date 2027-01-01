@@ -245,22 +245,28 @@ body.mwp-action-dialog-open {
   min-height: 44px;
   min-width: 72px;
   padding: 0.5rem 1rem;
-  background-color: var(--mwp-share-primary);
-  color: #ffffff;
-  border: none;
+  background-color: var(--mwp-share-bg);
+  color: var(--mwp-share-text);
+  border: 1px solid var(--mwp-share-border);
   border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .mwp-share-copy-btn:hover {
-  background-color: var(--mwp-share-primary-hover);
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: var(--mwp-share-text);
+}
+
+:root[data-theme="dark"] .mwp-share-copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .mwp-share-copy-btn.copied {
-  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #16a34a;
 }
 
 /* Social Link Preview Card (Open Graph / Twitter Card) */

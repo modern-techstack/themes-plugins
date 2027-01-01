@@ -37,6 +37,12 @@ function get_listing_field_schema(): array {
 			'placeholder' => 'hello@example.com',
 			'description' => 'Verified business contact email address.',
 		],
+		'_listing_meta_description' => [
+			'label'       => 'Meta Description',
+			'type'        => 'textarea',
+			'rows'        => 3,
+			'description' => 'HTML meta description fetched from the target website.',
+		],
 		'_listing_country'          => [
 			'label'       => 'Country',
 			'type'        => 'text',
@@ -96,7 +102,7 @@ function get_listing_field_schema(): array {
 			'description' => 'Observable security vulnerabilities, exposed endpoints, missing headers, and legacy/fragile stack signals.',
 		],
 		'_listing_score'            => [
-			'label'       => 'Site Health Score (0–100)',
+			'label'       => 'WordPress Health Score (0–100)',
 			'type'        => 'text',
 			'placeholder' => '0–100',
 			'description' => 'Modernisation score out of 100 (low = legacy/messy WordPress stack, high = modern).',
@@ -141,6 +147,22 @@ function register_listing_post_meta(): void {
 			]
 		);
 	}
+
+	\register_rest_field(
+		'listing',
+		'meta_description',
+		[
+			'get_callback'    => static fn( array $post_arr ): string => (string) \get_post_meta( (int) $post_arr['id'], '_listing_meta_description', true ),
+			'update_callback' => static function ( mixed $value, \WP_Post $post ): bool {
+				return (bool) \update_post_meta( $post->ID, '_listing_meta_description', \sanitize_textarea_field( (string) $value ) );
+			},
+			'schema'          => [
+				'description' => 'Target website HTML meta description.',
+				'type'        => 'string',
+				'context'     => [ 'view', 'edit' ],
+			],
+		]
+	);
 }
 \add_action( 'init', __NAMESPACE__ . '\\register_listing_post_meta' );
 
@@ -406,7 +428,7 @@ function render_lighthouse_gauge( int $score, int $size = 88 ): string {
 		. '<text x="60" y="60" text-anchor="middle" dominant-baseline="central" fill="%8$s" font-size="30" font-weight="700" font-family="inherit">%9$d</text>'
 		. '</svg>'
 		. '</span>',
-		\esc_attr( sprintf( 'Site Health Score: %d out of 100', $clamped ) ),
+		\esc_attr( sprintf( 'WordPress Health Score: %d out of 100', $clamped ) ),
 		$size,
 		$radius,
 		\esc_attr( $bg_fill ),
@@ -466,39 +488,147 @@ function render_listing_score_card(): string {
 	}
 
 	$score       = max( 0, min( 100, (int) $raw_score ) );
-	$band        = get_score_band( $score );
-	$slug        = (string) \get_post_field( 'post_name', $post_id );
 	$website_url = trim( (string) \get_post_meta( $post_id, '_listing_website_url', true ) );
 	$display_url = '' !== $website_url
 		? rtrim( (string) preg_replace( '#^https?://(?:www\.)?#i', '', $website_url ), '/' )
 		: '';
-	$claim_url   = \add_query_arg( 'site', $slug, \home_url( '/claim-listing/' ) );
 
 	ob_start();
 	?>
-	<section class="ll-score-card ll-claim-score-card" aria-label="Site Health Score">
+	<section class="ll-score-card ll-claim-score-card" aria-label="WordPress Health Score">
 		<div class="ll-claim-score-card__header">
-			<span class="ll-claim-score-card__eyebrow">Site Health</span>
+			<span class="ll-claim-score-card__eyebrow">WordPress Health</span>
 			<h2 class="ll-score-card__title"><?php echo \esc_html( \get_the_title( $post_id ) ); ?></h2>
 			<?php if ( '' !== $display_url ) : ?>
 				<p class="ll-score-card__copy"><a href="<?php echo \esc_url( $website_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo \esc_html( $display_url ); ?></a></p>
 			<?php endif; ?>
 		</div>
 		<div class="ll-claim-score-card__gauge">
-			<?php echo render_lighthouse_gauge( $score, 112 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<span class="ll-score-band <?php echo \esc_attr( $band['class'] ); ?>"><?php echo \esc_html( $band['label'] ); ?></span>
-		</div>
-		<div class="ll-claim-score-card__footer">
-			<p class="ll-claim-score-card__teaser">Curious what this score reflects? Claim your listing for a plain-English summary.</p>
-			<div class="wp-block-button ll-score-card__actions">
-				<a class="wp-block-button__link wp-element-button ll-claim-button ll-claim-button--block" href="<?php echo \esc_url( $claim_url ); ?>">Claim Listing</a>
-			</div>
+			<a class="ll-score-gauge-link" href="<?php echo \esc_url( \home_url( '/score/' ) ); ?>" aria-label="<?php echo \esc_attr( sprintf( 'WordPress Health Score: %d out of 100. Learn how the score works.', $score ) ); ?>" style="display:inline-flex;border-radius:9999px;text-decoration:none;">
+				<?php echo render_lighthouse_gauge( $score, 112 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</a>
 		</div>
 	</section>
 	<?php
 	return (string) ob_get_clean();
 }
 \add_shortcode( 'listingslab_score_card', __NAMESPACE__ . '\\render_listing_score_card' );
+
+/**
+ * Render category-based breadcrumb navigation for a single listing.
+ *
+ * Hierarchy: Home > [Ancestor Categories >] Primary Category > Listing Title
+ *
+ * @return string HTML markup.
+ */
+function render_listing_breadcrumbs(): string {
+	if ( ! \is_singular( 'listing' ) ) {
+		return '';
+	}
+	$post_id = \get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+
+	$crumbs = [
+		[
+			'label' => \__( 'Home', 'mwp_listingslab' ),
+			'url'   => \home_url( '/' ),
+		],
+	];
+
+	$categories = \get_the_category( $post_id );
+	if ( ! empty( $categories ) ) {
+		$default_cat_id = (int) \get_option( 'default_category', 1 );
+		$chosen_cat     = $categories[0];
+
+		if ( count( $categories ) > 1 ) {
+			foreach ( $categories as $cat ) {
+				if ( (int) $cat->term_id !== $default_cat_id ) {
+					$chosen_cat = $cat;
+					break;
+				}
+			}
+		}
+
+		if ( ! empty( $chosen_cat->parent ) ) {
+			$ancestors = array_reverse( \get_ancestors( (int) $chosen_cat->term_id, 'category' ) );
+			foreach ( $ancestors as $ancestor_id ) {
+				$ancestor = \get_category( $ancestor_id );
+				if ( $ancestor instanceof \WP_Term ) {
+					$crumbs[] = [
+						'label' => $ancestor->name,
+						'url'   => (string) \get_category_link( $ancestor->term_id ),
+					];
+				}
+			}
+		}
+
+		$crumbs[] = [
+			'label' => $chosen_cat->name,
+			'url'   => (string) \get_category_link( $chosen_cat->term_id ),
+		];
+	}
+
+	$crumbs[] = [
+		'label' => \get_the_title( $post_id ),
+		'url'   => '',
+	];
+
+	ob_start();
+	?>
+	<nav class="ll-breadcrumbs" aria-label="<?php echo \esc_attr__( 'Breadcrumb', 'mwp_listingslab' ); ?>">
+		<ol class="ll-breadcrumbs__list">
+			<?php foreach ( $crumbs as $crumb ) : ?>
+				<li class="ll-breadcrumbs__item">
+					<?php if ( '' !== $crumb['url'] ) : ?>
+						<a class="ll-breadcrumbs__link" href="<?php echo \esc_url( $crumb['url'] ); ?>"><?php echo \esc_html( $crumb['label'] ); ?></a>
+					<?php else : ?>
+						<span class="ll-breadcrumbs__current" aria-current="page"><?php echo \esc_html( $crumb['label'] ); ?></span>
+					<?php endif; ?>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+	</nav>
+	<?php
+	return (string) ob_get_clean();
+}
+\add_shortcode( 'listingslab_breadcrumbs', __NAMESPACE__ . '\\render_listing_breadcrumbs' );
+
+/**
+ * Render the target website's HTML meta description under the featured image.
+ *
+ * @return string HTML markup.
+ */
+function render_listing_meta_description(): string {
+	if ( ! \is_singular( 'listing' ) ) {
+		return '';
+	}
+	$post_id = \get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+
+	$description = trim( (string) \get_post_meta( $post_id, '_listing_meta_description', true ) );
+	if ( '' === $description ) {
+		$description = trim( (string) \get_post_meta( $post_id, 'meta_description', true ) );
+	}
+
+	$city     = trim( (string) \get_post_meta( $post_id, '_listing_city', true ) );
+	$country  = trim( (string) \get_post_meta( $post_id, '_listing_country', true ) );
+	$location = implode( ', ', array_filter( [ $city, $country ] ) );
+
+	$output = '';
+	if ( '' !== $description ) {
+		$output .= '<p class="ll-listing-meta-description">' . \esc_html( $description ) . '</p>';
+	}
+	if ( '' !== $location ) {
+		$output .= '<p class="ll-listing-location">' . \esc_html( $location ) . '</p>';
+	}
+
+	return $output;
+}
+\add_shortcode( 'listingslab_meta_description', __NAMESPACE__ . '\\render_listing_meta_description' );
 
 /**
  * Render public listing metadata (URL, email, location, taxonomy, and stack) as a summary list.
@@ -518,32 +648,23 @@ function render_listing_details(): string {
 
 	$website_url = trim( (string) \get_post_meta( $post_id, '_listing_website_url', true ) );
 	$email       = trim( (string) \get_post_meta( $post_id, '_listing_contact_email', true ) );
-	$city        = trim( (string) \get_post_meta( $post_id, '_listing_city', true ) );
-	$country     = trim( (string) \get_post_meta( $post_id, '_listing_country', true ) );
-	$location    = implode( ', ', array_filter( [ $city, $country ] ) );
-	$categories  = \get_the_category_list( ', ', '', $post_id );
 	$tags        = \get_the_tag_list( '', ', ', '', $post_id );
 
 	$overview_rows = [];
 	if ( '' !== $website_url ) {
+		$display_url              = (string) preg_replace( '#^(?:https?://)?(?:www\.)?#i', '', $website_url );
 		$overview_rows['Website'] = sprintf(
-			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+			'<a class="wp-block-button__link wp-element-button ll-detail-button" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 			\esc_url( $website_url ),
-			\esc_html( $website_url )
+			\esc_html( '' !== $display_url ? $display_url : $website_url )
 		);
 	}
 	if ( '' !== $email ) {
 		$overview_rows['Contact Email'] = sprintf(
-			'<a href="mailto:%1$s">%2$s</a>',
+			'<a class="wp-block-button__link wp-element-button ll-detail-button" href="mailto:%1$s">%2$s</a>',
 			\esc_attr( $email ),
 			\esc_html( $email )
 		);
-	}
-	if ( '' !== $location ) {
-		$overview_rows['Location'] = \esc_html( $location );
-	}
-	if ( is_string( $categories ) && '' !== $categories ) {
-		$overview_rows['Category'] = $categories;
 	}
 	if ( is_string( $tags ) && '' !== $tags ) {
 		$overview_rows['Tags'] = $tags;
@@ -556,15 +677,11 @@ function render_listing_details(): string {
 	ob_start();
 	?>
 	<section class="ll-listing-details" aria-label="Listing Details">
-		<h2 class="ll-listing-details__heading">Listing Details</h2>
-		<dl class="ll-listing-meta">
-			<?php foreach ( $overview_rows as $label => $value_html ) : ?>
-				<div class="ll-listing-meta__row">
-					<dt class="ll-listing-meta__key"><?php echo \esc_html( $label ); ?></dt>
-					<dd class="ll-listing-meta__value"><?php echo $value_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></dd>
-				</div>
+		<div class="ll-listing-meta">
+			<?php foreach ( $overview_rows as $value_html ) : ?>
+				<div class="ll-listing-meta__value"><?php echo $value_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<?php endforeach; ?>
-		</dl>
+		</div>
 	</section>
 	<?php
 	return (string) ob_get_clean();
@@ -744,7 +861,7 @@ function resolve_claim_listing_target(): ?\WP_Post {
 }
 
 /**
- * Render the right-hand sidebar card on `/claim-listing/` (Site Health Score, no navigation).
+ * Render the right-hand sidebar card on `/claim-listing/` (WordPress Health Score, no navigation).
  *
  * @return string HTML markup.
  */
@@ -766,26 +883,26 @@ function render_claim_listing_sidebar(): string {
 	);
 
 	$score_num = is_numeric( $raw_score ) ? max( 0, min( 100, (int) $raw_score ) ) : null;
-	$band      = null !== $score_num ? get_score_band( $score_num ) : null;
 
 	ob_start();
 	?>
 	<?php if ( '' !== $thumb_html ) : ?>
 		<div class="ll-claim-page__image"><a href="<?php echo \esc_url( \get_permalink( $listing->ID ) ); ?>" aria-label="<?php echo \esc_attr( sprintf( 'Back to %s listing', \get_the_title( $listing->ID ) ) ); ?>"><?php echo $thumb_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div>
 	<?php endif; ?>
-	<section class="ll-score-card ll-claim-score-card" aria-label="Site Health Score">
+	<section class="ll-score-card ll-claim-score-card" aria-label="WordPress Health Score">
 		<div class="ll-claim-score-card__header">
-			<span class="ll-claim-score-card__eyebrow">Site Health</span>
+			<span class="ll-claim-score-card__eyebrow">WordPress Health</span>
 			<h2 class="ll-score-card__title"><?php echo \esc_html( \get_the_title( $listing->ID ) ); ?></h2>
 			<?php if ( '' !== $website_url ) : ?>
 				<?php $display_url = rtrim( (string) preg_replace( '#^https?://(?:www\.)?#i', '', $website_url ), '/' ); ?>
 				<p class="ll-score-card__copy"><a href="<?php echo \esc_url( $website_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo \esc_html( $display_url ); ?></a></p>
 			<?php endif; ?>
 		</div>
-		<?php if ( null !== $score_num && null !== $band ) : ?>
+		<?php if ( null !== $score_num ) : ?>
 			<div class="ll-claim-score-card__gauge">
-				<?php echo render_lighthouse_gauge( $score_num, 112 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span class="ll-score-band <?php echo \esc_attr( $band['class'] ); ?>"><?php echo \esc_html( $band['label'] ); ?></span>
+				<a class="ll-score-gauge-link" href="<?php echo \esc_url( \home_url( '/score/' ) ); ?>" aria-label="<?php echo \esc_attr( sprintf( 'WordPress Health Score: %d out of 100. Learn how the score works.', $score_num ) ); ?>" style="display:inline-flex;border-radius:9999px;text-decoration:none;">
+					<?php echo render_lighthouse_gauge( $score_num, 112 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</a>
 			</div>
 		<?php endif; ?>
 	</section>
@@ -804,18 +921,14 @@ function render_claim_listing_page(): string {
 
 	$submitted_ok = false;
 	$error_msg    = '';
-	$claim_name   = '';
 	$claim_email  = $listing ? trim( (string) \get_post_meta( $listing->ID, '_listing_contact_email', true ) ) : '';
-	$claim_notes  = '';
 
 	if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && isset( $_POST['mwp_claim_nonce'] ) ) {
 		$nonce = \sanitize_text_field( \wp_unslash( (string) $_POST['mwp_claim_nonce'] ) );
 		if ( ! \wp_verify_nonce( $nonce, 'mwp_listingslab_claim_listing' ) ) {
 			$error_msg = 'Security check failed. Please refresh the page and try again.';
 		} else {
-			$claim_name  = \sanitize_text_field( \wp_unslash( (string) ( $_POST['claim_name'] ?? '' ) ) );
 			$claim_email = \sanitize_email( \wp_unslash( (string) ( $_POST['claim_email'] ?? '' ) ) );
-			$claim_notes = \sanitize_textarea_field( \wp_unslash( (string) ( $_POST['claim_notes'] ?? '' ) ) );
 			$posted_id   = isset( $_POST['claim_listing_id'] ) ? absint( $_POST['claim_listing_id'] ) : 0;
 
 			if ( ! $listing && $posted_id > 0 ) {
@@ -825,8 +938,8 @@ function render_claim_listing_page(): string {
 				}
 			}
 
-			if ( '' === $claim_name || '' === $claim_email || ! \is_email( $claim_email ) ) {
-				$error_msg = 'Please enter your name and a valid work email address.';
+			if ( '' === $claim_email || ! \is_email( $claim_email ) ) {
+				$error_msg = 'Please enter a valid email address.';
 			} else {
 				$target_title = $listing ? \get_the_title( $listing->ID ) : 'General Listing';
 				$target_url   = $listing ? (string) \get_post_meta( $listing->ID, '_listing_website_url', true ) : '';
@@ -841,13 +954,11 @@ function render_claim_listing_page(): string {
 
 				$mail_subject = sprintf( 'Claim Listing Request: %s', $target_title );
 				$mail_body    = sprintf(
-					"Listing: %s\nWebsite: %s\nScore: %s/100\nName: %s\nEmail: %s\nNotes:\n%s\n",
+					"Listing: %s\nWebsite: %s\nScore: %s/100\nEmail: %s\n",
 					$target_title,
 					$target_url,
 					$target_score,
-					$claim_name,
-					$claim_email,
-					$claim_notes
+					$claim_email
 				);
 				\wp_mail( 'hello@modern-wordpress.pro', $mail_subject, $mail_body );
 				$submitted_ok = true;
@@ -870,7 +981,7 @@ function render_claim_listing_page(): string {
 	<div class="ll-claim-page">
 		<?php if ( $submitted_ok ) : ?>
 			<div class="ll-notice ll-notice--success" role="status">
-				<p><strong>Thanks, we've got that.</strong> We'll send a plain-English summary of what we spotted<?php echo $listing ? ' on ' . \esc_html( \get_the_title( $listing->ID ) ) : ''; ?> to <strong><?php echo \esc_html( $claim_email ); ?></strong>. No sales pitch, just the notes.</p>
+				<p><strong>Thanks, we've got that.</strong> We'll set up your Techstack account<?php echo $listing ? ' for ' . \esc_html( \get_the_title( $listing->ID ) ) : ''; ?> and send a password-set invitation to <strong><?php echo \esc_html( $claim_email ); ?></strong>.</p>
 			</div>
 		<?php else : ?>
 			<?php if ( '' !== $error_msg ) : ?>
@@ -879,7 +990,9 @@ function render_claim_listing_page(): string {
 				</div>
 			<?php endif; ?>
 
-			<form method="post" class="ll-claim-form">
+			<p class="ll-claim-page__intro">To claim your listing, confirm your email address below. We'll set up your Techstack account and send you a password-set invitation so you can view your full site health summary and next steps.</p>
+
+			<form id="ll-claim-form" method="post" class="ll-claim-form">
 				<?php \wp_nonce_field( 'mwp_listingslab_claim_listing', 'mwp_claim_nonce' ); ?>
 
 				<?php if ( $listing ) : ?>
@@ -897,34 +1010,94 @@ function render_claim_listing_page(): string {
 				<?php endif; ?>
 
 				<div class="ll-claim-form__field">
-					<label for="claim_name">Your Name</label>
-					<input type="text" id="claim_name" name="claim_name" value="<?php echo \esc_attr( $claim_name ); ?>" required autocomplete="name" />
-				</div>
-
-				<div class="ll-claim-form__field">
-					<label for="claim_email">Email to send summary to</label>
+					<label for="claim_email">Email address</label>
 					<input type="email" id="claim_email" name="claim_email" value="<?php echo \esc_attr( $claim_email ); ?>" required autocomplete="email" />
 				</div>
-
-				<div class="ll-claim-form__field">
-					<label for="claim_notes">Anything specific you'd like us to look at? (optional)</label>
-					<textarea id="claim_notes" name="claim_notes" rows="3"><?php echo \esc_textarea( $claim_notes ); ?></textarea>
-				</div>
-
-				<div class="ll-claim-form__actions">
-					<button type="submit" class="ll-claim-button">Send Me the Summary</button>
-				</div>
 			</form>
-
-			<p class="ll-claim-page__intro">We ran a quick automated check on your WordPress setup. Here is what we found. Confirm your email above for a plain-English summary of what is easy to fix, with no sales call.</p>
 		<?php endif; ?>
 		<?php
 		if ( $listing ) {
 			echo render_listing_accordions( $listing->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		?>
+		<?php if ( ! $submitted_ok ) : ?>
+			<div class="ll-claim-form__actions" style="margin-top:var(--wp--preset--spacing--40, 1.5rem);">
+				<button type="submit" form="ll-claim-form" class="ll-claim-button">Send Me the Summary</button>
+			</div>
+		<?php endif; ?>
 	</div>
 	<?php
 	return (string) ob_get_clean();
 }
 \add_shortcode( 'listingslab_claim_page', __NAMESPACE__ . '\\render_claim_listing_page' );
+
+/**
+ * Render sample listing scores across score bands for the `/score/` page.
+ *
+ * @return string HTML markup.
+ */
+function render_score_examples(): string {
+	$candidates = \get_posts(
+		[
+			'post_type'      => 'listing',
+			'post_status'    => 'publish',
+			'posts_per_page' => 60,
+			'meta_key'       => '_listing_score',
+			'orderby'        => 'meta_value_num',
+			'order'          => 'DESC',
+		]
+	);
+
+	if ( empty( $candidates ) ) {
+		return '';
+	}
+
+	$picked = [
+		'good' => null,
+		'warn' => null,
+		'poor' => null,
+	];
+
+	foreach ( $candidates as $item ) {
+		$raw = \get_post_meta( $item->ID, '_listing_score', true );
+		if ( ! is_numeric( $raw ) ) {
+			continue;
+		}
+		$score = max( 0, min( 100, (int) $raw ) );
+		if ( $score >= 90 && null === $picked['good'] ) {
+			$picked['good'] = [ $item, $score ];
+		} elseif ( $score >= 50 && $score < 90 && null === $picked['warn'] ) {
+			$picked['warn'] = [ $item, $score ];
+		} elseif ( $score < 50 && null === $picked['poor'] ) {
+			$picked['poor'] = [ $item, $score ];
+		}
+	}
+
+	$examples = array_values( array_filter( $picked ) );
+	if ( empty( $examples ) ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<div class="ll-score-examples">
+		<?php foreach ( $examples as $entry ) : ?>
+			<?php
+			[ $item, $score ] = $entry;
+			$band = get_score_band( $score );
+			?>
+			<article class="ll-score-examples__card">
+				<a class="ll-score-examples__gauge" href="<?php echo \esc_url( \get_permalink( $item->ID ) ); ?>" aria-label="<?php echo \esc_attr( sprintf( '%s: %d out of 100', \get_the_title( $item->ID ), $score ) ); ?>">
+					<?php echo render_lighthouse_gauge( $score, 96 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</a>
+				<h3 class="ll-score-examples__title">
+					<a href="<?php echo \esc_url( \get_permalink( $item->ID ) ); ?>"><?php echo \esc_html( \get_the_title( $item->ID ) ); ?></a>
+				</h3>
+				<span class="ll-score-band <?php echo \esc_attr( $band['class'] ); ?>"><?php echo \esc_html( $band['label'] ); ?></span>
+			</article>
+		<?php endforeach; ?>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+\add_shortcode( 'listingslab_score_examples', __NAMESPACE__ . '\\render_score_examples' );

@@ -70,6 +70,16 @@ function enqueue_assets(): void {
 		[],
 		$version
 	);
+
+	$js_path    = \get_theme_file_path( 'assets/js/category-nav.js' );
+	$js_version = file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.0.0';
+	\wp_enqueue_script(
+		'mwp-listingslab-category-nav',
+		\get_theme_file_uri( 'assets/js/category-nav.js' ),
+		[],
+		$js_version,
+		true
+	);
 }
 \add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_assets' );
 
@@ -108,6 +118,40 @@ function guard_sidebar_featured_image( string $block_content, array $block ): st
 	return $block_content;
 }
 \add_filter( 'render_block', __NAMESPACE__ . '\\guard_sidebar_featured_image', 10, 2 );
+
+/**
+ * Wrap the core/categories block in a collapsible category navigation container.
+ *
+ * @param string               $block_content Rendered block HTML.
+ * @param array<string, mixed> $block         Parsed block data.
+ * @return string Filtered block HTML.
+ */
+function enhance_category_nav_block( string $block_content, array $block ): string {
+	if ( ! isset( $block['blockName'] ) || 'core/categories' !== $block['blockName'] ) {
+		return $block_content;
+	}
+	if ( '' === trim( $block_content ) ) {
+		return $block_content;
+	}
+
+	static $instance = 0;
+	++$instance;
+	$panel_id = 'll-category-nav-panel-' . $instance;
+
+	return sprintf(
+		'<nav class="ll-category-nav" aria-label="%1$s">'
+		. '<button type="button" class="ll-category-nav__toggle" aria-expanded="false" aria-controls="%2$s">'
+		. '<span class="ll-category-nav__title">%1$s</span>'
+		. '<svg class="ll-category-nav__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>'
+		. '</button>'
+		. '<div id="%2$s" class="ll-category-nav__panel" hidden>%3$s</div>'
+		. '</nav>',
+		\esc_attr__( 'Listings', 'mwp_listingslab' ),
+		\esc_attr( $panel_id ),
+		$block_content
+	);
+}
+\add_filter( 'render_block', __NAMESPACE__ . '\\enhance_category_nav_block', 10, 2 );
 
 /**
  * Prevent mwp-core FeaturedImageService from prepending the featured image into main content
@@ -239,5 +283,29 @@ function default_og_image_url( string $url, ?int $post_id = null ): string {
 	return \get_theme_file_uri( 'assets/images/og-listingslab.png' );
 }
 \add_filter( 'mwp_featured_image_fallback_url', __NAMESPACE__ . '\\default_og_image_url', 10, 2 );
+
+/**
+ * Ensure the `/score/` explanation page exists so `templates/page-score.html` resolves cleanly.
+ *
+ * @return void
+ */
+function ensure_score_page(): void {
+	if ( '1' === \get_option( 'll_score_page_seeded' ) ) {
+		return;
+	}
+	if ( null === \get_page_by_path( 'score' ) ) {
+		\wp_insert_post(
+			[
+				'post_title'   => 'WordPress Health Score',
+				'post_name'    => 'score',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '',
+			]
+		);
+	}
+	\update_option( 'll_score_page_seeded', '1', false );
+}
+\add_action( 'init', __NAMESPACE__ . '\\ensure_score_page' );
 
 require_once __DIR__ . '/inc/listing-fields.php';

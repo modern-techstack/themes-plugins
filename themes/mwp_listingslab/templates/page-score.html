@@ -1,0 +1,91 @@
+<!-- wp:template-part {"slug":"header","theme":"mwp_listingslab"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Main Content"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
+<main id="main-content" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)">
+	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50","top":"var:preset|spacing|40"}}}} -->
+	<div class="wp-block-columns alignwide">
+		<!-- wp:column {"width":"33.33%"} -->
+		<div class="wp-block-column" style="flex-basis:33.33%">
+			<!-- wp:template-part {"slug":"sidebar","theme":"mwp_listingslab"} /-->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"66.66%"} -->
+		<div class="wp-block-column" style="flex-basis:66.66%">
+			<!-- wp:heading {"level":1,"fontSize":"xx-large"} -->
+			<h1 class="wp-block-heading has-xx-large-font-size">WordPress Health Score</h1>
+			<!-- /wp:heading -->
+
+			<!-- wp:paragraph {"textColor":"secondary"} -->
+			<p class="has-secondary-color has-text-color">Every WordPress site listed on Listingslab receives a score from 0 to 100. It reflects how modern, maintainable, and secure the site's technical stack is today.</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">What the score bands mean</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:html -->
+			<div class="ll-score-bands">
+				<div class="ll-score-bands__item">
+					<p><span class="ll-score-band ll-score-band--good">90 to 100: Modern &amp; Healthy</span></p>
+					<p>Current WordPress core, a lean block theme or clean custom build, minimal plugin overhead, sound security headers, and strong front-end performance.</p>
+				</div>
+				<div class="ll-score-bands__item">
+					<p><span class="ll-score-band ll-score-band--warn">50 to 89: Room for Improvement</span></p>
+					<p>A working site carrying ageing components, legacy page-builder or jQuery dependencies, avoidable script bloat, or missing security hardening.</p>
+				</div>
+				<div class="ll-score-bands__item">
+					<p><span class="ll-score-band ll-score-band--poor">0 to 49: Needs Modernisation</span></p>
+					<p>Outdated WordPress core or plugins, heavy legacy tooling, exposed configuration or security gaps, and significant performance bottlenecks.</p>
+				</div>
+			</div>
+			<!-- /wp:html -->
+
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">Example scores</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:shortcode -->[listingslab_score_examples]<!-- /wp:shortcode -->
+
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">What we assess</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:list -->
+			<ul class="wp-block-list">
+				<li><strong>WordPress core and plugin currency:</strong> Whether WordPress itself and detected plugins are kept up to date, and whether abandoned or known-vulnerable extensions are present.</li>
+				<li><strong>Theme and front-end architecture:</strong> Modern Full Site Editing block themes versus legacy themes, heavy page builders, and render-blocking scripts or stylesheets.</li>
+				<li><strong>Security posture:</strong> Publicly observable signals such as exposed version metadata, missing HTTP security headers, and mixed-content risks.</li>
+				<li><strong>Performance and accessibility:</strong> Page weight, asset efficiency, Core Web Vitals indicators, and baseline semantic accessibility.</li>
+			</ul>
+			<!-- /wp:list -->
+
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">How the scoring process works</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:paragraph -->
+			<p>Each site is inspected using non-intrusive, publicly observable checks. We examine HTTP headers, HTML structure, loaded theme and plugin assets, and front-end performance signals. Nothing private is probed, and no credentials are required.</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph -->
+			<p>A high score does not require an expensive rebuild. Many sites move from the amber or red bands into the green band by removing redundant plugins, updating PHP and WordPress core, and tightening security headers.</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:heading {"level":2} -->
+			<h2 class="wp-block-heading">Want to see what is affecting your score?</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:paragraph -->
+			<p>Find your site in the directory and select <strong>Claim Listing</strong>. We'll send a plain-English summary of the specific items pulling your score down and the simplest steps to fix them.</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"mwp_listingslab"} /-->

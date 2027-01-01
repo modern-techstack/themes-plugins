@@ -171,6 +171,7 @@ function disable_main_featured_image_injection(): void {
 \add_action( 'wp', __NAMESPACE__ . '\\disable_main_featured_image_injection' );
 \add_filter( 'mwp_featured_image_fallback_enabled', '__return_false' );
 \add_filter( 'mwp_share_should_auto_inject', '__return_false' );
+\add_filter( 'mwp_flash_should_enqueue', '__return_false' );
 
 /**
  * Register the `listing` custom post type (plural: Listings).

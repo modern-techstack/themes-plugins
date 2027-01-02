@@ -94,18 +94,7 @@ add_action('wp_enqueue_scripts', static function (): void {
             . 'function loadFlashPlayer(){if(loaded||!src)return;loaded=true;var s=document.createElement("script");s.src=src;s.async=true;document.head.appendChild(s);}'
             . 'function scheduleIdle(fn){if("requestIdleCallback"in window){window.requestIdleCallback(fn,{timeout:3500});}else{window.setTimeout(fn,1500);}}'
             . 'function hasVisiblePlayer(){var els=document.querySelectorAll("flash-player");for(var i=0;i<els.length;i++){var el=els[i];if(!el.closest("[hidden]")&&el.offsetParent!==null){return true;}}return false;}'
-            . 'var section=document.getElementById("reads-hero-flash-section");'
-            . 'var toggleBtn=document.getElementById("reads-header-flash-btn");'
-            . 'var isOpen=section&&section.getAttribute("data-default-open")==="true";'
-            . 'var closeTimer=null;'
-            . 'function mountHeroPlayer(){if(!section||section.querySelector("flash-player"))return;var swfSrc=section.getAttribute("data-swf-src")||"";if(!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id","main-content");var authUser=section.getAttribute("data-auth-user");if(authUser!==null){player.setAttribute("data-auth-user",authUser);}player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}'
-            . 'function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}'
-            . 'function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("reads-flash-intro-active",Boolean(open));}'
-            . 'function openHero(){if(!section)return;if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("reads-hero-flash-section--collapsing");loadFlashPlayer();mountHeroPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}'
-            . 'function closeHero(){if(!section||(!isOpen&&section.hidden))return;isOpen=false;section.classList.add("reads-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}'
-            . 'if(section){syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);}'
-            . 'if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}'
-            . 'if(isOpen){loadFlashPlayer();}else if(document.readyState==="complete"){if(hasVisiblePlayer())scheduleIdle(loadFlashPlayer);}else{window.addEventListener("load",function(){if(hasVisiblePlayer())scheduleIdle(loadFlashPlayer);},{once:true});}'
+            . 'if(document.readyState==="complete"){if(hasVisiblePlayer())scheduleIdle(loadFlashPlayer);}else{window.addEventListener("load",function(){if(hasVisiblePlayer())scheduleIdle(loadFlashPlayer);},{once:true});}'
             . '})();';
 
         wp_add_inline_script('mwp-reads-app', $loader_script);
@@ -113,94 +102,10 @@ add_action('wp_enqueue_scripts', static function (): void {
 });
 
 /**
- * Resolve the homepage Flash hero movie path and URL.
- *
- * @return array{path:string,url:string,readable:bool,src:string}
+ * Legacy hero Flash shortcodes retained as no-ops (superseded by mwp-flash-menu plugin).
  */
-function mwp_reads_hero_flash_movie(): array {
-    $swf_rel  = 'dist/movies/home-flash.swf.js';
-    $swf_path = defined('MODERN_FLASH_DIR')
-        ? MODERN_FLASH_DIR . $swf_rel
-        : WP_PLUGIN_DIR . '/mwp-flash/' . $swf_rel;
-    $swf_url  = defined('MODERN_FLASH_URL')
-        ? MODERN_FLASH_URL . $swf_rel
-        : content_url('plugins/mwp-flash/' . $swf_rel);
-    $readable = is_readable($swf_path);
-    $src      = $readable ? add_query_arg('ver', (string) filemtime($swf_path), $swf_url) : '';
-
-    return [
-        'path'     => $swf_path,
-        'url'      => $swf_url,
-        'readable' => $readable,
-        'src'      => $src,
-    ];
-}
-
-/**
- * Render the header Flash toggle button on every page.
- */
-add_shortcode('mwp_reads_hero_flash_btn', static function (): string {
-    $movie = mwp_reads_hero_flash_movie();
-    if (!$movie['readable']) {
-        return '';
-    }
-
-    $hero_default_open = is_front_page() && (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
-    $hero_btn_label    = $hero_default_open
-        ? __('Close Flash movie', 'mwp_reads')
-        : __('Open Flash movie', 'mwp_reads');
-
-    return sprintf(
-        '<button type="button" id="reads-header-flash-btn" class="reads-header-flash-btn" aria-expanded="%s" aria-controls="reads-hero-flash-section" aria-label="%s" title="%s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></button>',
-        $hero_default_open ? 'true' : 'false',
-        esc_attr($hero_btn_label),
-        esc_attr($hero_btn_label)
-    );
-});
-
-/**
- * Build the Flash Hero (<flash-player>) section markup once per request.
- */
-function mwp_reads_hero_flash_html(): string {
-    static $rendered = false;
-    if ($rendered) {
-        return '';
-    }
-
-    $movie = mwp_reads_hero_flash_movie();
-    if (!$movie['readable']) {
-        return '';
-    }
-
-    $rendered          = true;
-    $hero_default_open = is_front_page() && (bool) apply_filters('mwp_reads_hero_flash_default_open', false);
-    $player_html       = $hero_default_open
-        ? sprintf(
-            '<flash-player src="%s" scale-mode="exactFit" autoplay="true" loop="true" data-scroll-target-id="main-content" style="display:block;width:100%%;height:100%%;"></flash-player>',
-            esc_url($movie['src'])
-        )
-        : '';
-
-    return sprintf(
-        '<section id="reads-hero-flash-section" class="reads-hero-flash-section" aria-label="%s" data-swf-src="%s" data-default-open="%s"%s>%s</section>',
-        esc_attr__('Modern Publishing Flash Hero', 'mwp_reads'),
-        esc_url($movie['src']),
-        $hero_default_open ? 'true' : 'false',
-        $hero_default_open ? '' : ' hidden',
-        $player_html
-    );
-}
-
-add_action('wp_body_open', static function (): void {
-    echo mwp_reads_hero_flash_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-}, 5);
-
-/**
- * Render the Flash Hero (<flash-player>) section via shortcode if not already output.
- */
-add_shortcode('mwp_reads_hero_flash', static function (): string {
-    return mwp_reads_hero_flash_html();
-});
+add_shortcode('mwp_reads_hero_flash_btn', '__return_empty_string');
+add_shortcode('mwp_reads_hero_flash', '__return_empty_string');
 
 /**
  * Render the Publishing Flash Banner (<flash-player>) at the top of every page.

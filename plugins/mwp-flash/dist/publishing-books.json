@@ -1,8 +1,16 @@
 {
-  "generatedAt": "2026-12-31T16:20:21.265Z",
+  "generatedAt": "2027-01-01T21:03:05.317Z",
   "source": "http://localhost:8083",
   "count": 5,
   "books": [
+    {
+      "id": 2452,
+      "slug": "the-singularity-is-here",
+      "title": "The Singularity Is Here",
+      "path": "/books/the-singularity-is-here/",
+      "link": "/books/the-singularity-is-here/",
+      "modified": "2027-01-01T16:07:21"
+    },
     {
       "id": 2437,
       "slug": "peter-pan",
@@ -34,14 +42,6 @@
       "path": "/books/cognitive-bias/",
       "link": "/books/cognitive-bias/",
       "modified": "2026-12-30T12:19:00"
-    },
-    {
-      "id": 939,
-      "slug": "tommy-one-leg",
-      "title": "Tommy One Leg",
-      "path": "/books/tommy-one-leg/",
-      "link": "/books/tommy-one-leg/",
-      "modified": "2026-12-30T12:05:25"
     }
   ]
 }

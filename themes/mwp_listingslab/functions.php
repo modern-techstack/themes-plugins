@@ -110,21 +110,68 @@ function register_mapbox_setting(): void {
  *
  * @return string HTML markup.
  */
+/**
+ * Render the 400px-tall UK Mapbox Static Image in the left-hand sidebar.
+ *
+ * @return string HTML markup.
+ */
 function render_sidebar_map(): string {
 	$token = get_mapbox_access_token();
-	ob_start();
-	?>
-	<div class="ll-sidebar-map-wrap">
-		<div id="ll-sidebar-map" class="ll-sidebar-map" role="region" aria-label="<?php echo \esc_attr__( 'Map of the United Kingdom', 'mwp_listingslab' ); ?>">
-			<?php if ( '' === $token ) : ?>
-				<div class="ll-sidebar-map__fallback">
-					<span><?php echo \esc_html__( 'Mapbox token required (listingslab_mapbox_token).', 'mwp_listingslab' ); ?></span>
-				</div>
-			<?php endif; ?>
-		</div>
-	</div>
-	<?php
-	return (string) ob_get_clean();
+	if ( '' === $token ) {
+		return '<div class="ll-sidebar-map-wrap"><div id="ll-sidebar-map" class="ll-sidebar-map" role="region" aria-label="' . \esc_attr__( 'Map of the United Kingdom', 'mwp_listingslab' ) . '"><div class="ll-sidebar-map__fallback"><span>' . \esc_html__( 'Mapbox token required (listingslab_mapbox_token).', 'mwp_listingslab' ) . '</span></div></div></div>';
+	}
+
+	$unique_coords = [];
+	if ( function_exists( __NAMESPACE__ . '\\get_current_page_listing_ids' ) && function_exists( __NAMESPACE__ . '\\get_listing_coordinates' ) ) {
+		foreach ( get_current_page_listing_ids() as $listing_id ) {
+			$coords = get_listing_coordinates( $listing_id );
+			if ( null === $coords ) {
+				continue;
+			}
+			$key = sprintf( '%.5F,%.5F', $coords['lng'], $coords['lat'] );
+			if ( ! isset( $unique_coords[ $key ] ) ) {
+				$unique_coords[ $key ] = $coords;
+			}
+		}
+	}
+
+	$points = array_values( $unique_coords );
+	$count  = count( $points );
+
+	if ( 0 === $count ) {
+		$static_path = '-2.5,54.4,4.4/320x400@2x';
+	} else {
+		$pins = array_map(
+			static fn( array $pt ): string => sprintf( 'pin-s+1d70b8(%.5F,%.5F)', $pt['lng'], $pt['lat'] ),
+			$points
+		);
+		$overlay = implode( ',', $pins );
+
+		if ( 1 === $count ) {
+			$static_path = sprintf(
+				'%s/%.5F,%.5F,8/320x400@2x',
+				$overlay,
+				$points[0]['lng'],
+				$points[0]['lat']
+			);
+		} else {
+			$static_path = sprintf( '%s/auto/320x400@2x?padding=36', $overlay );
+		}
+	}
+
+	$sep     = str_contains( $static_path, '?' ) ? '&' : '?';
+	$map_url = sprintf(
+		'https://api.mapbox.com/styles/v1/mapbox/light-v11/static/%s%saccess_token=%s',
+		$static_path,
+		$sep,
+		rawurlencode( $token )
+	);
+
+	return sprintf(
+		'<div class="ll-sidebar-map-wrap"><div id="ll-sidebar-map" class="ll-sidebar-map" role="region" aria-label="%1$s"><img class="ll-sidebar-map__img" src="%2$s" alt="%1$s" width="320" height="400" loading="eager" decoding="async" /></div></div>',
+		\esc_attr__( 'Map of the United Kingdom showing displayed listings', 'mwp_listingslab' ),
+		\esc_url( $map_url )
+	);
 }
 \add_shortcode( 'listingslab_sidebar_map', __NAMESPACE__ . '\\render_sidebar_map' );
 
@@ -152,44 +199,6 @@ function enqueue_assets(): void {
 		$js_version,
 		true
 	);
-
-	$mapbox_token = get_mapbox_access_token();
-	if ( '' !== $mapbox_token ) {
-		\wp_enqueue_style(
-			'mapbox-gl',
-			'https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css',
-			[],
-			'3.9.4'
-		);
-		\wp_enqueue_script(
-			'mapbox-gl',
-			'https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js',
-			[],
-			'3.9.4',
-			true
-		);
-
-		$map_js_path    = \get_theme_file_path( 'assets/js/sidebar-map.js' );
-		$map_js_version = file_exists( $map_js_path ) ? (string) filemtime( $map_js_path ) : '1.0.0';
-		\wp_enqueue_script(
-			'mwp-listingslab-sidebar-map',
-			\get_theme_file_uri( 'assets/js/sidebar-map.js' ),
-			[ 'mapbox-gl' ],
-			$map_js_version,
-			true
-		);
-		\wp_localize_script(
-			'mwp-listingslab-sidebar-map',
-			'listingslabMapConfig',
-			[
-				'accessToken' => $mapbox_token,
-				'style'       => 'mapbox://styles/mapbox/light-v11',
-				'center'      => [ -2.5, 54.4 ],
-				'zoom'        => 4.2,
-				'bounds'      => [ [ -8.65, 49.85 ], [ 1.78, 60.85 ] ],
-			]
-		);
-	}
 }
 \add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_assets' );
 

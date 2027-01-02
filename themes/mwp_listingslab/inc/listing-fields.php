@@ -495,21 +495,13 @@ function render_listing_score_card(): string {
 		return '';
 	}
 
-	$score       = max( 0, min( 100, (int) $raw_score ) );
-	$website_url = trim( (string) \get_post_meta( $post_id, '_listing_website_url', true ) );
-	$display_url = '' !== $website_url
-		? rtrim( (string) preg_replace( '#^https?://(?:www\.)?#i', '', $website_url ), '/' )
-		: '';
+	$score = max( 0, min( 100, (int) $raw_score ) );
 
 	ob_start();
 	?>
 	<section class="ll-score-card ll-claim-score-card" aria-label="WordPress Health Score">
 		<div class="ll-claim-score-card__header">
 			<span class="ll-claim-score-card__eyebrow">WordPress Health</span>
-			<h2 class="ll-score-card__title"><?php echo \esc_html( \get_the_title( $post_id ) ); ?></h2>
-			<?php if ( '' !== $display_url ) : ?>
-				<p class="ll-score-card__copy"><a href="<?php echo \esc_url( $website_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo \esc_html( $display_url ); ?></a></p>
-			<?php endif; ?>
 		</div>
 		<div class="ll-claim-score-card__gauge">
 			<a class="ll-score-gauge-link" href="<?php echo \esc_url( \home_url( '/score/' ) ); ?>" aria-label="<?php echo \esc_attr( sprintf( 'WordPress Health Score: %d out of 100. Learn how the score works.', $score ) ); ?>" style="display:inline-flex;border-radius:9999px;text-decoration:none;">
@@ -523,19 +515,46 @@ function render_listing_score_card(): string {
 \add_shortcode( 'listingslab_score_card', __NAMESPACE__ . '\\render_listing_score_card' );
 
 /**
- * Record a listing ID as displayed on the current page for the sidebar map.
+ * Resolve the listing IDs displayed on the current page for the sidebar map.
  *
- * @param int|null $post_id Listing post ID, or null to retrieve all recorded IDs.
- * @return array<int> List of unique recorded listing IDs.
+ * @return array<int> List of listing post IDs.
  */
-function displayed_listing_ids( ?int $post_id = null ): array {
-	static $ids = [];
-
-	if ( null !== $post_id && $post_id > 0 && ! in_array( $post_id, $ids, true ) ) {
-		$ids[] = $post_id;
+function get_current_page_listing_ids(): array {
+	if ( \is_singular( 'listing' ) ) {
+		$id = (int) \get_queried_object_id();
+		return $id > 0 ? [ $id ] : [];
 	}
 
-	return $ids;
+	if ( \is_front_page() || \is_home() ) {
+		$paged = max( 1, (int) \get_query_var( 'paged', 1 ), (int) ( $_GET['query-1-page'] ?? 1 ) );
+		$ids   = \get_posts(
+			[
+				'post_type'      => 'listing',
+				'post_status'    => 'publish',
+				'posts_per_page' => 10,
+				'paged'          => $paged,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'fields'         => 'ids',
+			]
+		);
+		return array_map( 'intval', $ids );
+	}
+
+	if ( \is_category() || \is_tag() || \is_post_type_archive( 'listing' ) ) {
+		global $wp_query;
+		if ( $wp_query instanceof \WP_Query && ! empty( $wp_query->posts ) ) {
+			$ids = [];
+			foreach ( $wp_query->posts as $post_obj ) {
+				if ( $post_obj instanceof \WP_Post && 'listing' === $post_obj->post_type ) {
+					$ids[] = (int) $post_obj->ID;
+				}
+			}
+			return $ids;
+		}
+	}
+
+	return [];
 }
 
 /**
@@ -599,39 +618,6 @@ function get_listing_coordinates( int $post_id ): ?array {
 		'lng' => $resolved_lng,
 	];
 }
-
-/**
- * Output JSON coordinates for all currently displayed listings before footer scripts execute.
- *
- * @return void
- */
-function output_sidebar_map_points(): void {
-	if ( \is_admin() ) {
-		return;
-	}
-
-	if ( \is_singular( 'listing' ) ) {
-		displayed_listing_ids( (int) \get_queried_object_id() );
-	}
-
-	$points = [];
-	foreach ( displayed_listing_ids() as $listing_id ) {
-		$coords = get_listing_coordinates( $listing_id );
-		if ( null === $coords ) {
-			continue;
-		}
-		$points[] = [
-			'id'       => $listing_id,
-			'title'    => \get_the_title( $listing_id ),
-			'location' => get_listing_location( $listing_id ),
-			'lat'      => $coords['lat'],
-			'lng'      => $coords['lng'],
-		];
-	}
-
-	echo '<script>window.listingslabMapPoints = ' . \wp_json_encode( $points ) . ';</script>' . "\n";
-}
-\add_action( 'wp_footer', __NAMESPACE__ . '\\output_sidebar_map_points', 5 );
 
 /**
  * Format a listing's city and country into a display location string, omitting United Kingdom.
@@ -702,8 +688,6 @@ function format_listing_card_excerpt( string $block_content ): string {
 	if ( ! $post_id || 'listing' !== \get_post_type( $post_id ) || \is_singular( 'listing' ) ) {
 		return $block_content;
 	}
-
-	displayed_listing_ids( $post_id );
 
 	$meta_description = get_listing_meta_description( $post_id );
 	if ( '' !== $meta_description ) {

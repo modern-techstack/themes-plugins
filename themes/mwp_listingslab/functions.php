@@ -120,7 +120,7 @@ function guard_sidebar_featured_image( string $block_content, array $block ): st
 \add_filter( 'render_block', __NAMESPACE__ . '\\guard_sidebar_featured_image', 10, 2 );
 
 /**
- * Wrap the core/categories block in a collapsible category navigation container.
+ * Wrap the core/categories block in a category navigation container.
  *
  * @param string               $block_content Rendered block HTML.
  * @param array<string, mixed> $block         Parsed block data.
@@ -134,20 +134,9 @@ function enhance_category_nav_block( string $block_content, array $block ): stri
 		return $block_content;
 	}
 
-	static $instance = 0;
-	++$instance;
-	$panel_id = 'll-category-nav-panel-' . $instance;
-
 	return sprintf(
-		'<nav class="ll-category-nav" aria-label="%1$s">'
-		. '<button type="button" class="ll-category-nav__toggle" aria-expanded="false" aria-controls="%2$s">'
-		. '<span class="ll-category-nav__title">%1$s</span>'
-		. '<svg class="ll-category-nav__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>'
-		. '</button>'
-		. '<div id="%2$s" class="ll-category-nav__panel" hidden>%3$s</div>'
-		. '</nav>',
+		'<nav class="ll-category-nav" aria-label="%1$s">%2$s</nav>',
 		\esc_attr__( 'Listings', 'mwp_listingslab' ),
-		\esc_attr( $panel_id ),
 		$block_content
 	);
 }

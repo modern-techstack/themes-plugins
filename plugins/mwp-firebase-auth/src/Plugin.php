@@ -120,13 +120,18 @@ final class Plugin
         $accountUrl = home_url('/' . ltrim($accountSlug, '/') . '/');
         $apiKey = defined('MWP_FIREBASE_API_KEY') ? (string) MWP_FIREBASE_API_KEY : (string) getenv('MWP_FIREBASE_API_KEY');
         $apiKey = (string) apply_filters('mwp_firebase_api_key', $apiKey);
+        $flashMenuEnabled = (bool) apply_filters('mwp_modern_auth_flash_menu', false);
+        $flashMenuOpen = (bool) apply_filters('mwp_modern_auth_flash_menu_open', false);
+        $position = (string) apply_filters('mwp_modern_auth_position', 'bottom-right');
         ?>
         <modern-auth
-            position="bottom-right"
+            position="<?php echo esc_attr($position); ?>"
             account-url="<?php echo esc_url($accountUrl); ?>"
             enable-email="<?php echo $settings['enable_email'] === '1' ? 'true' : 'false'; ?>"
             enable-google="<?php echo $settings['enable_google'] === '1' ? 'true' : 'false'; ?>"
             enable-github="<?php echo $settings['enable_github'] === '1' ? 'true' : 'false'; ?>"
+            flash-menu="<?php echo $flashMenuEnabled ? 'true' : 'false'; ?>"
+            flash-menu-open="<?php echo $flashMenuOpen ? 'true' : 'false'; ?>"
             api-key="<?php echo esc_attr($apiKey); ?>"
             auth-domain="goldlabel-pr0.firebaseapp.com"
             project-id="goldlabel-pr0"

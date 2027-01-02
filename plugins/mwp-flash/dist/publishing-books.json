@@ -1,8 +1,16 @@
 {
-  "generatedAt": "2027-01-02T12:09:46.890Z",
+  "generatedAt": "2027-01-02T16:05:04.444Z",
   "source": "http://localhost:8083",
   "count": 5,
   "books": [
+    {
+      "id": 2365,
+      "slug": "dickensian",
+      "title": "Dickensian",
+      "path": "/books/dickensian/",
+      "link": "/books/dickensian/",
+      "modified": "2027-01-02T15:45:53"
+    },
     {
       "id": 2452,
       "slug": "the-singularity-is-here",
@@ -34,14 +42,6 @@
       "path": "/books/jack-and-the-beanstalk/",
       "link": "/books/jack-and-the-beanstalk/",
       "modified": "2026-12-30T13:02:29"
-    },
-    {
-      "id": 2319,
-      "slug": "cognitive-bias",
-      "title": "Cognitive Bias",
-      "path": "/books/cognitive-bias/",
-      "link": "/books/cognitive-bias/",
-      "modified": "2026-12-30T12:19:00"
     }
   ]
 }

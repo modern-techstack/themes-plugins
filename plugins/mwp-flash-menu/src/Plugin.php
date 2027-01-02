@@ -56,6 +56,32 @@ final class Plugin
 
         add_action('wp_enqueue_scripts', [$this, 'enqueueFrontendAssets']);
         add_action('wp_footer', [$this, 'renderFabAndStage'], 20);
+        add_filter('mwp_modern_auth_flash_menu', [$this, 'filterModernAuthFlashMenu']);
+        add_filter('mwp_modern_auth_flash_menu_open', [$this, 'filterModernAuthFlashMenuOpen']);
+        add_filter('mwp_modern_auth_position', [$this, 'filterModernAuthPosition']);
+    }
+
+    public function filterModernAuthFlashMenu(bool $enabled): bool
+    {
+        return $this->isActiveOnFrontend() ? true : $enabled;
+    }
+
+    public function filterModernAuthFlashMenuOpen(bool $open): bool
+    {
+        if (!$this->isActiveOnFrontend()) {
+            return $open;
+        }
+        $settings = SettingsController::getSettings();
+        return $settings['default_open'] === '1';
+    }
+
+    public function filterModernAuthPosition(string $position): string
+    {
+        if (!$this->isActiveOnFrontend()) {
+            return $position;
+        }
+        $settings = SettingsController::getSettings();
+        return $settings['fab_position'] ?: $position;
     }
 
     private function isActiveOnFrontend(): bool
@@ -137,6 +163,7 @@ final class Plugin
             <?php endif; ?>
         </div>
 
+        <?php if (!wp_script_is('mwp-modern-auth', 'enqueued')) : ?>
         <button
             type="button"
             id="mwp-flash-menu-fab"
@@ -154,6 +181,7 @@ final class Plugin
                 <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
         </button>
+        <?php endif; ?>
         <?php
     }
 }

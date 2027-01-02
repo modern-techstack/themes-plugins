@@ -3,7 +3,8 @@
 
   const stage = document.getElementById('mwp-flash-menu-stage');
   const fab = document.getElementById('mwp-flash-menu-fab');
-  if (!stage || !fab) {
+  const modernAuth = document.querySelector('modern-auth[flash-menu="true"]');
+  if (!stage || (!fab && !modernAuth)) {
     return;
   }
 
@@ -27,10 +28,15 @@
   };
 
   const syncState = (open) => {
-    const label = open ? 'Close Flash menu' : 'Open Flash menu';
-    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-    fab.setAttribute('aria-label', label);
-    fab.setAttribute('title', label);
+    if (modernAuth) {
+      modernAuth.setAttribute('flash-menu-open', open ? 'true' : 'false');
+    }
+    if (fab) {
+      const label = open ? 'Close Flash menu' : 'Open Flash menu';
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fab.setAttribute('aria-label', label);
+      fab.setAttribute('title', label);
+    }
     if (document.body) {
       document.body.classList.toggle('mwp-flash-menu-open', Boolean(open));
     }
@@ -71,18 +77,25 @@
 
   stage.addEventListener('flash:exit', closeMenu);
 
-  fab.addEventListener('click', () => {
+  const toggleMenu = () => {
     if (isOpen) {
       closeMenu();
     } else {
       openMenu();
     }
-  });
+  };
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isOpen) {
-      closeMenu();
-      fab.focus();
-    }
-  });
+  if (modernAuth) {
+    modernAuth.addEventListener('modern-auth:flash-menu-toggle', toggleMenu);
+  }
+
+  if (fab) {
+    fab.addEventListener('click', toggleMenu);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen) {
+        closeMenu();
+        fab.focus();
+      }
+    });
+  }
 })();

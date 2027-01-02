@@ -15,11 +15,11 @@ h1, h2, h3, h4, h5, h6,
 .wp-block-query-title,
 .ll-score-card__title,
 .ll-listing-details__heading {
-  font-weight: 400 !important;
+  font-weight: 700;
 }
 
-.ll-site-header:not(.is-visible) {
-  display: none;
+.ll-site-header {
+  display: block;
 }
 
 main#main-content {
@@ -98,7 +98,7 @@ main#main-content {
 
 .ll-sidebar-map {
   width: 100%;
-  height: 400px;
+  height: 320px;
   border: 1px solid var(--wp--preset--color--border, #b1b4b6);
   border-radius: 8px;
   overflow: hidden;
@@ -514,18 +514,64 @@ header .wp-block-navigation__responsive-container-close {
 }
 
 .ll-claim-score-card__header {
-  padding: 0.875rem 1rem 0.75rem;
-  border-bottom: 1px solid var(--wp--preset--color--border, #b1b4b6);
+  padding: 0;
+  border-bottom: 1px solid transparent;
   background-color: var(--wp--preset--color--surface, #f3f2f1);
+}
+
+.ll-claim-score-card.is-expanded .ll-claim-score-card__header {
+  border-bottom-color: var(--wp--preset--color--border, #b1b4b6);
+}
+
+.ll-claim-score-card__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem 0.75rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--wp--preset--color--secondary, #505a5f);
+}
+
+.ll-claim-score-card__chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.ll-claim-score-card.is-expanded .ll-claim-score-card__chevron {
+  transform: rotate(180deg);
 }
 
 .ll-claim-score-card__eyebrow {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--wp--preset--color--secondary, #505a5f);
+}
+
+.ll-claim-score-card__gauge[hidden] {
+  display: none;
+}
+
+.ll-claim-score-card__issues {
+  width: 100%;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0 0 1.125rem;
+  border-top: 1px solid var(--wp--preset--color--border, #ececec);
+  text-align: left;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--wp--preset--color--secondary, #595959);
+}
+
+.ll-claim-score-card__issues li + li {
+  margin-top: 0.375rem;
 }
 
 .ll-claim-score-card__header .ll-score-card__title {

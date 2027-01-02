@@ -111,7 +111,7 @@ function register_mapbox_setting(): void {
  * @return string HTML markup.
  */
 /**
- * Render the 400px-tall UK Mapbox Static Image in the left-hand sidebar.
+ * Render the 320px-tall UK Mapbox Static Image in the left-hand sidebar.
  *
  * @return string HTML markup.
  */
@@ -139,7 +139,7 @@ function render_sidebar_map(): string {
 	$count  = count( $points );
 
 	if ( 0 === $count ) {
-		$static_path = '-2.5,54.4,4.4/320x400@2x';
+		$static_path = '-2.5,54.4,4.2/320x320@2x';
 	} else {
 		$pins = array_map(
 			static fn( array $pt ): string => sprintf( 'pin-s+1d70b8(%.5F,%.5F)', $pt['lng'], $pt['lat'] ),
@@ -149,13 +149,13 @@ function render_sidebar_map(): string {
 
 		if ( 1 === $count ) {
 			$static_path = sprintf(
-				'%s/%.5F,%.5F,8/320x400@2x',
+				'%s/%.5F,%.5F,8/320x320@2x',
 				$overlay,
 				$points[0]['lng'],
 				$points[0]['lat']
 			);
 		} else {
-			$static_path = sprintf( '%s/auto/320x400@2x?padding=36', $overlay );
+			$static_path = sprintf( '%s/auto/320x320@2x?padding=36', $overlay );
 		}
 	}
 
@@ -168,7 +168,7 @@ function render_sidebar_map(): string {
 	);
 
 	return sprintf(
-		'<div class="ll-sidebar-map-wrap"><div id="ll-sidebar-map" class="ll-sidebar-map" role="region" aria-label="%1$s"><img class="ll-sidebar-map__img" src="%2$s" alt="%1$s" width="320" height="400" loading="eager" decoding="async" /></div></div>',
+		'<div class="ll-sidebar-map-wrap"><div id="ll-sidebar-map" class="ll-sidebar-map" role="region" aria-label="%1$s"><img class="ll-sidebar-map__img" src="%2$s" alt="%1$s" width="320" height="320" loading="eager" decoding="async" /></div></div>',
 		\esc_attr__( 'Map of the United Kingdom showing displayed listings', 'mwp_listingslab' ),
 		\esc_url( $map_url )
 	);
@@ -190,6 +190,15 @@ function enqueue_assets(): void {
 		$version
 	);
 
+	$fp_css_path = \get_theme_file_path( 'assets/css/front-page.css' );
+	$fp_version  = file_exists( $fp_css_path ) ? (string) filemtime( $fp_css_path ) : '1.0.0';
+	\wp_enqueue_style(
+		'mwp-listingslab-front-page',
+		\get_theme_file_uri( 'assets/css/front-page.css' ),
+		[ 'mwp-listingslab-accessibility' ],
+		$fp_version
+	);
+
 	$js_path    = \get_theme_file_path( 'assets/js/category-nav.js' );
 	$js_version = file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.0.0';
 	\wp_enqueue_script(
@@ -197,6 +206,16 @@ function enqueue_assets(): void {
 		\get_theme_file_uri( 'assets/js/category-nav.js' ),
 		[],
 		$js_version,
+		true
+	);
+
+	$fp_js_path    = \get_theme_file_path( 'assets/js/front-page.js' );
+	$fp_js_version = file_exists( $fp_js_path ) ? (string) filemtime( $fp_js_path ) : '1.0.0';
+	\wp_enqueue_script(
+		'mwp-listingslab-front-page',
+		\get_theme_file_uri( 'assets/js/front-page.js' ),
+		[],
+		$fp_js_version,
 		true
 	);
 }
@@ -219,6 +238,16 @@ function optimise_head(): void {
 	\remove_action( 'wp_head', 'wp_shortlink_wp_head' );
 }
 \add_action( 'init', __NAMESPACE__ . '\\optimise_head' );
+
+/**
+ * Output the SVG favicon link in document head.
+ *
+ * @return void
+ */
+function output_svg_favicon(): void {
+	echo '<link rel="icon" type="image/svg+xml" href="' . \esc_url( \get_theme_file_uri( 'assets/images/favicon.svg' ) ) . '" />' . "\n";
+}
+\add_action( 'wp_head', __NAMESPACE__ . '\\output_svg_favicon', 5 );
 
 /**
  * Only render the sidebar featured image on singular views.
@@ -254,7 +283,12 @@ function enhance_category_nav_block( string $block_content, array $block ): stri
 	if ( \is_singular( 'listing' ) ) {
 		$post_id = (int) \get_queried_object_id();
 		if ( $post_id > 0 && function_exists( __NAMESPACE__ . '\\get_listing_breadcrumb_items' ) ) {
-			$crumbs = get_listing_breadcrumb_items( $post_id );
+			$crumbs = array_values(
+				array_filter(
+					get_listing_breadcrumb_items( $post_id ),
+					static fn( array $c ): bool => \home_url( '/' ) !== $c['url']
+				)
+			);
 			if ( ! empty( $crumbs ) ) {
 				$items_html = '';
 				foreach ( $crumbs as $index => $crumb ) {
@@ -292,13 +326,18 @@ function enhance_category_nav_block( string $block_content, array $block ): stri
 \add_filter( 'render_block', __NAMESPACE__ . '\\enhance_category_nav_block', 10, 2 );
 
 /**
- * Relabel core/home-link navigation items from "Home" to "Listingslab".
+ * Replace core/home-link "Home" text with the dark Listingslab pin SVG icon.
  *
  * @param string $block_content Rendered core/home-link block HTML.
  * @return string Filtered block HTML.
  */
 function relabel_home_link_block( string $block_content ): string {
-	$updated = preg_replace( '/>Home(<\/a>)/', '>Listingslab$1', $block_content, 1 );
+	$pin_svg = '<svg class="ll-home-pin-icon" width="28" height="28" viewBox="96 80 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+		. '<path d="M256,92 C312.33,92 358,137.67 358,194 C358,245.54 315.68,319.46 264.88,401.76 C261.07,407.92 250.93,407.92 247.12,401.76 C196.32,319.46 154,245.54 154,194 C154,137.67 199.67,92 256,92 Z M256,150 C231.7,150 212,169.7 212,194 C212,218.3 231.7,238 256,238 C280.3,238 300,218.3 300,194 C300,169.7 280.3,150 256,150 Z" fill="#0b0c0c" fill-rule="nonzero"/>'
+		. '</svg>'
+		. '<span class="screen-reader-text">' . \esc_html__( 'Listingslab', 'mwp_listingslab' ) . '</span>';
+
+	$updated = preg_replace( '/>Home(<\/a>)/', '>' . $pin_svg . '$1', $block_content, 1 );
 	return is_string( $updated ) ? $updated : $block_content;
 }
 \add_filter( 'render_block_core/home-link', __NAMESPACE__ . '\\relabel_home_link_block', 10, 1 );
@@ -396,8 +435,10 @@ function include_listings_in_taxonomy_archives( \WP_Query $query ): void {
 	if ( \is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
-	if ( $query->is_category() || $query->is_tag() ) {
+	if ( $query->is_category() || $query->is_tag() || $query->is_post_type_archive( 'listing' ) ) {
 		$query->set( 'post_type', [ 'post', 'listing' ] );
+		$query->set( 'orderby', 'modified' );
+		$query->set( 'order', 'DESC' );
 	}
 }
 \add_action( 'pre_get_posts', __NAMESPACE__ . '\\include_listings_in_taxonomy_archives' );
@@ -460,3 +501,4 @@ function ensure_score_page(): void {
 \add_action( 'init', __NAMESPACE__ . '\\ensure_score_page' );
 
 require_once __DIR__ . '/inc/listing-fields.php';
+require_once __DIR__ . '/inc/front-page.php';

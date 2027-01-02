@@ -6,8 +6,8 @@
     "appearanceTools": true,
     "useRootPaddingAwareAlignments": true,
     "layout": {
-      "contentSize": "680px",
-      "wideSize": "960px"
+      "contentSize": "720px",
+      "wideSize": "1280px"
     },
     "color": {
       "custom": true,
@@ -23,32 +23,42 @@
         {
           "name": "Muted Surface",
           "slug": "surface",
-          "color": "#f3f2f1"
+          "color": "#f8f8f8"
         },
         {
           "name": "Contrast Text",
           "slug": "contrast",
-          "color": "#0b0c0c"
+          "color": "#222e35"
         },
         {
           "name": "Secondary Text",
           "slug": "secondary",
-          "color": "#505a5f"
+          "color": "#595959"
         },
         {
           "name": "Primary Accent",
           "slug": "primary",
-          "color": "#1d70b8"
+          "color": "#285aff"
         },
         {
           "name": "Primary Hover",
           "slug": "primary-hover",
-          "color": "#003078"
+          "color": "#204ecf"
+        },
+        {
+          "name": "Primary Soft",
+          "slug": "primary-soft",
+          "color": "#eaefff"
         },
         {
           "name": "Border Subtle",
           "slug": "border",
-          "color": "#b1b4b6"
+          "color": "#ececec"
+        },
+        {
+          "name": "Star Gold",
+          "slug": "star",
+          "color": "#ffc414"
         },
         {
           "name": "GDS Yellow Focus",
@@ -71,12 +81,12 @@
       "fluid": true,
       "fontFamilies": [
         {
-          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Plus Jakarta Sans\", \"Inter\", \"Segoe UI\", Roboto, sans-serif",
           "name": "System Sans",
           "slug": "system-sans"
         },
         {
-          "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace",
+          "fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           "name": "System Mono",
           "slug": "system-mono"
         }
@@ -90,7 +100,7 @@
         {
           "name": "Body",
           "slug": "medium",
-          "size": "1.1875rem"
+          "size": "1rem"
         },
         {
           "name": "Large",
@@ -105,7 +115,7 @@
         {
           "name": "Display",
           "slug": "xx-large",
-          "size": "3rem"
+          "size": "2.875rem"
         }
       ]
     },
@@ -125,7 +135,7 @@
   },
   "styles": {
     "color": {
-      "background": "var(--wp--preset--color--base)",
+      "background": "var(--wp--preset--color--surface)",
       "text": "var(--wp--preset--color--contrast)"
     },
     "typography": {
@@ -146,21 +156,21 @@
       },
       "heading": {
         "typography": {
-          "fontWeight": "400",
+          "fontWeight": "700",
           "lineHeight": "1.2"
         }
       },
       "button": {
         "color": {
-          "background": "var(--wp--preset--color--success)",
+          "background": "var(--wp--preset--color--primary)",
           "text": "var(--wp--preset--color--base)"
         },
         "border": {
-          "radius": "0px"
+          "radius": "9999px"
         },
         ":hover": {
           "color": {
-            "background": "#005a30"
+            "background": "var(--wp--preset--color--primary-hover)"
           }
         }
       }

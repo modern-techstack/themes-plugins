@@ -330,6 +330,146 @@ function save_listing_meta_box( int $post_id ): void {
 \add_action( 'save_post_listing', __NAMESPACE__ . '\\save_listing_meta_box' );
 
 /**
+ * Generate a fallback British English meta description for a listing when missing.
+ *
+ * @param int $post_id Listing post ID.
+ * @return string Generated meta description.
+ */
+function generate_listing_meta_description( int $post_id ): string {
+	$title    = trim( (string) \get_the_title( $post_id ) );
+	$title    = '' !== $title ? $title : 'This business';
+	$cats     = \get_the_category( $post_id );
+	$cat_name = ! empty( $cats ) ? trim( (string) $cats[0]->name ) : '';
+	$location = get_listing_location( $post_id );
+	$loc_text = '' !== $location ? $location : 'the United Kingdom';
+
+	if ( '' !== $cat_name ) {
+		$desc = sprintf(
+			'%s is a verified %s business in %s listed on Listingslab, the UK local business directory.',
+			$title,
+			$cat_name,
+			$loc_text
+		);
+	} else {
+		$desc = sprintf(
+			'%s is a verified local business in %s listed on Listingslab, the UK local business directory.',
+			$title,
+			$loc_text
+		);
+	}
+
+	return mb_substr( $desc, 0, 300 );
+}
+
+/**
+ * Generate and attach a 1200x630 branded Listingslab OG PNG when a listing has no featured image.
+ *
+ * @param int $post_id Listing post ID.
+ * @return int Attachment ID, or 0 on failure.
+ */
+function generate_listing_og_image( int $post_id ): int {
+	if ( ! function_exists( 'imagecreatetruecolor' ) ) {
+		return 0;
+	}
+
+	$uploads = \wp_upload_dir();
+	if ( ! empty( $uploads['error'] ) || empty( $uploads['path'] ) ) {
+		return 0;
+	}
+
+	$slug     = \get_post_field( 'post_name', $post_id ) ?: 'listing-' . $post_id;
+	$filename = \wp_unique_filename( $uploads['path'], $slug . '-og.png' );
+	$filepath = trailingslashit( $uploads['path'] ) . $filename;
+
+	$width  = 1200;
+	$height = 630;
+	$im     = imagecreatetruecolor( $width, $height );
+	if ( ! $im ) {
+		return 0;
+	}
+
+	$charcoal = imagecolorallocate( $im, 34, 46, 53 );
+	$blue     = imagecolorallocate( $im, 40, 90, 255 );
+	$white    = imagecolorallocate( $im, 255, 255, 255 );
+	$softblue = imagecolorallocate( $im, 151, 174, 255 );
+	$gold     = imagecolorallocate( $im, 255, 196, 20 );
+
+	imagefilledrectangle( $im, 0, 0, $width, $height, $charcoal );
+	imagefilledrectangle( $im, 0, 0, $width, 16, $blue );
+
+	$title    = trim( (string) \get_the_title( $post_id ) ) ?: 'Listingslab';
+	$location = get_listing_location( $post_id ) ?: 'United Kingdom';
+
+	imagestring( $im, 5, 72, 72, 'listingslab.com', $softblue );
+	imagestring( $im, 5, 72, 240, mb_substr( $title, 0, 64 ), $white );
+	imagestring( $im, 4, 72, 300, 'Verified UK Local Business  |  ' . $location, $gold );
+
+	$saved = imagepng( $im, $filepath );
+	imagedestroy( $im );
+
+	if ( ! $saved || ! file_exists( $filepath ) ) {
+		return 0;
+	}
+
+	$filetype   = \wp_check_filetype( $filename, null );
+	$attachment = [
+		'post_mime_type' => $filetype['type'] ?: 'image/png',
+		'post_title'     => \sanitize_text_field( $title ),
+		'post_content'   => '',
+		'post_status'    => 'inherit',
+	];
+
+	$attach_id = \wp_insert_attachment( $attachment, $filepath, $post_id );
+	if ( ! $attach_id || \is_wp_error( $attach_id ) ) {
+		return 0;
+	}
+
+	if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+	}
+	$attach_data = \wp_generate_attachment_metadata( $attach_id, $filepath );
+	\wp_update_attachment_metadata( $attach_id, $attach_data );
+	\set_post_thumbnail( $post_id, $attach_id );
+
+	return (int) $attach_id;
+}
+
+/**
+ * Ensure every published listing has a meta description and featured OG image.
+ *
+ * @param int $post_id Listing post ID.
+ * @return void
+ */
+function ensure_listing_defaults( int $post_id ): void {
+	static $running = false;
+	if ( $running ) {
+		return;
+	}
+	if ( \wp_is_post_revision( $post_id ) || \wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+
+	$post = \get_post( $post_id );
+	if ( ! $post instanceof \WP_Post || 'listing' !== $post->post_type || 'publish' !== $post->post_status ) {
+		return;
+	}
+
+	$running = true;
+
+	$desc = trim( (string) \get_post_meta( $post_id, '_listing_meta_description', true ) );
+	if ( '' === $desc ) {
+		\update_post_meta( $post_id, '_listing_meta_description', generate_listing_meta_description( $post_id ) );
+	}
+
+	if ( ! \has_post_thumbnail( $post_id ) ) {
+		generate_listing_og_image( $post_id );
+	}
+
+	$running = false;
+}
+\add_action( 'save_post_listing', __NAMESPACE__ . '\\ensure_listing_defaults', 20 );
+
+/**
  * Email the Modern Techstack system admin when a new listing is published.
  *
  * Uses `_listing_admin_notified` post meta to guarantee at-most-once delivery.
@@ -497,16 +637,59 @@ function render_listing_score_card(): string {
 
 	$score = max( 0, min( 100, (int) $raw_score ) );
 
+	$panel_id = 'll-health-panel-' . $post_id;
+
+	$issues    = [];
+	$raw_notes = trim( (string) \get_post_meta( $post_id, '_listing_security_issues', true ) );
+	if ( '' !== $raw_notes ) {
+		foreach ( preg_split( '/\r\n|\r|\n/', $raw_notes ) ?: [] as $line ) {
+			$clean = trim( (string) preg_replace( '/^[-*•\s]+/', '', $line ) );
+			if ( '' !== $clean ) {
+				$issues[] = $clean;
+			}
+			if ( count( $issues ) >= 3 ) {
+				break;
+			}
+		}
+	}
+
+	if ( count( $issues ) < 3 ) {
+		$flag_labels = [
+			'_listing_login_exposed'     => 'Public /wp-login.php or /wp-admin endpoint exposed.',
+			'_listing_xmlrpc_exposed'    => 'Public /xmlrpc.php endpoint enabled.',
+			'_listing_user_enum_exposed' => 'Author username enumeration exposed.',
+			'_listing_legacy_stack'      => 'Legacy WordPress or jQuery stack detected.',
+		];
+		foreach ( $flag_labels as $meta_key => $label ) {
+			if ( count( $issues ) >= 3 ) {
+				break;
+			}
+			if ( '1' === (string) \get_post_meta( $post_id, $meta_key, true ) ) {
+				$issues[] = $label;
+			}
+		}
+	}
+
 	ob_start();
 	?>
-	<section class="ll-score-card ll-claim-score-card" aria-label="WordPress Health Score">
+	<section class="ll-score-card ll-claim-score-card" aria-label="WordPress Health Score" data-ll-health-accordion>
 		<div class="ll-claim-score-card__header">
-			<span class="ll-claim-score-card__eyebrow">WordPress Health</span>
+			<button type="button" class="ll-claim-score-card__toggle" aria-expanded="false" aria-controls="<?php echo \esc_attr( $panel_id ); ?>">
+				<span class="ll-claim-score-card__eyebrow">WordPress Health</span>
+				<svg class="ll-claim-score-card__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+			</button>
 		</div>
-		<div class="ll-claim-score-card__gauge">
+		<div id="<?php echo \esc_attr( $panel_id ); ?>" class="ll-claim-score-card__gauge" hidden>
 			<a class="ll-score-gauge-link" href="<?php echo \esc_url( \home_url( '/score/' ) ); ?>" aria-label="<?php echo \esc_attr( sprintf( 'WordPress Health Score: %d out of 100. Learn how the score works.', $score ) ); ?>" style="display:inline-flex;border-radius:9999px;text-decoration:none;">
 				<?php echo render_lighthouse_gauge( $score, 112 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>
+			<?php if ( ! empty( $issues ) ) : ?>
+				<ul class="ll-claim-score-card__issues" aria-label="Key health issues">
+					<?php foreach ( $issues as $issue ) : ?>
+						<li><?php echo \esc_html( $issue ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php
@@ -533,7 +716,7 @@ function get_current_page_listing_ids(): array {
 				'post_status'    => 'publish',
 				'posts_per_page' => 10,
 				'paged'          => $paged,
-				'orderby'        => 'date',
+				'orderby'        => 'modified',
 				'order'          => 'DESC',
 				'fields'         => 'ids',
 			]
@@ -710,45 +893,6 @@ function format_listing_card_excerpt( string $block_content ): string {
 	return $block_content;
 }
 \add_filter( 'render_block_core/post-excerpt', __NAMESPACE__ . '\\format_listing_card_excerpt', 10, 1 );
-
-/**
- * Append a compact Lighthouse-style score gauge to listing card titles.
- *
- * @param string               $block_content Rendered core/post-title block HTML.
- * @param array<string, mixed> $block         Parsed block attributes and metadata.
- * @return string Modified HTML with score gauge right-aligned on the title.
- */
-function append_score_to_listing_title( string $block_content, array $block ): string {
-	$post_id = \get_the_ID();
-	if ( ! $post_id || 'listing' !== \get_post_type( $post_id ) ) {
-		return $block_content;
-	}
-
-	if ( 1 === (int) ( $block['attrs']['level'] ?? 2 ) ) {
-		return $block_content;
-	}
-
-	$raw_score = \get_post_meta( $post_id, '_listing_score', true );
-	if ( '' === (string) $raw_score || ! is_numeric( $raw_score ) ) {
-		return $block_content;
-	}
-
-	$score = max( 0, min( 100, (int) $raw_score ) );
-	$gauge = sprintf(
-		'<span class="ll-listing-card__score">%s</span>',
-		render_lighthouse_gauge( $score, 48 )
-	);
-
-	$updated = preg_replace(
-		'/(<\/h[1-6]>)/i',
-		$gauge . '$1',
-		$block_content,
-		1
-	);
-
-	return is_string( $updated ) ? $updated : $block_content;
-}
-\add_filter( 'render_block_core/post-title', __NAMESPACE__ . '\\append_score_to_listing_title', 10, 2 );
 
 /**
  * Build the breadcrumb trail items for a single listing.

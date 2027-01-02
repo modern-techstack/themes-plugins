@@ -92,5 +92,20 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.ll-category-nav').forEach(initCategoryNav);
+
+    document.querySelectorAll('[data-ll-health-accordion]').forEach((card) => {
+      const toggle = card.querySelector('.ll-claim-score-card__toggle');
+      const panelId = toggle?.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!toggle || !panel) {
+        return;
+      }
+      toggle.addEventListener('click', () => {
+        const next = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        panel.hidden = !next;
+        card.classList.toggle('is-expanded', next);
+      });
+    });
   });
 })();

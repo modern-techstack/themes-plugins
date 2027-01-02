@@ -35,6 +35,8 @@ final class Plugin
 
         add_shortcode(self::SHORTCODE, [$this, 'renderShortcode']);
         add_action('wp_enqueue_scripts', [$this, 'registerAssets']);
+        add_action('wp_enqueue_scripts', [$this, 'enqueueFabAssets'], 20);
+        add_action('wp_footer', [$this, 'renderFab'], 21);
     }
 
     /**
@@ -84,6 +86,54 @@ final class Plugin
             file_exists($jsPath) ? (string) filemtime($jsPath) : MWP_FIREBASE_AUTH_VERSION,
             ['in_footer' => true, 'strategy' => 'defer']
         );
+
+        $bundlePath = MWP_FIREBASE_AUTH_DIR . 'dist/modern-auth.min.js';
+        if (file_exists($bundlePath)) {
+            wp_register_script(
+                'mwp-modern-auth',
+                MWP_FIREBASE_AUTH_URL . 'dist/modern-auth.min.js',
+                $deps,
+                (string) filemtime($bundlePath),
+                ['in_footer' => true, 'strategy' => 'defer']
+            );
+        }
+    }
+
+    public function enqueueFabAssets(): void
+    {
+        if (is_admin()) {
+            return;
+        }
+        if (wp_script_is('mwp-modern-auth', 'registered')) {
+            wp_enqueue_script('mwp-modern-auth');
+        }
+    }
+
+    public function renderFab(): void
+    {
+        if (is_admin() || !wp_script_is('mwp-modern-auth', 'enqueued')) {
+            return;
+        }
+
+        $settings = SettingsController::getSettings();
+        $accountSlug = $settings['account_slug'] ?: 'account';
+        $accountUrl = home_url('/' . ltrim($accountSlug, '/') . '/');
+        $apiKey = defined('MWP_FIREBASE_API_KEY') ? (string) MWP_FIREBASE_API_KEY : (string) getenv('MWP_FIREBASE_API_KEY');
+        $apiKey = (string) apply_filters('mwp_firebase_api_key', $apiKey);
+        ?>
+        <modern-auth
+            position="bottom-right"
+            account-url="<?php echo esc_url($accountUrl); ?>"
+            enable-email="<?php echo $settings['enable_email'] === '1' ? 'true' : 'false'; ?>"
+            enable-google="<?php echo $settings['enable_google'] === '1' ? 'true' : 'false'; ?>"
+            enable-github="<?php echo $settings['enable_github'] === '1' ? 'true' : 'false'; ?>"
+            api-key="<?php echo esc_attr($apiKey); ?>"
+            auth-domain="goldlabel-pr0.firebaseapp.com"
+            project-id="goldlabel-pr0"
+            storage-bucket="goldlabel-pr0.firebasestorage.app"
+            provision-url="https://us-central1-goldlabel-pr0.cloudfunctions.net/provisionUserAccount"
+        ></modern-auth>
+        <?php
     }
 
     /**

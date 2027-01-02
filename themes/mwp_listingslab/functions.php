@@ -57,6 +57,78 @@ function enforce_en_gb_lang( string $output ): string {
 \add_filter( 'show_admin_bar', static fn(): bool => \is_user_logged_in(), 999 );
 
 /**
+ * Resolve the Mapbox public access token from constant, environment, or WordPress option.
+ *
+ * @return string Mapbox access token, or empty string if unconfigured.
+ */
+function get_mapbox_access_token(): string {
+	if ( defined( 'LISTINGSLAB_MAPBOX_TOKEN' ) && is_string( LISTINGSLAB_MAPBOX_TOKEN ) && '' !== trim( LISTINGSLAB_MAPBOX_TOKEN ) ) {
+		return trim( LISTINGSLAB_MAPBOX_TOKEN );
+	}
+
+	foreach ( [ 'LISTINGSLAB_MAPBOX_TOKEN', 'MAPBOX_ACCESS_TOKEN' ] as $env_key ) {
+		$env_val = getenv( $env_key );
+		if ( is_string( $env_val ) && '' !== trim( $env_val ) ) {
+			return trim( $env_val );
+		}
+	}
+
+	return trim( (string) \get_option( 'listingslab_mapbox_token', '' ) );
+}
+
+/**
+ * Register the Mapbox access token setting under Settings -> General.
+ *
+ * @return void
+ */
+function register_mapbox_setting(): void {
+	\register_setting(
+		'general',
+		'listingslab_mapbox_token',
+		[
+			'type'              => 'string',
+			'sanitize_callback' => 'sanitize_text_field',
+			'default'           => '',
+		]
+	);
+
+	\add_settings_field(
+		'listingslab_mapbox_token',
+		\__( 'Mapbox Access Token', 'mwp_listingslab' ),
+		static function (): void {
+			$val = (string) \get_option( 'listingslab_mapbox_token', '' );
+			echo '<input type="text" id="listingslab_mapbox_token" name="listingslab_mapbox_token" value="' . \esc_attr( $val ) . '" class="regular-text code" placeholder="pk.eyJ1..." />';
+			echo '<p class="description">' . \esc_html__( 'Public Mapbox GL JS token used for the sidebar UK map.', 'mwp_listingslab' ) . '</p>';
+		},
+		'general'
+	);
+}
+\add_action( 'admin_init', __NAMESPACE__ . '\\register_mapbox_setting' );
+
+/**
+ * Render the 240px-tall UK Mapbox map container in the left-hand sidebar.
+ *
+ * @return string HTML markup.
+ */
+function render_sidebar_map(): string {
+	$token = get_mapbox_access_token();
+	ob_start();
+	?>
+	<div class="ll-sidebar-map-wrap">
+		<div id="ll-sidebar-map" class="ll-sidebar-map" role="region" aria-label="<?php echo \esc_attr__( 'Map of the United Kingdom', 'mwp_listingslab' ); ?>">
+			<?php if ( '' === $token ) : ?>
+				<div class="ll-sidebar-map__fallback">
+					<span><?php echo \esc_html__( 'Mapbox token required (listingslab_mapbox_token).', 'mwp_listingslab' ); ?></span>
+				</div>
+			<?php endif; ?>
+		</div>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+\add_shortcode( 'listingslab_sidebar_map', __NAMESPACE__ . '\\render_sidebar_map' );
+
+/**
  * Enqueue global accessibility stylesheet on the front end.
  *
  * @return void
@@ -80,6 +152,44 @@ function enqueue_assets(): void {
 		$js_version,
 		true
 	);
+
+	$mapbox_token = get_mapbox_access_token();
+	if ( '' !== $mapbox_token ) {
+		\wp_enqueue_style(
+			'mapbox-gl',
+			'https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css',
+			[],
+			'3.9.4'
+		);
+		\wp_enqueue_script(
+			'mapbox-gl',
+			'https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js',
+			[],
+			'3.9.4',
+			true
+		);
+
+		$map_js_path    = \get_theme_file_path( 'assets/js/sidebar-map.js' );
+		$map_js_version = file_exists( $map_js_path ) ? (string) filemtime( $map_js_path ) : '1.0.0';
+		\wp_enqueue_script(
+			'mwp-listingslab-sidebar-map',
+			\get_theme_file_uri( 'assets/js/sidebar-map.js' ),
+			[ 'mapbox-gl' ],
+			$map_js_version,
+			true
+		);
+		\wp_localize_script(
+			'mwp-listingslab-sidebar-map',
+			'listingslabMapConfig',
+			[
+				'accessToken' => $mapbox_token,
+				'style'       => 'mapbox://styles/mapbox/light-v11',
+				'center'      => [ -2.5, 54.4 ],
+				'zoom'        => 4.2,
+				'bounds'      => [ [ -8.65, 49.85 ], [ 1.78, 60.85 ] ],
+			]
+		);
+	}
 }
 \add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_assets' );
 
@@ -120,7 +230,8 @@ function guard_sidebar_featured_image( string $block_content, array $block ): st
 \add_filter( 'render_block', __NAMESPACE__ . '\\guard_sidebar_featured_image', 10, 2 );
 
 /**
- * Wrap the core/categories block in a category navigation container.
+ * Wrap the core/categories block in a category navigation container,
+ * or replace it with a menu-styled breadcrumb trail on single listing pages.
  *
  * @param string               $block_content Rendered block HTML.
  * @param array<string, mixed> $block         Parsed block data.
@@ -130,6 +241,35 @@ function enhance_category_nav_block( string $block_content, array $block ): stri
 	if ( ! isset( $block['blockName'] ) || 'core/categories' !== $block['blockName'] ) {
 		return $block_content;
 	}
+
+	if ( \is_singular( 'listing' ) ) {
+		$post_id = (int) \get_queried_object_id();
+		if ( $post_id > 0 && function_exists( __NAMESPACE__ . '\\get_listing_breadcrumb_items' ) ) {
+			$crumbs = get_listing_breadcrumb_items( $post_id );
+			if ( ! empty( $crumbs ) ) {
+				$items_html = '';
+				foreach ( $crumbs as $index => $crumb ) {
+					$is_current = '' === $crumb['url'];
+					$row_class  = $is_current ? 'll-cat-row ll-cat-row--current' : 'll-cat-row';
+					$prefix     = $index > 0 ? '<span class="ll-sidebar-breadcrumb-sep" aria-hidden="true">&rsaquo;</span>' : '';
+					if ( $is_current ) {
+						$inner = '<span class="ll-cat-row__label" aria-current="page">' . \esc_html( $crumb['label'] ) . '</span>';
+					} else {
+						$inner = '<a href="' . \esc_url( $crumb['url'] ) . '">' . \esc_html( $crumb['label'] ) . '</a>';
+					}
+					$items_html .= '<li class="cat-item"><div class="' . \esc_attr( $row_class ) . '">' . $prefix . $inner . '</div></li>';
+				}
+
+				return sprintf(
+					'<nav class="ll-category-nav ll-sidebar-breadcrumbs" aria-label="%1$s"><ul class="wp-block-categories-list">%2$s</ul></nav>',
+					\esc_attr__( 'Breadcrumb', 'mwp_listingslab' ),
+					$items_html
+				);
+			}
+		}
+		return '';
+	}
+
 	if ( '' === trim( $block_content ) ) {
 		return $block_content;
 	}
@@ -141,6 +281,18 @@ function enhance_category_nav_block( string $block_content, array $block ): stri
 	);
 }
 \add_filter( 'render_block', __NAMESPACE__ . '\\enhance_category_nav_block', 10, 2 );
+
+/**
+ * Relabel core/home-link navigation items from "Home" to "Listingslab".
+ *
+ * @param string $block_content Rendered core/home-link block HTML.
+ * @return string Filtered block HTML.
+ */
+function relabel_home_link_block( string $block_content ): string {
+	$updated = preg_replace( '/>Home(<\/a>)/', '>Listingslab$1', $block_content, 1 );
+	return is_string( $updated ) ? $updated : $block_content;
+}
+\add_filter( 'render_block_core/home-link', __NAMESPACE__ . '\\relabel_home_link_block', 10, 1 );
 
 /**
  * Prevent mwp-core FeaturedImageService from prepending the featured image into main content

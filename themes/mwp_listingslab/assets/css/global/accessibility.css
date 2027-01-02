@@ -15,7 +15,7 @@ h1, h2, h3, h4, h5, h6,
 .wp-block-query-title,
 .ll-score-card__title,
 .ll-listing-details__heading {
-  font-weight: 400;
+  font-weight: 400 !important;
 }
 
 .ll-site-header:not(.is-visible) {
@@ -37,8 +37,22 @@ main#main-content {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.ll-listing-card__score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .ll-listing-card:hover {
   border-color: var(--wp--preset--color--contrast, #0b0c0c) !important;
+}
+
+.ll-listing-card .wp-block-post-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .ll-listing-card .wp-block-post-title a {
@@ -61,6 +75,47 @@ main#main-content {
   line-height: 1.5;
   max-height: 4.5em;
   margin-bottom: 0;
+}
+
+.ll-listing-card__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.625rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--wp--preset--color--secondary, #505a5f);
+}
+
+.ll-location-icon {
+  flex-shrink: 0;
+}
+
+/* Sidebar UK Map (Mapbox GL JS) */
+.ll-sidebar-map-wrap {
+  margin-bottom: var(--wp--preset--spacing--40, 1.5rem);
+}
+
+.ll-sidebar-map {
+  width: 100%;
+  height: 240px;
+  border: 1px solid var(--wp--preset--color--border, #b1b4b6);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--wp--preset--color--surface, #f3f2f1);
+  position: relative;
+}
+
+.ll-sidebar-map__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--wp--preset--color--secondary, #505a5f);
 }
 
 /* Canonical GOV.UK High-Visibility Accessible Focus Ring */
@@ -209,7 +264,7 @@ header .wp-block-navigation__responsive-container-close {
 
 .wp-block-categories-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  grid-template-columns: 1fr;
   gap: 0.375rem;
   list-style: none;
   margin: 0;
@@ -284,6 +339,36 @@ header .wp-block-navigation__responsive-container-close {
 .ll-cat-row > a:hover {
   color: var(--wp--preset--color--primary, #1d70b8);
   text-decoration: underline;
+}
+
+.ll-cat-row--current {
+  background-color: var(--wp--preset--color--surface, #f3f2f1);
+}
+
+.ll-cat-row--current:hover {
+  border-color: var(--wp--preset--color--border, #b1b4b6);
+}
+
+.ll-cat-row__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--wp--preset--color--secondary, #505a5f);
+  overflow-wrap: anywhere;
+}
+
+.ll-sidebar-breadcrumb-sep {
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+  color: var(--wp--preset--color--secondary, #505a5f);
+  font-size: 0.875rem;
+  line-height: 1;
 }
 
 .ll-cat-count {
@@ -633,17 +718,18 @@ header .wp-block-navigation__responsive-container-close {
   justify-content: center;
   min-height: 44px;
   padding: 0.5rem 1rem;
+  border: none;
   border-radius: 4px;
-  background-color: var(--wp--preset--color--primary, #1d70b8);
-  color: var(--wp--preset--color--base, #ffffff);
+  background-color: transparent;
+  color: var(--wp--preset--color--primary, #1d70b8);
   font-weight: 700;
   text-decoration: none;
   word-break: break-word;
 }
 
 .ll-listing-meta__value a.ll-detail-button:hover {
-  background-color: var(--wp--preset--color--primary-hover, #003078);
-  color: var(--wp--preset--color--base, #ffffff);
+  background-color: var(--wp--preset--color--surface, #f3f2f1);
+  color: var(--wp--preset--color--primary-hover, #003078);
   text-decoration: underline;
 }
 
@@ -721,6 +807,14 @@ header .wp-block-navigation__responsive-container-close {
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--wp--preset--color--contrast, #0b0c0c);
+}
+
+.ll-listing-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 var(--wp--preset--spacing--30, 1rem) 0;
+  color: var(--wp--preset--color--secondary, #505a5f);
 }
 
 @media (max-width: 600px) {

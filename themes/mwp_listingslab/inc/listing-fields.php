@@ -53,6 +53,16 @@ function get_listing_field_schema(): array {
 			'type'        => 'text',
 			'placeholder' => 'London',
 		],
+		'_listing_lat'              => [
+			'label'       => 'Latitude',
+			'type'        => 'text',
+			'placeholder' => '51.5074',
+		],
+		'_listing_lng'              => [
+			'label'       => 'Longitude',
+			'type'        => 'text',
+			'placeholder' => '-0.1278',
+		],
 		'_listing_wp_version'       => [
 			'label'       => 'WordPress Version',
 			'type'        => 'text',
@@ -347,9 +357,7 @@ function notify_system_admin_new_listing( int $post_id ): bool {
 	$permalink       = (string) \get_permalink( $post_id );
 	$website_url     = trim( (string) \get_post_meta( $post_id, '_listing_website_url', true ) );
 	$contact_email   = trim( (string) \get_post_meta( $post_id, '_listing_contact_email', true ) );
-	$city            = trim( (string) \get_post_meta( $post_id, '_listing_city', true ) );
-	$country         = trim( (string) \get_post_meta( $post_id, '_listing_country', true ) );
-	$location        = implode( ', ', array_filter( [ $city, $country ], static fn( string $v ): bool => '' !== $v ) );
+	$location        = get_listing_location( $post_id );
 	$score           = trim( (string) \get_post_meta( $post_id, '_listing_score', true ) );
 	$techstack       = trim( (string) \get_post_meta( $post_id, '_listing_techstack', true ) );
 	$security_issues = trim( (string) \get_post_meta( $post_id, '_listing_security_issues', true ) );
@@ -515,24 +523,261 @@ function render_listing_score_card(): string {
 \add_shortcode( 'listingslab_score_card', __NAMESPACE__ . '\\render_listing_score_card' );
 
 /**
- * Render category-based breadcrumb navigation for a single listing.
+ * Record a listing ID as displayed on the current page for the sidebar map.
  *
- * Hierarchy: Home > [Ancestor Categories >] Primary Category > Listing Title
- *
- * @return string HTML markup.
+ * @param int|null $post_id Listing post ID, or null to retrieve all recorded IDs.
+ * @return array<int> List of unique recorded listing IDs.
  */
-function render_listing_breadcrumbs(): string {
-	if ( ! \is_singular( 'listing' ) ) {
-		return '';
+function displayed_listing_ids( ?int $post_id = null ): array {
+	static $ids = [];
+
+	if ( null !== $post_id && $post_id > 0 && ! in_array( $post_id, $ids, true ) ) {
+		$ids[] = $post_id;
 	}
-	$post_id = \get_the_ID();
-	if ( ! $post_id ) {
+
+	return $ids;
+}
+
+/**
+ * Resolve latitude/longitude coordinates for a listing, geocoding via Mapbox once and caching in post meta.
+ *
+ * @param int $post_id Listing post ID.
+ * @return array{lat: float, lng: float}|null Coordinates or null if unavailable.
+ */
+function get_listing_coordinates( int $post_id ): ?array {
+	$lat = \get_post_meta( $post_id, '_listing_lat', true );
+	$lng = \get_post_meta( $post_id, '_listing_lng', true );
+
+	if ( '' !== (string) $lat && '' !== (string) $lng && is_numeric( $lat ) && is_numeric( $lng ) ) {
+		return [
+			'lat' => (float) $lat,
+			'lng' => (float) $lng,
+		];
+	}
+
+	$city    = trim( (string) \get_post_meta( $post_id, '_listing_city', true ) );
+	$country = trim( (string) \get_post_meta( $post_id, '_listing_country', true ) );
+	if ( '' === $city ) {
+		return null;
+	}
+
+	$token = function_exists( __NAMESPACE__ . '\\get_mapbox_access_token' ) ? get_mapbox_access_token() : '';
+	if ( '' === $token ) {
+		return null;
+	}
+
+	$query = '' !== $country ? $city . ', ' . $country : $city . ', United Kingdom';
+	$url   = sprintf(
+		'https://api.mapbox.com/geocoding/v5/mapbox.places/%s.json?country=gb&limit=1&access_token=%s',
+		rawurlencode( $query ),
+		rawurlencode( $token )
+	);
+
+	$response = \wp_remote_get( $url, [ 'timeout' => 3 ] );
+	if ( \is_wp_error( $response ) || 200 !== (int) \wp_remote_retrieve_response_code( $response ) ) {
+		return null;
+	}
+
+	$data = json_decode( (string) \wp_remote_retrieve_body( $response ), true );
+	if ( ! is_array( $data ) || empty( $data['features'][0]['center'] ) || ! is_array( $data['features'][0]['center'] ) ) {
+		return null;
+	}
+
+	$center = $data['features'][0]['center'];
+	if ( count( $center ) < 2 || ! is_numeric( $center[0] ) || ! is_numeric( $center[1] ) ) {
+		return null;
+	}
+
+	$resolved_lng = (float) $center[0];
+	$resolved_lat = (float) $center[1];
+
+	\update_post_meta( $post_id, '_listing_lng', (string) $resolved_lng );
+	\update_post_meta( $post_id, '_listing_lat', (string) $resolved_lat );
+
+	return [
+		'lat' => $resolved_lat,
+		'lng' => $resolved_lng,
+	];
+}
+
+/**
+ * Output JSON coordinates for all currently displayed listings before footer scripts execute.
+ *
+ * @return void
+ */
+function output_sidebar_map_points(): void {
+	if ( \is_admin() ) {
+		return;
+	}
+
+	if ( \is_singular( 'listing' ) ) {
+		displayed_listing_ids( (int) \get_queried_object_id() );
+	}
+
+	$points = [];
+	foreach ( displayed_listing_ids() as $listing_id ) {
+		$coords = get_listing_coordinates( $listing_id );
+		if ( null === $coords ) {
+			continue;
+		}
+		$points[] = [
+			'id'       => $listing_id,
+			'title'    => \get_the_title( $listing_id ),
+			'location' => get_listing_location( $listing_id ),
+			'lat'      => $coords['lat'],
+			'lng'      => $coords['lng'],
+		];
+	}
+
+	echo '<script>window.listingslabMapPoints = ' . \wp_json_encode( $points ) . ';</script>' . "\n";
+}
+\add_action( 'wp_footer', __NAMESPACE__ . '\\output_sidebar_map_points', 5 );
+
+/**
+ * Format a listing's city and country into a display location string, omitting United Kingdom.
+ *
+ * @param int $post_id Listing post ID.
+ * @return string Formatted location (e.g. "London"), or empty string.
+ */
+function get_listing_location( int $post_id ): string {
+	$city    = trim( (string) \get_post_meta( $post_id, '_listing_city', true ) );
+	$country = trim( (string) \get_post_meta( $post_id, '_listing_country', true ) );
+
+	if ( in_array( strtolower( $country ), [ 'united kingdom', 'uk' ], true ) ) {
+		$country = '';
+	}
+
+	return implode( ', ', array_filter( [ $city, $country ], static fn( string $v ): bool => '' !== $v ) );
+}
+
+/**
+ * Retrieve a listing's target website meta description.
+ *
+ * @param int $post_id Listing post ID.
+ * @return string Meta description, or empty string if not set.
+ */
+function get_listing_meta_description( int $post_id ): string {
+	$description = trim( (string) \get_post_meta( $post_id, '_listing_meta_description', true ) );
+	if ( '' === $description ) {
+		$description = trim( (string) \get_post_meta( $post_id, 'meta_description', true ) );
+	}
+
+	return $description;
+}
+
+/**
+ * Render a location paragraph with a leading map-pin SVG icon.
+ *
+ * @param int    $post_id    Listing post ID.
+ * @param string $class_name CSS class name for the paragraph element.
+ * @return string HTML markup, or empty string if no location is set.
+ */
+function render_listing_location_html( int $post_id, string $class_name ): string {
+	$location = get_listing_location( $post_id );
+	if ( '' === $location ) {
 		return '';
 	}
 
+	$icon = '<svg class="ll-location-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+		. '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>'
+		. '<circle cx="12" cy="10" r="3"/>'
+		. '</svg>';
+
+	return sprintf(
+		'<p class="%1$s">%2$s<span>%3$s</span></p>',
+		\esc_attr( $class_name ),
+		$icon,
+		\esc_html( $location )
+	);
+}
+
+/**
+ * Use `meta_description` as the listing card body and append a subtle location row.
+ *
+ * @param string $block_content Rendered core/post-excerpt block HTML.
+ * @return string Modified HTML with meta_description body and location row.
+ */
+function format_listing_card_excerpt( string $block_content ): string {
+	$post_id = \get_the_ID();
+	if ( ! $post_id || 'listing' !== \get_post_type( $post_id ) || \is_singular( 'listing' ) ) {
+		return $block_content;
+	}
+
+	displayed_listing_ids( $post_id );
+
+	$meta_description = get_listing_meta_description( $post_id );
+	if ( '' !== $meta_description ) {
+		$excerpt_p = '<p class="wp-block-post-excerpt__excerpt">' . \esc_html( $meta_description ) . '</p>';
+		if ( '' !== $block_content && preg_match( '/<p\b[^>]*class="[^"]*wp-block-post-excerpt__excerpt[^"]*"[^>]*>.*?<\/p>/s', $block_content ) ) {
+			$replaced      = preg_replace(
+				'/<p\b[^>]*class="[^"]*wp-block-post-excerpt__excerpt[^"]*"[^>]*>.*?<\/p>/s',
+				$excerpt_p,
+				$block_content,
+				1
+			);
+			$block_content = is_string( $replaced ) ? $replaced : $block_content;
+		} else {
+			$block_content = '<div class="wp-block-post-excerpt has-text-color has-contrast-color has-small-font-size">' . $excerpt_p . '</div>';
+		}
+	}
+
+	$block_content .= render_listing_location_html( $post_id, 'll-listing-card__location' );
+
+	return $block_content;
+}
+\add_filter( 'render_block_core/post-excerpt', __NAMESPACE__ . '\\format_listing_card_excerpt', 10, 1 );
+
+/**
+ * Append a compact Lighthouse-style score gauge to listing card titles.
+ *
+ * @param string               $block_content Rendered core/post-title block HTML.
+ * @param array<string, mixed> $block         Parsed block attributes and metadata.
+ * @return string Modified HTML with score gauge right-aligned on the title.
+ */
+function append_score_to_listing_title( string $block_content, array $block ): string {
+	$post_id = \get_the_ID();
+	if ( ! $post_id || 'listing' !== \get_post_type( $post_id ) ) {
+		return $block_content;
+	}
+
+	if ( 1 === (int) ( $block['attrs']['level'] ?? 2 ) ) {
+		return $block_content;
+	}
+
+	$raw_score = \get_post_meta( $post_id, '_listing_score', true );
+	if ( '' === (string) $raw_score || ! is_numeric( $raw_score ) ) {
+		return $block_content;
+	}
+
+	$score = max( 0, min( 100, (int) $raw_score ) );
+	$gauge = sprintf(
+		'<span class="ll-listing-card__score">%s</span>',
+		render_lighthouse_gauge( $score, 48 )
+	);
+
+	$updated = preg_replace(
+		'/(<\/h[1-6]>)/i',
+		$gauge . '$1',
+		$block_content,
+		1
+	);
+
+	return is_string( $updated ) ? $updated : $block_content;
+}
+\add_filter( 'render_block_core/post-title', __NAMESPACE__ . '\\append_score_to_listing_title', 10, 2 );
+
+/**
+ * Build the breadcrumb trail items for a single listing.
+ *
+ * Hierarchy: Listingslab > [Ancestor Categories >] Primary Category > Listing Title
+ *
+ * @param int $post_id Listing post ID.
+ * @return array<int, array{label: string, url: string}>
+ */
+function get_listing_breadcrumb_items( int $post_id ): array {
 	$crumbs = [
 		[
-			'label' => \__( 'Home', 'mwp_listingslab' ),
+			'label' => \__( 'Listingslab', 'mwp_listingslab' ),
 			'url'   => \home_url( '/' ),
 		],
 	];
@@ -575,6 +820,25 @@ function render_listing_breadcrumbs(): string {
 		'url'   => '',
 	];
 
+	return $crumbs;
+}
+
+/**
+ * Render category-based breadcrumb navigation for a single listing.
+ *
+ * @return string HTML markup.
+ */
+function render_listing_breadcrumbs(): string {
+	if ( ! \is_singular( 'listing' ) ) {
+		return '';
+	}
+	$post_id = \get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+
+	$crumbs = get_listing_breadcrumb_items( $post_id );
+
 	ob_start();
 	?>
 	<nav class="ll-breadcrumbs" aria-label="<?php echo \esc_attr__( 'Breadcrumb', 'mwp_listingslab' ); ?>">
@@ -609,22 +873,13 @@ function render_listing_meta_description(): string {
 		return '';
 	}
 
-	$description = trim( (string) \get_post_meta( $post_id, '_listing_meta_description', true ) );
-	if ( '' === $description ) {
-		$description = trim( (string) \get_post_meta( $post_id, 'meta_description', true ) );
-	}
-
-	$city     = trim( (string) \get_post_meta( $post_id, '_listing_city', true ) );
-	$country  = trim( (string) \get_post_meta( $post_id, '_listing_country', true ) );
-	$location = implode( ', ', array_filter( [ $city, $country ] ) );
+	$description = get_listing_meta_description( $post_id );
 
 	$output = '';
 	if ( '' !== $description ) {
 		$output .= '<p class="ll-listing-meta-description">' . \esc_html( $description ) . '</p>';
 	}
-	if ( '' !== $location ) {
-		$output .= '<p class="ll-listing-location">' . \esc_html( $location ) . '</p>';
-	}
+	$output .= render_listing_location_html( $post_id, 'll-listing-location' );
 
 	return $output;
 }

@@ -26,12 +26,14 @@
   "autoload": {
     "psr-4": {
       "ModernWordPress\\Core\\": "plugins/mwp-core/src/",
+      "ModernWordPress\\FirebaseAuth\\": "plugins/mwp-firebase-auth/src/",
       "ModernWordPress\\PWA\\": "plugins/mwp-pwa/src/",
       "ModernWordPress\\AgenticBrowsing\\": "plugins/mwp-agentic-browsing/src/",
       "ModernWordPress\\Lingua\\": "plugins/mwp-lingua/src/",
       "ModernWordPress\\Share\\": "plugins/mwp-share/src/",
       "ModernPublishing\\SvgSanitiser\\": "plugins/mp-svg-sanitiser/src/",
       "ModernFlash\\": "plugins/mwp-flash/src/",
+      "ModernFlash\\Menu\\": "plugins/mwp-flash-menu/src/",
       "ModernFlash\\Multiplayer\\": "plugins/mwp-multiplayer/src/"
     }
   },

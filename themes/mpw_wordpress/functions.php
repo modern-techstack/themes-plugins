@@ -111,10 +111,6 @@ add_action('wp_enqueue_scripts', static function (): void {
                 'strategy'  => 'defer',
             ]
         );
-        wp_add_inline_script(
-            'mpw-flash-player',
-            '(function(){var section=document.getElementById("mpw-hero-flash-section");if(!section)return;var toggleBtn=document.getElementById("mpw-header-flash-btn");var swfSrc=section.getAttribute("data-swf-src")||"";var isOpen=section.getAttribute("data-default-open")==="true";var closeTimer=null;function mountPlayer(){if(section.querySelector("flash-player")||!swfSrc)return;var player=document.createElement("flash-player");player.setAttribute("src",swfSrc);player.setAttribute("scale-mode","exactFit");player.setAttribute("autoplay","true");player.setAttribute("loop","true");player.setAttribute("data-scroll-target-id",document.getElementById("intro")?"intro":"main-content");var authUser=section.getAttribute("data-auth-user");if(authUser!==null){player.setAttribute("data-auth-user",authUser);}player.style.display="block";player.style.width="100%";player.style.height="100%";section.appendChild(player);}function syncAuth(state){var loading=Boolean(state&&state.loading);var user=state&&state.user?state.user:null;var payload=loading?"checking":user?{uid:user.uid||"",email:user.email||"",displayName:user.displayName||"",photoURL:user.photoURL||""}:null;var serialized=JSON.stringify(payload);section.setAttribute("data-auth-user",serialized);var player=section.querySelector("flash-player");if(player){player.setAttribute("data-auth-user",serialized);}}if(window.mtsAccount&&window.mtsAccount.onChange){window.mtsAccount.onChange(syncAuth);}function syncButton(open){if(!toggleBtn)return;var label=open?"Close Flash movie":"Open Flash movie";toggleBtn.setAttribute("aria-expanded",open?"true":"false");toggleBtn.setAttribute("aria-label",label);toggleBtn.setAttribute("title",label);}function syncBodyState(open){if(!document.body)return;document.body.classList.toggle("mpw-flash-intro-active",Boolean(open));}function openHero(){if(closeTimer){window.clearTimeout(closeTimer);closeTimer=null;}isOpen=true;section.hidden=false;section.classList.remove("mpw-hero-flash-section--collapsing");mountPlayer();syncButton(true);syncBodyState(true);window.scrollTo({top:0,behavior:"smooth"});}function closeHero(){if(!isOpen&&section.hidden)return;isOpen=false;section.classList.add("mpw-hero-flash-section--collapsing");syncButton(false);syncBodyState(false);if(closeTimer)window.clearTimeout(closeTimer);closeTimer=window.setTimeout(function(){section.hidden=true;var existing=section.querySelector("flash-player");if(existing)existing.remove();},450);}syncBodyState(isOpen);section.addEventListener("flash:exit",closeHero);if(toggleBtn){toggleBtn.addEventListener("click",function(){if(isOpen){closeHero();}else{openHero();}});}})();'
-        );
     }
 });
 
@@ -748,25 +744,6 @@ add_shortcode('mpw_wordpress_header', static function (): string {
             </div>
 
             <div class="mpw-header-right">
-                <?php
-                $hero_default_open = (bool) apply_filters('mpw_wordpress_hero_flash_default_open', false);
-                $hero_btn_label    = $hero_default_open
-                    ? __('Close Flash movie', 'mpw_wordpress')
-                    : __('Open Flash movie', 'mpw_wordpress');
-                ?>
-                <button
-                    type="button"
-                    id="mpw-header-flash-btn"
-                    class="mpw-header-flash-btn"
-                    aria-expanded="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
-                    aria-controls="mpw-hero-flash-section"
-                    aria-label="<?php echo esc_attr($hero_btn_label); ?>"
-                    title="<?php echo esc_attr($hero_btn_label); ?>"
-                >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                </button>
                 <?php if ($work instanceof \WP_Post) : ?>
                     <a class="mpw-nav-cta" href="<?php echo esc_url((string) get_permalink($work->ID)); ?>">
                         <?php echo esc_html($work->post_title); ?>
@@ -849,33 +826,6 @@ add_shortcode('mpw_wordpress_header', static function (): string {
             </ul>
         </nav>
     </header>
-    <?php
-    $hero_swf_path = defined('MODERN_FLASH_DIR')
-        ? MODERN_FLASH_DIR . 'dist/movies/home-flash.swf.js'
-        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/home-flash.swf.js';
-    $hero_swf_url = defined('MODERN_FLASH_URL')
-        ? MODERN_FLASH_URL . 'dist/movies/home-flash.swf.js'
-        : content_url('plugins/mwp-flash/dist/movies/home-flash.swf.js');
-    $has_hero_swf = is_readable($hero_swf_path);
-    $hero_swf_src = $has_hero_swf ? add_query_arg('ver', (string) filemtime($hero_swf_path), $hero_swf_url) : '';
-    if ($has_hero_swf) :
-        ?>
-        <section
-            id="mpw-hero-flash-section"
-            class="mpw-hero-flash-section"
-            aria-label="<?php esc_attr_e('Modern WordPress Flash Hero', 'mpw_wordpress'); ?>"
-            data-swf-src="<?php echo esc_url($hero_swf_src); ?>"
-            data-default-open="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
-            <?php echo $hero_default_open ? '' : 'hidden'; ?>
-        ><?php if ($hero_default_open) : ?><flash-player
-                    src="<?php echo esc_url($hero_swf_src); ?>"
-                    scale-mode="exactFit"
-                    autoplay="true"
-                    loop="true"
-                    data-scroll-target-id="<?php echo esc_attr(is_front_page() ? 'intro' : 'main-content'); ?>"
-                    style="display:block;width:100%;height:100%;"
-                ></flash-player><?php endif; ?></section>
-    <?php endif; ?>
     <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
 });
@@ -1487,33 +1437,6 @@ add_shortcode('mpw_wordpress_post_header', static function (): string {
         </div>
     </header>
     <?php
-    $hero_swf_path = defined('MODERN_FLASH_DIR')
-        ? MODERN_FLASH_DIR . 'dist/movies/home-flash.swf.js'
-        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/home-flash.swf.js';
-    $hero_swf_url = defined('MODERN_FLASH_URL')
-        ? MODERN_FLASH_URL . 'dist/movies/home-flash.swf.js'
-        : content_url('plugins/mwp-flash/dist/movies/home-flash.swf.js');
-    $has_hero_swf = is_readable($hero_swf_path);
-    $hero_swf_src = $has_hero_swf ? add_query_arg('ver', (string) filemtime($hero_swf_path), $hero_swf_url) : '';
-    if ($has_hero_swf) :
-        ?>
-        <section
-            id="mpw-hero-flash-section"
-            class="mpw-hero-flash-section"
-            aria-label="<?php esc_attr_e('Modern WordPress Flash Hero', 'mpw_wordpress'); ?>"
-            data-swf-src="<?php echo esc_url($hero_swf_src); ?>"
-            data-default-open="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
-            <?php echo $hero_default_open ? '' : 'hidden'; ?>
-        ><?php if ($hero_default_open) : ?><flash-player
-                    src="<?php echo esc_url($hero_swf_src); ?>"
-                    scale-mode="exactFit"
-                    autoplay="true"
-                    loop="true"
-                    data-scroll-target-id="<?php echo esc_attr(is_front_page() ? 'intro' : 'main-content'); ?>"
-                    style="display:block;width:100%;height:100%;"
-                ></flash-player><?php endif; ?></section>
-    <?php endif; ?>
-    <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
 });
 
@@ -2015,33 +1938,6 @@ add_shortcode('mpw_wordpress_archive_bar', static function (): string {
             <?php endif; ?>
         </div>
     </header>
-    <?php
-    $hero_swf_path = defined('MODERN_FLASH_DIR')
-        ? MODERN_FLASH_DIR . 'dist/movies/home-flash.swf.js'
-        : WP_PLUGIN_DIR . '/mwp-flash/dist/movies/home-flash.swf.js';
-    $hero_swf_url = defined('MODERN_FLASH_URL')
-        ? MODERN_FLASH_URL . 'dist/movies/home-flash.swf.js'
-        : content_url('plugins/mwp-flash/dist/movies/home-flash.swf.js');
-    $has_hero_swf = is_readable($hero_swf_path);
-    $hero_swf_src = $has_hero_swf ? add_query_arg('ver', (string) filemtime($hero_swf_path), $hero_swf_url) : '';
-    if ($has_hero_swf) :
-        ?>
-        <section
-            id="mpw-hero-flash-section"
-            class="mpw-hero-flash-section"
-            aria-label="<?php esc_attr_e('Modern WordPress Flash Hero', 'mpw_wordpress'); ?>"
-            data-swf-src="<?php echo esc_url($hero_swf_src); ?>"
-            data-default-open="<?php echo $hero_default_open ? 'true' : 'false'; ?>"
-            <?php echo $hero_default_open ? '' : 'hidden'; ?>
-        ><?php if ($hero_default_open) : ?><flash-player
-                    src="<?php echo esc_url($hero_swf_src); ?>"
-                    scale-mode="exactFit"
-                    autoplay="true"
-                    loop="true"
-                    data-scroll-target-id="<?php echo esc_attr(is_front_page() ? 'intro' : 'main-content'); ?>"
-                    style="display:block;width:100%;height:100%;"
-                ></flash-player><?php endif; ?></section>
-    <?php endif; ?>
     <?php
     return mpw_wordpress_compact_html((string) ob_get_clean());
 });

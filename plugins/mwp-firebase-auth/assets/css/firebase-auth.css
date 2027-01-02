@@ -1,0 +1,213 @@
+.mwp-fb-auth {
+  width: 100%;
+  max-width: 480px;
+  margin: 1.5rem auto;
+}
+
+.mwp-fb-auth__card {
+  padding: 1.5rem;
+  border: 1px solid var(--wp--preset--color--border, #b1b4b6);
+  border-radius: 8px;
+  background-color: var(--wp--preset--color--base, #ffffff);
+  color: var(--wp--preset--color--contrast, #0b0c0c);
+}
+
+.mwp-fb-auth__header {
+  margin-bottom: 1.25rem;
+}
+
+.mwp-fb-auth__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mwp-fb-auth__subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--wp--preset--color--secondary, #505a5f);
+}
+
+.mwp-fb-auth__alert {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #d4351c;
+  border-radius: 4px;
+  background-color: #fef2f2;
+  color: #0b0c0c;
+  font-size: 0.9375rem;
+}
+
+.mwp-fb-auth__alert.is-success {
+  border-left-color: #00703c;
+  background-color: #f0fdf4;
+}
+
+.mwp-fb-auth__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+.mwp-fb-auth__tab {
+  min-height: 44px;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--wp--preset--color--border, #b1b4b6);
+  border-radius: 6px;
+  background-color: var(--wp--preset--color--surface, #f3f2f1);
+  color: var(--wp--preset--color--contrast, #0b0c0c);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mwp-fb-auth__tab.is-active {
+  border-color: var(--wp--preset--color--primary, #1d70b8);
+  background-color: var(--wp--preset--color--primary, #1d70b8);
+  color: #ffffff;
+}
+
+.mwp-fb-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.mwp-fb-auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mwp-fb-auth__field label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mwp-fb-auth__field input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--wp--preset--color--contrast, #0b0c0c);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #0b0c0c;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.mwp-fb-auth__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.625rem 1rem;
+  border: 2px solid var(--wp--preset--color--contrast, #0b0c0c);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mwp-fb-auth__btn--primary {
+  border-color: #00703c;
+  background-color: #00703c;
+  color: #ffffff;
+}
+
+.mwp-fb-auth__btn--primary:hover {
+  background-color: #005a30;
+}
+
+.mwp-fb-auth__btn--provider,
+.mwp-fb-auth__btn--secondary {
+  background-color: #ffffff;
+  color: #0b0c0c;
+}
+
+.mwp-fb-auth__btn--provider:hover,
+.mwp-fb-auth__btn--secondary:hover {
+  background-color: var(--wp--preset--color--surface, #f3f2f1);
+}
+
+.mwp-fb-auth__btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.mwp-fb-auth__tab:focus-visible,
+.mwp-fb-auth__btn:focus-visible,
+.mwp-fb-auth__field input:focus-visible {
+  outline: 3px solid #ffdd00;
+  outline-offset: 2px;
+}
+
+.mwp-fb-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--wp--preset--color--secondary, #505a5f);
+  font-size: 0.875rem;
+}
+
+.mwp-fb-auth__divider::before,
+.mwp-fb-auth__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--wp--preset--color--border, #b1b4b6);
+}
+
+.mwp-fb-auth__providers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.mwp-fb-auth__profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.mwp-fb-auth__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--wp--preset--color--primary, #1d70b8);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mwp-fb-auth__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mwp-fb-auth__name {
+  margin: 0 0 0.125rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mwp-fb-auth__email {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--wp--preset--color--secondary, #505a5f);
+}

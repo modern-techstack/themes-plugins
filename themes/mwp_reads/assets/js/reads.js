@@ -2508,10 +2508,6 @@
         var parsed = new URL(url, window.location.origin);
         if (parsed.origin === window.location.origin && /^\/sign-in\/?$/.test(parsed.pathname)) {
           e.preventDefault();
-          var flashBtn = document.getElementById('reads-header-flash-btn');
-          if (flashBtn && flashBtn.getAttribute('aria-expanded') === 'true') {
-            flashBtn.click();
-          }
           openDialog({ mode: 'signin' });
         }
       } catch (err) {
@@ -3203,25 +3199,6 @@
       if (addBookSignout) addBookSignout.hidden = !user;
 
       var hideBanners = loading || Boolean(user);
-      var heroFlashSection = document.getElementById('reads-hero-flash-section');
-      if (heroFlashSection) {
-        var heroAuthPayload = loading
-          ? 'checking'
-          : user
-            ? {
-                uid: user.uid || '',
-                email: user.email || '',
-                displayName: user.displayName || '',
-                photoURL: user.photoURL || '',
-              }
-            : null;
-        var serializedAuth = JSON.stringify(heroAuthPayload);
-        heroFlashSection.setAttribute('data-auth-user', serializedAuth);
-        var heroPlayer = heroFlashSection.querySelector('flash-player');
-        if (heroPlayer) {
-          heroPlayer.setAttribute('data-auth-user', serializedAuth);
-        }
-      }
       document.querySelectorAll('.reads-flash-banner').forEach(function (el) {
         el.hidden = hideBanners;
       });
